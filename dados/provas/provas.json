@@ -613,7 +613,26 @@
   "fonte_oficial": true,
   "radares_de_origem": [
    "entrada_manual"
-  ]
+  ],
+  "partes": [
+   {
+    "nome": "Conhecimentos gerais",
+    "caderno_url": "https://cdn.cebraspe.org.br/concursos/PC_MA_17_APC/arquivos/373_SSPMA_APC_CG2_01.PDF",
+    "gabarito_url": "https://cdn.cebraspe.org.br/concursos/PC_MA_17_APC/arquivos/GAB_DEFINITIVO_373_SSPMA_APC_CG2_01.PDF",
+    "itens": "1-20",
+    "n": 20,
+    "lido_em": "2026-11-18"
+   },
+   {
+    "nome": "Conhecimentos específicos",
+    "caderno_url": "https://cdn.cebraspe.org.br/concursos/PC_MA_17_APC/arquivos/373_SSPMA_APC_002_01.PDF",
+    "gabarito_url": "https://cdn.cebraspe.org.br/concursos/PC_MA_17_APC/arquivos/GAB_DEFINITIVO_373_SSPMA_APC_002_01.PDF",
+    "itens": "21-60",
+    "n": 40,
+    "lido_em": "2026-11-18"
+   }
+  ],
+  "classificacao_partes": "partes achadas na E10 (18/11/2026); gabarito de cada parte conferido com a base"
  },
  {
   "id": "PCMA17_ESC",
@@ -639,7 +658,26 @@
   "fonte_oficial": true,
   "radares_de_origem": [
    "entrada_manual"
-  ]
+  ],
+  "partes": [
+   {
+    "nome": "Conhecimentos gerais",
+    "caderno_url": "https://cdn.cebraspe.org.br/concursos/PC_MA_17_APC/arquivos/373_SSPMA_APC_CG1_01.PDF",
+    "gabarito_url": "https://cdn.cebraspe.org.br/concursos/PC_MA_17_APC/arquivos/GAB_DEFINITIVO_373_SSPMA_APC_CG1_01.PDF",
+    "itens": "1-20",
+    "n": 20,
+    "lido_em": "2026-11-18"
+   },
+   {
+    "nome": "Conhecimentos específicos",
+    "caderno_url": "https://cdn.cebraspe.org.br/concursos/PC_MA_17_APC/arquivos/373_SSPMA_APC_001_01.PDF",
+    "gabarito_url": "https://cdn.cebraspe.org.br/concursos/PC_MA_17_APC/arquivos/GAB_DEFINITIVO_373_SSPMA_APC_001_01.PDF",
+    "itens": "21-60",
+    "n": 40,
+    "lido_em": "2026-11-18"
+   }
+  ],
+  "classificacao_partes": "partes achadas na E10 (18/11/2026); gabarito de cada parte conferido com a base"
  },
  {
   "id": "PCDF26_DEL",
@@ -926,7 +964,27 @@
   "fonte_oficial": true,
   "radares_de_origem": [
    "entrada_manual"
-  ]
+  ],
+  "partes": [
+   {
+    "nome": "Conhecimentos gerais",
+    "caderno_url": "https://cdn.cebraspe.org.br/concursos/pc_pb_21/arquivos/629_PC_PB_CG1_01.PDF",
+    "gabarito_url": "https://cdn.cebraspe.org.br/concursos/pc_pb_21/arquivos/GAB_DEFINITIVO_629_PC_PB_CG1_01_VF.PDF",
+    "itens": "1-20",
+    "n": 20,
+    "lido_em": "2026-11-18"
+   },
+   {
+    "nome": "Conhecimentos específicos",
+    "caderno_url": "https://cdn.cebraspe.org.br/concursos/pc_pb_21/arquivos/629_PC_PB_003_01.PDF",
+    "gabarito_url": "https://cdn.cebraspe.org.br/concursos/pc_pb_21/arquivos/GAB_DEFINITIVO_629_PC_PB_003_01_VF.PDF",
+    "itens": "21-80",
+    "n": 60,
+    "lido_em": "2026-11-18"
+   }
+  ],
+  "classificacao_partes": "partes achadas na E10 (18/11/2026); gabarito de cada parte conferido com a base",
+  "gabarito_obs": "E10 (18/11/2026): o gabarito definitivo '_VF' da parte de conhecimentos gerais (gerado em 09/03/2022) anula as questões 19 e 20; a base traz A e D, como o gabarito anterior (07/03/2022). Conferir antes de mudar."
  },
  {
   "id": "PCPE16_AGT",
@@ -952,7 +1010,26 @@
   "fonte_oficial": true,
   "radares_de_origem": [
    "entrada_manual"
-  ]
+  ],
+  "partes": [
+   {
+    "nome": "Conhecimentos gerais",
+    "caderno_url": "https://cdn.cebraspe.org.br/concursos/SDS_PE_16_CIVIL/arquivos/258_SDS_PE_CG1_01.PDF",
+    "gabarito_url": "https://cdn.cebraspe.org.br/concursos/SDS_PE_16_CIVIL/arquivos/Gab_Definitivo_258_SDS_PE_CG1_01.PDF",
+    "itens": "1-20",
+    "n": 20,
+    "lido_em": "2026-11-18"
+   },
+   {
+    "nome": "Conhecimentos específicos",
+    "caderno_url": "https://cdn.cebraspe.org.br/concursos/SDS_PE_16_CIVIL/arquivos/258_SDS_PE_001_01.PDF",
+    "gabarito_url": "https://cdn.cebraspe.org.br/concursos/SDS_PE_16_CIVIL/arquivos/Gab_Definitivo_258_SDS_PE_001_01.PDF",
+    "itens": "21-60",
+    "n": 40,
+    "lido_em": "2026-11-18"
+   }
+  ],
+  "classificacao_partes": "partes achadas na E10 (18/11/2026); gabarito de cada parte conferido com a base"
  },
  {
   "id": "PCRO22_AGT",
@@ -978,7 +1055,26 @@
   "fonte_oficial": true,
   "radares_de_origem": [
    "entrada_manual"
-  ]
+  ],
+  "partes": [
+   {
+    "nome": "Conhecimentos gerais",
+    "caderno_url": "https://cdn.cebraspe.org.br/concursos/pc_ro_22/arquivos/733_PCROAGENTE_CG1_01.PDF",
+    "gabarito_url": "https://cdn.cebraspe.org.br/concursos/pc_ro_22/arquivos/GAB_DEFINITIVO_733_PCROAGENTE_CG1_01.PDF",
+    "itens": "1-30",
+    "n": 30,
+    "lido_em": "2026-11-18"
+   },
+   {
+    "nome": "Conhecimentos específicos",
+    "caderno_url": "https://cdn.cebraspe.org.br/concursos/pc_ro_22/arquivos/733_PCROAGENTE_001_01.PDF",
+    "gabarito_url": "https://cdn.cebraspe.org.br/concursos/pc_ro_22/arquivos/GAB_DEFINITIVO_733_PCROAGENTE_001_01.PDF",
+    "itens": "31-100",
+    "n": 70,
+    "lido_em": "2026-11-18"
+   }
+  ],
+  "classificacao_partes": "partes achadas na E10 (18/11/2026); gabarito de cada parte conferido com a base"
  },
  {
   "id": "PCGO16_AGT",
@@ -1004,7 +1100,34 @@
   "fonte_oficial": true,
   "radares_de_origem": [
    "entrada_manual"
-  ]
+  ],
+  "partes": [
+   {
+    "nome": "Conhecimentos básicos",
+    "caderno_url": "https://cdn.cebraspe.org.br/concursos/pc_go_16/arquivos/277_PCGO_CB1_01.pdf",
+    "gabarito_url": "https://cdn.cebraspe.org.br/concursos/pc_go_16/arquivos/Gab_Definitivo_277_PCGO_CB1_01.pdf",
+    "itens": "1-20",
+    "n": 20,
+    "lido_em": "2026-11-18"
+   },
+   {
+    "nome": "Conhecimentos gerais",
+    "caderno_url": "https://cdn.cebraspe.org.br/concursos/pc_go_16/arquivos/277_PCGO_CG1_01.pdf",
+    "gabarito_url": "https://cdn.cebraspe.org.br/concursos/pc_go_16/arquivos/Gab_Definitivo_277_PCGO_CG1_01.pdf",
+    "itens": "21-50",
+    "n": 30,
+    "lido_em": "2026-11-18"
+   },
+   {
+    "nome": "Conhecimentos específicos",
+    "caderno_url": "https://cdn.cebraspe.org.br/concursos/pc_go_16/arquivos/277_PCGO_001_01.pdf",
+    "gabarito_url": "https://cdn.cebraspe.org.br/concursos/pc_go_16/arquivos/Gab_Definitivo_277_PCGO_001_01.pdf",
+    "itens": "51-70",
+    "n": 20,
+    "lido_em": "2026-11-18"
+   }
+  ],
+  "classificacao_partes": "partes achadas na E10 (18/11/2026); gabarito de cada parte conferido com a base"
  },
  {
   "id": "PCPB21_ESC",
@@ -1030,7 +1153,26 @@
   "fonte_oficial": true,
   "radares_de_origem": [
    "entrada_manual"
-  ]
+  ],
+  "partes": [
+   {
+    "nome": "Conhecimentos gerais",
+    "caderno_url": "https://cdn.cebraspe.org.br/concursos/pc_pb_21/arquivos/628_PCPB_CG1_01.PDF",
+    "gabarito_url": "https://cdn.cebraspe.org.br/concursos/pc_pb_21/arquivos/GAB_DEFINITIVO_628_PCPB_CG1_01.PDF",
+    "itens": "1-20",
+    "n": 20,
+    "lido_em": "2026-11-18"
+   },
+   {
+    "nome": "Conhecimentos específicos",
+    "caderno_url": "https://cdn.cebraspe.org.br/concursos/pc_pb_21/arquivos/628_PCPB_002_01.PDF",
+    "gabarito_url": "https://cdn.cebraspe.org.br/concursos/pc_pb_21/arquivos/GAB_DEFINITIVO_628_PCPB_002_01.PDF",
+    "itens": "21-80",
+    "n": 60,
+    "lido_em": "2026-11-18"
+   }
+  ],
+  "classificacao_partes": "partes achadas na E10 (18/11/2026); gabarito de cada parte conferido com a base"
  },
  {
   "id": "PCAL22_DEL",
@@ -1101,7 +1243,26 @@
   "fonte_oficial": true,
   "radares_de_origem": [
    "entrada_manual"
-  ]
+  ],
+  "partes": [
+   {
+    "nome": "Conhecimentos gerais",
+    "caderno_url": "https://cdn.cebraspe.org.br/concursos/SDS_PE_16_CIVIL/arquivos/258_SDS_PE_CG1_01.PDF",
+    "gabarito_url": "https://cdn.cebraspe.org.br/concursos/SDS_PE_16_CIVIL/arquivos/Gab_Definitivo_258_SDS_PE_CG1_01.PDF",
+    "itens": "1-20",
+    "n": 20,
+    "lido_em": "2026-11-18"
+   },
+   {
+    "nome": "Conhecimentos específicos",
+    "caderno_url": "https://cdn.cebraspe.org.br/concursos/SDS_PE_16_CIVIL/arquivos/258_SDS_PE_002_01.PDF",
+    "gabarito_url": "https://cdn.cebraspe.org.br/concursos/SDS_PE_16_CIVIL/arquivos/Gab_Definitivo_258_SDS_PE_002_01.PDF",
+    "itens": "21-60",
+    "n": 40,
+    "lido_em": "2026-11-18"
+   }
+  ],
+  "classificacao_partes": "partes achadas na E10 (18/11/2026); gabarito de cada parte conferido com a base"
  },
  {
   "id": "PCGO16_ESC",
@@ -1127,7 +1288,34 @@
   "fonte_oficial": true,
   "radares_de_origem": [
    "entrada_manual"
-  ]
+  ],
+  "partes": [
+   {
+    "nome": "Conhecimentos básicos",
+    "caderno_url": "https://cdn.cebraspe.org.br/concursos/pc_go_16/arquivos/277_PCGO_CB1_01.pdf",
+    "gabarito_url": "https://cdn.cebraspe.org.br/concursos/pc_go_16/arquivos/Gab_Definitivo_277_PCGO_CB1_01.pdf",
+    "itens": "1-20",
+    "n": 20,
+    "lido_em": "2026-11-18"
+   },
+   {
+    "nome": "Conhecimentos gerais",
+    "caderno_url": "https://cdn.cebraspe.org.br/concursos/pc_go_16/arquivos/277_PCGO_CG1_01.pdf",
+    "gabarito_url": "https://cdn.cebraspe.org.br/concursos/pc_go_16/arquivos/Gab_Definitivo_277_PCGO_CG1_01.pdf",
+    "itens": "21-50",
+    "n": 30,
+    "lido_em": "2026-11-18"
+   },
+   {
+    "nome": "Conhecimentos específicos",
+    "caderno_url": "https://cdn.cebraspe.org.br/concursos/pc_go_16/arquivos/277_PCGO_002_01.pdf",
+    "gabarito_url": "https://cdn.cebraspe.org.br/concursos/pc_go_16/arquivos/Gab_Definitivo_277_PCGO_002_01.pdf",
+    "itens": "51-70",
+    "n": 20,
+    "lido_em": "2026-11-18"
+   }
+  ],
+  "classificacao_partes": "partes achadas na E10 (18/11/2026); gabarito de cada parte conferido com a base"
  },
  {
   "id": "PCAL21_AGT",

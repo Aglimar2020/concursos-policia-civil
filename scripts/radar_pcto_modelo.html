@@ -209,7 +209,7 @@ footer{font-size:12px;color:var(--muted);display:grid;gap:6px}
 
 <section class="panel" id="biblioteca">
   <h2>Biblioteca de provas</h2>
-  <div class="note">Links oficiais das bancas (cadernos e gabaritos). Peso no cálculo = recência × cargo. “p. N” por questão, cópia no Drive e verificação automática dos links entram na etapa E10 (ainda não feitas).</div>
+  <div class="note">Links oficiais das bancas (cadernos e gabaritos; caderno tipo 1 ou único). Peso no cálculo = recência × cargo. “p. N” = página da questão no PDF oficial (o link abre na página; no celular, que ignora o número da página, use o “p. N”). Cópia de reserva na pasta do Google Drive do usuário (privada; passe o mouse para ver a pasta). Situação dos links conferida por <code>scripts/verificar_links.py</code>.</div>
   <div class="scroll"><table id="bib"></table></div>
 </section>
 
@@ -250,8 +250,9 @@ const ASS = X.assuntos;  // {FGV:[...], Cebraspe:[...]}
 
 function corCalor(v){ if(!v) return ''; const k = v<2?0:v<4?1:v<7?2:v<11?3:v<16?4:5; return 'background:'+P.calor[k]+';color:'+(k>=3?'#fff':'#141b2b'); }
 function cadernoUrl(pi, q){ const p = PV[pi]; const pt = (p.partes||[]).find(x => q >= x.ini && q <= x.fim); return pt ? pt.caderno : p.caderno; }
-function refQ(i){ const r = Q[i], p = PV[r[0]], u = cadernoUrl(r[0], r[1]);
-  return '<span class="tag">'+esc(p.label)+'</span> '+(u ? '<a href="'+esc(u)+'" target="_blank" rel="noopener">Q'+r[1]+'</a>' : 'Q'+r[1])+' '+esc(r[4]); }
+function pgUrl(pi, q, pg){ const u = cadernoUrl(pi, q); return u ? u + (pg ? '#page='+pg : '') : ''; }
+function refQ(i){ const r = Q[i], p = PV[r[0]], u = pgUrl(r[0], r[1], r[8]);
+  return '<span class="tag">'+esc(p.label)+'</span> '+(u ? '<a href="'+esc(u)+'" target="_blank" rel="noopener">Q'+r[1]+(r[8]?' · p. '+r[8]:'')+'</a>' : 'Q'+r[1])+' '+esc(r[4]); }
 
 // ---------- ficha do concurso (seção 3) ----------
 function renderConcurso(){
@@ -442,12 +443,26 @@ function renderPlano(){
   document.getElementById('plan-note').textContent = 'Horas divididas na proporção das questões esperadas no cenário escolhido. ' + (vis.length < c.itens.length ? 'Filtro ativo: mostra ' + vis.length + ' de ' + c.itens.length + ' disciplinas, sem renormalizar as horas.' : '') + ' Reserve tempo à parte para a ' + X.discursiva + '.';
   document.querySelector('#plan tbody').innerHTML = vis.map(i => '<tr><td>'+esc(i.nome)+'</td><td><span class="pill '+i.faixa+'">'+i.faixa+'</span></td><td class="num">'+f1(i.esp)+'</td><td class="num">'+f1(h*i.esp/tot)+'</td></tr>').join('');
 }
+function bibDrive(p){
+  if (!p.partes || !p.partes.length) return 'sem arquivo';
+  const n = p.partes.reduce((a,x) => a + x.drive.length, 0), kb = p.partes.reduce((a,x) => a + x.kb, 0);
+  if (!n) return 'pendente';
+  const pasta = X.biblio.drive_raiz + '/' + p.partes[0].drive[0].split('/').slice(1,-1).join('/');
+  return '<span title="'+esc(pasta)+'">cópia ✓ ('+n+' arq., '+kb+' kB)</span>';
+}
+function bibSit(p){
+  if (!p.partes || !p.partes.length) return '–';
+  const s = [...new Set(p.partes.flatMap(x => x.sit))], v = p.partes.map(x => x.verif).sort().pop() || '';
+  const dt = v ? v.split('-').reverse().join('/') : '';
+  return s.length === 1 && s[0] === 'ok' ? '<span style="color:var(--good)">ok</span> em '+dt : '<span style="color:var(--warn)">'+esc(s.join(', '))+'</span>'+(dt?' em '+dt:'');
+}
 function renderBib(){
   const sit = {definitivo:'definitivo',preliminar:'preliminar',oficial:'oficial'};
   document.getElementById('bib').innerHTML = '<thead><tr><th>Banca</th><th>Prova</th><th class="h">Edital / prova</th><th>Formato</th><th>Uso</th><th class="h">Peso</th><th class="h">Lidas</th><th>Gabarito</th><th>Arquivos oficiais</th><th>Cópia no Drive</th><th>Link verificado</th></tr></thead><tbody>'
     + PV.map(p => '<tr><td><span class="pill '+CORB[p.banca]+'">'+esc(p.banca)+'</span></td><td>'+esc(p.nome)+'</td><td class="h">'+(p.ano_edital||'?')+' / '+p.ano_prova+'</td><td>'+esc({mc5:'5 alt.',mc4:'4 alt.',ce:'C/E'}[p.formato]||p.formato||'–')+(p.formato==='ce'?' <span class="tag">formato diferente</span>':'')+'</td><td>'+esc(p.uso)+'</td><td class="h">'+(p.peso>0?f2(p.peso):'fora')+'</td><td class="h">'+p.lidas+'/'+p.n+'</td><td>'+esc(sit[p.gabsit]||p.gabsit)+'</td><td class="note">'
-      + ((p.partes && p.partes.length) ? p.partes.map(x => '<a href="'+esc(x.caderno)+'" target="_blank" rel="noopener">'+esc(x.nome)+' ('+x.ini+'–'+x.fim+')</a>'+(x.gabarito?' · <a href="'+esc(x.gabarito)+'" target="_blank" rel="noopener">gab.</a>':'')).join('<br>') : (p.caderno ? '<a href="'+esc(p.caderno)+'" target="_blank" rel="noopener">caderno</a>' : '–') + (p.gabarito ? ' · <a href="'+esc(p.gabarito)+'" target="_blank" rel="noopener">gabarito</a>' : ''))
-      + '</td><td class="note">E10</td><td class="note">não verificado</td></tr>').join('') + '</tbody>';
+      + ((p.partes && p.partes.length) ? p.partes.map(x => '<a href="'+esc(x.caderno)+'" target="_blank" rel="noopener">'+esc(x.nome)+' ('+x.ini+'–'+x.fim+')</a>'+(x.gabarito?' · <a href="'+esc(x.gabarito)+'" target="_blank" rel="noopener">gab.</a>':'')).join('<br>') : (p.pagina ? '<a href="'+esc(p.pagina)+'" target="_blank" rel="noopener">página do concurso</a> (sem caderno na base)' : '–'))
+      + (p.gabobs ? '<br><span style="color:var(--warn)">'+esc(p.gabobs)+'</span>' : '')
+      + '</td><td class="note">' + bibDrive(p) + '</td><td class="note">' + bibSit(p) + '</td></tr>').join('') + '</tbody>';
 }
 function sincBase(){
   document.getElementById('f-disc').value = S.fdisc; popularSub(); document.getElementById('f-sub').value = S.fsub; document.getElementById('f-prova').value = S.fprova;
@@ -460,8 +475,8 @@ function renderBase(){
   const t = S.busca.trim().toLowerCase();
   const r = Q.map((x,i) => [x,i]).filter(([x]) => (!S.fdisc || x[2] === S.fdisc) && (!S.fsub || x[3] === S.fsub) && (S.fprova === '' || x[0] === +S.fprova) && (!t || (x[3]+' '+x[4]+' '+nomeD(x[2])).toLowerCase().includes(t)));
   document.getElementById('busca-n').textContent = r.length + ' de ' + Q.length + ' questões' + (r.length > 500 ? ' (mostrando 500; use os filtros)' : '');
-  document.querySelector('#bco tbody').innerHTML = r.slice(0,500).map(([x]) => { const p = PV[x[0]], u = cadernoUrl(x[0], x[1]);
-    return '<tr><td class="note"><b>'+esc(nomeD(x[2]))+'</b><br>'+esc(x[3])+'</td><td><span class="pill '+CORB[p.banca]+'">'+esc(p.label)+'</span></td><td class="num">'+x[1]+'</td><td>'+esc(x[4])+'</td><td class="num" style="font-weight:600;text-align:center">'+(S.gab?esc(x[5]||'–'):'•')+'</td><td class="note"'+(x[6]!=='normal'||p.gabsit==='preliminar'?' style="color:var(--warn)"':'')+'>'+esc(x[6]==='anulada'?'anulada':'gabarito '+p.gabsit)+(x[7]?' · '+esc(x[7]):'')+'</td><td class="note">'+(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">caderno</a>':'–')+' <span class="tag">p. –</span></td></tr>'; }).join('') || '<tr><td colspan="7" class="note">Nenhuma questão com esse filtro.</td></tr>';
+  document.querySelector('#bco tbody').innerHTML = r.slice(0,500).map(([x]) => { const p = PV[x[0]], u = pgUrl(x[0], x[1], x[8]);
+    return '<tr><td class="note"><b>'+esc(nomeD(x[2]))+'</b><br>'+esc(x[3])+'</td><td><span class="pill '+CORB[p.banca]+'">'+esc(p.label)+'</span></td><td class="num">'+x[1]+'</td><td>'+esc(x[4])+'</td><td class="num" style="font-weight:600;text-align:center">'+(S.gab?esc(x[5]||'–'):'•')+'</td><td class="note"'+(x[6]!=='normal'||p.gabsit==='preliminar'?' style="color:var(--warn)"':'')+'>'+esc(x[6]==='anulada'?'anulada':'gabarito '+p.gabsit)+(x[7]?' · '+esc(x[7]):'')+'</td><td class="note">'+(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">caderno</a>':'–')+' <span class="tag">'+(x[8]?'p. '+x[8]:'p. –')+'</span></td></tr>'; }).join('') || '<tr><td colspan="7" class="note">Nenhuma questão com esse filtro.</td></tr>';
 }
 
 function renderTudo(){

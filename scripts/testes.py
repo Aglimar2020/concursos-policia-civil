@@ -293,12 +293,39 @@ ok_ou_falha(G, "ano_prova = ano", [i for i, p in PV.items() if p.get("ano_prova"
 ok_ou_falha(G, "ano_edital <= ano_prova", [f"{i}: {p['ano_edital']} > {p['ano_prova']}" for i, p in PV.items() if p.get("ano_edital") and p["ano_edital"] > p.get("ano_prova", 0)])
 sem_ed = [i for i, p in PV.items() if not p.get("ano_edital")]
 reg(G, "ano_edital com fonte", "PENDENTE" if sem_ed else "OK", (f"{len(sem_ed)} provas sem fonte (lacuna registrada): " + ", ".join(sem_ed)) if sem_ed else "")
-G = "Pendentes"
-if "pg" in (Q[0] if Q else {}):
-    ok_ou_falha(G, "nº de questões com pg = n", [i for i in PV if sum(1 for r in Q if r["prova_id"] == i and r.get("pg")) != cont_prova[i]])
-else:
-    reg(G, "nº de questões com pg = n", "PENDENTE", "coluna pg não existe (E10, mapear_paginas.py)")
-reg(G, "links oficiais respondem e tamanhos conferem", "PENDENTE", "precisa de internet (E10, verificar_links.py)")
+G = "Biblioteca (9.3-9.5)"
+_pgp = os.path.join(P, "paginas.csv")
+_PG = {(r["prova_id"], int(r["numero"])): r for r in ler_csv(_pgp)} if os.path.exists(_pgp) else {}
+_com_link = [i for i, p in PV.items() if p.get("url_caderno") or p.get("partes")]
+_sem_link = [i for i in PV if i not in _com_link]
+ok_ou_falha(G, "nº de questões com pg = n (provas com caderno)", [f"{i}: {sum(1 for r in Q if r['prova_id'] == i and (i, int(r['numero'])) in _PG)} de {cont_prova[i]}" for i in _com_link
+                                                                  if sum(1 for r in Q if r["prova_id"] == i and (i, int(r["numero"])) in _PG) != cont_prova[i]])
+reg(G, "provas sem caderno na base", "PENDENTE" if _sem_link else "OK", ("lacuna registrada: " + ", ".join(_sem_link)) if _sem_link else "")
+ok_ou_falha(G, "página só em questão da base", [k for k in _PG if (k[0], str(k[1])) not in {(r["prova_id"], r["numero"]) for r in Q}])
+_mono = []
+for (_i, _n), _r in _PG.items():
+    _ant = _PG.get((_i, _n - 1))
+    if _ant and _ant["parte"] == _r["parte"] and int(_ant["pg"]) > int(_r["pg"]):
+        _mono.append(f"{_i} {_n}")
+ok_ou_falha(G, "página não decresce dentro da parte", _mono)
+ok_ou_falha(G, "ida × volta: divergência só se conferida à mão", [f"{k[0]} {k[1]}" for k, r in _PG.items() if r["conferencia"] == "divergente"])
+_bibp = os.path.join(P, "biblioteca.json")
+_BIB = ler_json(_bibp) if os.path.exists(_bibp) else []
+sys.path.insert(0, os.path.join(RAIZ, "scripts"))
+import biblioteca as _bibm  # noqa: E402
+_esp = {(a["prova_id"], a["url"]) for a in _bibm.arquivos()}
+_tem = {(r["prova_id"], r["url"]) for r in _BIB}
+ok_ou_falha(G, "registro da biblioteca = arquivos listados na base", [f"falta {k}" for k in _esp - _tem] + [f"sobra {k}" for k in _tem - _esp])
+ok_ou_falha(G, "links só de domínio oficial", [r["url"] for r in _BIB if not _bibm.dominio_ok(r["url"])])
+ok_ou_falha(G, "tamanho e SHA-256 registrados", [r["arquivo"] for r in _BIB if not r.get("bytes") or len(r.get("sha256", "")) != 64])
+if os.path.isdir(os.path.join(RAIZ, "provas")):
+    ok_ou_falha(G, "cópia local confere com o registro (tamanho)", [r["arquivo"] for r in _BIB if not os.path.exists(os.path.join(RAIZ, r["arquivo"]))
+                                                                   or os.path.getsize(os.path.join(RAIZ, r["arquivo"])) != r["bytes"]])
+_nv = [r["url"] for r in _BIB if not r.get("ultima_verificacao")]
+_ruins = [f"{r['situacao']}: {r['url']}" for r in _BIB if r.get("situacao") not in (None, "ok")]
+ok_ou_falha(G, "links oficiais respondem e tamanhos conferem (última verificação)", _ruins + [f"não verificado: {u}" for u in _nv],
+            ok_msg=f"verificados em {max((r.get('ultima_verificacao', '') for r in _BIB), default='?')}; rodar verificar_links.py para atualizar")
+ok_ou_falha(G, "cópia no Drive registrada", [r["arquivo"] for r in _BIB if not r.get("drive")])
 if os.path.exists(_tax_path):
     G = "Taxonomia"
     TX = ler_json(_tax_path)["disciplinas"]
@@ -345,6 +372,9 @@ for _arq, _grupos, _tot in (("radar_pcto_delegado.html", {"delegado"}, 100),
     ok_ou_falha(G, f"{_arq}: hipótese soma {_tot} questões", [] if abs(sum(i["esp"] for i in _h["itens"]) - _tot) < 0.05 and _h["total"] == _tot else [f"soma {sum(i['esp'] for i in _h['itens']):.2f}"])
     _qc = [r for r in Q if r["grupo_cargo"] in _grupos]
     ok_ou_falha(G, f"{_arq}: base do painel = questões do cargo na base", [] if len(X["base"]) == len(_qc) else [f"{len(X['base'])} × {len(_qc)}"])
+    _pv_ids = [pp["id"] for pp in X["provas"]]
+    ok_ou_falha(G, f"{_arq}: p. N do painel = paginas.csv", [f"{_pv_ids[b[0]]} {b[1]}: {b[8]}" for b in X["base"]
+                                                             if b[8] != (int(_PG[(_pv_ids[b[0]], b[1])]["pg"]) if (_pv_ids[b[0]], b[1]) in _PG else None)])
     _probs = defaultdict(list)
     for _b, _L in X["assuntos"].items():
         _ac = [a["acum"] for a in _L]

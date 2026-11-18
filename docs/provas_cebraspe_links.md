@@ -36,6 +36,18 @@ Cadernos em duas partes (conhecimentos gerais em PDF separado): PC-ES 2022, PC-P
 | PC-PB – Escrivão de Polícia (2021) (`PCPB21_ESC`) | [PC_PB_21](https://www.cebraspe.org.br/concursos/PC_PB_21) | [caderno](https://cdn.cebraspe.org.br/concursos/pc_pb_21/arquivos/628_PCPB_002_01.PDF) | [gabarito](https://cdn.cebraspe.org.br/concursos/pc_pb_21/arquivos/GAB_DEFINITIVO_628_PCPB_002_01.PDF) |
 | PC-RO – Agente de Polícia (2022) (`PCRO22_AGT`) | [PC_RO_22](https://www.cebraspe.org.br/concursos/PC_RO_22) | [caderno](https://cdn.cebraspe.org.br/concursos/pc_ro_22/arquivos/733_PCROAGENTE_001_01.PDF) | [gabarito](https://cdn.cebraspe.org.br/concursos/pc_ro_22/arquivos/GAB_DEFINITIVO_733_PCROAGENTE_001_01.PDF) |
 
+**Partes de conhecimentos gerais (E10, 18/11/2026).** Os cadernos acima da linha OI (GO, PE 2016, MA 2017, PB e RO) trazem só os conhecimentos específicos; as partes gerais estão no mesmo diretório oficial e foram atribuídas a cada cargo pelo gabarito definitivo (confere item a item com a base). Lista completa, com tamanho, SHA-256 e situação do link, em `dados/provas/biblioteca.json`.
+
+| Prova | Partes (itens) |
+|---|---|
+| `PCGO16_AGT`, `PCGO16_ESC` | [277_PCGO_CB1_01](https://cdn.cebraspe.org.br/concursos/pc_go_16/arquivos/277_PCGO_CB1_01.pdf) (1–20) · [277_PCGO_CG1_01](https://cdn.cebraspe.org.br/concursos/pc_go_16/arquivos/277_PCGO_CG1_01.pdf) (21–50) · específico (51–70) |
+| `PCPE16_AGT`, `PCPE16_ESC` | [258_SDS_PE_CG1_01](https://cdn.cebraspe.org.br/concursos/SDS_PE_16_CIVIL/arquivos/258_SDS_PE_CG1_01.PDF) (1–20) · específico (21–60) |
+| `PCMA17_INV` | [373_SSPMA_APC_CG2_01](https://cdn.cebraspe.org.br/concursos/PC_MA_17_APC/arquivos/373_SSPMA_APC_CG2_01.PDF) (1–20) · específico (21–60) |
+| `PCMA17_ESC` | [373_SSPMA_APC_CG1_01](https://cdn.cebraspe.org.br/concursos/PC_MA_17_APC/arquivos/373_SSPMA_APC_CG1_01.PDF) (1–20) · específico (21–60) |
+| `PCPB21_AGT` | [629_PC_PB_CG1_01](https://cdn.cebraspe.org.br/concursos/pc_pb_21/arquivos/629_PC_PB_CG1_01.PDF) (1–20; gabarito `_VF` anula 19 e 20, base traz A e D: pendência) · específico (21–80) |
+| `PCPB21_ESC` | [628_PCPB_CG1_01](https://cdn.cebraspe.org.br/concursos/pc_pb_21/arquivos/628_PCPB_CG1_01.PDF) (1–20) · específico (21–80) |
+| `PCRO22_AGT` | [733_PCROAGENTE_CG1_01](https://cdn.cebraspe.org.br/concursos/pc_ro_22/arquivos/733_PCROAGENTE_CG1_01.PDF) (1–30; o CG2 do mesmo diretório tem outro gabarito) · específico (31–100) |
+
 ## B. Publicadas pelo Cebraspe e ainda fora da base
 
 | Prova | Página do concurso | Arquivos |

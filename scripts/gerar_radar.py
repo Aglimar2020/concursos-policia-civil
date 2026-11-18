@@ -20,6 +20,7 @@ sys.path.insert(0, AQUI)
 import configuracao as cfg  # noqa: E402
 import modelo_pcto  # noqa: E402
 import motor_radar as m  # noqa: E402
+import biblioteca as bib  # noqa: E402
 
 RAIZ = cfg.RAIZ
 D = os.path.join(RAIZ, "dados")
@@ -113,18 +114,37 @@ def gerar(chave):
     pv = sorted(m.provas_do_cargo(chave, PV), key=lambda p: (ordem_b.get(p["banca"], 2), -(p.get("ano_prova") or p["ano"]), p["id"]))
     idx = {p["id"]: i for i, p in enumerate(pv)}
     lidas = Counter(q["prova_id"] for q in Q)
+    # biblioteca (seção 9): situação dos links e cópia no Drive por arquivo; página de cada questão (9.3)
+    reg = bib.ler_registro()
+    pags = {}
+    pj = os.path.join(bib.P, "paginas.csv")
+    if os.path.exists(pj):
+        import csv
+        with open(pj, encoding="utf-8") as f:
+            pags = {(r["prova_id"], int(r["numero"])): int(r["pg"]) for r in csv.DictReader(f)}
     provas = []
     for p in pv:
-        partes = [{"nome": x["nome"], "caderno": x["caderno_url"], "gabarito": x.get("gabarito_url", ""),
-                   "ini": int(x["itens"].split("-")[0]), "fim": int(x["itens"].split("-")[1])} for x in p.get("partes", [])]
+        partes = []
+        for x in bib.partes(p):
+            ini, fim = map(int, x["itens"].split("-"))
+            arqs = [r for r in reg.values() if r["prova_id"] == p["id"] and r["url"] in (x["caderno_url"], x["gabarito_url"])]
+            partes.append({"nome": x["nome"], "caderno": x["caderno_url"], "gabarito": x["gabarito_url"], "ini": ini, "fim": fim,
+                           "sit": sorted({r.get("situacao", "não verificado") for r in arqs}) or ["não verificado"],
+                           "verif": max((r.get("ultima_verificacao", "") for r in arqs), default=""),
+                           "drive": [r["drive"] for r in arqs if r.get("drive")],
+                           "kb": round(sum(r.get("bytes", 0) for r in arqs) / 1e3)})
+        if len(partes) == 1:  # caderno único: os números da base podem passar de n (provas parciais)
+            partes[0]["fim"] = max([partes[0]["fim"]] + [int(q["numero"]) for q in Q if q["prova_id"] == p["id"]])
         provas.append({"id": p["id"], "label": m.rotulo(p) + ("" if chave == "delegado" else " " + {"escrivao": "Esc.", "investigador_agente": "Ag.", "papiloscopista": "Pap.", "policia_judicial": "PJ"}[p["grupo_cargo"]]),
                        "nome": p["nome"], "banca": p["banca"], "cargo": p["cargo"], "uf": p["uf"],
                        "ano_prova": p.get("ano_prova") or p["ano"], "ano_edital": p.get("ano_edital"), "formato": p.get("formato"),
                        "uso": p["uso"], "peso": round(m.peso_prova(p), 4), "n": p["n_questoes"], "lidas": lidas[p["id"]],
-                       "gabsit": p["gabarito_situacao"], "caderno": p.get("url_caderno", ""), "gabarito": p.get("url_gabarito", ""), "partes": partes})
+                       "gabsit": p["gabarito_situacao"], "caderno": p.get("url_caderno", ""), "gabarito": p.get("url_gabarito", ""), "partes": partes,
+                       "pagina": p.get("url_pagina", ""), "gabobs": p.get("gabarito_obs", "")})
     linhas = sorted((q for q in Q if q["prova_id"] in idx), key=lambda q: (idx[q["prova_id"]], int(q["numero"])))
     bidx = {(q["prova_id"], int(q["numero"])): i for i, q in enumerate(linhas)}
-    base = [[idx[q["prova_id"]], int(q["numero"]), q["disciplina"], q["subtema"], q["assunto"], q["gabarito"], q["status"], q["obs"]] for q in linhas]
+    base = [[idx[q["prova_id"]], int(q["numero"]), q["disciplina"], q["subtema"], q["assunto"], q["gabarito"], q["status"], q["obs"],
+             pags.get((q["prova_id"], int(q["numero"])))] for q in linhas]
 
     assuntos = {}
     for banca in m.BANCAS:
@@ -194,6 +214,8 @@ def gerar(chave):
         "params": {"faixa_a": par["faixas"]["A"], "faixa_b": par["faixas"]["B"], "estrelas": par["estrelas"],
                    "recorrente_min": par["recorrente_min_provas"], "calor": cfg.carregar("tema")["mapa_calor"]},
         "gerado_em": date.today().strftime("%d/%m/%Y"),
+        "biblio": {"drive_raiz": bib.conf()["pasta_drive"].rsplit("/provas", 1)[0], "com_pg": sum(1 for b in base if b[8]),
+                   "verif": max((r.get("ultima_verificacao", "") for r in reg.values()), default="")},
     }
     carga = json.dumps(dados, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     with open(os.path.join(AQUI, "radar_pcto_modelo.html"), encoding="utf-8") as f:

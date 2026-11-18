@@ -64,6 +64,21 @@ Ao editar à mão, mantenha os campos `edital_oficial.confirmado`, `caderno.stat
 - `scripts/rodadas/`: scripts históricos de verificação de editais. Recusam rodar sem `--forcar`, porque regravariam `editais.json` com os dados daquele dia.
 - Todos os scripts gravam JSON e HTML com fim de linha LF, também no Windows.
 
+## 5a. Biblioteca de provas (E10, 18/11/2026)
+
+```
+py -3 -X utf8 -I scripts/baixar_provas.py          # baixa o que falta (só domínios oficiais); --simular lista sem baixar
+py -3 -X utf8 -I scripts/mapear_paginas.py         # página de cada questão -> dados/provas/paginas.csv
+py -3 -X utf8 -I scripts/verificar_links.py        # testa os links (tamanho); --hash compara o conteúdo
+py -3 -X utf8 -I scripts/espelhar_drive.py         # copia provas/ para G:/Meu Drive/concursos-policia-civil/provas
+py -3 -X utf8 -I scripts/gerar_radar.py delegado   # e oi: radares com "p. N", Drive e situação dos links
+py -3 -X utf8 -I scripts/testes.py
+```
+
+- Prova nova: preencha `url_caderno`/`url_gabarito` (ou `partes[]`, se o caderno vier em partes) antes de baixar. Se `mapear_paginas.py` não achar todas as questões de uma parte, a parte fica sem página e aparece como LACUNA; se ida e volta divergirem, aparece AVISO: confira à mão e registre em `config/biblioteca.json` → `mapeamento.divergencias_conferidas`.
+- `verificar_links.py` acusando `mudou_tamanho`: apague o PDF local, rode `baixar_provas.py`, `mapear_paginas.py` e os geradores (a paginação pode ter mudado).
+- A pasta do Drive é privada; nunca compartilhe (cadernos são material da banca). O Drive para computador precisa estar aberto.
+
 ## 6. Parâmetros do modelo (config/)
 
 Nenhum número do modelo fica no código. Para mudar um critério (sempre com autorização registrada na seção 16 do CLAUDE.md), edite:
@@ -76,6 +91,7 @@ Nenhum número do modelo fica no código. Para mudar um critério (sempre com au
 | `config/cenarios_delegado.json`, `config/cenarios_oi.json` | provas do Cebraspe de cada cenário, regra da previsão, hipótese do PC-TO |
 | `config/taxonomia.json` | vocabulário único de subtemas por disciplina, sinônimos e exceções de estrutura; `adicionar_caderno.py` avisa subtema fora dela |
 | `config/filtros.json` | filtros vinculados (etapa E11, ainda não usado) |
+| `config/biblioteca.json` | domínios oficiais aceitos, pasta local e do Drive, padrões e teto do mapeamento de páginas |
 | `config/tema.json` | identidade visual: cores (escala do mapa de calor usada pelo radar do PC-TO); fontes na pilha de reserva |
 
 Depois de editar, rode `construir_cenarios.py`, `gerar_radar.py`, `gerar_radar_multibanca.py`, `gerar_pcto_cebraspe.py` e `testes.py`.

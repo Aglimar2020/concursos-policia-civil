@@ -1,0 +1,53 @@
+{
+ "_nota": "Biblioteca de provas (seção 9). Decisões do usuário em 18/11/2026 (E10): baixar todos os cadernos e gabaritos listados na base; cópia de reserva espelhada na pasta do Google Drive para computador (privada, sem credenciais); inclusão das 8 provas Cebraspe fora da base fica para depois (14.5).",
+ "dominios_permitidos": [
+  "conhecimento.fgv.br",
+  "cdn.cebraspe.org.br"
+ ],
+ "pasta_local": "provas",
+ "pasta_drive": "G:/Meu Drive/concursos-policia-civil/provas",
+ "user_agent": "Mozilla/5.0 (radares-pcto; uso pessoal de estudo)",
+ "timeout_s": 60,
+ "mapeamento": {
+  "_nota": "mapear_paginas.py: localiza o início de cada questão no texto de cada página do PDF (pymupdf), em sequência estrita; aceita a parte só se o total achado = nº de itens da parte.",
+  "padroes": [
+   "^\\s*(?:Questão|QUESTÃO)\\s+0*{n}\\s*$",
+   "^\\s*0*{n}\\s*$",
+   "^\\s*0*{n}\\s+\\S",
+   "^\\s*0*{n}[\\.\\)\\-–]\\s*\\S?"
+  ],
+  "max_por_pagina": {
+   "_nota": "teto de questões por página aceito no mapeamento (acima disso o padrão casou com a grade de rascunho)",
+   "mc5": 16,
+   "mc4": 16,
+   "ce": 40,
+   "padrao": 16
+  },
+  "divergencias_conferidas": {
+   "_nota": "Ida × volta divergentes, conferidas à mão em 18/11/2026 (E10): a ida caiu nas instruções da capa ('1. Você receberá...', '1' das instruções); a volta acerta.",
+   "PCRN21_DEL": [
+    1
+   ],
+   "PCRN21_AGT": [
+    1
+   ],
+   "PCMA12_INV": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
+  }
+ }
+}
