@@ -1888,6 +1888,354 @@
     "Não é exigida formação jurídica (qualquer curso superior e CNH B).",
     "REG soma História do Amapá, Geografia do Amapá e Legislação Institucional (6 questões)."
    ]
+  },
+  {
+   "id": "CEBRASPE_OI",
+   "nome": "Cebraspe, previsão do quadro para o PC-TO (80 questões)",
+   "banca": "Cebraspe",
+   "tipo": "hipotese",
+   "total": 80,
+   "tipo_itens": "disciplinas",
+   "completo": true,
+   "confianca": "media",
+   "resumo_confianca": "Previsão herdada: 50% da média dos editais/provas recentes (CEBRASPE_MA26_OI) + 50% da média ponderada por recência (CEBRASPE_MEDIA_OI); regra de presença 2025–2026 (só entram disciplinas cobradas pelo Cebraspe no cargo nessa janela). Selo 4.6: 5 provas Cebraspe do cargo desde 2021; limitado a 'media' enquanto o edital do PC-TO não sai.",
+   "itens": [
+    {
+     "codigo": "LP",
+     "nome": "Língua Portuguesa",
+     "esp": 9.46,
+     "esp100": 11.83,
+     "faixa": "A"
+    },
+    {
+     "codigo": "INF",
+     "nome": "Informática e Tecnologia",
+     "esp": 9.22,
+     "esp100": 11.53,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 8.78,
+     "esp100": 10.97,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 7.98,
+     "esp100": 9.98,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 7.19,
+     "esp100": 8.98,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DC",
+     "nome": "Direito Constitucional",
+     "esp": 6.96,
+     "esp100": 8.7,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DA",
+     "nome": "Direito Administrativo",
+     "esp": 6.74,
+     "esp100": 8.43,
+     "faixa": "A"
+    },
+    {
+     "codigo": "CONT",
+     "nome": "Contabilidade",
+     "esp": 3.65,
+     "esp100": 4.56,
+     "faixa": "B"
+    },
+    {
+     "codigo": "RLM",
+     "nome": "Raciocínio Lógico e Matemática",
+     "esp": 3.4,
+     "esp100": 4.25,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DH",
+     "nome": "Direitos Humanos",
+     "esp": 3.12,
+     "esp100": 3.9,
+     "faixa": "C"
+    },
+    {
+     "codigo": "REG",
+     "nome": "Conhecimentos Regionais",
+     "esp": 2.51,
+     "esp100": 3.14,
+     "faixa": "C"
+    },
+    {
+     "codigo": "ML",
+     "nome": "Medicina Legal e Ciências Forenses",
+     "esp": 2.28,
+     "esp100": 2.85,
+     "faixa": "C"
+    },
+    {
+     "codigo": "EST",
+     "nome": "Estatística",
+     "esp": 2.26,
+     "esp100": 2.82,
+     "faixa": "C"
+    },
+    {
+     "codigo": "ADM",
+     "nome": "Noções de Administração",
+     "esp": 2.25,
+     "esp100": 2.81,
+     "faixa": "C"
+    },
+    {
+     "codigo": "LI",
+     "nome": "Legislação Institucional",
+     "esp": 1.75,
+     "esp100": 2.19,
+     "faixa": "C"
+    },
+    {
+     "codigo": "CRIM",
+     "nome": "Criminologia",
+     "esp": 1.22,
+     "esp100": 1.52,
+     "faixa": "C"
+    },
+    {
+     "codigo": "ETI",
+     "nome": "Ética no Serviço Público",
+     "esp": 1.0,
+     "esp100": 1.25,
+     "faixa": "C"
+    },
+    {
+     "codigo": "ATU",
+     "nome": "Atualidades",
+     "esp": 0.22,
+     "esp100": 0.28,
+     "faixa": "C"
+    }
+   ],
+   "fontes": [
+    "CEBRASPE_MA26_OI (edital)",
+    "edital Cebraspe 2026 MA",
+    "edital Cebraspe 2026 AL",
+    "edital Cebraspe 2026 PE"
+   ],
+   "ressalvas": [
+    "Hipótese, não é edital.",
+    "Arquivologia: nenhum edital Cebraspe de 2026 a traz. Fica fora do número até o edital do PC-TO.",
+    "Direito Eleitoral: sem presença Cebraspe do cargo em 2025–2026. Aguardando o edital do PC-TO.",
+    "Direito Financeiro e Tributário: sem presença Cebraspe do cargo em 2025–2026. Aguardando o edital do PC-TO.",
+    "Legislação Institucional, se o edital cobrar: referência de conteúdo do TO = Lei 3.461/2019 (estatuto da PC-TO). Conferir no edital.",
+    "Conhecimentos Regionais: o peso vem do histórico Cebraspe (PC-MA 2026 OI: 3 questões, conteúdo do MA); para o TO, História e Geografia do Tocantins, se o edital cobrar (TR e lei estadual, segundo a imprensa)."
+   ],
+   "fora_do_numero": [
+    {
+     "codigo": "ARQ",
+     "nome": "Arquivologia",
+     "esp100_retirado": 1.16,
+     "ressalva": "Arquivologia: nenhum edital Cebraspe de 2026 a traz. Fica fora do número até o edital do PC-TO."
+    },
+    {
+     "codigo": "DEL",
+     "nome": "Direito Eleitoral",
+     "esp100_retirado": 0.17,
+     "ressalva": "Direito Eleitoral: sem presença Cebraspe do cargo em 2025–2026. Aguardando o edital do PC-TO."
+    },
+    {
+     "codigo": "DFT",
+     "nome": "Direito Financeiro e Tributário",
+     "esp100_retirado": 0.06,
+     "ressalva": "Direito Financeiro e Tributário: sem presença Cebraspe do cargo em 2025–2026. Aguardando o edital do PC-TO."
+    }
+   ]
+  },
+  {
+   "id": "PCTO_HIPOTESE_OI",
+   "nome": "PC-TO 2026: hipótese Cebraspe 85% + FGV 15% (80 questões)",
+   "banca": "Cebraspe",
+   "tipo": "hipotese",
+   "total": 80,
+   "tipo_itens": "disciplinas",
+   "completo": true,
+   "confianca": "media",
+   "resumo_confianca": "Cenário-hipótese do PC-TO (seção 5): 85% da previsão Cebraspe + 15% de FGV_GERAL_OI, com a regra de presença 2025–2026 e renormalização para 80 questões. Pesos iniciais, a calibrar pelo backtest. Selo 4.6: 'media' (5 provas Cebraspe do cargo desde 2021; edital do PC-TO não publicado).",
+   "itens": [
+    {
+     "codigo": "LP",
+     "nome": "Língua Portuguesa",
+     "esp": 10.15,
+     "esp100": 12.68,
+     "faixa": "A"
+    },
+    {
+     "codigo": "INF",
+     "nome": "Informática e Tecnologia",
+     "esp": 9.25,
+     "esp100": 11.56,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 8.43,
+     "esp100": 10.54,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 7.62,
+     "esp100": 9.53,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DC",
+     "nome": "Direito Constitucional",
+     "esp": 7.09,
+     "esp100": 8.86,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 6.81,
+     "esp100": 8.52,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DA",
+     "nome": "Direito Administrativo",
+     "esp": 6.72,
+     "esp100": 8.4,
+     "faixa": "A"
+    },
+    {
+     "codigo": "RLM",
+     "nome": "Raciocínio Lógico e Matemática",
+     "esp": 3.55,
+     "esp100": 4.44,
+     "faixa": "B"
+    },
+    {
+     "codigo": "CONT",
+     "nome": "Contabilidade",
+     "esp": 3.53,
+     "esp100": 4.41,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DH",
+     "nome": "Direitos Humanos",
+     "esp": 3.07,
+     "esp100": 3.84,
+     "faixa": "C"
+    },
+    {
+     "codigo": "REG",
+     "nome": "Conhecimentos Regionais",
+     "esp": 2.59,
+     "esp100": 3.24,
+     "faixa": "C"
+    },
+    {
+     "codigo": "ML",
+     "nome": "Medicina Legal e Ciências Forenses",
+     "esp": 2.46,
+     "esp100": 3.08,
+     "faixa": "C"
+    },
+    {
+     "codigo": "ADM",
+     "nome": "Noções de Administração",
+     "esp": 2.27,
+     "esp100": 2.83,
+     "faixa": "C"
+    },
+    {
+     "codigo": "EST",
+     "nome": "Estatística",
+     "esp": 2.08,
+     "esp100": 2.6,
+     "faixa": "C"
+    },
+    {
+     "codigo": "LI",
+     "nome": "Legislação Institucional",
+     "esp": 2.04,
+     "esp100": 2.55,
+     "faixa": "C"
+    },
+    {
+     "codigo": "CRIM",
+     "nome": "Criminologia",
+     "esp": 1.3,
+     "esp100": 1.62,
+     "faixa": "C"
+    },
+    {
+     "codigo": "ETI",
+     "nome": "Ética no Serviço Público",
+     "esp": 0.85,
+     "esp100": 1.06,
+     "faixa": "C"
+    },
+    {
+     "codigo": "ATU",
+     "nome": "Atualidades",
+     "esp": 0.19,
+     "esp100": 0.24,
+     "faixa": "C"
+    }
+   ],
+   "fontes": [
+    "CEBRASPE_MA26_OI (edital)",
+    "edital Cebraspe 2026 MA",
+    "edital Cebraspe 2026 AL",
+    "edital Cebraspe 2026 PE",
+    "FGV_GERAL_OI"
+   ],
+   "ressalvas": [
+    "Hipótese, não é edital: disciplinas e pesos reais só com o edital do PC-TO.",
+    "Arquivologia: nenhum edital Cebraspe de 2026 a traz. Fica fora do número até o edital do PC-TO.",
+    "Direito Eleitoral: sem presença Cebraspe do cargo em 2025–2026. Aguardando o edital do PC-TO.",
+    "Direito Financeiro e Tributário: sem presença Cebraspe do cargo em 2025–2026. Aguardando o edital do PC-TO.",
+    "Legislação Institucional, se o edital cobrar: referência de conteúdo do TO = Lei 3.461/2019 (estatuto da PC-TO). Conferir no edital.",
+    "Conhecimentos Regionais: o peso vem do histórico Cebraspe (PC-MA 2026 OI: 3 questões, conteúdo do MA); para o TO, História e Geografia do Tocantins, se o edital cobrar (TR e lei estadual, segundo a imprensa).",
+    "Linha OI: nenhuma prova Cebraspe aplicada após 2022; a presença vem dos editais de 2026. Confiança menor que a do Delegado."
+   ],
+   "fora_do_numero": [
+    {
+     "codigo": "ARQ",
+     "nome": "Arquivologia",
+     "esp100_retirado": 1.11,
+     "ressalva": "Arquivologia: nenhum edital Cebraspe de 2026 a traz. Fica fora do número até o edital do PC-TO."
+    },
+    {
+     "codigo": "DEL",
+     "nome": "Direito Eleitoral",
+     "esp100_retirado": 0.14,
+     "ressalva": "Direito Eleitoral: sem presença Cebraspe do cargo em 2025–2026. Aguardando o edital do PC-TO."
+    },
+    {
+     "codigo": "DFT",
+     "nome": "Direito Financeiro e Tributário",
+     "esp100_retirado": 0.05,
+     "ressalva": "Direito Financeiro e Tributário: sem presença Cebraspe do cargo em 2025–2026. Aguardando o edital do PC-TO."
+    }
+   ]
   }
  ],
  "locais": [

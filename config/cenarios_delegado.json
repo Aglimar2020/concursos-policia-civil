@@ -3,34 +3,153 @@
  "cargo": "delegado",
  "total_prova_pcto": 100,
  "provas_cebraspe": [
-  {"id": "PCMA26_DEL", "cenario": "CEBRASPE_MA26", "rotulo": "PC-MA 2026", "rotulo_curto": "PC-MA 2026", "ano_prova": 2026, "total": 100, "formato_rotulo": "Múltipla escolha", "gabarito": "preliminar", "url": null},
-  {"id": "PCDF26_DEL", "cenario": "CEBRASPE_DF26", "rotulo": "PC-DF 2026", "rotulo_curto": "PC-DF 2026", "ano_prova": 2026, "total": 120, "formato_rotulo": "Certo/errado", "gabarito": "definitivo", "url": null},
-  {"id": "PCCE25_DEL", "cenario": "CEBRASPE_CE25", "rotulo": "PC-CE 2025", "rotulo_curto": "PC-CE 2025", "ano_prova": 2025, "total": 100, "formato_rotulo": "Múltipla escolha", "gabarito": "definitivo", "url": "https://cdn.cebraspe.org.br/concursos/pc_ce_25_delegado/arquivos/084_PC_CE_001_01.pdf"},
-  {"id": "PCAL22_DEL", "cenario": "CEBRASPE_AL23", "rotulo": "PC-AL 2023", "rotulo_curto": "PC-AL 2023", "ano_prova": 2023, "total": 120, "formato_rotulo": "Certo/errado", "gabarito": "definitivo", "url": "https://cdn.cebraspe.org.br/concursos/pc_al_22_delegado/arquivos/705_DELEGADO_PC_AL_001_01.PDF"},
-  {"id": "PCRJ21_DEL", "cenario": "CEBRASPE_RJ22", "rotulo": "PC-RJ 2022", "rotulo_curto": "PC-RJ 2022", "ano_prova": 2022, "total": 100, "formato_rotulo": "Múltipla escolha", "gabarito": "definitivo", "url": "https://cdn.cebraspe.org.br/concursos/pc_rj_21_delegado/arquivos/662_PCRJ_001_01.PDF"},
-  {"id": "PCES22_DEL", "cenario": "CEBRASPE_ES22", "rotulo": "PC-ES 2022", "rotulo_curto": "PC-ES 2022", "ano_prova": 2022, "total": 80, "formato_rotulo": "Múltipla escolha", "gabarito": "definitivo", "url": "https://cdn.cebraspe.org.br/concursos/PC_ES_22_DELEGADO/arquivos/729_PC_ES_001_01.PDF"},
-  {"id": "PCPB21_DEL", "cenario": "CEBRASPE_PB22", "rotulo": "PC-PB 2022", "rotulo_curto": "PC-PB 2022", "ano_prova": 2022, "total": 80, "formato_rotulo": "Múltipla escolha", "gabarito": "definitivo", "url": "https://cdn.cebraspe.org.br/concursos/pc_pb_21/arquivos/627_PCPB_001_01.PDF"},
-  {"id": "PCRO22_DEL", "cenario": "CEBRASPE_RO22", "rotulo": "PC-RO 2022", "rotulo_curto": "PC-RO 2022", "ano_prova": 2022, "total": 100, "formato_rotulo": "Múltipla escolha", "gabarito": "definitivo", "url": "https://cdn.cebraspe.org.br/concursos/pc_ro_22/arquivos/732_PCRO_002_01.PDF"},
-  {"id": "PCPE16_DEL", "cenario": "CEBRASPE_PE16", "rotulo": "SDS/PE 2016", "rotulo_curto": "PC-PE 2016", "ano_prova": 2016, "total": 100, "formato_rotulo": "Múltipla escolha", "gabarito": "definitivo", "url": "https://cdn.cebraspe.org.br/concursos/SDS_PE_16_CIVIL/arquivos/257_SDS_PE_001_01.PDF"}
+  {
+   "id": "PCMA26_DEL",
+   "cenario": "CEBRASPE_MA26",
+   "rotulo": "PC-MA 2026",
+   "rotulo_curto": "PC-MA 2026",
+   "ano_prova": 2026,
+   "total": 100,
+   "formato_rotulo": "Múltipla escolha",
+   "gabarito": "preliminar",
+   "url": null
+  },
+  {
+   "id": "PCDF26_DEL",
+   "cenario": "CEBRASPE_DF26",
+   "rotulo": "PC-DF 2026",
+   "rotulo_curto": "PC-DF 2026",
+   "ano_prova": 2026,
+   "total": 120,
+   "formato_rotulo": "Certo/errado",
+   "gabarito": "definitivo",
+   "url": null
+  },
+  {
+   "id": "PCCE25_DEL",
+   "cenario": "CEBRASPE_CE25",
+   "rotulo": "PC-CE 2025",
+   "rotulo_curto": "PC-CE 2025",
+   "ano_prova": 2025,
+   "total": 100,
+   "formato_rotulo": "Múltipla escolha",
+   "gabarito": "definitivo",
+   "url": "https://cdn.cebraspe.org.br/concursos/pc_ce_25_delegado/arquivos/084_PC_CE_001_01.pdf"
+  },
+  {
+   "id": "PCAL22_DEL",
+   "cenario": "CEBRASPE_AL23",
+   "rotulo": "PC-AL 2023",
+   "rotulo_curto": "PC-AL 2023",
+   "ano_prova": 2023,
+   "total": 120,
+   "formato_rotulo": "Certo/errado",
+   "gabarito": "definitivo",
+   "url": "https://cdn.cebraspe.org.br/concursos/pc_al_22_delegado/arquivos/705_DELEGADO_PC_AL_001_01.PDF"
+  },
+  {
+   "id": "PCRJ21_DEL",
+   "cenario": "CEBRASPE_RJ22",
+   "rotulo": "PC-RJ 2022",
+   "rotulo_curto": "PC-RJ 2022",
+   "ano_prova": 2022,
+   "total": 100,
+   "formato_rotulo": "Múltipla escolha",
+   "gabarito": "definitivo",
+   "url": "https://cdn.cebraspe.org.br/concursos/pc_rj_21_delegado/arquivos/662_PCRJ_001_01.PDF"
+  },
+  {
+   "id": "PCES22_DEL",
+   "cenario": "CEBRASPE_ES22",
+   "rotulo": "PC-ES 2022",
+   "rotulo_curto": "PC-ES 2022",
+   "ano_prova": 2022,
+   "total": 80,
+   "formato_rotulo": "Múltipla escolha",
+   "gabarito": "definitivo",
+   "url": "https://cdn.cebraspe.org.br/concursos/PC_ES_22_DELEGADO/arquivos/729_PC_ES_001_01.PDF"
+  },
+  {
+   "id": "PCPB21_DEL",
+   "cenario": "CEBRASPE_PB22",
+   "rotulo": "PC-PB 2022",
+   "rotulo_curto": "PC-PB 2022",
+   "ano_prova": 2022,
+   "total": 80,
+   "formato_rotulo": "Múltipla escolha",
+   "gabarito": "definitivo",
+   "url": "https://cdn.cebraspe.org.br/concursos/pc_pb_21/arquivos/627_PCPB_001_01.PDF"
+  },
+  {
+   "id": "PCRO22_DEL",
+   "cenario": "CEBRASPE_RO22",
+   "rotulo": "PC-RO 2022",
+   "rotulo_curto": "PC-RO 2022",
+   "ano_prova": 2022,
+   "total": 100,
+   "formato_rotulo": "Múltipla escolha",
+   "gabarito": "definitivo",
+   "url": "https://cdn.cebraspe.org.br/concursos/pc_ro_22/arquivos/732_PCRO_002_01.PDF"
+  },
+  {
+   "id": "PCPE16_DEL",
+   "cenario": "CEBRASPE_PE16",
+   "rotulo": "SDS/PE 2016",
+   "rotulo_curto": "PC-PE 2016",
+   "ano_prova": 2016,
+   "total": 100,
+   "formato_rotulo": "Múltipla escolha",
+   "gabarito": "definitivo",
+   "url": "https://cdn.cebraspe.org.br/concursos/SDS_PE_16_CIVIL/arquivos/257_SDS_PE_001_01.PDF"
+  }
  ],
  "previsao": {
   "_doc": "Previsão do quadro herdada (seção 5): mistura da média dos editais/provas recentes com a média ponderada por recência; distribuição pelo maior resto.",
-  "recentes": ["CEBRASPE_MA26", "CEBRASPE_PE26", "CEBRASPE_DF26", "CEBRASPE_CE25"],
+  "recentes": [
+   "CEBRASPE_MA26",
+   "CEBRASPE_PE26",
+   "CEBRASPE_DF26",
+   "CEBRASPE_CE25"
+  ],
   "media": "CEBRASPE_MEDIA",
   "peso_recentes": 0.5,
   "min_questoes": 0.5
  },
  "hipotese_pcto": {
-  "_doc": "Decidido em 18/11/2026; AINDA NÃO APLICADO no cálculo (etapa E7, depende da pergunta 4 sobre a base da mistura).",
-  "aplicado": false,
+  "_doc": "Decidido em 18/11/2026 (pergunta 4: o lado Cebraspe é a previsão 50/50). Aplicado na etapa E7.",
+  "aplicado": true,
   "peso_cebraspe": 0.75,
   "peso_fgv": 0.25,
-  "janela_presenca": [2025, 2026],
+  "janela_presenca": [
+   2025,
+   2026
+  ],
   "conteudo_de_outro_estado": {
    "_doc": "Decisão do usuário (18/11/2026): itens destas disciplinas em provas de outros estados não contam como presença para o TO e não entram no ranking de assuntos; a classificação na base não muda. A disciplina vira ressalva visível até o edital do PC-TO.",
-   "disciplinas": ["REG"],
-   "casos_na_janela": ["PCCE25_DEL itens 1, 3, 5 (Constituição do Ceará)", "PCDF26_DEL itens 112-118 (RIDE e Plano Distrital para Mulheres)"],
+   "disciplinas": [
+    "REG"
+   ],
+   "casos_na_janela": [
+    "PCCE25_DEL itens 1, 3, 5 (Constituição do Ceará)",
+    "PCDF26_DEL itens 112-118 (RIDE e Plano Distrital para Mulheres)"
+   ],
    "ressalva_tela": "Conhecimentos Regionais (História e Geografia do Tocantins): o TR e a lei estadual indicam cobrança, mas nenhuma prova Cebraspe de Delegado traz conteúdo do TO. Aguardando o edital do PC-TO."
+  },
+  "base_cebraspe": "previsao",
+  "cenario_fgv": "FGV_GERAL",
+  "presenca": {
+   "_doc": "Disciplina entra no número só se aparecer em prova Cebraspe do cargo aplicada na janela ou num edital Cebraspe da janela (seção 5).",
+   "provas_cebraspe_na_janela": true,
+   "cenarios_de_edital": [
+    "CEBRASPE_PE26"
+   ],
+   "usar_presenca_editais_2026": false
+  },
+  "ressalvas_disciplinas": {
+   "LP": "Língua Portuguesa: nenhuma prova ou edital Cebraspe de Delegado de 2025–26 a traz (CE 2025, MA 2026, DF 2026, PE 2026). Fica fora do número; a discursiva avalia a língua portuguesa e a expressão escrita (TR). Aguardando o edital do PC-TO.",
+   "INF": "Informática: nenhuma prova ou edital Cebraspe de Delegado de 2025–26 a traz. Fica fora do número até o edital do PC-TO.",
+   "REG": "Conhecimentos Regionais (História e Geografia do Tocantins): o TR e a lei estadual indicam cobrança, mas nenhuma prova Cebraspe de Delegado traz conteúdo do TO. Aguardando o edital do PC-TO.",
+   "LI": "Legislação Institucional, se o edital cobrar: referência de conteúdo do TO = Lei 3.461/2019 (estatuto da PC-TO); o TR cita para Delegado a Lei federal 14.735/2023 e a Lei estadual 2.314/2010 (red. Lei 4.948/2025). Conferir no edital. O peso vem do histórico Cebraspe, sem peso inventado."
   }
  }
 }

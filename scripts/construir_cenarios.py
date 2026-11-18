@@ -20,6 +20,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import configuracao as cfg  # noqa: E402  (parâmetros em config/)
+import modelo_pcto  # noqa: E402  (regras do PC-TO, seção 5)
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = os.path.join(RAIZ, "dados")
@@ -150,6 +151,60 @@ def situacao_de(editais, tag):
     return saida
 
 
+def cenarios_pcto(cargo, cen, nomes, params):
+    """Cenários do PC-TO (seção 5): CEBRASPE_RECENTE, CEBRASPE (previsão 50/50 com presença) e PCTO_HIPOTESE
+    (mistura Cebraspe × FGV com presença). Disciplinas retiradas viram ressalvas visíveis (fora_do_numero)."""
+    C = cfg.cenarios(cargo)
+    h, pv = C["hipotese_pcto"], C["previsao"]
+    total = C["total_prova_pcto"]
+    suf = "" if cargo == "delegado" else "_OI"
+    perfis = {c["id"]: {i["codigo"]: i["esp100"] for i in c["itens"] if not i.get("agregado")} for c in cen}
+    r = modelo_pcto.hipotese(cargo, perfis, contar_prova)
+    ini, fim = h["janela_presenca"]
+    n_rec = sum(1 for p in C["provas_cebraspe"] if p["ano_prova"] >= cfg.carregar("faixas")["selo_confianca"]["ano_minimo"])
+    selo = modelo_pcto.selo(n_rec, edital_oficial_pcto=False)
+    resalv = h.get("ressalvas_disciplinas", {})
+
+    def fora_do_numero(fora):
+        return [{"codigo": k, "nome": nomes.get(k, k), "esp100_retirado": round(v, 2),
+                 "ressalva": resalv.get(k, f"{nomes.get(k, k)}: sem presença Cebraspe do cargo em {ini}–{fim}. Aguardando o edital do PC-TO.")}
+                for k, v in sorted(fora.items(), key=lambda kv: (-kv[1], kv[0]))]
+
+    def notas(perfil, fora):
+        txt = [x["ressalva"] for x in fora_do_numero(fora)]
+        txt += [resalv[k] for k in sorted(perfil) if k in resalv and k not in fora and k not in ("LP",)]
+        return txt
+
+    def em_total(perfil):
+        return {k: v * total / 100.0 for k, v in perfil.items()}
+
+    out = []
+    if cargo == "delegado":
+        rec = modelo_pcto.media_simples([perfis[i] for i in pv["recentes"]])
+        out.append(cenario("CEBRASPE_RECENTE", "Cebraspe, média dos editais e provas de 2025–26", "Cebraspe", "historico_provas", 100, rec, nomes, params, "media",
+                           "Média simples de " + ", ".join(pv["recentes"]) + " (provas aplicadas e edital), sem peso de recência. Variação do cenário Cebraspe.",
+                           [], ["Mistura prova aplicada e edital; formatos diferentes (DF 2026 em certo/errado)."]))
+    base = {"provas": len(C["provas_cebraspe"]), "presenca": ", ".join(r["presenca"])}
+    out.append(cenario("CEBRASPE" + suf, f"Cebraspe, previsão do quadro para o PC-TO ({total} questões)", "Cebraspe", "hipotese", total, em_total(r["cebraspe"]), nomes, params, selo,
+                       f"Previsão herdada: {cfg.fmt_peso(pv['peso_recentes'] * 100)}% da média dos editais/provas recentes ({', '.join(pv['recentes'])}) + "
+                       f"{cfg.fmt_peso((1 - pv['peso_recentes']) * 100)}% da média ponderada por recência ({pv['media']}); regra de presença {ini}–{fim} "
+                       f"(só entram disciplinas cobradas pelo Cebraspe no cargo nessa janela). Selo 4.6: {n_rec} provas Cebraspe do cargo desde "
+                       f"{cfg.carregar('faixas')['selo_confianca']['ano_minimo']}; limitado a '{selo}' enquanto o edital do PC-TO não sai.",
+                       r["fontes_presenca"], ["Hipótese, não é edital."] + notas(r["cebraspe"], r["fora_cebraspe"])))
+    out[-1]["fora_do_numero"] = fora_do_numero(r["fora_cebraspe"])
+    pc, pf = h["peso_cebraspe"], h["peso_fgv"]
+    out.append(cenario("PCTO_HIPOTESE" + suf, f"PC-TO 2026: hipótese Cebraspe {round(pc * 100)}% + FGV {round(pf * 100)}% ({total} questões)", "Cebraspe", "hipotese", total,
+                       em_total(r["hipotese"]), nomes, params, selo,
+                       f"Cenário-hipótese do PC-TO (seção 5): {round(pc * 100)}% da previsão Cebraspe + {round(pf * 100)}% de {h['cenario_fgv']}, "
+                       f"com a regra de presença {ini}–{fim} e renormalização para {total} questões. Pesos iniciais, a calibrar pelo backtest. "
+                       f"Selo 4.6: '{selo}' ({n_rec} provas Cebraspe do cargo desde {cfg.carregar('faixas')['selo_confianca']['ano_minimo']}; edital do PC-TO não publicado).",
+                       r["fontes_presenca"] + [h["cenario_fgv"]],
+                       ["Hipótese, não é edital: disciplinas e pesos reais só com o edital do PC-TO."] + notas(r["hipotese"], r["fora_hipotese"])
+                       + (["Linha OI: nenhuma prova Cebraspe aplicada após 2022; a presença vem dos editais de 2026. Confiança menor que a do Delegado."] if cargo != "delegado" else [])))
+    out[-1]["fora_do_numero"] = fora_do_numero(r["fora_hipotese"])
+    return out
+
+
 def gravar(nome_arquivo, cen, locais, situ, params, gerado):
     saida = {"_meta": {"gerado_em": gerado, "params": params,
                        "aviso": "Estimativa, não garantia. Cenários com confiança baixa ou muito baixa servem para orientar, não para prever."},
@@ -237,6 +292,7 @@ def delegado(nomes, editais, ed):
     locais.append({"uf": "AP", "prova": "PC-AP Delegado 2026 (edital oficial)", "banca": "Cesgranrio", "total": 80, "li": 0, "reg": 6,
                    "pct": round(6 * 100 / 80, 1), "origem": "edital, prova não aplicada"})
     locais += locais_cebraspe([t for t in CEB_DEL if t[0] not in ("PCMA26_DEL", "PCDF26_DEL")])
+    cen += cenarios_pcto("delegado", cen, nomes, params)
     gravar("cenarios_banca.json", cen, locais, situacao_de(editais, "delegado"), params, editais["_meta"].get("verificacao_rodada"))
 
 
@@ -293,6 +349,7 @@ def oficial_investigador(nomes, editais, ed):
     locais.append({"uf": "MA", "prova": "PC-MA Oficial Investigador 2026 (edital)", "banca": "Cebraspe", "total": 100, "li": 0, "reg": 3,
                    "pct": 3.0, "origem": "edital, prova não aplicada"})
     locais += locais_cebraspe(CEB_OI_LISTA)
+    cen += cenarios_pcto("oi", cen, nomes, params)
     gravar("cenarios_banca_oi.json", cen, locais, situacao_de(editais, "oficial_investigador"), params, editais["_meta"].get("verificacao_rodada"))
 
 

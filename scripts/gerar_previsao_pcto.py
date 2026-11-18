@@ -8,6 +8,7 @@ import json, csv, sys, collections, pathlib
 R = pathlib.Path(__file__).resolve().parent.parent.as_posix() + "/"  # raiz do projeto (funciona com \ e /)
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import configuracao as cfg  # noqa: E402  (parâmetros em config/)
+import modelo_pcto  # noqa: E402  (regras do PC-TO, as mesmas do construir_cenarios)
 CFG_D, CFG_O = cfg.cenarios("delegado"), cfg.cenarios("oi")
 OUT = sys.argv[1]
 disc = {d["codigo"]: d["nome"] for d in json.load(open(R + "dados/disciplinas.json", encoding="utf-8"))}
@@ -47,19 +48,26 @@ PD = CFG_D["previsao"]
 rec_d = PD["recentes"]
 T_D = CFG_D["total_prova_pcto"]
 hist_d = [k for k in CD if k.startswith("CEBRASPE_") and k != PD["media"]]
-D_pct = blend(mean([CD[k] for k in rec_d]), CD[PD["media"]], PD["peso_recentes"])
+_cont = collections.defaultdict(collections.Counter)
+for _r in csv.DictReader(open(R + "dados/provas/questoes.csv", encoding="utf-8", newline="")):
+    _cont[_r["prova_id"]][_r["disciplina"]] += 1
+contar_prova = lambda pid: dict(_cont[pid])
+# previsão Cebraspe 50/50 com a regra de presença 2025-26 (disciplinas sem presença saem e viram ressalva)
+_presD, _ = modelo_pcto.presenca("delegado", contar_prova, CD)
+D_pct, D_fora = modelo_pcto.aplicar_presenca(modelo_pcto.previsao_cebraspe("delegado", CD), _presD)
 Drows, Dpeq = tabela(D_pct, T_D, {k: CD[k] for k in hist_d}, CD, rec_d, minq=PD["min_questoes"])
 # ---------- Oficial Investigador (80 questões)
 PO = CFG_O["previsao"]
 T_O = CFG_O["total_prova_pcto"]
 hist_o = [k for k in CO if k.startswith("CEBRASPE_") and k != PO["media"]]
-O_pct = blend(mean([CO[k] for k in PO["recentes"]]), CO[PO["media"]], PO["peso_recentes"])
+_presO, _ = modelo_pcto.presenca("oi", contar_prova, CO)
+O_pct, O_fora = modelo_pcto.aplicar_presenca(modelo_pcto.previsao_cebraspe("oi", CO), _presO)
 # Presença das disciplinas nos 3 editais de 2026 de nível superior do Cebraspe (lidos em 17/11/2026):
 # PC-MA OI (quadro por disciplina), PC-AL Agente/Escrivão (blocos 50+70 itens C/E) e PC-PE Agente/Escrivão (blocos 20+40).
 # Legislação institucional e penal especial contam como presentes mesmo quando embutidas em outra disciplina (MA: no Administrativo; PE: no Penal).
 ED26_OI = {uf: set(v) for uf, v in PO["presenca_editais_2026"].items() if not uf.startswith("_")}  # config/cenarios_oi.json
 pres26 = collections.Counter(k for v in ED26_OI.values() for k in v)
-O_pct = {k: v for k, v in O_pct.items() if pres26.get(k, 0) > 0 or k in PO["manter_mesmo_sem_presenca"]}  # ARQ não consta em nenhum edital de 2026: sai e o peso é redistribuído
+# (filtro de presença já aplicado acima por modelo_pcto)  # ARQ não consta em nenhum edital de 2026: sai e o peso é redistribuído
 Orows, Opeq = tabela(O_pct, T_O, {k: CO[k] for k in hist_o}, CO, PO["recentes"], presrec=pres26, nrec=len(ED26_OI), minq=PO["min_questoes"])
 
 def comp(rows, T, cols, S):
@@ -93,8 +101,8 @@ provasD = sorted([b for b in base.values() if b["g"] == "delegado"], key=lambda 
 provasO = sorted([b for b in base.values() if b["g"] != "delegado"], key=lambda b: -int(b["ano"]))
 
 DADOS = {
-  "delegado": dict(T=T_D, rows=Drows, peq=Dpeq, comp=compD, temas=tD, provas=provasD, n=len(hist_d), nrec=len(rec_d)),
-  "oi": dict(T=T_O, rows=Orows, peq=Opeq, comp=compO, temas=tO, provas=provasO, n=len(hist_o), nrec=len(ED26_OI)),
+  "delegado": dict(fora=[dict(c=k, nome=disc.get(k, k), pct=round(v, 2)) for k, v in sorted(D_fora.items(), key=lambda kv: -kv[1])], T=T_D, rows=Drows, peq=Dpeq, comp=compD, temas=tD, provas=provasD, n=len(hist_d), nrec=len(rec_d)),
+  "oi": dict(fora=[dict(c=k, nome=disc.get(k, k), pct=round(v, 2)) for k, v in sorted(O_fora.items(), key=lambda kv: -kv[1])], T=T_O, rows=Orows, peq=Opeq, comp=compO, temas=tO, provas=provasO, n=len(hist_o), nrec=len(ED26_OI)),
 }
 html = open(R + "scripts/previsao_pcto_modelo.html", encoding="utf-8").read().replace("__DADOS__", json.dumps(DADOS, ensure_ascii=False))
 open(OUT, "w", encoding="utf-8", newline="\n").write(html)

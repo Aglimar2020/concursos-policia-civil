@@ -39,16 +39,16 @@ CONFIG = {
         "ranking": "assuntos_delegado.json",
         "grupos": ["delegado"],
         "radar_peso": "delegado",
-        "ufs": [["TO", "Tocantins (PC-TO)", "MISTO"], ["MA", "Maranhão (prova já aplicada)", "CEBRASPE_MA26"], ["AP", "Amapá", "CESGRANRIO_AP26"],
+        "ufs": [["TO", "Tocantins (PC-TO): hipótese Cebraspe 75% + FGV 25%", "PCTO_HIPOTESE"], ["MA", "Maranhão (prova já aplicada)", "CEBRASPE_MA26"], ["AP", "Amapá", "CESGRANRIO_AP26"],
                 ["CE", "Ceará (prova já aplicada)", "CEBRASPE_CE25"], ["RJ", "Rio de Janeiro (Cebraspe, aplicada)", "CEBRASPE_RJ22"], ["ES", "Espírito Santo (Cebraspe, aplicada)", "CEBRASPE_ES22"],
                 ["PB", "Paraíba (prova já aplicada)", "CEBRASPE_PB22"], ["AL", "Alagoas (prova já aplicada)", "CEBRASPE_AL23"], ["RO", "Rondônia (prova já aplicada)", "CEBRASPE_RO22"],
                 ["BA", "Bahia", "AOCP_BA26"], ["PE", "Pernambuco", "CEBRASPE_PE26"], ["PR", "Paraná", "FGV_PR26"],
                 ["DF", "Distrito Federal (prova já aplicada)", "CEBRASPE_DF26"], ["MG", "Minas Gerais", "FGV_GERAL"], ["PI", "Piauí", "FGV_GERAL"],
                 ["AM", "Amazonas", "FGV_GERAL"], ["RN", "Rio Grande do Norte", "FGV_GERAL"], ["OUT", "Outro estado", "FGV_GERAL"]],
-        "completos": ["FGV_GERAL", "CEBRASPE_MEDIA", "CEBRASPE_PE26", "CESGRANRIO_AP26", "AROEIRA_TO14"],
-        "comparar": ["FGV_GERAL", "FGV_PR26", "CEBRASPE_MEDIA", "CEBRASPE_MA26", "CEBRASPE_DF26", "CEBRASPE_CE25", "CEBRASPE_AL23", "CEBRASPE_RJ22", "CEBRASPE_ES22", "CEBRASPE_PB22", "CEBRASPE_RO22", "CEBRASPE_PE16", "CEBRASPE_PE26", "CESGRANRIO_AP26", "AROEIRA_TO14"],
-        "padrao_misto": "Média ponderada das estruturas completas de FGV, Cebraspe (média de 9 provas aplicadas de Delegado; PC-PE 2026, edital), Cesgranrio (PC-AP, edital) e Aroeira 2014. A AOCP fica de fora: sem divisão por disciplina.",
-        "nota_local": "No Tocantins, o edital de 2014 cobrou o Estatuto dos Policiais Civis (Lei 1.654/2006) e conhecimentos do TO.",
+        "completos": ["FGV_GERAL", "CEBRASPE_MEDIA", "CEBRASPE_PE26", "CESGRANRIO_AP26"],
+        "comparar": ["PCTO_HIPOTESE", "CEBRASPE", "CEBRASPE_RECENTE", "FGV_GERAL", "FGV_PR26", "CEBRASPE_MEDIA", "CEBRASPE_MA26", "CEBRASPE_DF26", "CEBRASPE_CE25", "CEBRASPE_AL23", "CEBRASPE_RJ22", "CEBRASPE_ES22", "CEBRASPE_PB22", "CEBRASPE_RO22", "CEBRASPE_PE16", "CEBRASPE_PE26", "CESGRANRIO_AP26", "AROEIRA_TO14"],
+        "padrao_misto": "Média ponderada das estruturas completas de FGV, Cebraspe (média de 9 provas aplicadas de Delegado; PC-PE 2026, edital) e Cesgranrio (PC-AP, edital). A Aroeira 2014 fica fora de qualquer cálculo (decisão de 18/11/2026) e a AOCP também (sem divisão por disciplina).",
+        "nota_local": "No Tocantins, o estatuto vigente da Polícia Civil é a Lei 3.461/2019 (decisão de 17/11/2026); a Lei 1.818/2007 (servidores civis) não entra. O edital de 2014 cobrou o estatuto da época (Lei 1.654/2006, 6 questões) e conhecimentos do TO (6 questões). Para Delegado, o TR cita a Lei federal 14.735/2023 e a Lei estadual 2.314/2010 (red. Lei 4.948/2025): conferir no edital. Legislação Institucional e Conhecimentos Regionais: se o edital cobrar.",
         "cobertura": [
             ["FGV", "PR 2026 (aplicada em 11/10/2026), MG 2025, PI 2025, AM 2022, RN 2021", "5 provas com questões classificadas e gabarito (PR 2026 com gabarito definitivo de 11/11/2026)", "Novas provas"],
             ["Cebraspe", "9 provas aplicadas de Delegado: MA 2026, DF 2026, CE 2025, AL 2023, RJ 2022, ES 2022, PB 2022, RO 2022, PE 2016; PE 2026 (prova 14/03/2027)", "Cadernos completos classificados (80 a 120 questões) com gabarito definitivo, exceto MA 2026 (preliminar). PE 2026: estrutura do edital oficial. PC-AL 2023: caderno e gabarito definitivo lidos na página pc_al_22_delegado (120 itens certo/errado, 6 anulados). Sem caderno publicado: PC-PE 2023/24 (só gabaritos)", "Gabarito definitivo do MA; caderno do PE 2026 e da PC-TO"],
@@ -56,7 +56,7 @@ CONFIG = {
             ["Instituto AOCP", "BA 2026 (prova 06/12/2026)", "Edital oficial confirmado; 100 questões; divisão por disciplina não lida", "Divisão por disciplina e caderno"],
             ["Idecan", "AC 2026 (banca definida em 22/10/2026)", "Nada", "Edital"],
             ["Vunesp", "Nenhum concurso de Delegado aberto acompanhado", "Nada", "Só se surgir concurso novo"],
-            ["Fundação Aroeira (TO)", "TO 2014", "Estrutura e questões classificadas de 1 prova", "Banca de 2026 ainda indefinida"]],
+            ["Fundação Aroeira (TO)", "TO 2014", "Estrutura e questões classificadas de 1 prova; fora de qualquer cálculo, só referência de conteúdo local", "Banca de 2026: Cebraspe (contratado)"]],
     },
     "oficial_investigador": {
         "titulo": "Radar Oficial Investigador multibanca",
@@ -66,15 +66,15 @@ CONFIG = {
         "ranking": "assuntos_policia_civil.json",
         "grupos": ["investigador_agente", "escrivao", "papiloscopista", "policia_judicial"],
         "radar_peso": "policia_civil",
-        "ufs": [["TO", "Tocantins (PC-TO)", "MISTO"], ["MA", "Maranhão", "CEBRASPE_MA26_OI"], ["PR", "Paraná (agente)", "FGV_PR26_OI"],
+        "ufs": [["TO", "Tocantins (PC-TO): hipótese Cebraspe 85% + FGV 15%", "PCTO_HIPOTESE_OI"], ["MA", "Maranhão", "CEBRASPE_MA26_OI"], ["PR", "Paraná (agente)", "FGV_PR26_OI"],
                 ["RJ", "Rio de Janeiro", "FGV_RJ26_OI"], ["AP", "Amapá", "CESGRANRIO_AP26_OI"], ["BA", "Bahia", "FGV_GERAL_OI"],
                 ["ES", "Espírito Santo", "FGV_GERAL_OI"], ["AC", "Acre", "FGV_GERAL_OI"], ["PI", "Piauí", "FGV_GERAL_OI"],
                 ["MG", "Minas Gerais", "FGV_GERAL_OI"], ["AM", "Amazonas", "FGV_GERAL_OI"], ["RN", "Rio Grande do Norte", "FGV_GERAL_OI"],
                 ["OUT", "Outro estado", "FGV_GERAL_OI"]],
-        "completos": ["FGV_GERAL_OI", "CEBRASPE_MEDIA_OI", "CEBRASPE_MA26_OI", "CESGRANRIO_AP26_OI", "AROEIRA_TO14_AGT"],
-        "comparar": ["FGV_GERAL_OI", "FGV_PR26_OI", "CEBRASPE_MEDIA_OI", "CEBRASPE_MA26_OI", "CEBRASPE_PB22_AGT", "CEBRASPE_RO22_AGT", "CEBRASPE_AL21_AGT", "CEBRASPE_PE16_AGT", "CEBRASPE_GO16_AGT", "CEBRASPE_MA17_INV", "CEBRASPE_MA17_ESC", "CEBRASPE_PB22_ESC", "CEBRASPE_AL21_ESC", "CEBRASPE_PE16_ESC", "CEBRASPE_GO16_ESC", "CESGRANRIO_AP26_OI", "AROEIRA_TO14_AGT"],
-        "padrao_misto": "Média ponderada das estruturas completas de FGV, Cebraspe (média de 11 provas aplicadas de agente, investigador e escrivão; PC-MA 2026, edital), Cesgranrio (PC-AP 2026, edital) e Aroeira 2014 (Agente). AOCP, Ibade e Idecan ficam de fora: sem divisão por disciplina.",
-        "nota_local": "No Tocantins, o edital de 2014 de Agente cobrou 10 questões do Estatuto dos Policiais Civis e 10 de conhecimentos do TO.",
+        "completos": ["FGV_GERAL_OI", "CEBRASPE_MEDIA_OI", "CEBRASPE_MA26_OI", "CESGRANRIO_AP26_OI"],
+        "comparar": ["PCTO_HIPOTESE_OI", "CEBRASPE_OI", "FGV_GERAL_OI", "FGV_PR26_OI", "CEBRASPE_MEDIA_OI", "CEBRASPE_MA26_OI", "CEBRASPE_PB22_AGT", "CEBRASPE_RO22_AGT", "CEBRASPE_AL21_AGT", "CEBRASPE_PE16_AGT", "CEBRASPE_GO16_AGT", "CEBRASPE_MA17_INV", "CEBRASPE_MA17_ESC", "CEBRASPE_PB22_ESC", "CEBRASPE_AL21_ESC", "CEBRASPE_PE16_ESC", "CEBRASPE_GO16_ESC", "CESGRANRIO_AP26_OI", "AROEIRA_TO14_AGT"],
+        "padrao_misto": "Média ponderada das estruturas completas de FGV, Cebraspe (média de 11 provas aplicadas de agente, investigador e escrivão; PC-MA 2026, edital), Cesgranrio (PC-AP 2026, edital). A Aroeira 2014 fica fora de qualquer cálculo (decisão de 18/11/2026); AOCP, Ibade e Idecan também (sem divisão por disciplina).",
+        "nota_local": "No Tocantins, o estatuto vigente da Polícia Civil é a Lei 3.461/2019 (decisão de 17/11/2026); a Lei 1.818/2007 não entra. O edital de 2014 de Agente cobrou 10 questões do estatuto da época e 10 de conhecimentos do TO. Legislação Institucional e Conhecimentos Regionais: se o edital cobrar.",
         "cobertura": [
             ["FGV", "PR 2026 (agente), MG 2025 (investigador), PI 2025 (oficial investigador), AM 2022, RJ 2022, RN 2021, MA 2012, TRTs 13 e 24 (parciais)", "13 provas com questões classificadas e gabarito (9 completas e 4 parciais)", "Gabarito definitivo do PR 2026; provas novas"],
             ["Cebraspe", "Aplicadas: PB 2022, RO 2022 e AL 2021 (agente), PE 2016 e GO 2016 (agente), MA 2018 (Investigador e Escrivão), PB 2022, AL 2021, PE 2016 e GO 2016 (escrivão); MA 2026 Oficial Investigador (prova 06/12/2026)", "11 cadernos classificados com gabarito definitivo (60 a 100 questões; escrivão entra na média com o mesmo peso do agente); MA 2026: estrutura de edital, fonte secundária", "Caderno do MA 2026 após 06/12"],
@@ -82,7 +82,7 @@ CONFIG = {
             ["Instituto AOCP", "BA 2026 Investigador (prova 06/12/2026)", "Nada", "Estrutura e caderno"],
             ["Ibade", "ES 2025 Oficial Investigador (1.052 vagas)", "Nada", "Estrutura, data e caderno"],
             ["Idecan", "AC 2026 Oficial Investigador (74 vagas, banca definida)", "Nada", "Edital"],
-            ["Fundação Aroeira (TO)", "TO 2014 Agente", "Estrutura e questões classificadas de 1 prova", "Banca de 2026 ainda indefinida"]],
+            ["Fundação Aroeira (TO)", "TO 2014 Agente", "Estrutura e questões classificadas de 1 prova; fora de qualquer cálculo, só referência de conteúdo local", "Banca de 2026: Cebraspe (contratado)"]],
     },
 }
 
@@ -270,7 +270,8 @@ a{color:var(--accent)}
 
 <footer>
   Modelo herdado dos Radares FGV: participação ponderada por recência e tipo de cargo, suavizada e ajustada ao edital (75% histórico e 25% ênfase). Faixas: A ≥ __FAIXA_A__ questões, B ≥ __FAIXA_B__, C abaixo, em 100.
-  Estimativa probabilística, não garantia. O PC-TO 2026 ainda não tem banca nem edital; trabalhe com vários cenários.
+  O PC-TO 2026 tem banca contratada (Cebraspe) e ainda não tem edital: o cenário do Tocantins é hipótese (Cebraspe com peso maior que a FGV, regra de presença 2025-26), não edital.
+  <b>Serviço independente de preparação, sem vínculo com a FGV, o Cebraspe, a Fundação Aroeira, a SES-TO ou a Polícia Civil. Estimativa probabilística, nunca garantia.</b>
   Gerado em <span id="gerado"></span>.
 </footer>
 </div>
@@ -282,7 +283,7 @@ const C = Object.fromEntries(X.cenarios.map(c => [c.id, c]));
 const NOME = X.nomes, P = X.params, PV = X.provas, Q = X.questoes, CFG = X.cfg;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const f1 = v => v.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1});
-const CONF = {media:['confiança média','info'],baixa:['confiança baixa','warn'],muito_baixa:['confiança muito baixa','warn'],historica:['referência histórica','info'],misto:['depende dos pesos','warn']};
+const CONF = {alta:['confiança alta','info'],media:['confiança média','info'],baixa:['confiança baixa','warn'],muito_baixa:['confiança muito baixa','warn'],historica:['referência histórica','info'],misto:['depende dos pesos','warn']};
 const TIPO = {historico_provas:'média de provas aplicadas',estrutura_oficial:'estrutura de prova aplicada',estrutura_de_edital:'estrutura de edital (prova ainda não aplicada)',hipotese:'hipótese do modelo, não é edital',historico_outra_banca:'prova antiga de outra banca',misto:'mistura de cenários'};
 const TIPO_CURTO = {estrutura_de_edital:'edital',historico_provas:'média de provas',estrutura_oficial:'prova aplicada',historico_outra_banca:'prova de 2014',hipotese:'hipótese'};
 const STATUS = {previsto:'previsto',autorizado:'autorizado',banca_definida:'banca definida',edital_publicado:'edital publicado',inscricoes_abertas:'inscrições abertas',inscricoes_encerradas:'inscrições encerradas',prova_marcada:'prova marcada',prova_realizada:'prova realizada'};

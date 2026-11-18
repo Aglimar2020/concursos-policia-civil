@@ -165,6 +165,39 @@ for arq in ("cenarios_banca.json", "cenarios_banca_oi.json"):
     ok_ou_falha(G, f"{arq}: soma de cada cenário = 100", somas, ok_msg=f"{len(c['cenarios'])} cenários")
     ok_ou_falha(G, f"{arq}: faixa coerente com os cortes", faixas)
 
+# ---------------------------------------------------------------- 6b. regras do PC-TO (seção 5)
+G = "PC-TO (seção 5)"
+for arq, cfg_arq, suf in (("cenarios_banca.json", "cenarios_delegado.json", ""), ("cenarios_banca_oi.json", "cenarios_oi.json", "_OI")):
+    CEN = {c["id"]: c for c in ler_json(D, arq)["cenarios"]}
+    conf = ler_json(RAIZ, "config", cfg_arq)
+    total = conf["total_prova_pcto"]
+    outro = set(conf["hipotese_pcto"].get("conteudo_de_outro_estado", {}).get("disciplinas", []))
+    for cid in ("CEBRASPE" + suf, "PCTO_HIPOTESE" + suf):
+        c = CEN.get(cid)
+        if c is None:
+            reg(G, f"{arq}: cenário {cid} existe", "FALHA", "não encontrado")
+            continue
+        s = sum(i["esp"] for i in c["itens"])
+        ok_ou_falha(G, f"{cid}: soma das esperadas = {total}", [f"{s:.2f}"] if abs(s - total) > 0.05 else [])
+        dentro = {i["codigo"] for i in c["itens"]}
+        fora = {x["codigo"] for x in c.get("fora_do_numero", [])}
+        ok_ou_falha(G, f"{cid}: conteúdo de outro estado fora do número", sorted(dentro & outro))
+        ok_ou_falha(G, f"{cid}: retirada não reaparece no número e tem ressalva",
+                    sorted(dentro & fora) + [x["codigo"] for x in c.get("fora_do_numero", []) if not x.get("ressalva")])
+for h, cargo, padrao in (("radar_delegado_multibanca.html", "delegado", "PCTO_HIPOTESE"), ("radar_oficial_investigador_multibanca.html", "oi", "PCTO_HIPOTESE_OI")):
+    caminho = os.path.join(RAIZ, "paineis", h)
+    if not os.path.exists(caminho):
+        continue
+    t = open(caminho, encoding="utf-8").read()
+    import re as _re
+    X = json.loads(_re.search(r'<script type="application/json" id="dados">(.*?)</script>', t, _re.S).group(1))
+    ok_ou_falha(G, f"{h}: Aroeira fora do cenário misto", [c for c in X["cfg"]["completos"] if "AROEIRA" in c])
+    _ids = {c["id"] for c in X["cenarios"]}
+    ok_ou_falha(G, f"{h}: todo cenário citado em ufs/completos/comparar existe",
+                [i for i in [u[2] for u in X["cfg"]["ufs"]] + X["cfg"]["completos"] + X["cfg"]["comparar"] if i != "MISTO" and i not in _ids])
+    ok_ou_falha(G, f"{h}: TO abre no cenário {padrao}", [] if [u for u in X["cfg"]["ufs"] if u[0] == "TO"][0][2] == padrao else ["outro cenário"])
+    ok_ou_falha(G, f"{h}: nota local cita a Lei 3.461/2019", [] if "3.461/2019" in t else ["ausente"])
+
 # ---------------------------------------------------------------- 7. assuntos: Pareto, núcleos, estrelas
 G = "Assuntos"
 for arq in ("assuntos_delegado.json", "assuntos_policia_civil.json"):
