@@ -229,7 +229,7 @@ html{scroll-behavior:smooth}
 
 <section class="panel" id="mapa">
   <h2>Mapa de calor: disciplina × prova</h2>
-  <div class="note" id="heat-note">Número de questões de cada disciplina em cada caderno lido (peso do caderno no modelo entre parênteses). Clique numa célula para ver as questões na base. Mostra as provas da banca escolhida nos filtros (“Comparar” mostra todas). Colunas: <span class="pill ceb">Cebraspe</span> <span class="pill fgv">FGV</span> <span class="pill to">Aroeira 2014</span>.</div>
+  <div class="note" id="heat-note">Número de questões de cada disciplina em cada caderno lido (peso do caderno no modelo entre parênteses). Clique numa célula para ver as questões na base. Mostra as provas da banca escolhida nos filtros (“Comparar” mostra todas). Colunas: <span class="pill ceb">Cebraspe</span> <span class="pill fgv">FGV</span>.</div>
   <div class="leg" aria-label="Legenda: menos questões em amarelo claro, mais questões em vinho"><span>Menos questões</span><i style="background:#FFF2B8"></i><i style="background:#FFD84D"></i><i style="background:#FFAE1F"></i><i style="background:#FF7417"></i><i style="background:#D9381E"></i><i style="background:#9E0F45"></i><span>Mais questões</span></div>
   <div class="scroll"><table id="heat"></table></div>
   <div id="heat-det"></div>
@@ -338,7 +338,8 @@ function discPassa(aba, c){
   if (S.faixa && modo(aba,'faixa') === 'F' && faixaDe(c) !== S.faixa) return false;
   return true;
 }
-const bancaPassa = (aba, p) => S.banca === 'Comparar' || modo(aba,'cenario_banca') !== 'F' || p.banca === S.banca;
+const REFP = p => p.banca === 'Fundação Aroeira';  // referência regional: só na biblioteca (decisão de 18/11/2026)
+const bancaPassa = (aba, p) => !REFP(p) && (S.banca === 'Comparar' || modo(aba,'cenario_banca') !== 'F' || p.banca === S.banca);
 const provaPassa = (aba, i) => S.prova === '' || modo(aba,'prova') !== 'F' || i === +S.prova;
 function assPassa(aba, a){
   if (!discPassa(aba, a.disc)) return false;
@@ -430,7 +431,7 @@ function montarBarra(){
   document.getElementById('g-cen').innerHTML = X.vistas.filter(v => !v.ref).map(optv).join('') + '<optgroup label="Outras referências (não entram no cálculo)">' + X.vistas.filter(v => v.ref).map(optv).join('') + '</optgroup>';
   const opt = '<option value="">Todas</option>' + discs.map(d => '<option value="'+d+'">'+esc(nomeD(d))+'</option>').join('');
   document.getElementById('g-disc').innerHTML = opt; document.getElementById('f-disc').innerHTML = opt;
-  const optp = '<option value="">Todas as provas</option>' + PV.map((p,i) => '<option value="'+i+'">'+esc(p.banca+' · '+p.label+' · '+p.cargo)+'</option>').join('');
+  const optp = '<option value="">Todas as provas</option>' + PV.map((p,i) => REFP(p) ? '' : '<option value="'+i+'">'+esc(p.banca+' · '+p.label+' · '+p.cargo)+'</option>').join('');
   document.getElementById('g-prova').innerHTML = optp; document.getElementById('f-prova').innerHTML = optp;
 }
 function sincControles(){
@@ -522,7 +523,7 @@ function renderFicha(){
   const el = document.getElementById('ficha');
   if(!it){ el.innerHTML = '<h2>'+esc(nomeD(cod))+'</h2><div class="note">Disciplina sem número neste cenário (fora do parâmetro ou não cobrada). Os assuntos lidos continuam no ranking de assuntos.</div>'; return; }
   let h = '<h2>'+esc(it.nome)+'</h2><div><span class="pill '+it.faixa+'">Faixa '+it.faixa+'</span> <span class="num">'+f1(it.esp)+' de '+c.total+' ('+pct(it.esp100)+')</span></div>';
-  const linhas = PV.map((p,i) => ({p, n:Q.filter(r => r[0] === i && r[2] === cod).length})).filter(x => x.n);
+  const linhas = PV.map((p,i) => ({p, n:Q.filter(r => r[0] === i && r[2] === cod).length})).filter(x => x.n && !REFP(x.p));
   h += linhas.length ? '<div class="note">Questões da disciplina em cada caderno lido:</div><div class="scroll"><table><tbody>' + linhas.map(x => '<tr><td><span class="pill '+CORB[x.p.banca]+'">'+esc(x.p.banca)+'</span> '+esc(x.p.label)+'</td><td class="num">'+x.n+' de '+x.p.n+'</td></tr>').join('') + '</tbody></table></div>' : '<div class="note">Nenhum caderno lido traz esta disciplina.</div>';
   ['Cebraspe','FGV'].forEach(b => { const top = ASS[b].filter(a => a.disc === cod).slice(0,5);
     if(top.length) h += '<div class="note"><b>Assuntos mais cobrados ('+b+'):</b></div><ul class="l">' + top.map(a => '<li>'+esc(a.sub)+' <span class="star">'+a.prio+'</span> <span class="nuc n'+a.nucleo+'">'+(a.nucleo===4?'Cauda':'N'+a.nucleo)+'</span> <span class="muted">'+a.n+' q em '+a.provas+' provas</span></li>').join('') + '</ul>'; });
