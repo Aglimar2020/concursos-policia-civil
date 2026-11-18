@@ -21,14 +21,18 @@ py -3 -X utf8 -I scripts/adicionar_caderno.py entrada/pcma26_delegado.csv `
 
 O script valida o arquivo, troca as linhas daquela prova (pode rodar de novo quando sair o gabarito definitivo), refaz a estrutura por disciplina, marca o caderno como "confirmado" no painel e regera o painel de editais.
 
-Para o **Radar Delegado** refletir a nova prova, rode depois:
+Para os radares refletirem a nova prova, rode depois:
 
 ```
 py -3 -X utf8 -I scripts/construir_cenarios.py
 py -3 -X utf8 -I scripts/gerar_radar.py
+py -3 -X utf8 -I scripts/gerar_radar_multibanca.py
+py -3 -X utf8 -I scripts/testes.py
 ```
 
-`gerar_radar.py` gera os dois radares (Delegado e Oficial Investigador). Para um só: `gerar_radar.py delegado` ou `gerar_radar.py oficial_investigador`.
+`gerar_radar.py` gera os radares do PC-TO 2026 (seções 10.1 e 10.2): `paineis/radar_pcto_delegado.html` e `paineis/radar_pcto_oi.html`. Para um só: `gerar_radar.py delegado` ou `gerar_radar.py oi`. Os cálculos de assuntos (índice, estrelas, Pareto, recortes), comparativo FGV × Cebraspe, intervalos e selo ficam em `scripts/motor_radar.py`, o mesmo código para os dois cargos; o layout em `scripts/radar_pcto_modelo.html` (base: `paineis/modelo/`, os radares publicados em 22/10/2026).
+
+`gerar_radar_multibanca.py` gera os radares antigos com seletor por estado (`radar_delegado_multibanca.html` e `radar_oficial_investigador_multibanca.html`). Para um só: `delegado` ou `oficial_investigador`.
 
 `construir_cenarios.py` lê as estruturas de edital em `dados/editais.json` e as provas do Radar FGV. Quando uma banca nova ganhar provas aplicadas com divisão por disciplina (por exemplo, o Cebraspe com o PC-MA), peça ao Claude para transformar esse perfil em cenário próprio.
 
@@ -71,6 +75,7 @@ Nenhum número do modelo fica no código. Para mudar um critério (sempre com au
 | `config/faixas.json` | faixas A/B, suavização, mistura de edital, cortes de Pareto, estrelas, selo de confiança |
 | `config/cenarios_delegado.json`, `config/cenarios_oi.json` | provas do Cebraspe de cada cenário, regra da previsão, hipótese do PC-TO |
 | `config/taxonomia.json` | vocabulário único de subtemas por disciplina, sinônimos e exceções de estrutura; `adicionar_caderno.py` avisa subtema fora dela |
-| `config/filtros.json`, `config/tema.json` | filtros vinculados e identidade visual (ainda não usados pelos painéis) |
+| `config/filtros.json` | filtros vinculados (etapa E11, ainda não usado) |
+| `config/tema.json` | identidade visual: cores (escala do mapa de calor usada pelo radar do PC-TO); fontes na pilha de reserva |
 
-Depois de editar, rode `construir_cenarios.py`, `gerar_radar.py`, `gerar_pcto_cebraspe.py` e `testes.py`.
+Depois de editar, rode `construir_cenarios.py`, `gerar_radar.py`, `gerar_radar_multibanca.py`, `gerar_pcto_cebraspe.py` e `testes.py`.

@@ -325,7 +325,59 @@ if os.path.exists(_tax_path):
         f"{len(prov)} provisórios (6 provas Cebraspe de Delegado por bloco; E8)" if prov else "")
 else:
     reg(G, "todo assunto existe em config/taxonomia.json", "PENDENTE", "config/taxonomia.json não existe (E6)")
-reg(G, "comparativo: % somam 100 por banca; Spearman e Jaccard", "PENDENTE", "comparativo não existe (E9)")
+
+# ---------------------------------------------------------------- radares do PC-TO (E9, seções 6, 8, 10 e 11)
+import re as _re2
+G = "Radares PC-TO"
+_cortes = ler_json(os.path.join(RAIZ, "config", "faixas.json"))
+_c1, _c2, _c3 = _cortes["pareto_nucleos"]
+_est = _cortes["estrelas"]
+for _arq, _grupos, _tot in (("radar_pcto_delegado.html", {"delegado"}, 100),
+                            ("radar_pcto_oi.html", {"investigador_agente", "escrivao", "papiloscopista", "policia_judicial"}, 80)):
+    _caminho = os.path.join(RAIZ, "paineis", _arq)
+    if not os.path.exists(_caminho):
+        reg(G, f"{_arq} existe", "FALHA", "rode scripts/gerar_radar.py")
+        continue
+    _m = _re2.search(r'<script type="application/json" id="dados">(.*?)</script>', open(_caminho, encoding="utf-8").read(), _re2.S)
+    X = json.loads(_m.group(1).replace("<\\/", "</"))
+    _cen = {c["id"]: c for c in X["cenarios"]}
+    _h = _cen[X["hipotese"]]
+    ok_ou_falha(G, f"{_arq}: hipótese soma {_tot} questões", [] if abs(sum(i["esp"] for i in _h["itens"]) - _tot) < 0.05 and _h["total"] == _tot else [f"soma {sum(i['esp'] for i in _h['itens']):.2f}"])
+    _qc = [r for r in Q if r["grupo_cargo"] in _grupos]
+    ok_ou_falha(G, f"{_arq}: base do painel = questões do cargo na base", [] if len(X["base"]) == len(_qc) else [f"{len(X['base'])} × {len(_qc)}"])
+    _probs = defaultdict(list)
+    for _b, _L in X["assuntos"].items():
+        _ac = [a["acum"] for a in _L]
+        if any(y < x - 1e-9 for x, y in zip(_ac, _ac[1:])) or abs(_ac[-1] - 1) > 1e-3:
+            _probs["pareto"].append(_b)
+        _ant = 0.0
+        for a in _L:
+            _n = 1 if _ant < _c1 else 2 if _ant < _c2 else 3 if _ant < _c3 else 4
+            if a["nucleo"] != _n: _probs["nucleo"].append(f"{_b}/{a['sub']}")
+            _e = "★★★" if a["provas"] >= _est["tres"]["provas_min"] or a["indice"] >= _est["tres"]["indice_min"] else "★★" if a["provas"] >= _est["duas"]["provas_min"] or a["indice"] >= _est["duas"]["indice_min"] else "★"
+            if a["prio"] != _e: _probs["estrela"].append(f"{_b}/{a['sub']}")
+            if a["n"] != len(a["recortes"]) or a["n"] != sum(x[1] for x in a["por_prova"]): _probs["contagem"].append(f"{_b}/{a['sub']}")
+            for i in a["recortes"]:
+                r = X["base"][i]
+                if r[2] != a["disc"] or r[3] != a["sub"]: _probs["recorte"].append(f"{_b}/{a['sub']}")
+                if X["provas"][r[0]]["uf"] != "TO" and r[2] == "REG": _probs["regional"].append(f"{_b}/{a['sub']}")
+            _ant = a["acum"]
+        _k = [(a["disc"], a["sub"]) for a in _L]
+        if len(_k) != len(set(_k)): _probs["duplicado"].append(_b)
+    ok_ou_falha(G, f"{_arq}: Pareto monótono e chega a 1, por banca", _probs["pareto"])
+    ok_ou_falha(G, f"{_arq}: núcleos conforme cortes e estrelas conforme regra", _probs["nucleo"] + _probs["estrela"], amostra=5)
+    ok_ou_falha(G, f"{_arq}: contagens e recortes completos batem com a base", _probs["contagem"] + _probs["recorte"] + _probs["duplicado"])
+    ok_ou_falha(G, f"{_arq}: sem conteúdo regional de outro estado no ranking", _probs["regional"])
+    _bq = {(r["prova_id"], int(r["numero"])): r["assunto"] for r in Q}
+    ok_ou_falha(G, f"{_arq}: recorte sem corte de texto (igual ao da base)",
+                [f"{X['provas'][r[0]]['id']} q{r[1]}" for r in X["base"] if _bq.get((X["provas"][r[0]]["id"], r[1])) != r[4]])
+    _k = X["comparativo"]
+    _cods = {a["disc"] for L in X["assuntos"].values() for a in L}
+    ok_ou_falha(G, f"{_arq}: comparativo soma 100 por banca; Spearman e Jaccard sobre a mesma lista",
+                ([f"soma {_k['soma']}"] if abs(_k["soma"]["fgv"] - 100) > 0.1 or abs(_k["soma"]["ceb"] - 100) > 0.1 else [])
+                + (["Spearman ausente"] if _k["spearman"] is None else [])
+                + ([f"Jaccard: {sorted({j['c'] for j in _k['jaccard']} ^ _cods)}"] if {j["c"] for j in _k["jaccard"]} != _cods else []))
+    ok_ou_falha(G, f"{_arq}: intervalos com mín ≤ máx", [c for c, v in X["intervalos"].items() if v[0] > v[1]])
 reg(G, "filtros: linhas = contador; hash restaura estado", "PENDENTE", "filtros vinculados não existem (E11)")
 
 # ---------------------------------------------------------------- relatório

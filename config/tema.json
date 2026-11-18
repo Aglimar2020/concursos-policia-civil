@@ -1,5 +1,5 @@
 {
- "_doc": "Identidade visual (seção 10.0). Ainda não usado pelos geradores (etapa E9). Verde reservado ao Tocantins.",
+ "_doc": "Identidade visual (seção 10.0). Usado por scripts/gerar_radar.py (escala do mapa de calor; as cores abaixo estão espelhadas no CSS de scripts/radar_pcto_modelo.html). Verde reservado ao Tocantins.",
  "claro": {
   "fundo": "#f4f5f7", "painel": "#ffffff", "texto": "#141b2b", "apagado": "#566070", "linha": "#dde1e7",
   "faixa_a": "#1d3a6e", "faixa_b": "#9db4d8", "faixa_c": "#c9cdd3",
@@ -20,10 +20,10 @@
   "texto": {"familia": "Source Sans 3", "pesos": [400, 600], "reserva": "\"Segoe UI\", Arial, sans-serif"},
   "mono": {"familia": "IBM Plex Mono", "pesos": [400, 500], "reserva": "ui-monospace, Menlo, Consolas, monospace"},
   "embutidas": false,
-  "_nota": "Fontes WOFF2 ainda não baixadas (pergunta 9). Enquanto embutidas = false, os painéis usam a pilha de reserva."
+  "_nota": "Decisão do usuário (18/11/2026, pergunta 9): pilha de reserva, sem baixar WOFF2. Enquanto embutidas = false, os painéis usam a pilha de reserva."
  },
  "layout": {"largura_max": 1180, "espaco": 20, "raio": 6, "quebra_coluna": 860, "gutter_celular": 16},
  "_decisoes": [
-  "18/11/2026 (proposta, alterável): cores das bancas FGV = roxo, Cebraspe = magenta; distintas do verde do TO e do azul das faixas. Estrela no escuro clareada para contraste (não definida no CLAUDE.md)."
+  "18/11/2026 (confirmado pelo usuário na E9): cores das bancas FGV = roxo, Cebraspe = magenta; distintas do verde do TO e do azul das faixas. Estrela no escuro clareada para contraste (não definida no CLAUDE.md)."
  ]
 }
