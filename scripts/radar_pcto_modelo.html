@@ -105,6 +105,12 @@ footer{font-size:12px;color:var(--muted);display:grid;gap:6px}
 .chip button.x{font:inherit;border:0;background:none;color:var(--muted);cursor:pointer;padding:0 0 0 4px;line-height:1}
 .chip button.x:hover{color:var(--warn)}
 button.f.mini{font-size:11px;padding:1px 8px;vertical-align:middle}
+.secnav{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:thin}
+.secnav a{flex:0 0 auto;font:600 12px/1 var(--f-mono);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:7px 12px;background:var(--panel)}
+.secnav a:hover,.secnav a:focus-visible{color:var(--text);border-color:var(--a)}
+.panel,section[id]{scroll-margin-top:64px}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 [hidden]{display:none !important}
 </style>
 </head>
@@ -142,18 +148,16 @@ button.f.mini{font-size:11px;padding:1px 8px;vertical-align:middle}
   <div class="alert" id="g-aviso" hidden></div>
 </details>
 
+<nav class="secnav" aria-label="Seções da página">
+  <a href="#ranking">Disciplinas</a><a href="#assuntos">Assuntos</a><a href="#pareto">Núcleos</a><a href="#mapa">Mapa de calor</a><a href="#plano">Horas</a><a href="#comparativo">Comparativo</a><a href="#obs">Observações</a><a href="#biblioteca">Biblioteca</a><a href="#base">Questões</a>
+</nav>
+
 <section class="panel" id="ficha-concurso" aria-label="Ficha do concurso"></section>
 
 <section class="panel" aria-label="Cenário">
   <h2>Escolha o cenário</h2>
   <div class="views" id="views" role="group" aria-label="Cenário de referência"></div>
   <div id="cen-card"></div>
-</section>
-
-<section class="panel" id="obs">
-  <h2>Observações: FGV × Cebraspe</h2>
-  <div class="scroll"><table id="obs-tab"></table></div>
-  <div class="note">Conhecimentos Regionais (história e geografia do Tocantins): o edital da Fundação Aroeira de 2014 serve só como referência do tema; não entra em nenhum cálculo nem aparece como cenário. Conferir no edital do PC-TO.</div>
 </section>
 
 <section class="kpis" aria-label="Resumo">
@@ -229,6 +233,12 @@ button.f.mini{font-size:11px;padding:1px 8px;vertical-align:middle}
   </div>
   <div><h3>Assuntos de ouro (Núcleo 1 nas duas bancas)</h3><div class="note">Estudo seguro qualquer que seja a banca.</div><ul class="l" id="cmp-ouro"></ul></div>
   <div><h3>Estilo de cobrança</h3><div class="scroll"><table id="cmp-estilo"></table></div></div>
+</section>
+
+<section class="panel" id="obs">
+  <h2>Observações: FGV × Cebraspe</h2>
+  <div class="scroll"><table id="obs-tab"></table></div>
+  <div class="note">Conhecimentos Regionais (história e geografia do Tocantins): o edital da Fundação Aroeira de 2014 serve só como referência do tema; não entra em nenhum cálculo nem aparece como cenário. Conferir no edital do PC-TO.</div>
 </section>
 
 <section class="two">
