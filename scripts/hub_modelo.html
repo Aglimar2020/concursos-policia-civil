@@ -78,7 +78,7 @@ footer{font-size:12px;color:var(--muted)}
 
 <footer>
   <b>Serviço independente de preparação, sem vínculo com a FGV, o Cebraspe, a Fundação Aroeira, a SES-TO ou a Polícia Civil. Estimativa probabilística, nunca garantia.</b>
-  Planejador de estudos: etapa E12 (ainda não feita). Gerado em <span id="gerado"></span>.
+  <a id="plan" href="planejador.html">Planejador de estudos</a> (cronograma até a prova com os mesmos pesos). Gerado em <span id="gerado"></span>.
 </footer>
 </div>
 <script type="application/json" id="dados">__DADOS__</script>
@@ -103,6 +103,7 @@ function link(){
   const href = cargo.arquivo + (u.toString() ? '#' + u.toString() : '');
   document.getElementById('ir').href = href; document.getElementById('ir').textContent = 'Abrir o ' + cargo.titulo.replace(' 2026','');
   document.getElementById('url').textContent = href;
+  document.getElementById('plan').href = 'planejador.html#cargo=' + cargo.id + (u.toString() ? '&' + u.toString() : '');
 }
 ['cen','banca','disc','faixa','nuc'].forEach(id => document.getElementById(id).addEventListener('change', link));
 document.getElementById('gerado').textContent = H.gerado_em;

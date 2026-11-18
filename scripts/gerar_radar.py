@@ -215,6 +215,7 @@ def gerar(chave):
                    "recorrente_min": par["recorrente_min_provas"], "calor": cfg.carregar("tema")["mapa_calor"]},
         "gerado_em": date.today().strftime("%d/%m/%Y"),
         "filtros": {k2: v for k2, v in cfg.carregar("filtros").items() if not k2.startswith("_")},
+        "cargo_id": chave,
         "outro_radar": {"delegado": ["radar_pcto_oi.html", "Oficial Investigador"], "oi": ["radar_pcto_delegado.html", "Delegado"]}[chave],
         "biblio": {"drive_raiz": bib.conf()["pasta_drive"].rsplit("/provas", 1)[0], "com_pg": sum(1 for b in base if b[8]),
                    "verif": max((r.get("ultima_verificacao", "") for r in reg.values()), default="")},

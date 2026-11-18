@@ -112,7 +112,7 @@ button.f.mini{font-size:11px;padding:1px 8px;vertical-align:middle}
 <div class="wrap">
 <header>
   <div>
-    <div class="eyebrow"><a href="index.html">Início</a> · <span id="eyebrow"></span> · <a id="outro" href="#"></a></div>
+    <div class="eyebrow"><a href="index.html">Início</a> · <span id="eyebrow"></span> · <a id="outro" href="#"></a> · <a id="lk-plan" href="planejador.html" title="Abre o planejador com o cargo, o cenário e os filtros atuais">Planejador</a></div>
     <h1 id="titulo"></h1>
     <div class="muted" id="sub"></div>
   </div>
@@ -356,6 +356,7 @@ function lerHash(h){
 let ULTIMO_HASH = null;
 function gravarHash(){
   const h = hashDe(); ULTIMO_HASH = h;
+  document.getElementById('lk-plan').href = 'planejador.html#cargo=' + X.cargo_id + (h ? '&' + h.slice(1) : '');
   try { history.replaceState(null, '', h || location.pathname + location.search); } catch(e) { /* file:// em alguns navegadores */ }
 }
 

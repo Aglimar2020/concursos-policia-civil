@@ -459,6 +459,48 @@ else:
             for _nome, _ok, _det in _r["res"]:
                 reg(G, f"{_arq}: {_nome}", "OK" if _ok else "FALHA", "" if _ok else _det)
 
+# Planejador (seção 10.3): scripts/testes_planejador.js numa cópia de paineis/planejador.html
+G = "Planejador (10.3)"
+_pl = os.path.join(RAIZ, "paineis", "planejador.html")
+if not os.path.exists(_pl):
+    reg(G, "planejador.html existe", "FALHA", "rode scripts/gerar_planejador.py")
+elif not _cr:
+    reg(G, "regras do cronograma", "PENDENTE", "Chrome não encontrado (defina CHROME=<caminho>)")
+else:
+    import html as _html
+    import subprocess
+    import tempfile
+    _t = open(_pl, encoding="utf-8").read()
+    _dp = json.loads(_re2.search(r'<script type="application/json" id="dados">(.*?)</script>', _t, _re2.S).group(1).replace("<\\/", "</"))
+    _txt = json.dumps(_dp, ensure_ascii=False)
+    ok_ou_falha(G, "planejador sem dados pessoais embutidos (progresso e materiais só no navegador)",
+                [k for k in ('"estados"', '"acertos"', '"feitos"', '"materiais/') if k in _txt])
+    ok_ou_falha(G, "planejador usa os mesmos assuntos e núcleos dos radares",
+                [c for c, (arq, _) in {"delegado": ("radar_pcto_delegado.html", 0), "oi": ("radar_pcto_oi.html", 0)}.items()
+                 if [[a["disc"], a["sub"], a["nucleo"], a["rank"]] for a in json.loads(_re2.search(r'<script type="application/json" id="dados">(.*?)</script>',
+                     open(os.path.join(RAIZ, "paineis", arq), encoding="utf-8").read(), _re2.S).group(1).replace("<\\/", "</"))["assuntos"]["Cebraspe"]]
+                 != [x[:4] for x in _dp["cargos"][c]["ass"]["Cebraspe"]]])
+    _js2 = open(os.path.join(RAIZ, "scripts", "testes_planejador.js"), encoding="utf-8").read()
+    _t = _t.replace("<head>", "<head><script>window.__err=[];addEventListener('error',e=>__err.push(String(e.message)));</script>", 1)
+    _t = _t.replace("</body>", "<script>" + _js2 + "</script></body>", 1)
+    with tempfile.TemporaryDirectory() as _tmp:
+        _c = os.path.join(_tmp, "planejador.html")
+        open(_c, "w", encoding="utf-8").write(_t)
+        try:
+            _out = subprocess.run([_cr, "--headless=new", "--disable-gpu", "--dump-dom", "--virtual-time-budget=10000",
+                                   "--user-data-dir=" + os.path.join(_tmp, "perfil"), "file:///" + _c.replace("\\", "/")],
+                                  capture_output=True, timeout=240).stdout.decode("utf-8", "replace")
+            _m = _re2.search(r'<pre id="teste-plan">(.*?)</pre>', _out, _re2.S)
+        except Exception as _e:  # noqa: BLE001
+            _m = None
+        if not _m:
+            reg(G, "execução no Chrome", "FALHA", "o teste não produziu resultado")
+        else:
+            _r = json.loads(_html.unescape(_m.group(1)))
+            ok_ou_falha(G, "sem erro de JavaScript", _r["erros"])
+            for _nome, _ok, _det in _r["res"]:
+                reg(G, _nome, "OK" if _ok else "FALHA", "" if _ok else _det)
+
 # ---------------------------------------------------------------- relatório
 largura = max(len(n) for _, n, _, _ in resultados)
 grupo_atual = None

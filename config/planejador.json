@@ -1,0 +1,23 @@
+{
+ "_doc": "Planejador de estudos (seção 10.3), etapa E12 (18/11/2026). Valores iniciais propostos na E12, editáveis (registrar mudança na seção 16). Horas em múltiplos de 15 min.",
+ "horas_por_dia_padrao": [2, 2, 2, 2, 2, 4, 0],
+ "_horas": "segunda a domingo; editável na página",
+ "hora_inicio_padrao": "19:00",
+ "data_prova_padrao_dias": 180,
+ "_data_prova": "sem data oficial do PC-TO: a página propõe hoje + 180 dias, marcada como hipótese e trocável",
+ "banca_padrao": "Cebraspe",
+ "bloco_min_h": 0.5,
+ "bloco_max_h": 2,
+ "assunto_min_h": 1,
+ "_assunto_min": "assunto que receberia menos que isso fica em 'sem tempo: só revisão rápida e treino' e as horas voltam para a disciplina",
+ "divisao": {"teoria": 0.5, "questoes": 0.3, "revisao": 0.2},
+ "revisoes_dias": [1, 7, 30],
+ "revisao_min_h": 0.25,
+ "max_disciplinas_dia": 2,
+ "_max_disciplinas": "vale para teoria e questões; revisões curtas não contam no limite",
+ "simulado": {"semanas_finais": 4, "horas": 4},
+ "reserva_discursiva": {"delegado": 0.10, "oi": 0.08},
+ "_reserva_discursiva": "fração das horas disponíveis para redação/peça prático-profissional e discursivas, um bloco por semana",
+ "reforco_fraco": {"acerto_limite": 60, "fator": 1.5},
+ "_reforco": "assunto com acerto abaixo do limite recebe peso × fator, tirando horas dos outros assuntos do mesmo núcleo da mesma disciplina (total do núcleo não muda)"
+}

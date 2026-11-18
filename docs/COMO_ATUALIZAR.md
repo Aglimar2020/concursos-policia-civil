@@ -85,6 +85,17 @@ py -3 -X utf8 -I scripts/testes.py
 - Link direto com filtros: `radar_pcto_delegado.html#disciplina=DP&faixa=A&nucleo=1` (chaves: cenario, banca, faixa, disciplina, nucleo, prioridade, prova, assunto, busca, pareto, vinculo).
 - `scripts/testes.py` roda os testes dos filtros no Chrome sem janela; com Chrome em outro lugar, defina a variável `CHROME` com o caminho.
 
+## 5c. Planejador (E12)
+
+```
+py -3 -X utf8 -I scripts/gerar_radar.py         # primeiro os radares (o planejador lê os dados deles)
+py -3 -X utf8 -I scripts/gerar_planejador.py    # paineis/planejador.html + materiais/indice.json
+```
+
+- Materiais: guarde em `materiais/<código da disciplina>/<assunto como aparece no radar>/` (ex.: `materiais/DP/Crimes contra a pessoa/`), rode `gerar_planejador.py` e use “Importar materiais” na página com `materiais/indice.json`.
+- O progresso fica no navegador; faça “Exportar progresso” de vez em quando (backup) e “Importar progresso” para levar a outro navegador.
+- Quando o edital sair: troque a data da prova na página; o cenário oficial entra pelos radares (seção 13) e o planejador recalcula ao ser gerado de novo.
+
 ## 6. Parâmetros do modelo (config/)
 
 Nenhum número do modelo fica no código. Para mudar um critério (sempre com autorização registrada na seção 16 do CLAUDE.md), edite:
@@ -97,6 +108,7 @@ Nenhum número do modelo fica no código. Para mudar um critério (sempre com au
 | `config/cenarios_delegado.json`, `config/cenarios_oi.json` | provas do Cebraspe de cada cenário, regra da previsão, hipótese do PC-TO |
 | `config/taxonomia.json` | vocabulário único de subtemas por disciplina, sinônimos e exceções de estrutura; `adicionar_caderno.py` avisa subtema fora dela |
 | `config/filtros.json` | filtros vinculados (seção 10.4): vínculo por painel, matriz aba × filtro, estado inicial |
+| `config/planejador.json` | horas padrão, blocos, divisão teoria/questões/revisão, revisões espaçadas, simulados, reserva da discursiva, reforço de assunto fraco |
 | `config/biblioteca.json` | domínios oficiais aceitos, pasta local e do Drive, padrões e teto do mapeamento de páginas |
 | `config/tema.json` | identidade visual: cores (escala do mapa de calor usada pelo radar do PC-TO); fontes na pilha de reserva |
 
