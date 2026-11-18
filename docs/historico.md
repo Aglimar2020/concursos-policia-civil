@@ -24,7 +24,9 @@ Resumo das etapas que levaram a pasta do projeto "radares multibanca" ao projeto
 | E14 | `6e08ea4` | documentação: metodologia, lacunas, histórico, guia de atualização |
 | – | `fe4335e` | reclassificação das 11 provas Cebraspe da linha OI com o vocabulário da FGV (880 questões; assuntos em comum com a FGV de 33 para 100) |
 | – | `12963e1` | releitura completa e conferência item a item das 880 questões da linha OI: 33 correções, 3 mudanças de disciplina; assuntos em comum 98, assuntos de ouro 12 |
-| E15 | (este commit) | inclusão das 8 provas Cebraspe que estavam fora da base (870 itens): Delegado 12 provas, linha OI 16; disciplina ING; backtest refeito |
+| E15 | `69b2f87` | inclusão das 8 provas Cebraspe que estavam fora da base (870 itens): Delegado 12 provas, linha OI 16; disciplina ING; backtest refeito |
+| – | `b446c43` | radares e planejador publicados como artefato (build público em `paineis/publico/`) |
+| – | (este commit) | mistura do Oficial Investigador de 90/10 para 70/30 (backtest da E15); artefato republicado |
 
 ## Decisões do usuário em ordem
 

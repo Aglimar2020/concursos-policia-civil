@@ -1,7 +1,7 @@
 # Teste de acerto do método (backtest)
 
 Gerado em 18/11/2026 por `scripts/backtest.py` (seção 4.7 e calibração da seção 5). Resultados completos em `dados/backtest.json`.
-Este script só lê a base e não muda parâmetros. A mistura vigente em config/ é decisão do usuário (18/11/2026: 70/30 no Delegado e 90/10 na linha OI, as melhores deste teste); a coluna e o texto "mistura atual" mostram o que estava em config/ ao gerar. Mudar mistura ou recência exige autorização (seção 2).
+Este script só lê a base e não muda parâmetros. A mistura vigente em config/ é decisão do usuário (18/11/2026: 70/30 no Delegado e, desde a E15, 70/30 também na linha OI, as melhores deste teste); a coluna e o texto "mistura atual" mostram o que estava em config/ ao gerar. Mudar mistura ou recência exige autorização (seção 2).
 
 ## Como foi feito
 
@@ -58,7 +58,7 @@ Disciplinas com maior erro médio na mistura atual (pontos em 100; positivo = pr
 
 ## Oficial Investigador (linha agente/investigador/escrivão)
 
-Mistura atual: **90/10** (Cebraspe/FGV). Melhor no teste principal: **70/30** (erro médio 29,44 × 29,82 da mistura atual).
+Mistura atual: **70/30** (Cebraspe/FGV). Melhor no teste principal: **70/30** (erro médio 29,44 × 29,44 da mistura atual).
 
 Questões fora do lugar em 100, por mistura Cebraspe/FGV (variante principal):
 
@@ -80,27 +80,27 @@ Comparação de variantes (erro médio; mistura atual × melhor mistura de cada 
 
 | Variante | Mistura atual | Melhor mistura | Erro na melhor |
 |---|---|---|---|
-| Principal (até o ano do alvo; previsão 50/50; presença; recência deslocada) | 29,82 | 70/30 | 29,44 |
-| Todas as demais provas (seção 5, literal) | 30,43 | 40/60 | 29,91 |
-| Sem a regra de presença | 30,22 | 80/20 | 30,09 |
-| Lado Cebraspe só pela média ponderada (sem os 50% de recentes) | 29,83 | 70/30 | 29,63 |
-| Sem peso de recência (todas as provas com o mesmo peso) | 29,80 | 75/25 | 29,53 |
-| Recência pelo ano absoluto (sem deslocar para o alvo) | 29,85 | 70/30 | 29,43 |
+| Principal (até o ano do alvo; previsão 50/50; presença; recência deslocada) | 29,44 | 70/30 | 29,44 |
+| Todas as demais provas (seção 5, literal) | 30,06 | 40/60 | 29,91 |
+| Sem a regra de presença | 30,19 | 80/20 | 30,09 |
+| Lado Cebraspe só pela média ponderada (sem os 50% de recentes) | 29,63 | 70/30 | 29,63 |
+| Sem peso de recência (todas as provas com o mesmo peso) | 29,55 | 75/25 | 29,53 |
+| Recência pelo ano absoluto (sem deslocar para o alvo) | 29,43 | 70/30 | 29,43 |
 
-Para comparar: copiar a última prova Cebraspe anterior ao alvo erra **29,72**; duas provas Cebraspe recentes do cargo diferem entre si, em média, **37,31** (de 2,0 a 55,0). O erro do método NÃO fica abaixo das duas referências.
+Para comparar: copiar a última prova Cebraspe anterior ao alvo erra **29,72**; duas provas Cebraspe recentes do cargo diferem entre si, em média, **37,31** (de 2,0 a 55,0). O erro do método (mistura atual) fica abaixo das duas referências.
 
 Disciplinas com maior erro médio na mistura atual (pontos em 100; positivo = previu mais do que caiu):
 
 | Disciplina | Erro absoluto médio | Viés médio |
 |---|---|---|
-| LPE | 6,10 | +0,87 |
-| CONT | 5,45 | -1,74 |
-| DP | 4,99 | +0,53 |
-| ARQ | 4,14 | -1,14 |
-| DA | 3,61 | +1,55 |
-| EST | 3,23 | -1,21 |
-| INF | 3,19 | -0,86 |
-| LP | 3,18 | +0,97 |
+| LPE | 5,83 | +0,19 |
+| CONT | 5,36 | -1,24 |
+| DP | 4,87 | +0,70 |
+| ARQ | 3,92 | -1,34 |
+| DA | 3,52 | +1,79 |
+| EST | 3,43 | -1,85 |
+| REG | 3,36 | -1,56 |
+| INF | 3,22 | -0,67 |
 
 ## Leitura e limites
 

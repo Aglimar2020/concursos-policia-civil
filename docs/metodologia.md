@@ -33,7 +33,7 @@ Usa-se o **ano de aplicação** da prova, não o do edital. Ano sem peso na tabe
 ## 4. Cenário-hipótese do PC-TO (padrão dos radares)
 
 1. **Previsão Cebraspe** = 50% da média simples das provas e editais Cebraspe recentes + 50% da média ponderada por recência de todas as provas Cebraspe do cargo.
-2. **Mistura com a FGV**: **Delegado 70% Cebraspe + 30% FGV; Oficial Investigador 90% + 10%** (decisão de 18/11/2026, pelo backtest; ver seção 8).
+2. **Mistura com a FGV**: **Delegado 70% Cebraspe + 30% FGV; Oficial Investigador 70% + 30%** (decisões de 18/11/2026, pelo backtest; ver seção 8).
 3. **Regra de presença recente** (decisão de 18/11/2026): a disciplina só entra no número se aparecer em ao menos uma prova ou edital Cebraspe do cargo em **2025–2026**; senão fica **fora do número, com ressalva visível**, e as demais são renormalizadas. Hoje, fora do número: Delegado REG, LP, INF, DEL; Oficial Investigador ARQ, DEL, DFT. Conteúdo regional de outro estado não conta como presença.
 4. **Intervalos**: mínimo e máximo de cada disciplina entre as provas e editais Cebraspe do cargo, no mesmo total. O ponto central não parece mais exato do que é.
 5. **Selo de confiança**: provas da banca do cargo desde 2021 → alta ≥ 5, média 3–4, baixa ≤ 2; enquanto não houver edital oficial do PC-TO, o selo da hipótese fica limitado a **média**.
@@ -56,7 +56,7 @@ Lê os dados dos radares. Horas de conteúdo = horas disponíveis − simulados 
 
 ## 8. Teste de acerto (backtest)
 
-Cada prova Cebraspe de 2021+ (Delegado 8, linha OI 10) é prevista só com provas anteriores, pelo mesmo método, e comparada com a real (**questões fora do lugar em 100**; detalhes em `docs/backtest.md`). Resultado (refeito na E15, com as 8 provas novas): no Delegado o método erra menos que copiar a última prova (26,9 × 37,3) e a curva é plana (70/30 = 26,91; melhor 75/25 = 26,89). Na linha OI, com 10 provas-alvo, **copiar a última prova (29,72) erra praticamente o mesmo que o método com 90/10 (29,82)**; a mistura 70/30 fica um pouco melhor (29,44). Ou seja, na linha OI o método quase não supera a regra ingênua e a mistura vigente deixou de ser a melhor do teste. A mistura adotada (Delegado 70/30, OI 90/10) não foi mudada sem decisão do usuário. Refazer quando houver provas Cebraspe de 2026 na linha OI e o edital do PC-TO.
+Cada prova Cebraspe de 2021+ (Delegado 8, linha OI 10) é prevista só com provas anteriores, pelo mesmo método, e comparada com a real (**questões fora do lugar em 100**; detalhes em `docs/backtest.md`). Resultado (refeito na E15, com as 8 provas novas): no Delegado o método erra menos que copiar a última prova (26,9 × 37,3) e a curva é plana (70/30 = 26,91; melhor 75/25 = 26,89). Na linha OI, com 10 provas-alvo, **copiar a última prova (29,72) erra praticamente o mesmo que o método com 90/10 (29,82)**; a mistura 70/30 fica um pouco melhor (29,44). Ou seja, na linha OI o método quase não supera a regra ingênua e a mistura vigente deixou de ser a melhor do teste. Por isso o usuário mudou a mistura do OI de 90/10 para 70/30 (18/11/2026, depois da E15); a do Delegado já era 70/30. Refazer quando houver provas Cebraspe de 2026 na linha OI e o edital do PC-TO.
 
 ## 9. Limites que valem para tudo
 

@@ -225,7 +225,7 @@ def main():
     pct = lambda w: f"{round(float(w) * 100)}/{100 - round(float(w) * 100)}"
     L = ["# Teste de acerto do método (backtest)", "",
          f"Gerado em {date.today().strftime('%d/%m/%Y')} por `scripts/backtest.py` (seção 4.7 e calibração da seção 5). Resultados completos em `dados/backtest.json`.",
-         "Este script só lê a base e não muda parâmetros. A mistura vigente em config/ é decisão do usuário (18/11/2026: 70/30 no Delegado e 90/10 na linha OI, as melhores deste teste); a coluna e o texto \"mistura atual\" mostram o que estava em config/ ao gerar. Mudar mistura ou recência exige autorização (seção 2).", "",
+         "Este script só lê a base e não muda parâmetros. A mistura vigente em config/ é decisão do usuário (18/11/2026: 70/30 no Delegado e, desde a E15, 70/30 também na linha OI, as melhores deste teste); a coluna e o texto \"mistura atual\" mostram o que estava em config/ ao gerar. Mudar mistura ou recência exige autorização (seção 2).", "",
          "## Como foi feito", "",
          "- Prova-alvo: cada prova Cebraspe do cargo aplicada desde " + f"{ANO_MIN_ALVO['delegado']} (Delegado) e {ANO_MIN_ALVO['oi']} (linha OI). A prova real é a distribuição das suas questões por disciplina, em % do total.",
          "- Previsão com o mesmo método do modelo: lado Cebraspe = 50% da média simples das provas/editais recentes (até 1 ano antes do alvo) + 50% da média ponderada por recência; regra de presença (só disciplinas que apareceram nas recentes); lado FGV = método da seção 4.2; mistura `Cebraspe/FGV`.",

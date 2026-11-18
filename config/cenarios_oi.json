@@ -248,8 +248,8 @@
  "hipotese_pcto": {
   "_doc": "Decidido em 18/11/2026 (pergunta 4: o lado Cebraspe é a previsão 50/50). Aplicado na etapa E7.",
   "aplicado": true,
-  "peso_cebraspe": 0.90,
-  "peso_fgv": 0.10,
+  "peso_cebraspe": 0.70,
+  "peso_fgv": 0.30,
   "janela_presenca": [
    2025,
    2026
