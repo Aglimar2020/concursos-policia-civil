@@ -154,20 +154,6 @@
       "Fundação Aroeira"
      ]
     },
-    "Direito Penal": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
-    },
-    "Direito Penal, parte geral e especial": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
-    },
     "Erro de tipo e de proibição": {
      "sinonimos": [],
      "origem": [
@@ -261,25 +247,11 @@
       "Cebraspe"
      ]
     },
-    "Parte geral, parte especial e medida de segurança": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
-    },
     "Prescrição penal": {
      "sinonimos": [],
      "origem": [
       "Cebraspe"
      ]
-    },
-    "Princípio da ofensividade": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
     },
     "Princípios penais": {
      "sinonimos": [],
@@ -357,13 +329,6 @@
       "Cebraspe"
      ]
     },
-    "Crimes contra propriedade intelectual (software)": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
-    },
     "Crimes de preconceito (Lei 7.716)": {
      "sinonimos": [],
      "origem": [
@@ -415,13 +380,6 @@
       "Cebraspe",
       "FGV"
      ]
-    },
-    "Estatuto da Pessoa Idosa": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
     },
     "Estatuto do Desarmamento": {
      "sinonimos": [],
@@ -485,34 +443,6 @@
       "FGV"
      ]
     },
-    "Legislação penal e processual penal especial": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
-    },
-    "Legislação penal especial": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
-    },
-    "Legislação penal especial, ECA e contravenções": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
-    },
-    "Legislação penal extravagante": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
-    },
     "Lei Antiterrorismo": {
      "sinonimos": [],
      "origem": [
@@ -560,13 +490,6 @@
       "FGV"
      ]
     },
-    "Organização criminosa e infiltração": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
-    },
     "Organizações Criminosas": {
      "sinonimos": [],
      "origem": [
@@ -606,13 +529,6 @@
      "origem": [
       "Cebraspe"
      ]
-    },
-    "Tortura": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
     },
     "Violência contra criança": {
      "sinonimos": [],
@@ -683,7 +599,7 @@
      "origem": [
       "Cebraspe"
      ],
-     "provisorio_bloco": true
+     "decisao": "E8 (18/11/2026): deixa de ser provisório (usado na classificação item a item)"
     },
     "Denúncia": {
      "sinonimos": [],
@@ -722,13 +638,6 @@
       "FGV",
       "Fundação Aroeira"
      ]
-    },
-    "Inquérito, provas, prisões e competência": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
     },
     "Juizados Especiais Criminais": {
      "sinonimos": [],
@@ -787,13 +696,6 @@
       "Fundação Aroeira"
      ]
     },
-    "Perícia e assistente técnico": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
-    },
     "Princípios processuais": {
      "sinonimos": [],
      "origem": [
@@ -833,20 +735,6 @@
      "origem": [
       "Cebraspe"
      ]
-    },
-    "Processo penal e investigação": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
-    },
-    "Processo penal, prisão e investigação": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
     },
     "Provas": {
      "sinonimos": [],
@@ -891,13 +779,6 @@
       "Cebraspe"
      ]
     },
-    "Competência originária e privativa": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
-    },
     "Constituição do Estado do Maranhão": {
      "sinonimos": [],
      "origem": [
@@ -909,13 +790,6 @@
      "origem": [
       "FGV"
      ]
-    },
-    "Direito Constitucional": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
     },
     "Direitos e garantias": {
      "sinonimos": [],
@@ -949,13 +823,6 @@
       "FGV",
       "Fundação Aroeira"
      ]
-    },
-    "Direitos políticos, remédios, organização e funções essenciais": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
     },
     "Direitos sociais": {
      "sinonimos": [],
@@ -1066,13 +933,6 @@
       "Cebraspe",
       "FGV"
      ]
-    },
-    "Teoria da Constituição e controle de constitucionalidade": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
     }
    }
   },
@@ -1139,20 +999,6 @@
       "Cebraspe"
      ]
     },
-    "Direito Administrativo": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
-    },
-    "Direito Administrativo, PAD e contratação": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
-    },
     "Fontes e princípios": {
      "sinonimos": [],
      "origem": [
@@ -1185,13 +1031,6 @@
       "Cebraspe",
       "FGV"
      ]
-    },
-    "Licitações e contratos, concessões e PPP": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
     },
     "LINDB e decisão administrativa": {
      "sinonimos": [],
@@ -1271,25 +1110,11 @@
       "FGV"
      ]
     },
-    "Convenção Americana de Direitos Humanos": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
-    },
     "Convenção de Mérida": {
      "sinonimos": [],
      "origem": [
       "Cebraspe"
      ]
-    },
-    "Direitos humanos (aplicação da lei no tempo)": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
     },
     "Direitos humanos e atividade policial": {
      "sinonimos": [],
@@ -1302,13 +1127,6 @@
      "origem": [
       "FGV"
      ]
-    },
-    "Direitos humanos, tortura e Sistema Interamericano": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
     },
     "Estatuto da Pessoa com Deficiência": {
      "sinonimos": [],
@@ -1400,13 +1218,6 @@
       "Cebraspe"
      ]
     },
-    "Divisões da medicina legal": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
-    },
     "Documentos médico-legais": {
      "sinonimos": [],
      "origem": [
@@ -1426,25 +1237,11 @@
       "FGV"
      ]
     },
-    "Energias (elétrica e térmica)": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
-    },
     "Exame de corpo de delito": {
      "sinonimos": [],
      "origem": [
       "Cebraspe"
      ]
-    },
-    "Identificação (dactiloscopia)": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
     },
     "Identificação humana": {
      "sinonimos": [],
@@ -1507,20 +1304,6 @@
       "FGV"
      ]
     },
-    "Medicina legal e local de crime": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
-    },
-    "Medicina legal e perícia": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
-    },
     "Papiloscopia": {
      "sinonimos": [],
      "origem": [
@@ -1578,13 +1361,6 @@
       "FGV"
      ]
     },
-    "Tanatologia (cronotanatognose)": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
-    },
     "Toxicologia forense": {
      "sinonimos": [],
      "origem": [
@@ -1605,13 +1381,6 @@
       "Cebraspe",
       "FGV"
      ]
-    },
-    "Traumatologia forense (armas de fogo e brancas)": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
     },
     "Vitimologia": {
      "sinonimos": [],
@@ -1637,20 +1406,6 @@
       "Fundação Aroeira"
      ]
     },
-    "Estatuto da Polícia Civil de Rondônia": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
-    },
-    "Estatuto dos Policiais Civis do ES e PAD": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
-    },
     "Estatuto e organização da Polícia Civil": {
      "sinonimos": [],
      "origem": [
@@ -1662,20 +1417,6 @@
      "origem": [
       "FGV"
      ]
-    },
-    "Investigação criminal conduzida pelo delegado": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
-    },
-    "Legislação institucional da Polícia Civil": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
     },
     "Lei Orgânica Nacional das Polícias Civis": {
      "sinonimos": [],
@@ -1696,13 +1437,6 @@
       "FGV",
       "Fundação Aroeira"
      ]
-    },
-    "Organização e funções da Polícia Civil de Alagoas": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
     },
     "Regime disciplinar": {
      "sinonimos": [],
@@ -1746,13 +1480,6 @@
      "origem": [
       "Cebraspe"
      ]
-    },
-    "Criminologia": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
     },
     "Criminologia crítica": {
      "sinonimos": [],
@@ -1842,27 +1569,6 @@
       "FGV"
      ]
     },
-    "Direito Civil": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
-    },
-    "Direito Civil e responsabilidade civil": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
-    },
-    "Direito Civil, consumidor e ECA": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
-    },
     "Direito do consumidor": {
      "sinonimos": [],
      "origem": [
@@ -1898,7 +1604,7 @@
      "origem": [
       "Cebraspe"
      ],
-     "provisorio_bloco": true
+     "decisao": "E8 (18/11/2026): deixa de ser provisório (usado na classificação item a item)"
     },
     "Obrigações": {
      "sinonimos": [],
@@ -1932,7 +1638,7 @@
      "origem": [
       "Cebraspe"
      ],
-     "provisorio_bloco": true
+     "decisao": "E8 (18/11/2026): deixa de ser provisório (usado na classificação item a item)"
     },
     "Propriedade": {
      "sinonimos": [],
@@ -1946,13 +1652,6 @@
       "Cebraspe",
       "FGV"
      ]
-    },
-    "Responsabilidade civil e atos ilícitos": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
     }
    }
   },
@@ -1969,14 +1668,14 @@
      "origem": [
       "Cebraspe"
      ],
-     "provisorio_bloco": true
+     "decisao": "E8 (18/11/2026): deixa de ser provisório (usado na classificação item a item)"
     },
     "Constituição do Estado de Rondônia": {
      "sinonimos": [],
      "origem": [
       "Cebraspe"
      ],
-     "provisorio_bloco": true
+     "decisao": "E8 (18/11/2026): deixa de ser provisório (usado na classificação item a item)"
     },
     "Constituição do Estado do Ceará": {
      "sinonimos": [],
@@ -2028,20 +1727,6 @@
       "Cebraspe"
      ]
     },
-    "Regime jurídico dos servidores de Alagoas": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
-    },
-    "Regime jurídico dos servidores de Rondônia": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
-    },
     "RIDE do Distrito Federal e Entorno": {
      "sinonimos": [],
      "origem": [
@@ -2070,20 +1755,6 @@
      "origem": [
       "Cebraspe"
      ]
-    },
-    "Direito Ambiental": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
-    },
-    "Direito Ambiental e urbanístico": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
     },
     "Lei 9.605/1998": {
      "sinonimos": [],
@@ -2175,26 +1846,12 @@
       "FGV"
      ]
     },
-    "Direito Financeiro e Tributário": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
-    },
     "Direito tributário": {
      "sinonimos": [],
      "origem": [
       "Cebraspe",
       "FGV"
      ]
-    },
-    "Direito Tributário": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
     },
     "Fato gerador": {
      "sinonimos": [],
@@ -2226,13 +1883,6 @@
       "Cebraspe",
       "FGV"
      ]
-    },
-    "Orçamento, despesa e direito tributário": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
     },
     "Prescrição e decadência": {
      "sinonimos": [],
@@ -2313,20 +1963,6 @@
      "origem": [
       "Cebraspe"
      ]
-    },
-    "Interpretação e gramática de textos": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
-    },
-    "Interpretação e gramática do texto": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
     },
     "Morfologia e ortografia": {
      "sinonimos": [],
@@ -2465,25 +2101,11 @@
       "Fundação Aroeira"
      ]
     },
-    "Memória, malware e edição colaborativa": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
-    },
     "Modelos OSI/TCP-IP": {
      "sinonimos": [],
      "origem": [
       "Cebraspe"
      ]
-    },
-    "Navegador, hardware, planilha e segurança": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
     },
     "Planilhas (Excel/Calc)": {
      "sinonimos": [],
@@ -2535,13 +2157,6 @@
       "FGV",
       "Fundação Aroeira"
      ]
-    },
-    "Windows, Excel, segurança e hardware": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
     }
    }
   },
@@ -2792,13 +2407,6 @@
       "Cebraspe"
      ]
     },
-    "LGPD": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
-    },
     "LGPD e proteção de dados": {
      "sinonimos": [],
      "origem": [
@@ -2933,13 +2541,6 @@
   },
   "DEMP": {
    "assuntos": {
-    "Direito Empresarial": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ],
-     "provisorio_bloco": true
-    },
     "Empresário e sociedades empresárias": {
      "sinonimos": [],
      "origem": [
@@ -2998,12 +2599,33 @@
       "Cebraspe"
      ]
     },
-    "Direito Eleitoral": {
+    "Alistamento eleitoral": {
      "sinonimos": [],
      "origem": [
       "Cebraspe"
      ],
-     "provisorio_bloco": true
+     "decisao": "E8 (18/11/2026): criado na classificação item a item do SDS/PE 2016"
+    },
+    "Eleições e registro de candidatura": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "decisao": "E8 (18/11/2026): criado na classificação item a item do SDS/PE 2016"
+    },
+    "Justiça Eleitoral": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "decisao": "E8 (18/11/2026): criado na classificação item a item do SDS/PE 2016"
+    },
+    "Partidos políticos e convenções": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "decisao": "E8 (18/11/2026): criado na classificação item a item do SDS/PE 2016"
     }
    }
   }

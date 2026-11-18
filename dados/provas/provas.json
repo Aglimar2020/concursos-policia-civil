@@ -717,7 +717,18 @@
   "fonte_oficial": true,
   "radares_de_origem": [
    "entrada_manual"
-  ]
+  ],
+  "partes": [
+   {
+    "nome": "Caderno único",
+    "caderno_url": "https://cdn.cebraspe.org.br/concursos/pc_rj_21_delegado/arquivos/662_PCRJ_001_01.PDF",
+    "gabarito_url": "https://cdn.cebraspe.org.br/concursos/pc_rj_21_delegado/arquivos/GAB_DEFINITIVO_662_PCRJ_001_01.PDF",
+    "itens": "1-100",
+    "n": 100,
+    "lido_em": "2026-11-18"
+   }
+  ],
+  "classificacao": "item a item (E8, 18/11/2026); gabarito conferido com o definitivo oficial"
  },
  {
   "id": "PCES22_DEL",
@@ -743,7 +754,26 @@
   "fonte_oficial": true,
   "radares_de_origem": [
    "entrada_manual"
-  ]
+  ],
+  "partes": [
+   {
+    "nome": "Conhecimentos gerais",
+    "caderno_url": "https://cdn.cebraspe.org.br/concursos/PC_ES_22_DELEGADO/arquivos/729_PC_ES_CG1_01.PDF",
+    "gabarito_url": "https://cdn.cebraspe.org.br/concursos/PC_ES_22_DELEGADO/arquivos/GAB_DEFINITIVO_729_PC_ES_CG1_01.PDF",
+    "itens": "1-20",
+    "n": 20,
+    "lido_em": "2026-11-18"
+   },
+   {
+    "nome": "Conhecimentos específicos",
+    "caderno_url": "https://cdn.cebraspe.org.br/concursos/PC_ES_22_DELEGADO/arquivos/729_PC_ES_001_01.PDF",
+    "gabarito_url": "https://cdn.cebraspe.org.br/concursos/PC_ES_22_DELEGADO/arquivos/GAB_DEFINITIVO_729_PC_ES_001_01.PDF",
+    "itens": "21-80",
+    "n": 60,
+    "lido_em": "2026-11-18"
+   }
+  ],
+  "classificacao": "item a item (E8, 18/11/2026); gabarito conferido com o definitivo oficial"
  },
  {
   "id": "PCPB21_DEL",
@@ -769,7 +799,26 @@
   "fonte_oficial": true,
   "radares_de_origem": [
    "entrada_manual"
-  ]
+  ],
+  "partes": [
+   {
+    "nome": "Conhecimentos gerais",
+    "caderno_url": "https://cdn.cebraspe.org.br/concursos/pc_pb_21/arquivos/627_PCPB_CG1_01.PDF",
+    "gabarito_url": "https://cdn.cebraspe.org.br/concursos/pc_pb_21/arquivos/GAB_DEFINITIVO_627_PCPB_CG1_01.PDF",
+    "itens": "1-20",
+    "n": 20,
+    "lido_em": "2026-11-18"
+   },
+   {
+    "nome": "Conhecimentos específicos",
+    "caderno_url": "https://cdn.cebraspe.org.br/concursos/pc_pb_21/arquivos/627_PCPB_001_01.PDF",
+    "gabarito_url": "https://cdn.cebraspe.org.br/concursos/pc_pb_21/arquivos/GAB_DEFINITIVO_627_PCPB_001_01.PDF",
+    "itens": "21-80",
+    "n": 60,
+    "lido_em": "2026-11-18"
+   }
+  ],
+  "classificacao": "item a item (E8, 18/11/2026); gabarito conferido com o definitivo oficial"
  },
  {
   "id": "PCRO22_DEL",
@@ -795,7 +844,26 @@
   "fonte_oficial": true,
   "radares_de_origem": [
    "entrada_manual"
-  ]
+  ],
+  "partes": [
+   {
+    "nome": "Conhecimentos gerais",
+    "caderno_url": "https://cdn.cebraspe.org.br/concursos/pc_ro_22/arquivos/732_PCRO_CG2_01.PDF",
+    "gabarito_url": "https://cdn.cebraspe.org.br/concursos/pc_ro_22/arquivos/GAB_DEFINITIVO_732_PCRO_CG2_01.PDF",
+    "itens": "1-10",
+    "n": 10,
+    "lido_em": "2026-11-18"
+   },
+   {
+    "nome": "Conhecimentos específicos",
+    "caderno_url": "https://cdn.cebraspe.org.br/concursos/pc_ro_22/arquivos/732_PCRO_002_01.PDF",
+    "gabarito_url": "https://cdn.cebraspe.org.br/concursos/pc_ro_22/arquivos/GAB_DEFINITIVO_732_PCRO_002_01.PDF",
+    "itens": "11-100",
+    "n": 90,
+    "lido_em": "2026-11-18"
+   }
+  ],
+  "classificacao": "item a item (E8, 18/11/2026); gabarito conferido com o definitivo oficial"
  },
  {
   "id": "PCPE16_DEL",
@@ -821,7 +889,18 @@
   "fonte_oficial": true,
   "radares_de_origem": [
    "entrada_manual"
-  ]
+  ],
+  "partes": [
+   {
+    "nome": "Caderno único",
+    "caderno_url": "https://cdn.cebraspe.org.br/concursos/SDS_PE_16_CIVIL/arquivos/257_SDS_PE_001_01.PDF",
+    "gabarito_url": "https://cdn.cebraspe.org.br/concursos/SDS_PE_16_CIVIL/arquivos/Gab_Definitivo_257_SDS_PE_001_01.PDF",
+    "itens": "1-100",
+    "n": 100,
+    "lido_em": "2026-11-18"
+   }
+  ],
+  "classificacao": "item a item (E8, 18/11/2026); gabarito conferido com o definitivo oficial"
  },
  {
   "id": "PCPB21_AGT",
@@ -977,7 +1056,26 @@
   "fonte_oficial": true,
   "radares_de_origem": [
    "entrada_manual"
-  ]
+  ],
+  "partes": [
+   {
+    "nome": "Conhecimentos básicos",
+    "caderno_url": "https://cdn.cebraspe.org.br/concursos/pc_al_22_delegado/arquivos/705_DELEGADO_PC_AL_CG1_01.PDF",
+    "gabarito_url": "https://cdn.cebraspe.org.br/concursos/pc_al_22_delegado/arquivos/GAB_DEFINITIVO_705_DELEGADO_PC_AL_CG1_01.PDF",
+    "itens": "1-30",
+    "n": 30,
+    "lido_em": "2026-11-18"
+   },
+   {
+    "nome": "Conhecimentos específicos",
+    "caderno_url": "https://cdn.cebraspe.org.br/concursos/pc_al_22_delegado/arquivos/705_DELEGADO_PC_AL_001_01.PDF",
+    "gabarito_url": "https://cdn.cebraspe.org.br/concursos/pc_al_22_delegado/arquivos/GAB_DEFINITIVO_705_DELEGADO_PC_AL_001_01.PDF",
+    "itens": "31-120",
+    "n": 90,
+    "lido_em": "2026-11-18"
+   }
+  ],
+  "classificacao": "item a item (E8, 18/11/2026); gabarito conferido com o definitivo oficial"
  },
  {
   "id": "PCPE16_ESC",

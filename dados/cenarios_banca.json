@@ -956,15 +956,15 @@
      "faixa": "A"
     },
     {
-     "codigo": "DPP",
-     "nome": "Direito Processual Penal",
-     "esp": 13,
-     "esp100": 10.83,
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 12,
+     "esp100": 10.0,
      "faixa": "A"
     },
     {
-     "codigo": "DP",
-     "nome": "Direito Penal",
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
      "esp": 12,
      "esp100": 10.0,
      "faixa": "A"
@@ -986,22 +986,15 @@
     {
      "codigo": "LPE",
      "nome": "Legislação Penal Especial",
-     "esp": 9,
-     "esp100": 7.5,
+     "esp": 10,
+     "esp100": 8.33,
      "faixa": "A"
     },
     {
      "codigo": "LI",
      "nome": "Legislação Institucional",
-     "esp": 1,
-     "esp100": 0.83,
-     "faixa": "C"
-    },
-    {
-     "codigo": "REG",
-     "nome": "Conhecimentos Regionais",
-     "esp": 1,
-     "esp100": 0.83,
+     "esp": 2,
+     "esp100": 1.67,
      "faixa": "C"
     },
     {
@@ -1032,36 +1025,36 @@
    "resumo_confianca": "Prova aplicada de Delegado: 100 questões classificadas, gabarito definitivo. Lida no site do Cebraspe em 17/11/2026.",
    "itens": [
     {
-     "codigo": "DP",
-     "nome": "Direito Penal",
-     "esp": 21,
-     "esp100": 21.0,
+     "codigo": "DA",
+     "nome": "Direito Administrativo",
+     "esp": 19,
+     "esp100": 19.0,
      "faixa": "A"
     },
     {
      "codigo": "DC",
      "nome": "Direito Constitucional",
-     "esp": 20,
-     "esp100": 20.0,
-     "faixa": "A"
-    },
-    {
-     "codigo": "DA",
-     "nome": "Direito Administrativo",
-     "esp": 17,
-     "esp100": 17.0,
-     "faixa": "A"
-    },
-    {
-     "codigo": "LPE",
-     "nome": "Legislação Penal Especial",
-     "esp": 11,
-     "esp100": 11.0,
+     "esp": 19,
+     "esp100": 19.0,
      "faixa": "A"
     },
     {
      "codigo": "DPP",
      "nome": "Direito Processual Penal",
+     "esp": 16,
+     "esp100": 16.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 15,
+     "esp100": 15.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
      "esp": 11,
      "esp100": 11.0,
      "faixa": "A"
@@ -1115,17 +1108,10 @@
      "faixa": "A"
     },
     {
-     "codigo": "LPE",
-     "nome": "Legislação Penal Especial",
-     "esp": 7,
-     "esp100": 8.75,
-     "faixa": "A"
-    },
-    {
      "codigo": "DP",
      "nome": "Direito Penal",
-     "esp": 7,
-     "esp100": 8.75,
+     "esp": 8,
+     "esp100": 10.0,
      "faixa": "A"
     },
     {
@@ -1180,6 +1166,13 @@
     {
      "codigo": "CRIM",
      "nome": "Criminologia",
+     "esp": 6,
+     "esp100": 7.5,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
      "esp": 6,
      "esp100": 7.5,
      "faixa": "A"
@@ -1311,22 +1304,15 @@
     {
      "codigo": "DPP",
      "nome": "Direito Processual Penal",
-     "esp": 17,
-     "esp100": 17.0,
+     "esp": 16,
+     "esp100": 16.0,
      "faixa": "A"
     },
     {
      "codigo": "DP",
      "nome": "Direito Penal",
-     "esp": 15,
-     "esp100": 15.0,
-     "faixa": "A"
-    },
-    {
-     "codigo": "REG",
-     "nome": "Conhecimentos Regionais",
-     "esp": 13,
-     "esp100": 13.0,
+     "esp": 14,
+     "esp100": 14.0,
      "faixa": "A"
     },
     {
@@ -1337,15 +1323,22 @@
      "faixa": "A"
     },
     {
-     "codigo": "DC",
-     "nome": "Direito Constitucional",
-     "esp": 7,
-     "esp100": 7.0,
-     "faixa": "B"
+     "codigo": "REG",
+     "nome": "Conhecimentos Regionais",
+     "esp": 12,
+     "esp100": 12.0,
+     "faixa": "A"
     },
     {
      "codigo": "LPE",
      "nome": "Legislação Penal Especial",
+     "esp": 9,
+     "esp100": 9.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DC",
+     "nome": "Direito Constitucional",
      "esp": 7,
      "esp100": 7.0,
      "faixa": "B"
@@ -1388,8 +1381,8 @@
     {
      "codigo": "LI",
      "nome": "Legislação Institucional",
-     "esp": 2,
-     "esp100": 2.0,
+     "esp": 3,
+     "esp100": 3.0,
      "faixa": "C"
     },
     {
@@ -1420,22 +1413,29 @@
    "resumo_confianca": "Prova aplicada de Delegado: 100 questões classificadas, gabarito definitivo. Lida no site do Cebraspe em 17/11/2026.",
    "itens": [
     {
-     "codigo": "DP",
-     "nome": "Direito Penal",
-     "esp": 13,
-     "esp100": 13.0,
-     "faixa": "A"
-    },
-    {
-     "codigo": "DC",
-     "nome": "Direito Constitucional",
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
      "esp": 10,
      "esp100": 10.0,
      "faixa": "A"
     },
     {
-     "codigo": "DPP",
-     "nome": "Direito Processual Penal",
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 9,
+     "esp100": 9.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 9,
+     "esp100": 9.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DC",
+     "nome": "Direito Constitucional",
      "esp": 9,
      "esp100": 9.0,
      "faixa": "A"
@@ -1464,8 +1464,8 @@
     {
      "codigo": "DEL",
      "nome": "Direito Eleitoral",
-     "esp": 8,
-     "esp100": 8.0,
+     "esp": 9,
+     "esp100": 9.0,
      "faixa": "A"
     },
     {
@@ -1478,13 +1478,6 @@
     {
      "codigo": "CRIM",
      "nome": "Criminologia",
-     "esp": 6,
-     "esp100": 6.0,
-     "faixa": "B"
-    },
-    {
-     "codigo": "LPE",
-     "nome": "Legislação Penal Especial",
      "esp": 6,
      "esp100": 6.0,
      "faixa": "B"
@@ -1541,36 +1534,36 @@
     {
      "codigo": "DP",
      "nome": "Direito Penal",
-     "esp": 12.51,
-     "esp100": 12.51,
+     "esp": 11.71,
+     "esp100": 11.71,
      "faixa": "A"
     },
     {
      "codigo": "DPP",
      "nome": "Direito Processual Penal",
-     "esp": 10.96,
-     "esp100": 10.96,
+     "esp": 11.33,
+     "esp100": 11.33,
      "faixa": "A"
     },
     {
      "codigo": "DA",
      "nome": "Direito Administrativo",
-     "esp": 10.7,
-     "esp100": 10.7,
+     "esp": 10.91,
+     "esp100": 10.91,
      "faixa": "A"
     },
     {
      "codigo": "LPE",
      "nome": "Legislação Penal Especial",
-     "esp": 10.4,
-     "esp100": 10.4,
+     "esp": 10.72,
+     "esp100": 10.72,
      "faixa": "A"
     },
     {
      "codigo": "DC",
      "nome": "Direito Constitucional",
-     "esp": 10.18,
-     "esp100": 10.18,
+     "esp": 10.03,
+     "esp100": 10.03,
      "faixa": "A"
     },
     {
@@ -1618,8 +1611,8 @@
     {
      "codigo": "REG",
      "nome": "Conhecimentos Regionais",
-     "esp": 2.73,
-     "esp100": 2.73,
+     "esp": 2.53,
+     "esp100": 2.53,
      "faixa": "C"
     },
     {
@@ -1630,17 +1623,17 @@
      "faixa": "C"
     },
     {
+     "codigo": "LI",
+     "nome": "Legislação Institucional",
+     "esp": 2.09,
+     "esp100": 2.09,
+     "faixa": "C"
+    },
+    {
      "codigo": "INF",
      "nome": "Informática e Tecnologia",
      "esp": 2.01,
      "esp100": 2.01,
-     "faixa": "C"
-    },
-    {
-     "codigo": "LI",
-     "nome": "Legislação Institucional",
-     "esp": 1.89,
-     "esp100": 1.89,
      "faixa": "C"
     },
     {
@@ -1674,8 +1667,8 @@
     {
      "codigo": "DEL",
      "nome": "Direito Eleitoral",
-     "esp": 0.39,
-     "esp100": 0.39,
+     "esp": 0.44,
+     "esp100": 0.44,
      "faixa": "C"
     }
    ],
@@ -1872,36 +1865,36 @@
     {
      "codigo": "DP",
      "nome": "Direito Penal",
-     "esp": 12.87,
-     "esp100": 12.87,
-     "faixa": "A"
-    },
-    {
-     "codigo": "LPE",
-     "nome": "Legislação Penal Especial",
-     "esp": 11.6,
-     "esp100": 11.6,
+     "esp": 12.44,
+     "esp100": 12.44,
      "faixa": "A"
     },
     {
      "codigo": "DPP",
      "nome": "Direito Processual Penal",
-     "esp": 11.59,
-     "esp100": 11.59,
+     "esp": 11.78,
+     "esp100": 11.78,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 11.76,
+     "esp100": 11.76,
      "faixa": "A"
     },
     {
      "codigo": "DA",
      "nome": "Direito Administrativo",
-     "esp": 11.39,
-     "esp100": 11.39,
+     "esp": 11.49,
+     "esp100": 11.49,
      "faixa": "A"
     },
     {
      "codigo": "DC",
      "nome": "Direito Constitucional",
-     "esp": 10.25,
-     "esp100": 10.25,
+     "esp": 10.16,
+     "esp100": 10.16,
      "faixa": "A"
     },
     {
@@ -1963,8 +1956,8 @@
     {
      "codigo": "LI",
      "nome": "Legislação Institucional",
-     "esp": 2.24,
-     "esp100": 2.24,
+     "esp": 2.34,
+     "esp100": 2.34,
      "faixa": "C"
     },
     {
@@ -2000,7 +1993,7 @@
     {
      "codigo": "REG",
      "nome": "Conhecimentos Regionais",
-     "esp100_retirado": 2.47,
+     "esp100_retirado": 2.37,
      "ressalva": "Conhecimentos Regionais (História e Geografia do Tocantins): o TR e a lei estadual indicam cobrança, mas nenhuma prova Cebraspe de Delegado traz conteúdo do TO. Aguardando o edital do PC-TO."
     },
     {
@@ -2018,7 +2011,7 @@
     {
      "codigo": "DEL",
      "nome": "Direito Eleitoral",
-     "esp100_retirado": 0.2,
+     "esp100_retirado": 0.22,
      "ressalva": "Direito Eleitoral: sem presença Cebraspe do cargo em 2025–2026. Aguardando o edital do PC-TO."
     }
    ]
@@ -2037,57 +2030,57 @@
     {
      "codigo": "DP",
      "nome": "Direito Penal",
-     "esp": 13.4,
-     "esp100": 13.4,
+     "esp": 13.08,
+     "esp100": 13.08,
      "faixa": "A"
     },
     {
      "codigo": "LPE",
      "nome": "Legislação Penal Especial",
-     "esp": 12.39,
-     "esp100": 12.39,
+     "esp": 12.51,
+     "esp100": 12.51,
      "faixa": "A"
     },
     {
      "codigo": "DPP",
      "nome": "Direito Processual Penal",
-     "esp": 12.24,
-     "esp100": 12.24,
+     "esp": 12.38,
+     "esp100": 12.38,
      "faixa": "A"
     },
     {
      "codigo": "DA",
      "nome": "Direito Administrativo",
-     "esp": 11.25,
-     "esp100": 11.25,
+     "esp": 11.33,
+     "esp100": 11.33,
      "faixa": "A"
     },
     {
      "codigo": "DC",
      "nome": "Direito Constitucional",
-     "esp": 10.84,
-     "esp100": 10.84,
+     "esp": 10.77,
+     "esp100": 10.77,
      "faixa": "A"
     },
     {
      "codigo": "ML",
      "nome": "Medicina Legal e Ciências Forenses",
-     "esp": 8.04,
-     "esp100": 8.04,
+     "esp": 8.03,
+     "esp100": 8.03,
      "faixa": "A"
     },
     {
      "codigo": "DCIV",
      "nome": "Direito Civil e do Consumidor",
-     "esp": 5.86,
-     "esp100": 5.86,
+     "esp": 5.85,
+     "esp100": 5.85,
      "faixa": "B"
     },
     {
      "codigo": "CRIM",
      "nome": "Criminologia",
-     "esp": 5.84,
-     "esp100": 5.84,
+     "esp": 5.83,
+     "esp100": 5.83,
      "faixa": "B"
     },
     {
@@ -2100,15 +2093,15 @@
     {
      "codigo": "DAMB",
      "nome": "Direito Ambiental",
-     "esp": 4.18,
-     "esp100": 4.18,
+     "esp": 4.17,
+     "esp100": 4.17,
      "faixa": "B"
     },
     {
      "codigo": "LI",
      "nome": "Legislação Institucional",
-     "esp": 3.26,
-     "esp100": 3.26,
+     "esp": 3.33,
+     "esp100": 3.33,
      "faixa": "C"
     },
     {
@@ -2166,7 +2159,7 @@
     {
      "codigo": "REG",
      "nome": "Conhecimentos Regionais",
-     "esp100_retirado": 2.46,
+     "esp100_retirado": 2.39,
      "ressalva": "Conhecimentos Regionais (História e Geografia do Tocantins): o TR e a lei estadual indicam cobrança, mas nenhuma prova Cebraspe de Delegado traz conteúdo do TO. Aguardando o edital do PC-TO."
     },
     {
@@ -2184,7 +2177,7 @@
     {
      "codigo": "DEL",
      "nome": "Direito Eleitoral",
-     "esp100_retirado": 0.15,
+     "esp100_retirado": 0.17,
      "ressalva": "Direito Eleitoral: sem presença Cebraspe do cargo em 2025–2026. Aguardando o edital do PC-TO."
     }
    ]
@@ -2306,8 +2299,8 @@
    "prova": "PC-AL 2023 (prova aplicada)",
    "banca": "Cebraspe",
    "total": 120,
-   "li": 1,
-   "reg": 1,
+   "li": 2,
+   "reg": 0,
    "pct": 1.7,
    "origem": "prova aplicada (2023)"
   },
@@ -2346,8 +2339,8 @@
    "prova": "PC-RO 2022 (prova aplicada)",
    "banca": "Cebraspe",
    "total": 100,
-   "li": 2,
-   "reg": 13,
+   "li": 3,
+   "reg": 12,
    "pct": 15.0,
    "origem": "prova aplicada (2022)"
   },

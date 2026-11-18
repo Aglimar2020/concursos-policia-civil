@@ -1,0 +1,581 @@
+prova_id,numero,disciplina,subtema,assunto
+PCRJ21_DEL,1,DP,Princípios penais,Insignificância em tributo municipal
+PCRJ21_DEL,2,LPE,Estatuto do Desarmamento,Porte e posse de arma: tipicidade (arts. 14 e 16)
+PCRJ21_DEL,3,DP,Crimes contra o patrimônio,Estelionato judicial e falsidade em ação indenizatória
+PCRJ21_DEL,4,DP,Crimes contra a pessoa,Aborto permitido e jurisprudência
+PCRJ21_DEL,5,DP,Crimes contra a Administração Pública e a Justiça,Peculato de fiança por policial
+PCRJ21_DEL,6,DP,Ilicitude e excludentes,Estado de necessidade na escolha do respirador
+PCRJ21_DEL,7,DP,Crimes contra o patrimônio,Local de consumação de estelionato por transferência
+PCRJ21_DEL,8,DP,Crimes contra o patrimônio,Furto e apropriação de coisa achada
+PCRJ21_DEL,9,DP,Lei penal no tempo e no espaço,Imunidade diplomática de dependente
+PCRJ21_DEL,10,LPE,Lei de Drogas,Cultivo de cannabis para uso medicinal
+PCRJ21_DEL,11,LPE,Outras leis especiais,Cambismo no Estatuto do Torcedor
+PCRJ21_DEL,12,DP,Crimes contra a pessoa,Lesão corporal e injúria em violência doméstica
+PCRJ21_DEL,13,LPE,Organizações Criminosas,Obstrução de investigação de organização criminosa
+PCRJ21_DEL,14,DP,Crimes contra a Administração Pública e a Justiça,"Corrupção, prevaricação e concussão"
+PCRJ21_DEL,15,DP,Crimes contra a dignidade sexual,Aliciamento de criança por rede social
+PCRJ21_DEL,16,DP,Crimes contra a pessoa,Pacto de morte: homicídio tentado e auxílio a suicídio
+PCRJ21_DEL,17,DP,Crimes contra a dignidade sexual,Violação sexual mediante fraude e vitimização secundária
+PCRJ21_DEL,18,DP,Crimes contra o patrimônio,Subtração da conta de idoso: furto × estelionato × Estatuto da Pessoa Idosa
+PCRJ21_DEL,19,LPE,Lei Maria da Penha,Descumprimento de medida protetiva (jurisprudência do STJ)
+PCRJ21_DEL,20,DP,Crimes contra a Administração Pública e a Justiça,Ingresso de celular em presídio e corrupção
+PCRJ21_DEL,21,DPP,Lei processual e princípios,"Interpretação, analogia e princípios no CPP"
+PCRJ21_DEL,22,DPP,"Prisão preventiva, cautelares e liberdade provisória",Mandado de prisão e regras da prisão
+PCRJ21_DEL,23,DPP,"Prisão preventiva, cautelares e liberdade provisória","Prisão domiciliar, cautelares, fiança e execução"
+PCRJ21_DEL,24,LPE,Lei de Drogas,Procedimento e prescrição na Lei de Drogas
+PCRJ21_DEL,25,DPP,"Atos processuais, recursos e exceções",Questão prejudicial heterogênea
+PCRJ21_DEL,26,LPE,Organizações Criminosas,"Infiltração, ação controlada e colaboração (STF)"
+PCRJ21_DEL,27,DPP,Lei processual e princípios,Princípios processuais e jurisprudência
+PCRJ21_DEL,28,DPP,Inquérito policial e investigação,Requisição de dados de passageiros pelo delegado
+PCRJ21_DEL,29,DPP,Inquérito policial e investigação,Meios de obtenção de prova e infiltração virtual
+PCRJ21_DEL,30,LPE,Organizações Criminosas,Colaboração premiada: confidencialidade e proposta
+PCRJ21_DEL,31,DPP,Inquérito policial e investigação,Inquérito: denúncia anônima e acesso do investigado
+PCRJ21_DEL,32,LPE,Organizações Criminosas,Colaboração premiada: homologação e natureza
+PCRJ21_DEL,33,LPE,Prisão temporária,Requisitos da prisão temporária (ADIs 4.109 e 3.360)
+PCRJ21_DEL,34,DPP,Inquérito policial e investigação,Características do inquérito (oficialidade)
+PCRJ21_DEL,35,DPP,Inquérito policial e investigação,Arquivamento e prova nova (Súmula 524 do STF)
+PCRJ21_DEL,36,DPP,Inquérito policial e investigação,Instauração do inquérito e diligências após roubo
+PCRJ21_DEL,37,DPP,Provas e busca e apreensão,Busca e apreensão em escritório
+PCRJ21_DEL,38,DPP,Prisão em flagrante,Espécies de flagrante (esperado × provocado)
+PCRJ21_DEL,39,DPP,Prisão em flagrante,Flagrante em crime contra as relações de consumo e fiança
+PCRJ21_DEL,40,DPP,"Prisão preventiva, cautelares e liberdade provisória",Fiança arbitrada pelo delegado
+PCRJ21_DEL,41,DA,Princípios e serviços públicos,"Transparência ativa, LGPD e remuneração de servidor"
+PCRJ21_DEL,42,DA,Improbidade administrativa,Ressarcimento ao erário e prescrição
+PCRJ21_DEL,43,DA,Agentes públicos e regime disciplinar,PAD de servidor cedido
+PCRJ21_DEL,44,DA,Poderes administrativos e abuso de poder,Multa administrativa por apreensão de arma
+PCRJ21_DEL,45,DA,Controle da Administração,Execução de multa do Tribunal de Contas e prescrição
+PCRJ21_DEL,46,DA,Responsabilidade civil do Estado,Dano causado por agente policial
+PCRJ21_DEL,47,DC,Direitos e garantias fundamentais e remédios,Mandado de segurança
+PCRJ21_DEL,48,DA,Controle da Administração,Tribunal de Contas e controle externo
+PCRJ21_DEL,49,DA,Controle da Administração,"Controle da administração: CPI, TC e reclamação"
+PCRJ21_DEL,50,DA,LINDB e decisão administrativa,LINDB (Lei 13.655/2018)
+PCRJ21_DEL,51,DA,Licitações e contratos,"Licitação, permissão e concessão (jurisprudência)"
+PCRJ21_DEL,52,DA,Licitações e contratos,Pregão
+PCRJ21_DEL,53,DA,Licitações e contratos,Inovações da Lei 14.133/2021
+PCRJ21_DEL,54,DA,Organização administrativa,"Fundações, Força Nacional e serviços sociais autônomos"
+PCRJ21_DEL,55,DA,Princípios e serviços públicos,Princípios constitucionais da Administração
+PCRJ21_DEL,56,DA,Poderes administrativos e abuso de poder,Atos de liberação da Lei da Liberdade Econômica
+PCRJ21_DEL,57,DA,Poderes administrativos e abuso de poder,Delegação do poder de polícia e polícia judiciária
+PCRJ21_DEL,58,DA,Bens públicos e intervenção na propriedade,Ocupação de imóvel particular pela delegacia
+PCRJ21_DEL,59,DA,Licitações e contratos,Modalidade e dispensa na compra de computadores
+PCRJ21_DEL,60,DA,Responsabilidade civil do Estado,Uso indevido da carteira funcional por delegado
+PCRJ21_DEL,61,DC,Teoria da Constituição,Fases do constitucionalismo
+PCRJ21_DEL,62,DC,Direitos e garantias fundamentais e remédios,Destinatários dos direitos do art. 5.º
+PCRJ21_DEL,63,DC,Interpretação constitucional,Razoabilidade e proporcionalidade
+PCRJ21_DEL,64,DC,Organização do Estado e competências,Intervenção federal e estadual
+PCRJ21_DEL,65,DC,"Poderes, processo legislativo e controle",Separação de Poderes
+PCRJ21_DEL,66,DC,Direitos e garantias fundamentais e remédios,Direito à igualdade
+PCRJ21_DEL,67,DC,Princípios fundamentais e outros,Fundamentos da República
+PCRJ21_DEL,68,DC,Interpretação constitucional,Interpretação conforme a Constituição
+PCRJ21_DEL,69,DC,"Poderes, processo legislativo e controle",Estado de coisas inconstitucional
+PCRJ21_DEL,70,DC,Direitos e garantias fundamentais e remédios,Teoria dos direitos fundamentais
+PCRJ21_DEL,71,DC,Direitos e garantias fundamentais e remédios,Direito ao esquecimento
+PCRJ21_DEL,72,DC,Organização do Estado e competências,Constituição estadual: foro de delegado e lei orgânica
+PCRJ21_DEL,73,DC,Ordem social,"Ciência, tecnologia e inovação"
+PCRJ21_DEL,74,DC,Direitos e garantias fundamentais e remédios,Acesso à informação e liberdade de imprensa
+PCRJ21_DEL,75,DC,"Poderes, processo legislativo e controle",Imunidade parlamentar de deputado estadual
+PCRJ21_DEL,76,LPE,Organizações Criminosas,Requisição de dados cadastrais a provedor (art. 15)
+PCRJ21_DEL,77,DPP,Competência,Crime militar após a Lei 13.491/2017
+PCRJ21_DEL,78,DC,Direitos e garantias fundamentais e remédios,Fundamentalidade formal e material
+PCRJ21_DEL,79,DC,Direitos e garantias fundamentais e remédios,Defesa técnica do investigado e do preso
+PCRJ21_DEL,80,DC,Direitos e garantias fundamentais e remédios,Inviolabilidade de domicílio
+PCRJ21_DEL,81,DDIG,LGPD e proteção de dados,Tratamento de dados pessoais
+PCRJ21_DEL,82,DCIV,Parte geral e pessoas,Direitos da personalidade
+PCRJ21_DEL,83,DCIV,Propriedade,Acessão: construção e plantação em terreno alheio
+PCRJ21_DEL,84,DCIV,Família,Adoção no ECA
+PCRJ21_DEL,85,DCIV,Prescrição e decadência,Prescrição da reparação civil
+PCRJ21_DEL,86,DCIV,Responsabilidade civil,Independência das esferas civil e penal
+PCRJ21_DEL,87,DCIV,Família,Alimentos
+PCRJ21_DEL,88,DCIV,Obrigações,Transmissão das obrigações
+PCRJ21_DEL,89,DCIV,Direito do consumidor,Superendividamento
+PCRJ21_DEL,90,DCIV,Obrigações,Adimplemento e extinção
+PCRJ21_DEL,91,ML,Asfixias e causa jurídica da morte,Afogamento (sinais de Carrara)
+PCRJ21_DEL,92,ML,Traumatologia forense,Fraturas em queda e local de crime
+PCRJ21_DEL,93,ML,Antropologia e identificação,Identificação de desaparecido e perfil genético
+PCRJ21_DEL,94,ML,Energia elétrica,Sinal de Jellinek
+PCRJ21_DEL,95,ML,Toxicologia forense,Intoxicação por monóxido de carbono
+PCRJ21_DEL,96,ML,Infanticídio e aborto,Tumor do parto
+PCRJ21_DEL,97,ML,Tanatologia,Fenômenos cadavéricos do feto retido
+PCRJ21_DEL,98,ML,Sexologia forense,Perícia de conjunção carnal
+PCRJ21_DEL,99,ML,Traumatologia forense,Lesões por explosão (blast)
+PCRJ21_DEL,100,ML,Sexologia forense,Parafilias (hipoxifilia)
+PCES22_DEL,1,LP,Interpretação e compreensão de texto,Compreensão global do texto
+PCES22_DEL,2,LP,Interpretação e compreensão de texto,Ideias do último parágrafo
+PCES22_DEL,3,LP,Pontuação,Pontuação do período
+PCES22_DEL,4,LP,"Coesão, coerência e conectores","Valor semântico de ""assim como"""
+PCES22_DEL,5,LP,Interpretação e compreensão de texto,Relação de causa no parágrafo
+PCES22_DEL,6,LP,Reescrita e correção de frases,Reescrita de segmento
+PCES22_DEL,7,LP,Reescrita e correção de frases,Deslocamento de advérbio
+PCES22_DEL,8,LP,"Semântica, vocabulário e figuras",Sinonímia de vocábulo
+PCES22_DEL,9,LP,Sintaxe e orações,Oração concessiva
+PCES22_DEL,10,INF,"Internet, navegadores e e-mail",Recursos do Google Chrome
+PCES22_DEL,11,INF,Windows e sistema operacional,Gerenciamento de arquivos no Windows 10
+PCES22_DEL,12,INF,Hardware e mídias,Memória ROM
+PCES22_DEL,13,INF,Planilhas (Excel/Calc),Fórmula de datas no Excel
+PCES22_DEL,14,INF,Segurança da informação,Segurança na Internet e phishing
+PCES22_DEL,15,LI,Estatuto e organização da Polícia Civil,Hierarquia e precedência no Estatuto do ES
+PCES22_DEL,16,LI,Organização e atribuições,Nomeação do delegado-chefe (Constituição do ES)
+PCES22_DEL,17,LI,Regime disciplinar,Sanção por divulgação sem autorização
+PCES22_DEL,18,LI,Regime disciplinar,Suspensão preventiva
+PCES22_DEL,19,LI,Regime disciplinar,Revisão do PAD
+PCES22_DEL,20,LI,"Direitos, vantagens e afastamentos",Prerrogativas do policial civil
+PCES22_DEL,21,DP,Crimes contra a Administração Pública e a Justiça,Corrupção ativa por usuário de droga
+PCES22_DEL,22,DP,Aplicação da pena,Requisitos do livramento condicional
+PCES22_DEL,23,DP,Aplicação da pena,Dosimetria e jurisprudência do STJ
+PCES22_DEL,24,DP,Crimes contra o patrimônio,Furto durante o repouso noturno
+PCES22_DEL,25,DP,Crimes contra a dignidade sexual,Importunação sexual e estupro (STJ)
+PCES22_DEL,26,DP,Extinção da punibilidade e prescrição,Causas de extinção da punibilidade
+PCES22_DEL,27,DP,Teoria do crime,Parte geral: erro sobre a pessoa e efeitos da condenação
+PCES22_DEL,28,DP,Crimes contra o patrimônio,"Roubo, furto qualificado e esbulho"
+PCES22_DEL,29,DPP,Inquérito policial e investigação,Indiciamento e direitos do investigado
+PCES22_DEL,30,DPP,Inquérito policial e investigação,Prazos e atribuição no inquérito
+PCES22_DEL,31,DPP,"Prisão: regras gerais (algemas, BNMP)",Execução da prisão e perseguição
+PCES22_DEL,32,DPP,"Prisão preventiva, cautelares e liberdade provisória",Medidas cautelares diversas da prisão
+PCES22_DEL,33,DPP,Inquérito policial e investigação,Reconstituição e condução coercitiva
+PCES22_DEL,34,DPP,Provas e busca e apreensão,Busca domiciliar
+PCES22_DEL,35,DPP,Inquérito policial e investigação,Atos do delegado no inquérito
+PCES22_DEL,36,DA,Licitações e contratos,Pregão: sessão de lances (Lei 10.520/2002)
+PCES22_DEL,37,DA,Organização administrativa,Descentralização e desconcentração
+PCES22_DEL,38,DA,Atos e processo administrativo,Conceito de ato administrativo
+PCES22_DEL,39,DA,Improbidade administrativa,Lei 8.429/1992: sucessores e sanções
+PCES22_DEL,40,DA,Poderes administrativos e abuso de poder,Poder de polícia
+PCES22_DEL,41,DA,Atos e processo administrativo,Atos administrativos em espécie
+PCES22_DEL,42,DA,Licitações e contratos,Garantias contratuais (Lei 8.666/1993)
+PCES22_DEL,43,DC,Direitos e garantias fundamentais e remédios,Direitos e garantias (jurisprudência do STF)
+PCES22_DEL,44,DC,Princípios fundamentais e outros,Objetivos fundamentais da República
+PCES22_DEL,45,DC,Direitos e garantias fundamentais e remédios,Direitos sociais
+PCES22_DEL,46,DC,Organização do Estado e competências,Intervenção do estado no município
+PCES22_DEL,47,DC,Segurança pública (art. 144) e defesa do Estado,Estado de defesa e de sítio
+PCES22_DEL,48,DC,Organização do Estado e competências,Criação e desmembramento de municípios
+PCES22_DEL,49,DC,"Poderes, processo legislativo e controle",Medidas provisórias
+PCES22_DEL,50,DH,Direitos humanos e atividade policial,Código de Conduta da ONU para encarregados da lei
+PCES22_DEL,51,DH,Sistema global (ONU) e tratados,Declaração Universal dos Direitos Humanos
+PCES22_DEL,52,DH,Uso da força policial,Instrumentos de menor potencial ofensivo (Lei 13.060/2014)
+PCES22_DEL,53,DH,Sistema global (ONU) e tratados,Convenção contra a Tortura
+PCES22_DEL,54,DH,Sistema interamericano,"Dever de investigar, processar e punir (Corte IDH)"
+PCES22_DEL,55,DH,Sistema interamericano,Convenção Americana de Direitos Humanos
+PCES22_DEL,56,DH,Sistema interamericano,Caso Favela Nova Brasília
+PCES22_DEL,57,DCIV,Prescrição e decadência,Prazo da reparação civil após sentença penal
+PCES22_DEL,58,DCIV,Obrigações,Obrigações alternativas
+PCES22_DEL,59,DCIV,Negócio jurídico,Validade e confirmação do negócio jurídico
+PCES22_DEL,60,DCIV,Obrigações,Compra e venda e prazo de desocupação
+PCES22_DEL,61,DCIV,Negócio jurídico,Negócio jurídico nulo (simulação)
+PCES22_DEL,62,DCIV,Pessoa natural,Nome do filho (jurisprudência do STJ)
+PCES22_DEL,63,ML,Medicina legal,Ramos da medicina legal
+PCES22_DEL,64,ML,Perícia e laudo,Corpo de delito e perícia
+PCES22_DEL,65,ML,Documentos médico-legais,Documentos médico-legais
+PCES22_DEL,66,ML,Antropologia e identificação,Processo de identificação
+PCES22_DEL,67,ML,Papiloscopia,Datiloscopia (presilha)
+PCES22_DEL,68,ML,Traumatologia e balística,Lesões por projétil de arma de fogo
+PCES22_DEL,69,CRIM,Escolas criminológicas,Escola de Chicago (teoria ecológica)
+PCES22_DEL,70,CRIM,Prevenção do delito e teorias da pena,Prevenção primária
+PCES22_DEL,71,CRIM,"Conceito, objeto e métodos",Interdisciplinaridade da criminologia
+PCES22_DEL,72,CRIM,"Conceito, objeto e métodos",Visão correcionalista do delinquente
+PCES22_DEL,73,CRIM,"Conceito, objeto e métodos",Criminologia como ciência
+PCES22_DEL,74,CRIM,"Conceito, objeto e métodos",Função da criminologia
+PCES22_DEL,75,LPE,Lei Maria da Penha,Âmbito de proteção da Lei 11.340/2006
+PCES22_DEL,76,LPE,Lei de Drogas,Tráfico e associação para o tráfico (STJ)
+PCES22_DEL,77,LPE,Estatuto do Desarmamento,Crime hediondo no Estatuto do Desarmamento
+PCES22_DEL,78,LPE,Abuso de Autoridade,Condutas de abuso de autoridade
+PCES22_DEL,79,LPE,Lavagem de dinheiro,Lavagem de dinheiro: autolavagem e permanência
+PCES22_DEL,80,LPE,ECA – crimes,Posse de vídeo com cena de sexo envolvendo adolescente
+PCPB21_DEL,1,LP,Interpretação e compreensão de texto,Tese do autor
+PCPB21_DEL,2,LP,"Coesão, coerência e conectores",Substituição de conectores
+PCPB21_DEL,3,LP,Sintaxe e orações,Aspectos linguísticos: orações e termos
+PCPB21_DEL,4,LP,Reescrita e correção de frases,Reescrita de trecho
+PCPB21_DEL,5,LP,Tipologia e gêneros textuais,Tipologia textual
+PCPB21_DEL,6,LP,"Semântica, vocabulário e figuras",Antítese e paralelismo
+PCPB21_DEL,7,INF,Hardware e mídias,Memória RAM
+PCPB21_DEL,8,INF,Segurança da informação,Cavalo de Troia
+PCPB21_DEL,9,INF,Editores de texto (Word/Writer),Controle de alterações no Word
+PCPB21_DEL,10,DCIV,Parte geral e pessoas,Direitos da personalidade: disponibilidade
+PCPB21_DEL,11,DCIV,Responsabilidade civil,Legitimidade para pedir dano moral (STJ)
+PCPB21_DEL,12,DCIV,Propriedade,Especificação (aquisição de propriedade móvel)
+PCPB21_DEL,13,DA,Agentes públicos e regime disciplinar,"Independência das responsabilidades civil, penal e administrativa"
+PCPB21_DEL,14,DA,Agentes públicos e regime disciplinar,Denúncia anônima e apuração disciplinar
+PCPB21_DEL,15,DA,Licitações e contratos,Contratação direta na Lei 14.133/2021
+PCPB21_DEL,16,DA,Atos e processo administrativo,Prioridade na tramitação (Lei 9.784/1999)
+PCPB21_DEL,17,DFT,Orçamento público,Emendas ao projeto de lei orçamentária
+PCPB21_DEL,18,DFT,Responsabilidade fiscal e transparência,Transparência na Lei de Responsabilidade Fiscal
+PCPB21_DEL,19,DFT,Orçamento público,Classificação da despesa
+PCPB21_DEL,20,DFT,Crédito tributário,"Anistia, isenção, imunidade e decadência"
+PCPB21_DEL,21,DC,Direitos políticos e partidos,Suspensão dos direitos políticos por condenação
+PCPB21_DEL,22,DC,Direitos e garantias fundamentais e remédios,Direito ao esquecimento
+PCPB21_DEL,23,DC,Direitos e garantias fundamentais e remédios,Ingresso forçado em domicílio
+PCPB21_DEL,24,DC,Nacionalidade,Brasileiro nato
+PCPB21_DEL,25,DC,"Poderes, processo legislativo e controle",Contrabando legislativo em medida provisória
+PCPB21_DEL,26,DC,Funções essenciais à Justiça,Princípios do MP e da Defensoria
+PCPB21_DEL,27,DC,"Poderes, processo legislativo e controle",Foro de magistrado aposentado
+PCPB21_DEL,28,DC,Segurança pública (art. 144) e defesa do Estado,Forças auxiliares e reserva do Exército
+PCPB21_DEL,29,DC,"Poderes, processo legislativo e controle",Efeitos da decisão em ADI
+PCPB21_DEL,30,DP,Extinção da punibilidade e prescrição,Causas extintivas na ação privada
+PCPB21_DEL,31,DP,Extinção da punibilidade e prescrição,Cálculo da prescrição retroativa
+PCPB21_DEL,32,DP,Crimes contra a pessoa,Causas de aumento do feminicídio
+PCPB21_DEL,33,DP,Crimes contra o patrimônio,Fraude no medidor de energia (STJ)
+PCPB21_DEL,34,DP,Crimes contra a dignidade sexual,Crimes sexuais (jurisprudência do STJ)
+PCPB21_DEL,35,DP,Concurso de pessoas,Autoria mediata e domínio do fato
+PCPB21_DEL,36,DP,"Iter criminis, tentativa e desistência","Desistência, arrependimento e omissão"
+PCPB21_DEL,37,DP,Crimes contra a Administração Pública e a Justiça,Denunciação caluniosa e comunicação falsa
+PCPB21_DEL,38,DP,Crimes contra a Administração Pública e a Justiça,Exploração de prestígio
+PCPB21_DEL,39,DP,Concurso de crimes,Roubo contra várias vítimas: concurso formal impróprio
+PCPB21_DEL,40,DP,Aplicação da pena,Livramento condicional e sursis
+PCPB21_DEL,41,DPP,"Atos processuais, recursos e exceções",Revisão pro societate
+PCPB21_DEL,42,DPP,Inquérito policial e investigação,Atribuição da Polícia Civil na Lei 10.446/2002
+PCPB21_DEL,43,DPP,"Atos processuais, recursos e exceções",Impedimento do juiz
+PCPB21_DEL,44,DPP,Inquérito policial e investigação,Desarquivamento do inquérito
+PCPB21_DEL,45,DPP,Juizados Especiais Criminais,Transação e suspensão em crimes durante a pandemia
+PCPB21_DEL,46,DPP,Audiência de custódia,Audiência de custódia no homicídio simples
+PCPB21_DEL,47,DPP,Provas e busca e apreensão,Prova pericial e confissão
+PCPB21_DEL,48,DPP,Competência,Conexão e competência entre inquéritos
+PCPB21_DEL,49,DPP,Prisão em flagrante,Flagrante com policial disfarçado
+PCPB21_DEL,50,DPP,"Atos processuais, recursos e exceções",Citação e intimação
+PCPB21_DEL,51,DPP,Provas e busca e apreensão,Licitude de provas (tribunais superiores)
+PCPB21_DEL,52,LPE,Lei de Tortura,Lei 9.455/1997
+PCPB21_DEL,53,LPE,Abuso de Autoridade,Lei 13.869/2019: efeitos e configuração
+PCPB21_DEL,54,LPE,Lei de Drogas,Tráfico (jurisprudência)
+PCPB21_DEL,55,LPE,Crimes de preconceito (Lei 7.716),Lei 7.716/1989 e homofobia (STF)
+PCPB21_DEL,56,LPE,Crimes ambientais,Penas e sanções nos crimes ambientais
+PCPB21_DEL,57,LPE,Crimes Hediondos,Lei 8.072/1990 e jurisprudência
+PCPB21_DEL,58,LPE,Lei Maria da Penha,Jurisprudência dos tribunais superiores
+PCPB21_DEL,59,LPE,Estatuto do Desarmamento,Lei 10.826/2003 e jurisprudência
+PCPB21_DEL,60,LPE,Execução Penal (LEP),Faltas disciplinares
+PCPB21_DEL,61,LPE,Identificação criminal,Lei 12.037/2009
+PCPB21_DEL,62,LPE,Juizados Especiais Criminais,Lei 9.099/1995 e jurisprudência
+PCPB21_DEL,63,ML,Traumatologia forense,Queimaduras por álcool
+PCPB21_DEL,64,ML,Energia elétrica,Fulguração
+PCPB21_DEL,65,ML,Energia elétrica,Eletroplessão e diagnóstico da morte
+PCPB21_DEL,66,ML,Traumatologia forense,Tamponamento cardíaco por energia física
+PCPB21_DEL,67,ML,Asfixias e causa jurídica da morte,Afogamento
+PCPB21_DEL,68,ML,Asfixias e causa jurídica da morte,Manchas de Paltauf
+PCPB21_DEL,69,ML,Tanatologia,Fenômenos transformativos
+PCPB21_DEL,70,ML,Infanticídio e aborto,Conceito de abortamento (OMS)
+PCPB21_DEL,71,ML,Psiquiatria forense,Psicose puerperal e infanticídio
+PCPB21_DEL,72,ML,Local de crime e cadeia de custódia,Vestígios e indícios no local de crime
+PCPB21_DEL,73,ML,Perícia e laudo,Prova pericial: quesitos e assistente técnico
+PCPB21_DEL,74,CRIM,Política criminal,Ciência total do direito penal (von Liszt)
+PCPB21_DEL,75,CRIM,"Conceito, objeto e métodos",Pilares das ciências criminais
+PCPB21_DEL,76,CRIM,"Conceito, objeto e métodos",Métodos da criminologia
+PCPB21_DEL,77,CRIM,Prevenção do delito e teorias da pena,Modelos de reação ao crime
+PCPB21_DEL,78,CRIM,Prevenção do delito e teorias da pena,Prevenção da violência contra a mulher
+PCPB21_DEL,79,CRIM,Escolas criminológicas,"Teorias sociológicas: Chicago, subcultura, labelling"
+PCPB21_DEL,80,DP,Princípios penais,Princípio da ofensividade
+PCRO22_DEL,1,REG,História do estado,Colonização da Amazônia (fragmento histórico)
+PCRO22_DEL,2,REG,História do estado,Ciclos da borracha
+PCRO22_DEL,3,REG,História do estado,Exploração e ocupação da Amazônia
+PCRO22_DEL,4,REG,"Geografia, economia e realidade social",Agropecuária em Rondônia
+PCRO22_DEL,5,REG,"Geografia, economia e realidade social",Hidrografia de Rondônia
+PCRO22_DEL,6,REG,"Geografia, economia e realidade social",Hidrelétricas de Jirau e Santo Antônio
+PCRO22_DEL,7,REG,"Geografia, economia e realidade social",Zoneamento socioeconômico e ecológico
+PCRO22_DEL,8,REG,História do estado,Criação do Território Federal do Guaporé
+PCRO22_DEL,9,REG,História do estado,Ocupação e migrações em Rondônia
+PCRO22_DEL,10,REG,"Geografia, economia e realidade social",Exploração da cassiterita
+PCRO22_DEL,11,DC,Direitos e garantias fundamentais e remédios,Cabimento de habeas corpus
+PCRO22_DEL,12,DC,Segurança pública (art. 144) e defesa do Estado,Atribuições da Polícia Civil na CF
+PCRO22_DEL,13,DC,Direitos e garantias fundamentais e remédios,Inviolabilidade de domicílio (STF e STJ)
+PCRO22_DEL,14,DC,Organização do Estado e competências,Competência legislativa estadual (STF)
+PCRO22_DEL,15,DC,Segurança pública (art. 144) e defesa do Estado,Medidas no estado de defesa
+PCRO22_DEL,16,DC,Ordem social,"Ciência, tecnologia e inovação"
+PCRO22_DEL,17,DH,Sistema interamericano,Convenção Americana: expulsão e pena de morte
+PCRO22_DEL,18,REG,Constituição do Estado de Rondônia,Redução de jornada de servidor cuidador
+PCRO22_DEL,19,REG,Constituição do Estado de Rondônia,Disposições sobre segurança pública e Polícia Civil
+PCRO22_DEL,20,DC,Direitos e garantias fundamentais e remédios,Remédios constitucionais (habeas data e outros)
+PCRO22_DEL,21,DP,Crimes contra o patrimônio,Violação de direito autoral (propriedade intelectual)
+PCRO22_DEL,22,DP,Concurso aparente de normas,Princípio da consunção
+PCRO22_DEL,23,DP,Crimes contra o patrimônio,Furto contra ascendente idoso e escusa absolutória
+PCRO22_DEL,24,DP,Crimes contra a família,"Bigamia, parto suposto e abandono material"
+PCRO22_DEL,25,DP,Crimes contra a pessoa,Crimes contra a honra
+PCRO22_DEL,26,DP,Crimes contra a fé e a saúde pública,Charlatanismo e curandeirismo
+PCRO22_DEL,27,DP,Extinção da punibilidade e prescrição,Cálculo da prescrição
+PCRO22_DEL,28,DP,Crimes contra a Administração Pública e a Justiça,Crimes contra as finanças públicas
+PCRO22_DEL,29,LPE,Execução Penal (LEP),Falta grave por posse de objeto perigoso
+PCRO22_DEL,30,DP,Princípios penais,Funções do direito penal
+PCRO22_DEL,31,DP,Lei penal no tempo e no espaço,Imunidades parlamentares e diplomáticas
+PCRO22_DEL,32,DP,Culpabilidade e imputabilidade,Coculpabilidade
+PCRO22_DEL,33,DP,Erro de tipo e de proibição,Erro de proibição
+PCRO22_DEL,34,DP,Culpabilidade e imputabilidade,Embriaguez completa e fortuita
+PCRO22_DEL,35,DP,Aplicação da pena,Pena e regime no furto qualificado
+PCRO22_DEL,36,DPP,Provas e busca e apreensão,Denúncia anônima e ingresso em domicílio (STJ)
+PCRO22_DEL,37,DPP,Competência,Desvio de verbas do SUS
+PCRO22_DEL,38,DPP,Provas e busca e apreensão,Provas no processo penal (STJ)
+PCRO22_DEL,39,DPP,"Atos processuais, recursos e exceções",Impedimento e suspeição
+PCRO22_DEL,40,DPP,"Prisão preventiva, cautelares e liberdade provisória",Requisitos da prisão preventiva (STJ)
+PCRO22_DEL,41,DPP,Controle externo da atividade policial,Controle externo pelo MP (STF e STJ)
+PCRO22_DEL,42,DPP,Inquérito policial e investigação,Termo circunstanciado de ocorrência
+PCRO22_DEL,43,DPP,Provas e busca e apreensão,Busca pessoal sem mandado
+PCRO22_DEL,44,DPP,Inquérito policial e investigação,Diligências e defesa no inquérito
+PCRO22_DEL,45,DPP,Inquérito policial e investigação,Notitia criminis de cognição imediata
+PCRO22_DEL,46,DPP,"Atos processuais, recursos e exceções",Trancamento da ação penal por habeas corpus
+PCRO22_DEL,47,DPP,Lei processual e princípios,Lei processual no tempo e sistema acusatório
+PCRO22_DEL,48,DPP,Inquérito policial e investigação,Funções do delegado no inquérito em curso
+PCRO22_DEL,49,DPP,Inquérito policial e investigação,Requisição de dados cadastrais
+PCRO22_DEL,50,DPP,Inquérito policial e investigação,Indiciamento
+PCRO22_DEL,51,LPE,Interceptação telefônica,Interceptação e procedimentos similares
+PCRO22_DEL,52,DPP,Provas e busca e apreensão,Depoimento especial da criança
+PCRO22_DEL,53,LI,Organização e atribuições,Investigação pelo delegado e garantias (Lei 12.830/2013)
+PCRO22_DEL,54,LPE,Crimes de trânsito (CTB),Lei 9.099/1995 nos crimes de trânsito
+PCRO22_DEL,55,LPE,Organizações Criminosas,Colaboração premiada
+PCRO22_DEL,56,LPE,Estatuto do Idoso,Crimes do Estatuto do Idoso
+PCRO22_DEL,57,LPE,ECA,Medidas socioeducativas
+PCRO22_DEL,58,LPE,Outras leis especiais,Agravantes dos crimes do CDC
+PCRO22_DEL,59,LPE,Crimes ambientais,Responsabilidade penal da pessoa jurídica
+PCRO22_DEL,60,LPE,Contravenções penais,Princípios aplicáveis às contravenções
+PCRO22_DEL,61,DA,Princípios e serviços públicos,Autotutela (Súmula 473 do STF)
+PCRO22_DEL,62,DA,Organização administrativa,Convênio e consórcio entre estados
+PCRO22_DEL,63,DA,Atos e processo administrativo,Atributo da autoexecutoriedade
+PCRO22_DEL,64,DA,Princípios e serviços públicos,Interrupção de serviço público essencial (STJ)
+PCRO22_DEL,65,DA,Atos e processo administrativo,Delegação na Lei 9.784/1999
+PCRO22_DEL,66,DA,Organização administrativa,Agências reguladoras
+PCRO22_DEL,67,DA,Bens públicos e intervenção na propriedade,Requisição administrativa
+PCRO22_DEL,68,DA,Agentes públicos e regime disciplinar,Concurso público e nomeação tardia (STF)
+PCRO22_DEL,69,DA,Atos e processo administrativo,Licença para construir
+PCRO22_DEL,70,LI,Regime jurídico dos servidores estaduais,Remoção no regime jurídico de Rondônia
+PCRO22_DEL,71,DA,Licitações e contratos,Parceria público-privada (Lei 11.079/2004)
+PCRO22_DEL,72,LI,Regime disciplinar,Competência para cassar aposentadoria
+PCRO22_DEL,73,DA,Improbidade administrativa,Lei 8.429/1992 após a Lei 14.230/2021
+PCRO22_DEL,74,DA,Improbidade administrativa,Lei Anticorrupção (12.846/2013)
+PCRO22_DEL,75,DA,Licitações e contratos,Modalidade e critério de julgamento (Lei 14.133/2021)
+PCRO22_DEL,76,DFT,Orçamento público,Despesas de capital (Lei 4.320/1964)
+PCRO22_DEL,77,DFT,Obrigação tributária,Substituição tributária
+PCRO22_DEL,78,DFT,Capacidade e domicílio tributário,Capacidade tributária passiva
+PCRO22_DEL,79,DFT,Limitações ao poder de tributar,Anterioridade e noventena
+PCRO22_DEL,80,DFT,Crédito tributário,Certidão de dívida ativa e execução fiscal
+PCRO22_DEL,81,DAMB,Crimes ambientais,Penas restritivas de direitos nos crimes ambientais
+PCRO22_DEL,82,DAMB,Unidades de conservação e florestas,Gestão de florestas públicas (Lei 11.284/2006)
+PCRO22_DEL,83,DAMB,Responsabilidade ambiental,Responsabilidade compartilhada (resíduos sólidos)
+PCRO22_DEL,84,DAMB,Política ambiental e SISNAMA,Competências do CONAMA no licenciamento
+PCRO22_DEL,85,DAMB,Política urbana,Estatuto da Cidade
+PCRO22_DEL,86,ML,Traumatologia forense,Lesão por ácido (vitriolagem)
+PCRO22_DEL,87,ML,Toxicologia forense,LSD
+PCRO22_DEL,88,ML,Sexologia forense,Aspectos médico-legais dos crimes sexuais
+PCRO22_DEL,89,ML,Infanticídio e aborto,Meio abortivo
+PCRO22_DEL,90,ML,Perícia e laudo,Visum et repertum nos laudos
+PCRO22_DEL,91,DCIV,Negócio jurídico,Estado de perigo
+PCRO22_DEL,92,DCIV,LINDB,Obrigatoriedade da lei
+PCRO22_DEL,93,DCIV,Propriedade,Direito de superfície
+PCRO22_DEL,94,DCIV,Pessoa natural,Domicílio necessário
+PCRO22_DEL,95,DCIV,Bens,Bens consumíveis e inconsumíveis
+PCRO22_DEL,96,CRIM,"Conceito, objeto e métodos",Conceito e métodos da criminologia
+PCRO22_DEL,97,CRIM,Criminologias críticas e contemporâneas,Labelling approach e igualdade
+PCRO22_DEL,98,CRIM,"Conceito, objeto e métodos",O delinquente na visão moderna
+PCRO22_DEL,99,CRIM,Criminologias críticas e contemporâneas,Criminologia ambiental
+PCRO22_DEL,100,CRIM,Vitimologia,Papel da vítima na persecução
+PCPE16_DEL,1,ML,Traumatologia forense,Lesões corporais e maus-tratos a idosos e crianças
+PCPE16_DEL,2,ML,Psiquiatria forense,Psiquiatria forense e depoimentos
+PCPE16_DEL,3,ML,Tanatologia,Cadáver em putrefação e causa da morte
+PCPE16_DEL,4,ML,Antropologia forense,Perícia em ossada
+PCPE16_DEL,5,ML,Sexologia forense,Exames nos crimes contra a liberdade sexual
+PCPE16_DEL,6,ML,Perícia e laudo,"Corpo de delito, perícia e documentos médico-legais"
+PCPE16_DEL,7,CRIM,"Conceito, objeto e métodos",Criminologia moderna como ciência empírica
+PCPE16_DEL,8,CRIM,Escolas criminológicas,Modelos teóricos explicativos do crime
+PCPE16_DEL,9,CRIM,Escolas criminológicas,Modelos sociológicos explicativos
+PCPE16_DEL,10,CRIM,Prevenção do delito e teorias da pena,Prevenção do delito
+PCPE16_DEL,11,CRIM,Controle social,Controles formais e informais
+PCPE16_DEL,12,CRIM,"Conceito, objeto e métodos",Delito e delinquente como objetos
+PCPE16_DEL,13,REG,Constituição do Estado de Pernambuco,Limite de despesas com servidores
+PCPE16_DEL,14,DP,Crimes contra a Administração Pública e a Justiça,Apropriação de verba por prefeito
+PCPE16_DEL,15,LI,Estatuto e organização da Polícia Civil,Função de delegado em Pernambuco (LC 317/2015)
+PCPE16_DEL,16,LI,Regime jurídico dos servidores estaduais,Ofensa física a servidor (Lei 6.123/1968)
+PCPE16_DEL,17,LI,Regime disciplinar,Abuso da condição de policial (Lei 6.425/1972)
+PCPE16_DEL,18,DP,Relação de causalidade,Relação de causalidade
+PCPE16_DEL,19,DP,Teoria do crime,"Súmulas do STJ: furto, falsa identidade e medida de segurança"
+PCPE16_DEL,20,DP,"Iter criminis, tentativa e desistência",Consumação e tentativa em vários tipos
+PCPE16_DEL,21,DP,Extinção da punibilidade e prescrição,Prescrição penal
+PCPE16_DEL,22,DP,Aplicação da pena,Infrações penais e penas cominadas
+PCPE16_DEL,23,DP,Aplicação da pena,Efeitos da condenação
+PCPE16_DEL,24,LPE,Outras leis especiais,Temas de legislação penal extravagante
+PCPE16_DEL,25,DP,Teoria do crime,"Tipicidade: milícia, desacato e calúnia"
+PCPE16_DEL,26,DP,Aplicação da pena,Livramento condicional
+PCPE16_DEL,27,DPP,Lei processual e princípios,Sistemas e princípios do processo penal
+PCPE16_DEL,28,DPP,Ação penal,Características e espécies da ação penal
+PCPE16_DEL,29,DPP,Provas e busca e apreensão,Prova (doutrina e jurisprudência)
+PCPE16_DEL,30,DPP,Inquérito policial e investigação,Inquérito policial
+PCPE16_DEL,31,DPP,Prisão em flagrante,Flagrante diferido e espécies
+PCPE16_DEL,32,DPP,"Atos processuais, recursos e exceções",Sujeitos do processo e impedimentos
+PCPE16_DEL,33,LI,Organização e atribuições,Investigação pelo delegado (Lei 12.830/2013)
+PCPE16_DEL,34,DPP,Competência,Competência e questões correlatas
+PCPE16_DEL,35,DPP,"Prisão preventiva, cautelares e liberdade provisória","Lei 12.403/2011, fiança, JECrim e citação"
+PCPE16_DEL,36,DPP,Outros temas,"Procedimento, lei processual no tempo e ação civil ex delicto"
+PCPE16_DEL,37,LPE,Outras leis especiais,Uso de peças usadas no conserto (crime do CDC)
+PCPE16_DEL,38,DPP,Inquérito policial e investigação,Indiciado por homicídio no curso do inquérito
+PCPE16_DEL,39,LPE,Estatuto do Idoso,Crimes do Estatuto do Idoso e Lei 9.099/1995
+PCPE16_DEL,40,LPE,Organizações Criminosas,Colaboração premiada
+PCPE16_DEL,41,LPE,Crimes ambientais,Concurso de pessoa física e jurídica na Lei 9.605/1998
+PCPE16_DEL,42,LPE,Lei de Drogas,Porte para consumo pessoal
+PCPE16_DEL,43,LPE,Crimes de trânsito (CTB),Delegado em acidente de trânsito
+PCPE16_DEL,44,LPE,Lei Maria da Penha,Lesão corporal contra a esposa
+PCPE16_DEL,45,LPE,Contravenções penais,Vias de fato
+PCPE16_DEL,46,DC,Direitos e garantias fundamentais e remédios,Direitos e garantias fundamentais
+PCPE16_DEL,47,DC,"Poderes, processo legislativo e controle",Comissão parlamentar de inquérito
+PCPE16_DEL,48,DC,"Poderes, processo legislativo e controle",Processo legislativo e garantias do Legislativo
+PCPE16_DEL,49,DC,"Poderes, processo legislativo e controle","Tratados, sistema de governo e Presidente da República"
+PCPE16_DEL,50,DC,Direitos e garantias fundamentais e remédios,"Direitos sociais, remédios e nacionalidade"
+PCPE16_DEL,51,DC,Teoria da Constituição,Poder de reforma e limites
+PCPE16_DEL,52,DC,"Poderes, processo legislativo e controle",Controle de constitucionalidade
+PCPE16_DEL,53,DC,Organização do Estado e competências,Polícia judiciária e organização político-administrativa
+PCPE16_DEL,54,DC,Princípios fundamentais e outros,Sistema tributário e ordem econômica na CF
+PCPE16_DEL,55,DA,Princípios e serviços públicos,Princípios e fundamentos do direito administrativo
+PCPE16_DEL,56,DA,Atos e processo administrativo,"Convalidação, motivos determinantes e espécies de ato"
+PCPE16_DEL,57,DA,Licitações e contratos,"Concessão, permissão e PPP"
+PCPE16_DEL,58,DA,Licitações e contratos,Licitação e contratação direta
+PCPE16_DEL,59,DA,Agentes públicos e regime disciplinar,"Servidor, empregado e regime estatutário"
+PCPE16_DEL,60,DA,Princípios e serviços públicos,Princípios da administração (STF)
+PCPE16_DEL,61,DA,Poderes administrativos e abuso de poder,Poderes e deveres da administração
+PCPE16_DEL,62,DA,Poderes administrativos e abuso de poder,Abuso de poder em fiscalização ambiental
+PCPE16_DEL,63,DA,Atos e processo administrativo,Recurso administrativo de permissionária
+PCPE16_DEL,64,DCIV,Pessoa natural,Capacidade civil
+PCPE16_DEL,65,DCIV,Negócio jurídico,Elementos acidentais
+PCPE16_DEL,66,DCIV,Negócio jurídico,Defeitos do negócio jurídico
+PCPE16_DEL,67,DCIV,Prescrição e decadência,Prescrição e decadência
+PCPE16_DEL,68,DCIV,Responsabilidade civil,Dano causado por menor impúbere
+PCPE16_DEL,69,DCIV,Propriedade,Usufruto
+PCPE16_DEL,70,DEMP,Empresário e sociedades empresárias,"Estabelecimento, aviamento e clientela"
+PCPE16_DEL,71,DEMP,Títulos de crédito,Endosso e aval no Código Civil
+PCPE16_DEL,72,DEMP,Sociedades,Sociedade empresária e simples por força de lei
+PCPE16_DEL,73,DEMP,Sociedades,Responsabilidade dos sócios
+PCPE16_DEL,74,DFT,Crédito tributário,Suspensão da exigibilidade
+PCPE16_DEL,75,DFT,Obrigação tributária,"Obrigação, fato gerador e capacidade (CTN)"
+PCPE16_DEL,76,DFT,Prescrição e decadência,Prescrição e decadência tributárias
+PCPE16_DEL,77,DFT,Limitações ao poder de tributar,Imunidade recíproca de autarquia
+PCPE16_DEL,78,DFT,Obrigação tributária,Responsabilidade tributária e solidariedade
+PCPE16_DEL,79,DFT,Sistema tributário e fiscalização,Sistema tributário nacional
+PCPE16_DEL,80,DFT,Crédito tributário,Lançamento
+PCPE16_DEL,81,DFT,Crédito tributário,Execução fiscal
+PCPE16_DEL,82,DFT,Crédito tributário,Repetição do indébito
+PCPE16_DEL,83,DAMB,Política ambiental e SISNAMA,"CONAMA, SISNAMA e SNUC"
+PCPE16_DEL,84,DAMB,Unidades de conservação e florestas,Unidade de conservação criada por decreto
+PCPE16_DEL,85,DAMB,Licenciamento e infrações ambientais,Licenciamento no mar territorial (LC 140/2011)
+PCPE16_DEL,86,DAMB,Licenciamento e infrações ambientais,Estudo prévio de impacto ambiental
+PCPE16_DEL,87,DAMB,Licenciamento e infrações ambientais,Infrações administrativas (Decreto 6.514/2008)
+PCPE16_DEL,88,DAMB,Unidades de conservação e florestas,Concessão florestal
+PCPE16_DEL,89,DAMB,Política ambiental e SISNAMA,Natureza do Instituto Chico Mendes
+PCPE16_DEL,90,DAMB,Unidades de conservação e florestas,Unidades de conservação
+PCPE16_DEL,91,DAMB,Responsabilidade ambiental,Responsabilidade civil por dano ambiental
+PCPE16_DEL,92,DEL,Justiça Eleitoral,"Competência dos tribunais, juízes e juntas eleitorais"
+PCPE16_DEL,93,DEL,Alistamento eleitoral,Alistamento no Código Eleitoral
+PCPE16_DEL,94,DEL,Eleições e registro de candidatura,Convenção e registro de candidatura
+PCPE16_DEL,95,DEL,Eleições e registro de candidatura,Lei das Eleições (Lei 9.504/1997)
+PCPE16_DEL,96,DEL,Partidos políticos e convenções,Lei dos Partidos Políticos: disposições preliminares
+PCPE16_DEL,97,DEL,Partidos políticos e convenções,Filiação partidária
+PCPE16_DEL,98,DEL,Partidos políticos e convenções,Convenções partidárias
+PCPE16_DEL,99,DEL,Alistamento eleitoral,"Transferência, segunda via e título eleitoral"
+PCPE16_DEL,100,DEL,Alistamento eleitoral,"Cadastro, restrição de direitos políticos e justificação"
+PCAL22_DEL,1,LP,Interpretação e compreensão de texto,Inferência a partir de dados do texto
+PCAL22_DEL,2,LP,Interpretação e compreensão de texto,Citação no quarto parágrafo
+PCAL22_DEL,3,LP,Interpretação e compreensão de texto,Comparação entre grupos no texto
+PCAL22_DEL,4,LP,Reescrita e correção de frases,Reescrita de período
+PCAL22_DEL,5,LP,Concordância,Concordância da locução verbal
+PCAL22_DEL,6,LP,Reescrita e correção de frases,União de períodos
+PCAL22_DEL,7,LP,"Semântica, vocabulário e figuras",Sentido de forma verbal
+PCAL22_DEL,8,LP,Verbos e vozes verbais,Substituição de locução verbal
+PCAL22_DEL,9,LP,Sintaxe e orações,Função de sujeito
+PCAL22_DEL,10,LP,"Coesão, coerência e conectores",Substituição de conector
+PCAL22_DEL,11,LP,Interpretação e compreensão de texto,Tema do texto
+PCAL22_DEL,12,LP,Interpretação e compreensão de texto,Crítica presente no texto
+PCAL22_DEL,13,LP,Interpretação e compreensão de texto,Ideia evidenciada no texto
+PCAL22_DEL,14,LP,"Semântica, vocabulário e figuras",Sentido de vocábulo
+PCAL22_DEL,15,LP,Regência e crase,Substituição de expressão regida
+PCAL22_DEL,16,LP,"Semântica, vocabulário e figuras",Relação de sentido entre expressões
+PCAL22_DEL,17,LP,"Semântica, vocabulário e figuras",Sinonímia de vocábulo
+PCAL22_DEL,18,LP,Regência e crase,Emprego do acento grave
+PCAL22_DEL,19,LP,Pontuação,Supressão de vírgulas
+PCAL22_DEL,20,LP,Regência e crase,Substituição de preposição
+PCAL22_DEL,21,INF,Redes e protocolos,Intranet em delegacia
+PCAL22_DEL,22,INF,Redes e protocolos,Compartilhamento de armazenamento em rede
+PCAL22_DEL,23,INF,Windows e sistema operacional,Sincronizar configurações no Windows 10
+PCAL22_DEL,24,INF,Segurança da informação,Windows Defender SmartScreen
+PCAL22_DEL,25,INF,Windows e sistema operacional,Nomes de arquivo no Windows 11
+PCAL22_DEL,26,INF,Editores de texto (Word/Writer),Hiperlink no Word 365
+PCAL22_DEL,27,INF,Segurança da informação,Microsoft Defender Antivírus
+PCAL22_DEL,28,INF,Hardware e mídias,Memória cache
+PCAL22_DEL,29,INF,Redes e protocolos,Transferência de arquivos pela Internet
+PCAL22_DEL,30,INF,Planilhas (Excel/Calc),Seleção e operação no Excel 365
+PCAL22_DEL,31,DP,Crimes contra a pessoa,Feminicídio e motivo torpe (bis in idem)
+PCAL22_DEL,32,DP,Crimes contra a pessoa,Imprescritibilidade da injúria racial
+PCAL22_DEL,33,DP,Crimes contra a pessoa,Retratação na calúnia
+PCAL22_DEL,34,DP,Crimes contra a pessoa,Instigação à automutilação
+PCAL22_DEL,35,DP,Crimes contra a fé e a saúde pública,Falsa identidade e autodefesa
+PCAL22_DEL,36,DP,Extinção da punibilidade e prescrição,Prescrição e marcos interruptivos
+PCAL22_DEL,37,DP,Crimes contra o patrimônio,Furto qualificado e receptação
+PCAL22_DEL,38,DP,Crimes contra o patrimônio,Escusa absolutória do neto
+PCAL22_DEL,39,DP,"Iter criminis, tentativa e desistência",Desistência voluntária e arrependimento eficaz
+PCAL22_DEL,40,DP,Concurso de crimes,Exasperação no concurso formal e no crime continuado
+PCAL22_DEL,41,DP,Erro de tipo e de proibição,Erro de proibição direto
+PCAL22_DEL,42,DP,Aplicação da pena,Desinternação condicional na medida de segurança
+PCAL22_DEL,43,DPP,Ação penal,Representação na ação condicionada
+PCAL22_DEL,44,DPP,Inquérito policial e investigação,Requisição de dados cadastrais sem ordem judicial
+PCAL22_DEL,45,DPP,Cadeia de custódia,Quebra da cadeia de custódia
+PCAL22_DEL,46,DPP,Provas e busca e apreensão,Reconhecimento de pessoas
+PCAL22_DEL,47,DPP,Inquérito policial e investigação,Suspeição da autoridade policial
+PCAL22_DEL,48,DPP,Inquérito policial e investigação,Defensor no interrogatório policial
+PCAL22_DEL,49,DPP,Provas e busca e apreensão,Provas derivadas das ilícitas
+PCAL22_DEL,50,DPP,Inquérito policial e investigação,Termo circunstanciado por bombeiro militar
+PCAL22_DEL,51,DPP,Inquérito policial e investigação,Condução coercitiva (STF)
+PCAL22_DEL,52,LPE,Prisão temporária,Prazo da prisão temporária
+PCAL22_DEL,53,DPP,Inquérito policial e investigação,Inquérito instaurado pelo promotor
+PCAL22_DEL,54,DPP,"Atos processuais, recursos e exceções",Intimação do militar
+PCAL22_DEL,55,DC,Teoria da Constituição,Positivismo e fontes do direito constitucional
+PCAL22_DEL,56,DC,"Poderes, processo legislativo e controle",Ação declaratória de constitucionalidade
+PCAL22_DEL,57,DC,Teoria da Constituição,Constituição dirigente
+PCAL22_DEL,58,DC,Teoria da Constituição,Poder constituinte originário e derivado
+PCAL22_DEL,59,DC,Organização do Estado e competências,Municípios na Federação
+PCAL22_DEL,60,DC,Direitos e garantias fundamentais e remédios,Destinatários dos direitos fundamentais
+PCAL22_DEL,61,DC,Direitos políticos e partidos,Candidaturas avulsas
+PCAL22_DEL,62,DC,Direitos e garantias fundamentais e remédios,Habeas corpus contra particular
+PCAL22_DEL,63,DC,Direitos políticos e partidos,Fidelidade partidária
+PCAL22_DEL,64,DC,"Poderes, processo legislativo e controle",Foro por prerrogativa na Constituição estadual
+PCAL22_DEL,65,DC,Administração pública (arts. 37 a 41),Isonomia remuneratória pelo Judiciário
+PCAL22_DEL,66,DC,"Poderes, processo legislativo e controle",Crime comum do Presidente da República
+PCAL22_DEL,67,DC,Ordem social,Proteção do meio ambiente e ação civil pública
+PCAL22_DEL,68,DC,Segurança pública (art. 144) e defesa do Estado,Forças Armadas
+PCAL22_DEL,69,DA,Licitações e contratos,Pregão: prazo de recurso
+PCAL22_DEL,70,DA,Licitações e contratos,Pregão: prazo da sessão de abertura
+PCAL22_DEL,71,DA,Licitações e contratos,Pregão: intenção de recorrer
+PCAL22_DEL,72,DA,Licitações e contratos,Pregão: validade das propostas
+PCAL22_DEL,73,DA,Licitações e contratos,PPP: garantias da administração
+PCAL22_DEL,74,DA,Licitações e contratos,PPP: fundo garantidor e desafetação
+PCAL22_DEL,75,DA,Licitações e contratos,PPP: saneamento de propostas no edital
+PCAL22_DEL,76,DA,Licitações e contratos,PPP: modalidades de licitação
+PCAL22_DEL,77,DA,Licitações e contratos,Concessão: caducidade por transferência de controle
+PCAL22_DEL,78,DA,Licitações e contratos,Concessão: inversão de fases
+PCAL22_DEL,79,DA,Licitações e contratos,Concessão: subconcessão
+PCAL22_DEL,80,DA,Atos e processo administrativo,Capacidade no processo administrativo
+PCAL22_DEL,81,DA,Atos e processo administrativo,Prioridade de tramitação
+PCAL22_DEL,82,DA,Atos e processo administrativo,Decisão coordenada
+PCAL22_DEL,83,DCIV,Negócio jurídico,Requisitos de validade
+PCAL22_DEL,84,DCIV,Negócio jurídico,Condição
+PCAL22_DEL,85,DCIV,Negócio jurídico,Interpretação do negócio jurídico
+PCAL22_DEL,86,DCIV,Negócio jurídico,Dolo e coação: nulidade ou anulabilidade
+PCAL22_DEL,87,DCIV,Negócio jurídico,Simulação por antedata
+PCAL22_DEL,88,DCIV,Responsabilidade civil,Dano como requisito do ato ilícito
+PCAL22_DEL,89,DCIV,Responsabilidade civil,Danos emergentes e lucros cessantes
+PCAL22_DEL,90,DCIV,Responsabilidade civil,Exercício regular de direito
+PCAL22_DEL,91,DCIV,Prescrição e decadência,Decadência convencional
+PCAL22_DEL,92,DCIV,Prescrição e decadência,Finalidade da prescrição e da decadência
+PCAL22_DEL,93,DCIV,Prescrição e decadência,Interrupção extrajudicial da prescrição
+PCAL22_DEL,94,DCIV,Prescrição e decadência,Alteração de prazos por acordo
+PCAL22_DEL,95,DCIV,Responsabilidade civil,Responsabilidade objetiva pelo risco da atividade
+PCAL22_DEL,96,DCIV,Responsabilidade civil,Independência entre as esferas civil e criminal
+PCAL22_DEL,97,LI,Organização e atribuições,Características da função policial em Alagoas
+PCAL22_DEL,98,LI,Regime jurídico dos servidores estaduais,Remoção no regime jurídico de Alagoas
+PCAL22_DEL,99,LPE,ECA,Hospedagem de adolescente desacompanhado
+PCAL22_DEL,100,DH,Sistema interamericano,Legalidade e irretroatividade na Convenção Americana
+PCAL22_DEL,101,LPE,Lei de Drogas,Internação do dependente
+PCAL22_DEL,102,LPE,Crimes Hediondos,Tráfico privilegiado e hediondez
+PCAL22_DEL,103,LPE,Organizações Criminosas,Infiltração de agentes e autorização judicial
+PCAL22_DEL,104,LPE,Lei de Tortura,Tortura de pessoa presa
+PCAL22_DEL,105,LPE,Outras leis especiais,Violação de direito de autor de software
+PCAL22_DEL,106,LPE,Lei Maria da Penha,Mulher transexual
+PCAL22_DEL,107,LPE,Estatuto do Idoso,Abandono de idoso
+PCAL22_DEL,108,LPE,Estatuto do Idoso,Discriminação de pessoa idosa
+PCAL22_DEL,109,ML,Medicina legal,Divisão clássica da medicina legal
+PCAL22_DEL,110,DPP,Provas e busca e apreensão,Assistente técnico (CPP)
+PCAL22_DEL,111,ML,Documentos médico-legais,Parecer médico-legal
+PCAL22_DEL,112,ML,Papiloscopia,Sistema de Vucetich
+PCAL22_DEL,113,ML,Documentos médico-legais,Atestado oficioso
+PCAL22_DEL,114,ML,Traumatologia e balística,Área da lesão por projétil
+PCAL22_DEL,115,ML,Traumatologia forense,Lesão cortante
+PCAL22_DEL,116,ML,Traumatologia e balística,Sinal de Werkgaertner
+PCAL22_DEL,117,ML,Tanatologia,Entomologia forense e tempo de morte
+PCAL22_DEL,118,ML,Tanatologia,Cristais de Westenhoffer-Rocha-Valverde
+PCAL22_DEL,119,ML,Energia elétrica,Sinal de Lichtenberg
+PCAL22_DEL,120,ML,Traumatologia forense,Queimadura de segundo grau
