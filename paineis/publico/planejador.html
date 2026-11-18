@@ -94,7 +94,7 @@ footer{font-size:12px;color:var(--muted);display:grid;gap:6px}
     <label for="i-banca">Assuntos e núcleos da banca<select id="i-banca"><option value="Cebraspe">Cebraspe</option><option value="FGV">FGV</option></select></label>
     <label for="i-ini">Início<input id="i-ini" type="date"></label>
     <label for="i-prova">Data da prova <span class="tag proj" id="t-prova">sem data oficial: hipótese</span><input id="i-prova" type="date"></label>
-    <label for="i-hora">Hora de início do estudo (.ics)<input id="i-hora" type="time"></label>
+    <label for="i-hora" hidden>Hora de início do estudo<input id="i-hora" type="time"></label>
   </div>
   <div class="note">Horas por dia da semana (<span id="h-sem" class="num"></span> h por semana):</div>
   <div class="dias" id="i-dias"></div>
@@ -106,11 +106,10 @@ footer{font-size:12px;color:var(--muted);display:grid;gap:6px}
   </div>
   <div class="acoes noprint">
     <button class="f prim" id="b-replan" title="Recomeça hoje: tira o que já foi feito e redistribui o resto até a prova">Replanejar a partir de hoje</button>
-    <button class="f" id="b-ics">Exportar calendário (.ics)</button>
-    <button class="f" id="b-print">Imprimir</button>
-    <button class="f" id="b-exp">Exportar progresso (JSON)</button>
+    <button class="f prim" id="b-pdf" title="Gera o cronograma de acordo com as seleções acima">Exportar cronograma (PDF)</button>
+    <button class="f" id="b-ics" hidden>.ics</button><button class="f" id="b-print" hidden>Imprimir</button><button class="f" id="b-exp" hidden>JSON</button>
     <label class="f" style="display:inline-block;cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px">Importar progresso<input id="b-imp" type="file" accept="application/json,.json" hidden></label>
-    <label class="f" style="display:inline-block;cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px">Importar materiais (materiais/indice.json)<input id="b-mat" type="file" accept="application/json,.json" hidden></label>
+    <label class="f" hidden style="display:inline-block;cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px">Importar materiais (materiais/indice.json)<input id="b-mat" type="file" accept="application/json,.json" hidden></label>
     <button class="f" id="b-limpar">Apagar progresso deste cargo</button>
   </div>
   <div class="note" id="salvo" aria-live="polite"></div>
@@ -322,6 +321,87 @@ function baixar(nome, texto, tipo){
   document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
 }
 
+// ---------- exportar cronograma em PDF (único formato de exportação) ----------
+// Gerador mínimo de PDF (A4, Helvetica padrão, sem biblioteca externa: funciona offline). Texto em Latin-1 (acentos do português).
+function pdfBytes(paginas){
+  const enc = s => { let o = ''; for (const ch of String(s)) { let c = ch.charCodeAt(0);
+      const m = {8211:'-',8212:'-',8226:'-',8805:'>=',8804:'<=',9733:'*',8217:"'",8216:"'",8220:'"',8221:'"',8594:'->'}[c];
+      if (m !== undefined) { o += m; continue; } if (c > 255) { o += '?'; continue; }
+      o += ch === '(' || ch === ')' || c === 92 ? String.fromCharCode(92) + ch : ch; } return o; };
+  const objs = [], add = s => { objs.push(s); return objs.length; };
+  const catalogo = add(''), arvore = add(''), f1 = add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>'), f2 = add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  const ids = [];
+  paginas.forEach(pg => {
+    const cont = pg.map(l => 'BT /' + (l.b ? 'F2' : 'F1') + ' ' + l.s + ' Tf ' + (l.cor || '0 g') + ' ' + l.x.toFixed(1) + ' ' + l.y.toFixed(1) + ' Td (' + enc(l.t) + ') Tj ET').join('\n');
+    const cid = add('<< /Length ' + cont.length + ' >>\nstream\n' + cont + '\nendstream');
+    ids.push(add('<< /Type /Page /Parent ' + arvore + ' 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 ' + f1 + ' 0 R /F2 ' + f2 + ' 0 R >> >> /Contents ' + cid + ' 0 R >>'));
+  });
+  objs[catalogo - 1] = '<< /Type /Catalog /Pages ' + arvore + ' 0 R >>';
+  objs[arvore - 1] = '<< /Type /Pages /Kids [' + ids.map(i => i + ' 0 R').join(' ') + '] /Count ' + ids.length + ' >>';
+  let out = '%PDF-1.4\n', off = [];
+  objs.forEach((o, i) => { off.push(out.length); out += (i + 1) + ' 0 obj\n' + o + '\nendobj\n'; });
+  const xr = out.length;
+  out += 'xref\n0 ' + (objs.length + 1) + '\n0000000000 65535 f \n' + off.map(n => String(n).padStart(10, '0') + ' 00000 n \n').join('') + 'trailer\n<< /Size ' + (objs.length + 1) + ' /Root ' + catalogo + ' 0 R >>\nstartxref\n' + xr + '\n%%EOF\n';
+  const u = new Uint8Array(out.length); for (let i = 0; i < out.length; i++) u[i] = out.charCodeAt(i) & 255;  // 1 byte por caractere (Latin-1)
+  return u;
+}
+function montarPDF(P){
+  const cg = D.cargos[E.cargo], cen = cg.cen[E.cen], L = 515, X0 = 40, TOP = 800, BASE = 50;
+  const cv = document.createElement('canvas').getContext('2d');
+  const larg = (t, s, b) => { cv.font = (b ? 'bold ' : '') + s + 'px Arial, Helvetica, sans-serif'; return cv.measureText(t).width; };
+  const paginas = [[]]; let y = TOP;
+  const nova = () => { paginas.push([]); y = TOP; };
+  const linha = (t, o) => { o = o || {}; const s = o.s || 9.5, x = X0 + (o.x || 0), max = L - (o.x || 0);
+    const pal = String(t).split(/\s+/), ls = []; let at = '';
+    pal.forEach(p => { const tent = at ? at + ' ' + p : p; if (larg(tent, s, o.b) > max && at) { ls.push(at); at = p; } else at = tent; }); if (at) ls.push(at);
+    ls.forEach((l, i) => { if (y < BASE) nova(); paginas[paginas.length - 1].push({t: l, s, b: o.b, x: i ? x + (o.rec || 0) : x, y, cor: o.cor}); y -= s + 3.2; }); y -= o.depois || 0; };
+  const faixa = E.faixa ? 'faixa ' + E.faixa : 'todas as faixas', nuc = E.nuc ? (+E.nuc === 4 ? 'cauda' : 'núcleo ' + E.nuc) : 'todos os núcleos', dis = E.disc ? (cg.nomes[E.disc] || E.disc) : 'todas as disciplinas';
+  linha('Cronograma de estudos: ' + cg.titulo.replace(/^Radar /, ''), {s: 16, b: 1, depois: 4});
+  linha('Cenário: ' + cen.nome + ' · assuntos e núcleos da banca ' + E.banca, {depois: 1});
+  linha('Recorte: ' + faixa + ', ' + nuc + ', ' + dis, {depois: 1});
+  linha('Período: ' + fdt(E.inicio) + ' a ' + fdt(E.prova) + (E.prova_hipotese ? ' (data da prova hipotética: o edital ainda não saiu)' : ''), {depois: 1});
+  linha('Horas por dia (seg a dom): ' + E.horas.join(', ') + ' · gerado em ' + fdt(hoje()), {depois: 8});
+  if (P.erro) { linha(P.erro, {b: 1}); return paginas; }
+  const tot = t => P.blocos.filter(b => b.tipo === t).reduce((s, b) => s + b.q, 0);
+  linha('Resumo', {s: 12, b: 1, depois: 2});
+  linha('Horas disponíveis ' + fh(P.capTot) + ' · teoria e questões ' + fh(tot('teoria') + tot('questoes')) + ' · revisões ' + fh(tot('revisao')) + ' · simulados ' + fh(tot('simulado')) + ' · discursiva ' + fh(tot('discursiva')) + ' · folga ' + fh(P.folga), {depois: 2});
+  if (P.naoCoube.length) linha('Não couberam ' + P.naoCoube.length + ' assuntos (' + fh(P.naoCoube.reduce((s, t) => s + t.q, 0)) + '): aumente as horas ou reduza o recorte.', {depois: 2});
+  const tq = {}; P.blocos.forEach(b => { if (b.disc) tq[b.disc] = (tq[b.disc] || 0) + b.q; });
+  linha('Horas no plano por disciplina', {b: 1, depois: 1});
+  cen.itens.filter(i => P.discs.includes(i[0])).sort((a, b) => b[1] - a[1]).forEach(i => linha((cg.nomes[i[0]] || i[0]) + ' (faixa ' + i[2] + ', ' + i[1].toLocaleString('pt-BR', {maximumFractionDigits: 1}) + ' questões esperadas): ' + fh(tq[i[0]] || 0), {x: 8}));
+  y -= 8;
+  linha('Cronograma semana a semana', {s: 12, b: 1, depois: 2});
+  const sem = []; P.dias.forEach((d, i) => { const w = Math.floor(i / 7); (sem[w] = sem[w] || []).push(d); });
+  sem.forEach((ds, w) => {
+    if (y < BASE + 60) nova();
+    const q = ds.reduce((s, d) => s + d.blocos.reduce((a, b) => a + b.q, 0), 0);
+    linha('Semana ' + (w + 1) + ': ' + fdt(ds[0].data) + ' a ' + fdt(ds[ds.length - 1].data) + ' · ' + fh(q), {b: 1, s: 10.5, depois: 1});
+    ds.filter(d => d.blocos.length).forEach(d => {
+      linha(DIAS[wd(d.data)] + ' ' + fdt(d.data) + ' · ' + fh(d.blocos.reduce((a, b) => a + b.q, 0)), {b: 1, x: 6});
+      d.blocos.forEach(b => linha('[' + (E.feitos[b.id] ? 'x' : ' ') + '] ' + fh(b.q) + ' ' + TIPO[b.tipo] + (b.n ? ' ' + b.n : '') + ': ' + (b.key ? b.sub + ' (' + (cg.nomes[b.disc] || b.disc) + ', ' + NUCT(b.nuc) + ')' : b.rot), {x: 16, rec: 14, s: 9}));
+    });
+    y -= 5;
+  });
+  y -= 6;
+  linha('Estimativa organizada pelos pesos do radar, não garantia. Serviço independente de preparação, sem vínculo com a FGV, o Cebraspe, a Fundação Aroeira, a SES-TO ou a Polícia Civil.', {s: 8, cor: '0.4 g'});
+  paginas.forEach((pg, i) => pg.push({t: 'Cronograma de estudos · ' + cg.titulo.replace(/^Radar /, '') + ' · página ' + (i + 1) + ' de ' + paginas.length, s: 8, x: X0, y: 28, cor: '0.4 g'}));
+  return paginas;
+}
+function exportarPDF(){
+  const msg = t => { document.getElementById('salvo').textContent = t; };
+  const P = ULT; if (!P) return;
+  const bytes = pdfBytes(montarPDF(P)), nome = 'cronograma_' + E.cargo + '_' + hoje() + '.pdf';
+  if (window.claude && window.claude.use) {
+    window.claude.use('downloads').then(dl => {
+      if (!dl) { msg('Este ambiente não permite salvar arquivos.'); return; }
+      return dl.save({filename: nome, data: new Blob([bytes], {type: 'application/pdf'})}).then(() => msg('PDF salvo: ' + nome), e => msg(e && e.code === 'declined' ? 'Download cancelado.' : 'Não foi possível salvar o PDF aqui.'));
+    });
+    return;
+  }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([bytes], {type: 'application/pdf'})); a.download = nome;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); msg('PDF gerado: ' + nome);
+}
+
 // ---------- replanejamento ----------
 function replanejar(P){
   const h = hoje();
@@ -464,6 +544,7 @@ on('i-nuc', 'change', e => { E.nuc = e.target.value; render(); });
 on('i-disc', 'change', e => { E.disc = e.target.value; render(); });
 on('a-busca', 'input', () => renderAss(ULT));
 on('b-replan', 'click', () => { replanejar(ULT); render(); });
+on('b-pdf', 'click', exportarPDF);
 on('b-ics', 'click', () => baixar('planejador_' + E.cargo + '.ics', ics(ULT), 'text/calendar'));
 if (NO_VISUALIZADOR) document.getElementById('b-print').hidden = true;
 on('saida-fechar', 'click', () => { document.getElementById('saida-txt').hidden = true; });
@@ -478,7 +559,7 @@ window.addEventListener('hashchange', () => { if (location.hash !== HASH_PROPRIO
 document.getElementById('lim').textContent = PR.reforco_fraco.acerto_limite;
 document.getElementById('gerado').textContent = D.gerado_em;
 lerHash(); render();
-window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ics, replanejar, render, padrao, carregarCargo, lerHash, ultimo: () => ULT, hoje, addD};
+window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ics, pdfBytes, montarPDF, replanejar, render, padrao, carregarCargo, lerHash, ultimo: () => ULT, hoje, addD};
 </script>
 </body>
 </html>

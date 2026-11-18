@@ -50,6 +50,11 @@
       PL.E = base(); const txt = PL.ics(P);
       const nev = (txt.match(/BEGIN:VEVENT/g) || []).length;
       add(tag + '.ics: um evento por bloco, CRLF, DTSTART válido', nev === P.blocos.length && txt.includes('\r\n') && !/\r?\n(?!\r)/.test(txt.replace(/\r\n/g, '')) && /DTSTART:\d{8}T\d{6}/.test(txt) && txt.startsWith('BEGIN:VCALENDAR'), nev + ' eventos × ' + P.blocos.length + ' blocos');
+      // PDF do cronograma (única exportação): cabeçalho %PDF, uma página por quebra, todos os blocos presentes, sem dados pessoais
+      PL.E = base(); const pdf = PL.pdfBytes(PL.montarPDF(P)); let pdft = ''; for (let i = 0; i < pdf.length; i++) pdft += String.fromCharCode(pdf[i]);
+      const npg = (pdft.match(/\/Type \/Page /g) || []).length, nbl = (pdft.match(/\] \d+h/g) || []).length;
+      add(tag + 'PDF: arquivo válido com páginas e um item por bloco', pdft.startsWith('%PDF-1.4') && pdft.trimEnd().endsWith('%%EOF') && npg >= 1 && nbl === P.blocos.length, 'páginas ' + npg + ', itens ' + nbl + ' de ' + P.blocos.length);
+      add(tag + 'PDF: só o botão de PDF fica visível entre as exportações', !document.getElementById('b-pdf').hidden && ['b-ics', 'b-print', 'b-exp'].every(id => document.getElementById(id).hidden), '');
       // estado "feito" tira o assunto; replanejar converte blocos marcados
       const k0 = P.tarefas[0].key, E1 = base(); E1.estados[k0] = 'feito';
       add(tag + 'assunto “feito” sai do plano', !PL.planejar(E1).blocos.some(b => b.key === k0), k0);
