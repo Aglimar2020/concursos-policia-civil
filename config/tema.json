@@ -1,0 +1,29 @@
+{
+ "_doc": "Identidade visual (seção 10.0). Ainda não usado pelos geradores (etapa E9). Verde reservado ao Tocantins.",
+ "claro": {
+  "fundo": "#f4f5f7", "painel": "#ffffff", "texto": "#141b2b", "apagado": "#566070", "linha": "#dde1e7",
+  "faixa_a": "#1d3a6e", "faixa_b": "#9db4d8", "faixa_c": "#c9cdd3",
+  "destaque": "#a8541a", "alerta": "#b5541c", "positivo": "#2e7d4f", "chip": "#eaeef5", "estrela": "#b8860b",
+  "to": "#1f7a52", "to_b": "#9fd3b6", "to_c": "#cfd8d2", "to_chip": "#e7f3ec",
+  "fgv": "#6b3fa0", "cebraspe": "#a3245e"
+ },
+ "escuro": {
+  "fundo": "#0f171b", "painel": "#162228", "texto": "#e4ecef", "apagado": "#93a4ac", "linha": "#26353c",
+  "faixa_a": "#6f9be8", "faixa_b": "#34507c", "faixa_c": "#4a5058",
+  "destaque": "#f0a066", "alerta": "#f08a4b", "positivo": "#5cc489", "chip": "#1d2d34", "estrela": "#d4a72c",
+  "to": "#5cc489", "to_b": "#2f6b4c", "to_c": "#47524c", "to_chip": "#18302a",
+  "fgv": "#b48ce6", "cebraspe": "#ec7aab"
+ },
+ "mapa_calor": ["#FFF2B8", "#FFD84D", "#FFAE1F", "#FF7417", "#D9381E", "#9E0F45"],
+ "fontes": {
+  "titulos": {"familia": "IBM Plex Sans Condensed", "pesos": [500, 600, 700], "reserva": "\"Arial Narrow\", Arial, sans-serif"},
+  "texto": {"familia": "Source Sans 3", "pesos": [400, 600], "reserva": "\"Segoe UI\", Arial, sans-serif"},
+  "mono": {"familia": "IBM Plex Mono", "pesos": [400, 500], "reserva": "ui-monospace, Menlo, Consolas, monospace"},
+  "embutidas": false,
+  "_nota": "Fontes WOFF2 ainda não baixadas (pergunta 9). Enquanto embutidas = false, os painéis usam a pilha de reserva."
+ },
+ "layout": {"largura_max": 1180, "espaco": 20, "raio": 6, "quebra_coluna": 860, "gutter_celular": 16},
+ "_decisoes": [
+  "18/11/2026 (proposta, alterável): cores das bancas FGV = roxo, Cebraspe = magenta; distintas do verde do TO e do azul das faixas. Estrela no escuro clareada para contraste (não definida no CLAUDE.md)."
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "_doc": "Cortes do modelo (seções 4.2, 4.3, 4.6 e 6). Faixas em % da prova (questões esperadas em 100).",
+ "faixas": {"A": 7.3, "B": 4.0},
+ "suavizacao_presenca": 0.15,
+ "mistura_edital": 0.25,
+ "pareto_nucleos": [0.5, 0.6667, 0.8],
+ "estrelas": {
+  "tres": {"provas_min": 5, "indice_min": 5.0},
+  "duas": {"provas_min": 3, "indice_min": 2.5}
+ },
+ "recorrente_min_provas": 4,
+ "selo_confianca": {
+  "_doc": "Proposta da seção 4.6 (ainda não exibida nos painéis): nº de provas da banca para o cargo com ano de prova >= ano_minimo.",
+  "ano_minimo": 2021,
+  "alta_min": 5,
+  "media_min": 3
+ },
+ "_decisoes": [
+  "Faixas derivadas de 2,2/30 e 1,2/30 do Radar Enfermagem; herdadas dos Radares FGV."
+ ]
+}

@@ -16,9 +16,35 @@ Uso: py -3 -X utf8 -I scripts/construir_cenarios.py
 """
 import json
 import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import configuracao as cfg  # noqa: E402  (parâmetros em config/)
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = os.path.join(RAIZ, "dados")
+
+
+def params_conferidos(radar):
+    """Parâmetros do modelo vêm de config/; confere que as faixas batem com as dos Radares FGV de origem."""
+    p = cfg.params_modelo()
+    rb = radar["params"]
+    if (rb["FAIXA_A"], rb["FAIXA_B"]) != (p["FAIXA_A"], p["FAIXA_B"]):
+        print("AVISO: faixas de config/faixas.json diferem das dos brutos FGV:", (p["FAIXA_A"], p["FAIXA_B"]), "×", (rb["FAIXA_A"], rb["FAIXA_B"]))
+    return p
+
+
+def texto_pesos(lista):
+    """'2025-26 = 1; 2023 = 0,833; 2022 = 0,75; 2016 = 0,35' a partir dos anos das provas e de config/recencia.json."""
+    por_peso = {}
+    for _pid, _c, _r, ano, _t, w, _u in lista:
+        por_peso.setdefault(w, set()).add(ano)
+    partes = []
+    for w, anos in sorted(por_peso.items(), key=lambda kv: -max(kv[1])):
+        anos = sorted(anos)
+        rot = str(anos[0]) if len(anos) == 1 else f"{anos[0]}-{str(anos[-1])[2:]}" if anos[-1] - anos[0] == len(anos) - 1 else ", ".join(map(str, anos))
+        partes.append(f"{rot} = {cfg.fmt_peso(w)}")
+    return "; ".join(partes)
 
 
 def carregar(*partes):
@@ -62,33 +88,19 @@ def contar_prova(prova_id):
     return c
 
 
-BASE_CDN = "https://cdn.cebraspe.org.br/concursos/"
-# provas do Cebraspe lidas em 17/11/2026: (id da prova, id do cenário, rótulo, ano, total, peso de recência, URL do caderno)
-CEB_DEL = [
-    ("PCMA26_DEL", "CEBRASPE_MA26", "PC-MA 2026", 2026, 100, 1.0, None),
-    ("PCDF26_DEL", "CEBRASPE_DF26", "PC-DF 2026", 2026, 120, 1.0, None),
-    ("PCCE25_DEL", "CEBRASPE_CE25", "PC-CE 2025", 2025, 100, 1.0, BASE_CDN + "pc_ce_25_delegado/arquivos/084_PC_CE_001_01.pdf"),
-    ("PCAL22_DEL", "CEBRASPE_AL23", "PC-AL 2023", 2023, 120, 0.85, BASE_CDN + "pc_al_22_delegado/arquivos/705_DELEGADO_PC_AL_001_01.PDF"),
-    ("PCRJ21_DEL", "CEBRASPE_RJ22", "PC-RJ 2022", 2022, 100, 0.75, BASE_CDN + "pc_rj_21_delegado/arquivos/662_PCRJ_001_01.PDF"),
-    ("PCES22_DEL", "CEBRASPE_ES22", "PC-ES 2022", 2022, 80, 0.75, BASE_CDN + "PC_ES_22_DELEGADO/arquivos/729_PC_ES_001_01.PDF"),
-    ("PCPB21_DEL", "CEBRASPE_PB22", "PC-PB 2022", 2022, 80, 0.75, BASE_CDN + "pc_pb_21/arquivos/627_PCPB_001_01.PDF"),
-    ("PCRO22_DEL", "CEBRASPE_RO22", "PC-RO 2022", 2022, 100, 0.75, BASE_CDN + "pc_ro_22/arquivos/732_PCRO_002_01.PDF"),
-    ("PCPE16_DEL", "CEBRASPE_PE16", "SDS/PE 2016", 2016, 100, 0.35, BASE_CDN + "SDS_PE_16_CIVIL/arquivos/257_SDS_PE_001_01.PDF"),
-]
-CEB_OI = [
-    ("PCPB21_AGT", "CEBRASPE_PB22_AGT", "PC-PB 2022 Agente de Investigação", 2022, 80, 0.75, BASE_CDN + "pc_pb_21/arquivos/629_PC_PB_003_01.PDF"),
-    ("PCRO22_AGT", "CEBRASPE_RO22_AGT", "PC-RO 2022 Agente de Polícia", 2022, 100, 0.75, BASE_CDN + "pc_ro_22/arquivos/733_PCROAGENTE_001_01.PDF"),
-    ("PCPE16_AGT", "CEBRASPE_PE16_AGT", "SDS/PE 2016 Agente de Polícia", 2016, 60, 0.35, BASE_CDN + "SDS_PE_16_CIVIL/arquivos/258_SDS_PE_001_01.PDF"),
-    ("PCAL21_AGT", "CEBRASPE_AL21_AGT", "PC-AL 2021 Agente de Polícia", 2021, 120, 0.7, BASE_CDN + "pc_al_21/arquivos/MATRIZ_600_PCAL_001.PDF"),
-    ("PCGO16_AGT", "CEBRASPE_GO16_AGT", "PC-GO 2016 Agente de Polícia Substituto", 2016, 70, 0.35, BASE_CDN + "pc_go_16/arquivos/277_PCGO_001_01.pdf"),
-]
-# escrivães do Cebraspe lidos em 17/11/2026 (entram na média do OI com o mesmo peso do agente)
-CEB_ESC = [
-    ("PCPB21_ESC", "CEBRASPE_PB22_ESC", "PC-PB 2022 Escrivão de Polícia", 2022, 80, 0.75, BASE_CDN + "pc_pb_21/arquivos/628_PCPB_002_01.PDF"),
-    ("PCAL21_ESC", "CEBRASPE_AL21_ESC", "PC-AL 2021 Escrivão de Polícia", 2021, 120, 0.7, BASE_CDN + "pc_al_21/arquivos/MATRIZ_600_PCAL_002.PDF"),
-    ("PCPE16_ESC", "CEBRASPE_PE16_ESC", "SDS/PE 2016 Escrivão de Polícia", 2016, 60, 0.35, BASE_CDN + "SDS_PE_16_CIVIL/arquivos/258_SDS_PE_002_01.PDF"),
-    ("PCGO16_ESC", "CEBRASPE_GO16_ESC", "PC-GO 2016 Escrivão de Polícia Substituto", 2016, 70, 0.35, BASE_CDN + "pc_go_16/arquivos/277_PCGO_002_01.pdf"),
-]
+# Provas do Cebraspe: listas em config/cenarios_delegado.json e config/cenarios_oi.json;
+# peso de recência pelo ano de aplicação em config/recencia.json.
+# Tupla: (id da prova, id do cenário, rótulo, ano da prova, total, peso de recência, URL do caderno)
+def _tuplas(cargo, filtro=lambda p: True):
+    return [(p["id"], p["cenario"], p["rotulo"], p["ano_prova"], p["total"], cfg.recencia("Cebraspe", p["ano_prova"]), p["url"])
+            for p in cfg.cenarios(cargo)["provas_cebraspe"] if filtro(p)]
+
+
+CEB_DEL = _tuplas("delegado")
+# agente/investigador e escrivão com cenário próprio padrão (MA 2017/2018 tem cenário com texto especial)
+CEB_OI_LISTA = _tuplas("oi", lambda p: not p.get("cenario_proprio_especial"))
+CEB_OI_MA17 = _tuplas("oi", lambda p: p.get("cenario_proprio_especial"))
+CEB_OI_TODAS = CEB_OI_LISTA + CEB_OI_MA17
 
 
 def media_cebraspe(lista, extra=()):
@@ -152,7 +164,7 @@ def gravar(nome_arquivo, cen, locais, situ, params, gerado):
 
 def delegado(nomes, editais, ed):
     radar = carregar("brutos", "radar_pcto_delegado.json")
-    params, v = radar["params"], radar["views"]
+    params, v = params_conferidos(radar), radar["views"]
     prov = {p["k"]: p for p in radar["provas"] + radar["outras"]}
     n_prov = len(radar["provas"])
     n_q = sum(1 for b in radar["bank"] if b[0] != "PCTO14_DEL")  # o banco inclui 60 questões da Aroeira
@@ -197,15 +209,15 @@ def delegado(nomes, editais, ed):
                        ["Uma única prova: a distribuição pode mudar em outro concurso do Cebraspe.",
                         "Gabarito preliminar; reprocessar quando sair o definitivo.",
                         "Classificação de disciplina e tema feita pelo modelo a partir do enunciado e do bloco da prova; revise se algum tema parecer fora do lugar."]))
-    for pid, cid, rot, ano, total, w, url in CEB_DEL[2:]:
+    for pid, cid, rot, ano, total, w, url in [t for t in CEB_DEL if t[0] not in ("PCMA26_DEL", "PCDF26_DEL")]:
         cen.append(cenario(cid, f"Cebraspe, {rot} (prova aplicada)", "Cebraspe", "estrutura_oficial", total, contar_prova(pid), nomes, params, "baixa" if ano < 2020 else "media",
                            f"Prova aplicada de Delegado: {total} questões classificadas, gabarito definitivo. Lida no site do Cebraspe em 17/11/2026.",
                            [url] if url else [],
                            ["Classificação de disciplina e tema feita pelo modelo a partir do caderno; revise se algum tema parecer fora do lugar.",
                             "O desenho de cada edital muda; use junto com a média Cebraspe." ] + (["Prova de 2016: referência histórica, de 10 anos atrás."] if ano < 2020 else [])))
     esp_med = media_cebraspe(CEB_DEL)
-    cen.append(cenario("CEBRASPE_MEDIA", "Cebraspe, média ponderada das provas de Delegado (11 provas)", "Cebraspe", "historico_provas", 100, esp_med, nomes, params, "media",
-                       "Média do perfil por disciplina de 9 provas aplicadas de Delegado (MA 2026, DF 2026, CE 2025, AL 2023, RJ 2022, ES 2022, PB 2022, RO 2022, PE 2016), com peso por recência (2025-26 = 1; 2023 = 0,85; 2022 = 0,75; 2016 = 0,35).",
+    cen.append(cenario("CEBRASPE_MEDIA", f"Cebraspe, média ponderada das provas de Delegado ({len(CEB_DEL)} provas)", "Cebraspe", "historico_provas", 100, esp_med, nomes, params, "media",
+                       "Média do perfil por disciplina de 9 provas aplicadas de Delegado (MA 2026, DF 2026, CE 2025, AL 2023, RJ 2022, ES 2022, PB 2022, RO 2022, PE 2016), com peso por recência (" + texto_pesos(CEB_DEL) + ").",
                        [], ["As provas variam de 80 a 120 questões e de 12 a 15 disciplinas; a média mostra o que o Cebraspe repete, não o desenho do edital do Tocantins.",
                             "Disciplinas regionais (REG) e institucionais (LI) refletem o estado de cada prova, não o Tocantins."]))
     ba = ed["PCBA26"]
@@ -224,13 +236,13 @@ def delegado(nomes, editais, ed):
                    "pct": round(11 * 100 / 120, 1), "origem": "prova aplicada em 05/07/2026; LI 4 itens, REG 7 itens (RIDE e política para mulheres)"})
     locais.append({"uf": "AP", "prova": "PC-AP Delegado 2026 (edital oficial)", "banca": "Cesgranrio", "total": 80, "li": 0, "reg": 6,
                    "pct": round(6 * 100 / 80, 1), "origem": "edital, prova não aplicada"})
-    locais += locais_cebraspe(CEB_DEL[2:])
+    locais += locais_cebraspe([t for t in CEB_DEL if t[0] not in ("PCMA26_DEL", "PCDF26_DEL")])
     gravar("cenarios_banca.json", cen, locais, situacao_de(editais, "delegado"), params, editais["_meta"].get("verificacao_rodada"))
 
 
 def oficial_investigador(nomes, editais, ed):
     radar = carregar("brutos", "radar_fgv_policia_civil.json")
-    params, v = radar["params"], radar["views"]
+    params, v = params_conferidos(radar), radar["views"]
     prov = {p["k"]: p for p in radar["provas"] + radar["outras"]}
     fgv_ids = {p["k"] for p in radar["provas"]}
     n_q = sum(1 for b in radar["bank"] if b[0] in fgv_ids)
@@ -260,13 +272,13 @@ def oficial_investigador(nomes, editais, ed):
                            f"Prova aplicada em 28/01/2018: {tot} questões (20 de conhecimentos gerais e 40 específicos), cinco alternativas, gabarito definitivo. Referência histórica do Cebraspe no Maranhão, de 8 anos atrás.",
                            ["https://cdn.cebraspe.org.br/concursos/PC_MA_17_APC/arquivos/" + ("373_SSPMA_APC_002_01.PDF" if pid.endswith("INV") else "373_SSPMA_APC_001_01.PDF")],
                            ["Prova de 2018, de outro formato que o edital de 2026 (que tem 100 questões e 15 disciplinas).", "Classificação de disciplina e tema feita pelo modelo."]))
-    for pid, cid, rot, ano, total, w, url in CEB_OI + CEB_ESC:
+    for pid, cid, rot, ano, total, w, url in CEB_OI_LISTA:
         cen.append(cenario(cid, f"Cebraspe, {rot} (prova aplicada)", "Cebraspe", "estrutura_oficial", total, contar_prova(pid), nomes, params, "baixa",
                            f"Prova aplicada: {total} questões classificadas, gabarito definitivo. Lida no site do Cebraspe em 17/11/2026.",
                            [url], ["Classificação de disciplina e tema feita pelo modelo a partir do caderno.", "Cargo de agente e escrivão: a mistura de disciplinas gerais (Língua Portuguesa, Informática, Estatística, Contabilidade, Administração) varia por concurso."]
                            + (["Prova de 2016: referência histórica, de 10 anos atrás."] if ano < 2020 else [])))
-    esp_med_oi = media_cebraspe(CEB_OI + CEB_ESC, extra=[("PCMA17_INV", "", "", 2018, 60, 0.5, ""), ("PCMA17_ESC", "", "", 2018, 60, 0.5, "")])
-    cen.append(cenario("CEBRASPE_MEDIA_OI", "Cebraspe, média ponderada das provas de agente, investigador e escrivão (11 provas)", "Cebraspe", "historico_provas", 100, esp_med_oi, nomes, params, "media",
+    esp_med_oi = media_cebraspe(CEB_OI_LISTA, extra=CEB_OI_MA17)
+    cen.append(cenario("CEBRASPE_MEDIA_OI", f"Cebraspe, média ponderada das provas de agente, investigador e escrivão ({len(CEB_OI_TODAS)} provas)", "Cebraspe", "historico_provas", 100, esp_med_oi, nomes, params, "media",
                        "Média do perfil por disciplina de 11 provas aplicadas: agente e investigador (PB 2022, RO 2022, AL 2021, PE 2016, GO 2016, MA 2018 Investigador) e escrivão (PB 2022, AL 2021, PE 2016, GO 2016, MA 2018), com peso só por recência. O escrivão tem o mesmo peso do agente, pois o Cebraspe cobra conteúdo muito parecido nos dois cargos.",
                        [], ["Os editais de agente do Cebraspe diferem bastante entre si (de 60 a 100 questões).", "Disciplinas regionais (REG) e institucionais (LI) refletem o estado de cada prova, não o Tocantins."]))
     ap = ed["PCAP26_OI"]
@@ -280,7 +292,7 @@ def oficial_investigador(nomes, editais, ed):
                    "pct": 7.5, "origem": "edital, prova não aplicada"})
     locais.append({"uf": "MA", "prova": "PC-MA Oficial Investigador 2026 (edital)", "banca": "Cebraspe", "total": 100, "li": 0, "reg": 3,
                    "pct": 3.0, "origem": "edital, prova não aplicada"})
-    locais += locais_cebraspe(CEB_OI + CEB_ESC)
+    locais += locais_cebraspe(CEB_OI_LISTA)
     gravar("cenarios_banca_oi.json", cen, locais, situacao_de(editais, "oficial_investigador"), params, editais["_meta"].get("verificacao_rodada"))
 
 

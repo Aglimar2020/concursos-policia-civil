@@ -33,14 +33,12 @@ D = os.path.join(RAIZ, "dados")
 P = os.path.join(D, "provas")
 CAMPOS_Q = ["prova_id", "banca", "uf", "ano", "grupo_cargo", "numero", "disciplina", "subtema", "assunto", "gabarito", "gabarito_situacao"]
 CAMPOS_E = ["prova_id", "banca", "grupo_cargo", "disciplina", "n_questoes", "fonte_oficial"]
-PESO_CARGO = {"delegado": 1.0, "investigador_agente": 1.0, "escrivao": 0.7, "papiloscopista": 0.6, "policia_judicial": 0.5}
-# Exceções por banca (decisão do usuário, 17/11/2026): escrivães do Cebraspe entram no OI com peso de cargo 1,0.
-# Vai para config/pesos_cargo.json na etapa E4.
-PESO_CARGO_BANCA = {("Cebraspe", "escrivao"): 1.0}
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import configuracao as cfg  # noqa: E402  (pesos de cargo em config/pesos_cargo.json, com exceções por banca)
 
 
 def peso_cargo(banca, grupo):
-    return PESO_CARGO_BANCA.get((banca, grupo), PESO_CARGO[grupo])
+    return cfg.peso_cargo(banca, grupo)
 
 
 def substituir_no_lugar(linhas, chave, valor, novas):
@@ -96,7 +94,7 @@ def main():
     ap.add_argument("--uf", required=True)
     ap.add_argument("--ano", type=int, required=True)
     ap.add_argument("--cargo", required=True, help="nome do cargo, ex.: Delegado")
-    ap.add_argument("--grupo-cargo", required=True, choices=sorted(PESO_CARGO))
+    ap.add_argument("--grupo-cargo", required=True, choices=cfg.grupos_cargo())
     ap.add_argument("--nome", required=True)
     ap.add_argument("--total", type=int, default=0, help="nº de questões da prova (para conferir)")
     ap.add_argument("--url-caderno", default="")

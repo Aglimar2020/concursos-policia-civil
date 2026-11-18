@@ -3,16 +3,16 @@
   "gerado_em": "2026-11-12",
   "params": {
    "REC": {
-    "2026": 1.0,
-    "2025": 1.0,
-    "2024": 0.9,
-    "2023": 0.75,
-    "2022": 0.6,
-    "2021": 0.5,
-    "2015": 0.25,
-    "2014": 0.2,
+    "2012": 0.12,
     "2013": 0.15,
-    "2012": 0.12
+    "2014": 0.2,
+    "2015": 0.25,
+    "2021": 0.5,
+    "2022": 0.6,
+    "2023": 0.75,
+    "2024": 0.9,
+    "2025": 1.0,
+    "2026": 1.0
    },
    "SMOOTH": 0.15,
    "EDITAL_MIX": 0.25,
@@ -1000,83 +1000,6 @@
    ]
   },
   {
-   "id": "CEBRASPE_PE16_AGT",
-   "nome": "Cebraspe, SDS/PE 2016 Agente de Polícia (prova aplicada)",
-   "banca": "Cebraspe",
-   "tipo": "estrutura_oficial",
-   "total": 60,
-   "tipo_itens": "disciplinas",
-   "completo": true,
-   "confianca": "baixa",
-   "resumo_confianca": "Prova aplicada: 60 questões classificadas, gabarito definitivo. Lida no site do Cebraspe em 17/11/2026.",
-   "itens": [
-    {
-     "codigo": "LP",
-     "nome": "Língua Portuguesa",
-     "esp": 12,
-     "esp100": 20.0,
-     "faixa": "A"
-    },
-    {
-     "codigo": "DC",
-     "nome": "Direito Constitucional",
-     "esp": 10,
-     "esp100": 16.67,
-     "faixa": "A"
-    },
-    {
-     "codigo": "DPP",
-     "nome": "Direito Processual Penal",
-     "esp": 10,
-     "esp100": 16.67,
-     "faixa": "A"
-    },
-    {
-     "codigo": "DA",
-     "nome": "Direito Administrativo",
-     "esp": 9,
-     "esp100": 15.0,
-     "faixa": "A"
-    },
-    {
-     "codigo": "DP",
-     "nome": "Direito Penal",
-     "esp": 9,
-     "esp100": 15.0,
-     "faixa": "A"
-    },
-    {
-     "codigo": "INF",
-     "nome": "Informática e Tecnologia",
-     "esp": 8,
-     "esp100": 13.33,
-     "faixa": "A"
-    },
-    {
-     "codigo": "LI",
-     "nome": "Legislação Institucional",
-     "esp": 1,
-     "esp100": 1.67,
-     "faixa": "C"
-    },
-    {
-     "codigo": "LPE",
-     "nome": "Legislação Penal Especial",
-     "esp": 1,
-     "esp100": 1.67,
-     "faixa": "C"
-    }
-   ],
-   "fontes": [
-    "https://cdn.cebraspe.org.br/concursos/SDS_PE_16_CIVIL/arquivos/258_SDS_PE_001_01.PDF"
-   ],
-   "ressalvas": [
-    "Classificação de disciplina e tema feita pelo modelo a partir do caderno.",
-    "Cargo de agente e escrivão: a mistura de disciplinas gerais (Língua Portuguesa, Informática, Estatística, Contabilidade, Administração) varia por concurso.",
-    "Prova de 2016: referência histórica, de 10 anos atrás."
-   ]
-  },
-  {
    "id": "CEBRASPE_AL21_AGT",
    "nome": "Cebraspe, PC-AL 2021 Agente de Polícia (prova aplicada)",
    "banca": "Cebraspe",
@@ -1171,6 +1094,83 @@
    "ressalvas": [
     "Classificação de disciplina e tema feita pelo modelo a partir do caderno.",
     "Cargo de agente e escrivão: a mistura de disciplinas gerais (Língua Portuguesa, Informática, Estatística, Contabilidade, Administração) varia por concurso."
+   ]
+  },
+  {
+   "id": "CEBRASPE_PE16_AGT",
+   "nome": "Cebraspe, SDS/PE 2016 Agente de Polícia (prova aplicada)",
+   "banca": "Cebraspe",
+   "tipo": "estrutura_oficial",
+   "total": 60,
+   "tipo_itens": "disciplinas",
+   "completo": true,
+   "confianca": "baixa",
+   "resumo_confianca": "Prova aplicada: 60 questões classificadas, gabarito definitivo. Lida no site do Cebraspe em 17/11/2026.",
+   "itens": [
+    {
+     "codigo": "LP",
+     "nome": "Língua Portuguesa",
+     "esp": 12,
+     "esp100": 20.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DC",
+     "nome": "Direito Constitucional",
+     "esp": 10,
+     "esp100": 16.67,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 10,
+     "esp100": 16.67,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DA",
+     "nome": "Direito Administrativo",
+     "esp": 9,
+     "esp100": 15.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 9,
+     "esp100": 15.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "INF",
+     "nome": "Informática e Tecnologia",
+     "esp": 8,
+     "esp100": 13.33,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LI",
+     "nome": "Legislação Institucional",
+     "esp": 1,
+     "esp100": 1.67,
+     "faixa": "C"
+    },
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 1,
+     "esp100": 1.67,
+     "faixa": "C"
+    }
+   ],
+   "fontes": [
+    "https://cdn.cebraspe.org.br/concursos/SDS_PE_16_CIVIL/arquivos/258_SDS_PE_001_01.PDF"
+   ],
+   "ressalvas": [
+    "Classificação de disciplina e tema feita pelo modelo a partir do caderno.",
+    "Cargo de agente e escrivão: a mistura de disciplinas gerais (Língua Portuguesa, Informática, Estatística, Contabilidade, Administração) varia por concurso.",
+    "Prova de 2016: referência histórica, de 10 anos atrás."
    ]
   },
   {
@@ -1647,113 +1647,113 @@
     {
      "codigo": "LP",
      "nome": "Língua Portuguesa",
-     "esp": 13.35,
-     "esp100": 13.35,
+     "esp": 13.33,
+     "esp100": 13.33,
      "faixa": "A"
     },
     {
      "codigo": "DPP",
      "nome": "Direito Processual Penal",
-     "esp": 11.67,
-     "esp100": 11.67,
+     "esp": 11.68,
+     "esp100": 11.68,
      "faixa": "A"
     },
     {
      "codigo": "DP",
      "nome": "Direito Penal",
-     "esp": 11.65,
-     "esp100": 11.65,
+     "esp": 11.64,
+     "esp100": 11.64,
      "faixa": "A"
     },
     {
      "codigo": "INF",
      "nome": "Informática e Tecnologia",
-     "esp": 10.72,
-     "esp100": 10.72,
+     "esp": 10.74,
+     "esp100": 10.74,
      "faixa": "A"
     },
     {
      "codigo": "LPE",
      "nome": "Legislação Penal Especial",
-     "esp": 9.7,
-     "esp100": 9.7,
+     "esp": 9.72,
+     "esp100": 9.72,
      "faixa": "A"
     },
     {
      "codigo": "DC",
      "nome": "Direito Constitucional",
-     "esp": 9.17,
-     "esp100": 9.17,
+     "esp": 9.16,
+     "esp100": 9.16,
      "faixa": "A"
     },
     {
      "codigo": "DA",
      "nome": "Direito Administrativo",
-     "esp": 8.63,
-     "esp100": 8.63,
+     "esp": 8.62,
+     "esp100": 8.62,
      "faixa": "A"
     },
     {
      "codigo": "LI",
      "nome": "Legislação Institucional",
-     "esp": 4.33,
-     "esp100": 4.33,
+     "esp": 4.32,
+     "esp100": 4.32,
      "faixa": "B"
     },
     {
      "codigo": "REG",
      "nome": "Conhecimentos Regionais",
-     "esp": 3.2,
-     "esp100": 3.2,
+     "esp": 3.19,
+     "esp100": 3.19,
      "faixa": "C"
     },
     {
      "codigo": "CONT",
      "nome": "Contabilidade",
-     "esp": 2.98,
-     "esp100": 2.98,
+     "esp": 2.99,
+     "esp100": 2.99,
      "faixa": "C"
     },
     {
      "codigo": "DH",
      "nome": "Direitos Humanos",
-     "esp": 2.73,
-     "esp100": 2.73,
+     "esp": 2.7,
+     "esp100": 2.7,
      "faixa": "C"
     },
     {
      "codigo": "ETI",
      "nome": "Ética no Serviço Público",
-     "esp": 2.48,
-     "esp100": 2.48,
+     "esp": 2.46,
+     "esp100": 2.46,
      "faixa": "C"
     },
     {
      "codigo": "RLM",
      "nome": "Raciocínio Lógico e Matemática",
-     "esp": 2.38,
-     "esp100": 2.38,
+     "esp": 2.39,
+     "esp100": 2.39,
      "faixa": "C"
     },
     {
      "codigo": "ARQ",
      "nome": "Arquivologia",
-     "esp": 2.31,
-     "esp100": 2.31,
+     "esp": 2.32,
+     "esp100": 2.32,
      "faixa": "C"
     },
     {
      "codigo": "EST",
      "nome": "Estatística",
-     "esp": 1.55,
-     "esp100": 1.55,
+     "esp": 1.56,
+     "esp100": 1.56,
      "faixa": "C"
     },
     {
      "codigo": "ADM",
      "nome": "Noções de Administração",
-     "esp": 1.54,
-     "esp100": 1.54,
+     "esp": 1.55,
+     "esp100": 1.55,
      "faixa": "C"
     },
     {
@@ -2082,16 +2082,6 @@
    "origem": "prova aplicada (2022)"
   },
   {
-   "uf": "PE",
-   "prova": "SDS/PE 2016 Agente de Polícia (prova aplicada)",
-   "banca": "Cebraspe",
-   "total": 60,
-   "li": 1,
-   "reg": 0,
-   "pct": 1.7,
-   "origem": "prova aplicada (2016)"
-  },
-  {
    "uf": "AL",
    "prova": "PC-AL 2021 Agente de Polícia (prova aplicada)",
    "banca": "Cebraspe",
@@ -2100,6 +2090,16 @@
    "reg": 5,
    "pct": 11.7,
    "origem": "prova aplicada (2021)"
+  },
+  {
+   "uf": "PE",
+   "prova": "SDS/PE 2016 Agente de Polícia (prova aplicada)",
+   "banca": "Cebraspe",
+   "total": 60,
+   "li": 1,
+   "reg": 0,
+   "pct": 1.7,
+   "origem": "prova aplicada (2016)"
   },
   {
    "uf": "GO",

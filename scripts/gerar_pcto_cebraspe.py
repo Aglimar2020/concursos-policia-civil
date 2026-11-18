@@ -3,6 +3,9 @@
 Usa só classificação e gabarito (dados/provas/questoes.csv), os cenários e o editais.json."""
 import csv, json, os
 from collections import defaultdict
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import configuracao as cfg  # noqa: E402
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = os.path.join(RAIZ, "dados")
@@ -19,16 +22,15 @@ if isinstance(provas_meta, dict):
 meta = {p.get("id") or p.get("prova_id"): p for p in provas_meta}
 Q = list(csv.DictReader(open(os.path.join(D, "provas", "questoes.csv"), encoding="utf-8", newline="")))
 
-# (id da prova, rótulo, ano, peso de recência, formato, situação do gabarito)
-DEL = [("PCMA26_DEL", "PC-MA 2026", 2026, 1.0, "Múltipla escolha", "preliminar"), ("PCDF26_DEL", "PC-DF 2026", 2026, 1.0, "Certo/errado", "definitivo"),
-       ("PCCE25_DEL", "PC-CE 2025", 2025, 1.0, "Múltipla escolha", "definitivo"), ("PCAL22_DEL", "PC-AL 2023", 2023, 0.85, "Certo/errado", "definitivo"), ("PCRJ21_DEL", "PC-RJ 2022", 2022, 0.75, "Múltipla escolha", "definitivo"),
-       ("PCES22_DEL", "PC-ES 2022", 2022, 0.75, "Múltipla escolha", "definitivo"), ("PCPB21_DEL", "PC-PB 2022", 2022, 0.75, "Múltipla escolha", "definitivo"),
-       ("PCRO22_DEL", "PC-RO 2022", 2022, 0.75, "Múltipla escolha", "definitivo"), ("PCPE16_DEL", "PC-PE 2016", 2016, 0.35, "Múltipla escolha", "definitivo")]
-OI = [("PCPB21_AGT", "PC-PB 2022 Agente", 2022, 0.75, "Múltipla escolha", "definitivo"), ("PCRO22_AGT", "PC-RO 2022 Agente", 2022, 0.75, "Múltipla escolha", "definitivo"),
-      ("PCAL21_AGT", "PC-AL 2021 Agente", 2021, 0.7, "Certo/errado", "definitivo"), ("PCPE16_AGT", "PC-PE 2016 Agente", 2016, 0.35, "Múltipla escolha", "definitivo"), ("PCGO16_AGT", "PC-GO 2016 Agente", 2016, 0.35, "Múltipla escolha", "definitivo"),
-      ("PCMA17_INV", "PC-MA 2018 Investigador", 2018, 0.5, "Múltipla escolha", "definitivo"),
-      ("PCPB21_ESC", "PC-PB 2022 Escrivão", 2022, 0.75, "Múltipla escolha", "definitivo"), ("PCAL21_ESC", "PC-AL 2021 Escrivão", 2021, 0.7, "Certo/errado", "definitivo"), ("PCPE16_ESC", "PC-PE 2016 Escrivão", 2016, 0.35, "Múltipla escolha", "definitivo"),
-      ("PCGO16_ESC", "PC-GO 2016 Escrivão", 2016, 0.35, "Múltipla escolha", "definitivo"), ("PCMA17_ESC", "PC-MA 2018 Escrivão", 2018, 0.5, "Múltipla escolha", "definitivo")]
+# (id da prova, rótulo, ano da prova, peso de recência, formato, situação do gabarito): listas em config/cenarios_*.json,
+# peso de recência em config/recencia.json.
+def _lista(cargo):
+    return [(p["id"], p["rotulo_curto"], p["ano_prova"], cfg.recencia("Cebraspe", p["ano_prova"]), p["formato_rotulo"], p["gabarito"])
+            for p in cfg.cenarios(cargo)["provas_cebraspe"]]
+
+
+DEL = _lista("delegado")
+OI = _lista("oi")
 DETALHADAS = {"PCMA26_DEL", "PCDF26_DEL", "PCCE25_DEL", "PCMA17_INV", "PCMA17_ESC", "PCPB21_AGT", "PCPB21_ESC", "PCRO22_AGT", "PCPE16_AGT", "PCPE16_ESC", "PCGO16_AGT", "PCGO16_ESC", "PCAL21_AGT", "PCAL21_ESC"}  # provas com subtema específico por questão
 
 por = defaultdict(lambda: defaultdict(int)); tem = defaultdict(list)
@@ -38,7 +40,7 @@ for r in Q:
 
 
 def faixa(v):
-    return "A" if v >= 7.3 else ("B" if v >= 4.0 else "C")
+    return cfg.faixa(v)
 
 
 def bloco(lista):
@@ -53,7 +55,7 @@ def bloco(lista):
         n = sum(1 for p, *_ in provas if por[p].get(d, 0) > 0)
         out.append({"c": d, "nome": curtos.get(d, nomes.get(d, d)), "med": round(med, 2), "min": min(pct.values()), "max": max(pct.values()),
                     "n": n, "faixa": faixa(med), "pct": pct})
-    out.sort(key=lambda x: -x["med"])
+    out.sort(key=lambda x: (-x["med"], x["c"]))  # desempate pelo código: saída igual em toda execução
     # temas das provas detalhadas
     temas = defaultdict(lambda: defaultdict(lambda: {"q": 0, "p": set()}))
     for p, rot, *_ in provas:

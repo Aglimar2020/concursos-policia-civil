@@ -1,0 +1,16 @@
+{
+ "_doc": "PESO_CARGO por grupo de cargo (seção 4.1). Exceções por banca têm prioridade sobre o padrão.",
+ "padrao": {
+  "delegado": 1.0,
+  "investigador_agente": 1.0,
+  "escrivao": 0.7,
+  "papiloscopista": 0.6,
+  "policia_judicial": 0.5
+ },
+ "excecoes_por_banca": {
+  "Cebraspe": {"escrivao": 1.0}
+ },
+ "_decisoes": [
+  "17/11/2026 (usuário): escrivães do Cebraspe entram na média do Oficial Investigador com peso de cargo 1,0 (só recência); escrivães da FGV (AM 2022, MA 2012) seguem com 0,7. Revisar quando o edital do PC-TO definir o cargo unificado."
+ ]
+}

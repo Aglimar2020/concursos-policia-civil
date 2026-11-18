@@ -57,3 +57,17 @@ Ao editar à mão, mantenha os campos `edital_oficial.confirmado`, `caderno.stat
 - `normalizar.py` recusa rodar se a base tiver provas que não vêm de `dados/brutos/` (as do Cebraspe), porque as apagaria.
 - `scripts/rodadas/`: scripts históricos de verificação de editais. Recusam rodar sem `--forcar`, porque regravariam `editais.json` com os dados daquele dia.
 - Todos os scripts gravam JSON e HTML com fim de linha LF, também no Windows.
+
+## 6. Parâmetros do modelo (config/)
+
+Nenhum número do modelo fica no código. Para mudar um critério (sempre com autorização registrada na seção 16 do CLAUDE.md), edite:
+
+| Arquivo | O que define |
+|---|---|
+| `config/recencia.json` | peso de recência por banca e ano de aplicação da prova (ano ausente = erro) |
+| `config/pesos_cargo.json` | peso por grupo de cargo, com exceções por banca |
+| `config/faixas.json` | faixas A/B, suavização, mistura de edital, cortes de Pareto, estrelas, selo de confiança |
+| `config/cenarios_delegado.json`, `config/cenarios_oi.json` | provas do Cebraspe de cada cenário, regra da previsão, hipótese do PC-TO |
+| `config/filtros.json`, `config/tema.json` | filtros vinculados e identidade visual (ainda não usados pelos painéis) |
+
+Depois de editar, rode `construir_cenarios.py`, `gerar_radar.py`, `gerar_pcto_cebraspe.py` e `testes.py`.

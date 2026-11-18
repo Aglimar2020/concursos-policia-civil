@@ -21,7 +21,10 @@ D = os.path.join(RAIZ, "dados")
 P = os.path.join(D, "provas")
 TOL = 0.05            # tolerância para somas em pontos (ex.: 100 ± 0,05)
 MAX_TEXTO = 200       # acima disso, um campo de classificação parece enunciado colado
-PARETO = (0.50, 2 / 3, 0.80)   # cortes dos núcleos 1, 2 e 3 (seção 6)
+with open(os.path.join(RAIZ, "config", "faixas.json"), encoding="utf-8") as _f:
+    _FX = json.load(_f)
+PARETO = tuple(_FX["pareto_nucleos"])   # cortes dos núcleos 1, 2 e 3 (seção 6), de config/faixas.json
+ESTRELAS = _FX["estrelas"]
 
 resultados = []       # (grupo, nome, status, detalhe)
 
@@ -169,7 +172,8 @@ for arq in ("assuntos_delegado.json", "assuntos_policia_civil.json"):
         esperado = 1 if antes < PARETO[0] else 2 if antes < PARETO[1] else 3 if antes < PARETO[2] else 4
         if a["nucleo"] != esperado:
             nuc.append(f"#{a['ranking']} {a['assunto']}: {a['nucleo']}≠{esperado}")
-        e = "★★★" if a["provas"] >= 5 or a["indice"] >= 5 else "★★" if a["provas"] >= 3 or a["indice"] >= 2.5 else "★"
+        e3, e2 = ESTRELAS["tres"], ESTRELAS["duas"]
+        e = "★★★" if a["provas"] >= e3["provas_min"] or a["indice"] >= e3["indice_min"] else "★★" if a["provas"] >= e2["provas_min"] or a["indice"] >= e2["indice_min"] else "★"
         if a["prioridade"] != e:
             est_.append(f"{a['assunto']}: {a['prioridade']}≠{e}")
     ok_ou_falha(G, f"{arq}: acumulado de Pareto monótono e chega a 1", mono + ([] if abs(ac - 1) < 0.002 else [f"final {ac:.4f}"]))
@@ -178,6 +182,35 @@ for arq in ("assuntos_delegado.json", "assuntos_policia_civil.json"):
     ok_ou_falha(G, f"{arq}: sem assunto duplicado",
                 [k for k, n in Counter((a["disciplina"], a["assunto"]) for a in A).items() if n > 1])
     ok_ou_falha(G, f"{arq}: sem disciplina OUT", [a["assunto"] for a in A if a["disciplina"] == "OUT"])
+
+# ---------------------------------------------------------------- 7b. config/ (seção 4: parâmetros fora do código)
+G = "Config"
+CFGD = os.path.join(RAIZ, "config")
+if os.path.isdir(CFGD):
+    rec = ler_json(CFGD, "recencia.json")
+    ok_ou_falha(G, "toda prova FGV/Cebraspe tem peso de recência para o ano da prova",
+                [f"{i} ({p['banca']} {p['ano']})" for i, p in PV.items() if p["banca"] in rec and str(p["ano"]) not in rec[p["banca"]]])
+    pcg = ler_json(CFGD, "pesos_cargo.json")
+    def _pc(b, g):
+        return pcg.get("excecoes_por_banca", {}).get(b, {}).get(g, pcg["padrao"].get(g))
+    ok_ou_falha(G, "peso_cargo de provas.json = config/pesos_cargo.json",
+                [f"{i}: {p['peso_cargo']} × {_pc(p['banca'], p['grupo_cargo'])}" for i, p in PV.items()
+                 if p["banca"] in ("FGV", "Cebraspe") and p["peso_cargo"] != _pc(p["banca"], p["grupo_cargo"])])
+    lst = []
+    for arq in ("cenarios_delegado.json", "cenarios_oi.json"):
+        for x in ler_json(CFGD, arq)["provas_cebraspe"]:
+            p = PV.get(x["id"])
+            if p is None:
+                lst.append(f"{x['id']}: não está em provas.json")
+            elif (p["ano"], p["n_questoes"]) != (x["ano_prova"], x["total"]):
+                lst.append(f"{x['id']}: config {x['ano_prova']}/{x['total']} × provas.json {p['ano']}/{p['n_questoes']}")
+    ok_ou_falha(G, "listas de config/cenarios_*.json batem com provas.json (ano e total)", lst)
+    fx = ler_json(CFGD, "faixas.json")["faixas"]
+    ok_ou_falha(G, "cortes de faixa dos cenários gravados = config/faixas.json",
+                [arq for arq in ("cenarios_banca.json", "cenarios_banca_oi.json")
+                 if (ler_json(D, arq)["_meta"]["params"]["FAIXA_A"], ler_json(D, arq)["_meta"]["params"]["FAIXA_B"]) != (fx["A"], fx["B"])])
+else:
+    reg(G, "config/ existe", "FALHA", "pasta config/ não encontrada")
 
 # ---------------------------------------------------------------- 8. painéis (seção 2)
 G = "Painéis"

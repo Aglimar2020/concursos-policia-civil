@@ -6,6 +6,9 @@ Depende de: dados/cenarios_banca.json, dados/cenarios_banca_oi.json, dados/prova
 """
 import json, csv, sys, collections, pathlib
 R = pathlib.Path(__file__).resolve().parent.parent.as_posix() + "/"  # raiz do projeto (funciona com \ e /)
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import configuracao as cfg  # noqa: E402  (parâmetros em config/)
+CFG_D, CFG_O = cfg.cenarios("delegado"), cfg.cenarios("oi")
 OUT = sys.argv[1]
 disc = {d["codigo"]: d["nome"] for d in json.load(open(R + "dados/disciplinas.json", encoding="utf-8"))}
 
@@ -19,17 +22,17 @@ def alloc(pct, T, minq=0.5):
     big = {k: v for k, v in q.items() if v >= minq}
     tot = sum(big.values()); big = {k: v * T / tot for k, v in big.items()}
     fl = {k: int(v) for k, v in big.items()}; rest = T - sum(fl.values())
-    for k in sorted(big, key=lambda k: -(big[k] - fl[k]))[:rest]: fl[k] += 1
+    for k in sorted(big, key=lambda k: (-(big[k] - fl[k]), k))[:rest]: fl[k] += 1  # desempate pelo código: mesmo quadro em toda execução
     return fl, {k: round(v, 1) for k, v in q.items() if v < minq}
 def blend(a, b, wa):
-    ks = set(a) | set(b); return {k: wa * a.get(k, 0) + (1 - wa) * b.get(k, 0) for k in ks}
+    ks = sorted(set(a) | set(b)); return {k: wa * a.get(k, 0) + (1 - wa) * b.get(k, 0) for k in ks}
 def mean(ds):
-    ks = set().union(*ds); return {k: sum(d.get(k, 0) for d in ds) / len(ds) for k in ks}
+    ks = sorted(set().union(*ds)); return {k: sum(d.get(k, 0) for d in ds) / len(ds) for k in ks}
 
-def faixa(p): return "A" if p >= 7.3 else ("B" if p >= 4.0 else "C")
+def faixa(p): return cfg.faixa(p)
 
-def tabela(pct, T, cenarios, ALL, rec, presrec=None, nrec=None):
-    fl, peq = alloc(pct, T)
+def tabela(pct, T, cenarios, ALL, rec, presrec=None, nrec=None, minq=0.5):
+    fl, peq = alloc(pct, T, minq)
     rows = []
     for k, q in sorted(fl.items(), key=lambda kv: (-kv[1], kv[0])):
         vals = [cenarios[c].get(k, 0) * T / 100 for c in cenarios]
@@ -37,33 +40,33 @@ def tabela(pct, T, cenarios, ALL, rec, presrec=None, nrec=None):
                          min=round(min(vals)), max=round(max(vals)),
                          pres=sum(1 for c in cenarios if cenarios[c].get(k, 0) > 0), n=len(cenarios),
                          presrec=(presrec[k] if presrec is not None and k in presrec else (0 if presrec is not None else sum(1 for c in rec if ALL[c].get(k, 0) > 0))), nrec=(nrec or len(rec))))
-    return rows, [dict(c=k, nome=disc.get(k, k), q=v) for k, v in sorted(peq.items(), key=lambda kv: -kv[1])]
+    return rows, [dict(c=k, nome=disc.get(k, k), q=v) for k, v in sorted(peq.items(), key=lambda kv: (-kv[1], kv[0]))]
 
 # ---------- Delegado (100 questões)
-rec_d = ["CEBRASPE_MA26", "CEBRASPE_PE26", "CEBRASPE_DF26", "CEBRASPE_CE25"]
-hist_d = [k for k in CD if k.startswith("CEBRASPE_") and k != "CEBRASPE_MEDIA"]
-D_pct = blend(mean([CD[k] for k in rec_d]), CD["CEBRASPE_MEDIA"], 0.5)
-Drows, Dpeq = tabela(D_pct, 100, {k: CD[k] for k in hist_d}, CD, rec_d)
+PD = CFG_D["previsao"]
+rec_d = PD["recentes"]
+T_D = CFG_D["total_prova_pcto"]
+hist_d = [k for k in CD if k.startswith("CEBRASPE_") and k != PD["media"]]
+D_pct = blend(mean([CD[k] for k in rec_d]), CD[PD["media"]], PD["peso_recentes"])
+Drows, Dpeq = tabela(D_pct, T_D, {k: CD[k] for k in hist_d}, CD, rec_d, minq=PD["min_questoes"])
 # ---------- Oficial Investigador (80 questões)
-hist_o = [k for k in CO if k.startswith("CEBRASPE_") and k != "CEBRASPE_MEDIA_OI"]
-O_pct = blend(CO["CEBRASPE_MA26_OI"], CO["CEBRASPE_MEDIA_OI"], 0.5)
+PO = CFG_O["previsao"]
+T_O = CFG_O["total_prova_pcto"]
+hist_o = [k for k in CO if k.startswith("CEBRASPE_") and k != PO["media"]]
+O_pct = blend(mean([CO[k] for k in PO["recentes"]]), CO[PO["media"]], PO["peso_recentes"])
 # Presença das disciplinas nos 3 editais de 2026 de nível superior do Cebraspe (lidos em 17/11/2026):
 # PC-MA OI (quadro por disciplina), PC-AL Agente/Escrivão (blocos 50+70 itens C/E) e PC-PE Agente/Escrivão (blocos 20+40).
 # Legislação institucional e penal especial contam como presentes mesmo quando embutidas em outra disciplina (MA: no Administrativo; PE: no Penal).
-ED26_OI = {
-    "MA": {"LP", "INF", "RLM", "CONT", "EST", "ADM", "REG", "DP", "DPP", "DA", "DC", "LPE", "DH", "ML", "CRIM", "LI"},
-    "AL": {"LP", "INF", "RLM", "DH", "ETI", "ATU", "DP", "DPP", "DC", "DA", "LI", "LPE", "CONT", "EST", "DDIG"},
-    "PE": {"LP", "INF", "RLM", "CONT", "EST", "DC", "DA", "DP", "DPP", "LI", "LPE"},
-}
+ED26_OI = {uf: set(v) for uf, v in PO["presenca_editais_2026"].items() if not uf.startswith("_")}  # config/cenarios_oi.json
 pres26 = collections.Counter(k for v in ED26_OI.values() for k in v)
-O_pct = {k: v for k, v in O_pct.items() if pres26.get(k, 0) > 0 or k in ("ATU",)}  # ARQ não consta em nenhum edital de 2026: sai e o peso é redistribuído
-Orows, Opeq = tabela(O_pct, 80, {k: CO[k] for k in hist_o}, CO, ["CEBRASPE_MA26_OI"], presrec=pres26, nrec=3)
+O_pct = {k: v for k, v in O_pct.items() if pres26.get(k, 0) > 0 or k in PO["manter_mesmo_sem_presenca"]}  # ARQ não consta em nenhum edital de 2026: sai e o peso é redistribuído
+Orows, Opeq = tabela(O_pct, T_O, {k: CO[k] for k in hist_o}, CO, PO["recentes"], presrec=pres26, nrec=len(ED26_OI), minq=PO["min_questoes"])
 
 def comp(rows, T, cols, S):
     return {"cols": [{"id": i, "rot": r} for i, r in cols],
             "vals": {r["c"]: {i: round(S[i].get(r["c"], 0) * T / 100, 1) for i, _ in cols} for r in rows}}
-compD = comp(Drows, 100, [("CEBRASPE_MA26", "PC-MA 2026 (prova)"), ("CEBRASPE_PE26", "PC-PE 2026 (edital)"), ("CEBRASPE_DF26", "PC-DF 2026 (prova, 120 itens)"), ("CEBRASPE_CE25", "PC-CE 2025 (prova)"), ("AROEIRA_TO14", "PC-TO 2014 (Aroeira)")], CD)
-compO = comp(Orows, 80, [("CEBRASPE_MA26_OI", "PC-MA 2026 OI (edital)"), ("CEBRASPE_MEDIA_OI", "Média de 11 provas"), ("AROEIRA_TO14_AGT", "PC-TO 2014 Agente (Aroeira)")], CO)
+compD = comp(Drows, T_D, [("CEBRASPE_MA26", "PC-MA 2026 (prova)"), ("CEBRASPE_PE26", "PC-PE 2026 (edital)"), ("CEBRASPE_DF26", "PC-DF 2026 (prova, 120 itens)"), ("CEBRASPE_CE25", "PC-CE 2025 (prova)"), ("AROEIRA_TO14", "PC-TO 2014 (Aroeira)")], CD)
+compO = comp(Orows, T_O, [("CEBRASPE_MA26_OI", "PC-MA 2026 OI (edital)"), ("CEBRASPE_MEDIA_OI", "Média de 11 provas"), ("AROEIRA_TO14_AGT", "PC-TO 2014 Agente (Aroeira)")], CO)
 
 # ---------- temas por disciplina
 rows = [r for r in csv.DictReader(open(R + "dados/provas/questoes.csv", encoding="utf-8")) if r["banca"].lower().startswith("cebraspe")]
@@ -84,14 +87,14 @@ base = collections.OrderedDict()
 for r in rows:
     b = base.setdefault(r["prova_id"], dict(id=r["prova_id"], uf=r["uf"], ano=r["ano"], g=r["grupo_cargo"], n=0)); b["n"] += 1
 def pesoano(a):
-    a = int(a); return 1.0 if a >= 2025 else 0.75 if a >= 2022 else 0.5 if a >= 2018 else 0.35
+    return cfg.recencia("Cebraspe", int(a))  # config/recencia.json
 for b in base.values(): b["w"] = pesoano(b["ano"])
 provasD = sorted([b for b in base.values() if b["g"] == "delegado"], key=lambda b: -int(b["ano"]))
 provasO = sorted([b for b in base.values() if b["g"] != "delegado"], key=lambda b: -int(b["ano"]))
 
 DADOS = {
-  "delegado": dict(T=100, rows=Drows, peq=Dpeq, comp=compD, temas=tD, provas=provasD, n=len(hist_d), nrec=len(rec_d)),
-  "oi": dict(T=80, rows=Orows, peq=Opeq, comp=compO, temas=tO, provas=provasO, n=len(hist_o), nrec=3),
+  "delegado": dict(T=T_D, rows=Drows, peq=Dpeq, comp=compD, temas=tD, provas=provasD, n=len(hist_d), nrec=len(rec_d)),
+  "oi": dict(T=T_O, rows=Orows, peq=Opeq, comp=compO, temas=tO, provas=provasO, n=len(hist_o), nrec=len(ED26_OI)),
 }
 html = open(R + "scripts/previsao_pcto_modelo.html", encoding="utf-8").read().replace("__DADOS__", json.dumps(DADOS, ensure_ascii=False))
 open(OUT, "w", encoding="utf-8", newline="\n").write(html)

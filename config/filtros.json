@@ -1,0 +1,35 @@
+{
+ "_doc": "Filtros vinculados entre abas (seção 10.4). true = filtra; \"destacar\" = mostra tudo e realça; false = não aplica. Ainda não usado pelos painéis (etapa E11).",
+ "vinculo": {
+  "global": true,
+  "ranking_assuntos": true,
+  "pareto": true,
+  "mapa_calor": true,
+  "plano_horas": true,
+  "base_questoes": true,
+  "comparativo": true,
+  "biblioteca": "destacar"
+ },
+ "estado_inicial": {
+  "cenario": "CEBRASPE",
+  "banca": "Cebraspe",
+  "faixa": "todas",
+  "disciplina": null,
+  "prioridade": null,
+  "nucleo": null,
+  "prova": null,
+  "busca": ""
+ },
+ "matriz": {
+  "_doc": "Por aba: o que cada filtro faz. true = filtra; \"D\" = destaca; \"-\" = não se aplica.",
+  "ranking_disciplinas": {"cenario_banca": true, "disciplina": "D", "faixa": true, "nucleo": "-", "prova": "-"},
+  "assuntos_recorrentes": {"cenario_banca": true, "disciplina": true, "faixa": true, "nucleo": true, "prova": true},
+  "pareto": {"cenario_banca": true, "disciplina": true, "faixa": true, "nucleo": "D", "prova": "-"},
+  "mapa_calor": {"cenario_banca": true, "disciplina": true, "faixa": true, "nucleo": "-", "prova": true},
+  "plano_horas": {"cenario_banca": true, "disciplina": true, "faixa": true, "nucleo": "-", "prova": "-"},
+  "base_questoes": {"cenario_banca": true, "disciplina": true, "faixa": true, "nucleo": true, "prova": true},
+  "comparativo": {"cenario_banca": true, "disciplina": true, "faixa": true, "nucleo": true, "prova": "-"},
+  "biblioteca": {"cenario_banca": "D", "disciplina": "-", "faixa": "-", "nucleo": "-", "prova": true},
+  "planejador": {"cenario_banca": true, "disciplina": true, "faixa": true, "nucleo": true, "prova": "-"}
+ }
+}

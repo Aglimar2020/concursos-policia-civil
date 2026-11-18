@@ -304,7 +304,7 @@ docs/                          metodologia.md, lacunas.md, backtest.md, COMO_ATU
 ## 14. Pendências e decisões abertas (aguardam o usuário)
 
 1. **Pesos Cebraspe × FGV** (padrão 75/25 Delegado e 85/15 OI, adotados em 18/11/2026 como valor inicial): validar com o backtest. O edital TO 2014 está **fora do cálculo** (só ressalva para REG e legislação local).
-2. **Unificar as tabelas de recência** FGV e Cebraspe ou manter por banca (e valores para os anos intermediários do Cebraspe).
+2. **Unificar as tabelas de recência** FGV e Cebraspe ou manter por banca. (Anos intermediários do Cebraspe: resolvido em 18/11/2026 por interpolação linear, ver seção 16 e `config/recencia.json`.)
 3. **Peso de cargo do escrivão FGV** (0,7) × cargo unificado "Oficial Investigador" no TO; revisar quando o edital sair.
 4. **Lei de estatuto/Legislação Institucional** (seção 3.4): Lei 3.461/2019 × Leis 14.735/2023 e 2.314/2010 (red. 4.948/2025).
 5. **Incluir as 8 provas do Cebraspe ainda fora da base** (3 de Delegado antigas, 5 da linha OI) e quais.
@@ -322,6 +322,8 @@ docs/                          metodologia.md, lacunas.md, backtest.md, COMO_ATU
 - Fatos de outros concursos usados como referência: PC-PE 2026 (Cebraspe, edital oficial; Delegado em 14/03/2027); PC-MA 2026 (Cebraspe; Delegado aplicado em 01/11/2026); PC-AP 2026 (Cesgranrio, 06/12/2026, 80 q); PC-BA (AOCP, 06/12/2026, 100 q, 40 gerais + 60 específicos, sem divisão por disciplina); PC-RJ 2026 (FGV só Peritos e Piloto; Delegado via Cesgranrio). Cesgranrio, AOCP, Vunesp e Idecan estão previstas para a primeira rodada de bancas, sem provas classificadas ainda.
 
 ## 16. Registro de decisões e histórico
+
+- 18/11/2026 (usuário, etapa E4): recência do Cebraspe nos anos intermediários por **interpolação linear** entre os pontos decididos: 2016 = 0,35; 2017 = 0,425; 2018 = 0,5; 2019 = 0,5625; 2020 = 0,625; 2021 = 0,6875; 2022 = 0,75; 2023 = 0,8333; 2024 = 0,9167; 2025–26 = 1. Substitui AL 2023 = 0,85 e AL 2021 = 0,7, que estavam fixos no código sem registro (a previsão usava ainda outra regra: 2023 → 0,75, 2021 → 0,5). Efeito: `CEBRASPE_MEDIA` e `CEBRASPE_MEDIA_OI` mudam no máximo 0,03 ponto; nenhuma faixa nem questão da previsão muda. Parâmetros passaram para `config/` (recencia, pesos_cargo, faixas, cenarios_delegado, cenarios_oi, filtros, tema); `dados/modelo_params.json` removido. Cores propostas para as bancas (alteráveis): FGV roxo, Cebraspe magenta (`config/tema.json`).
 
 - 18/11/2026 (usuário): 10.4 ampliada: hub inicial por cargo, barra global de filtros, matriz de vínculo por aba (disciplina e faixa filtram Pareto e mapa de calor, com detalhe assunto × prova) e Pareto interno opcional por disciplina.
 - 18/11/2026 (usuário): incluída a seção 10.4 (filtros vinculados entre abas, parâmetro em `config/filtros.json`, ligado por padrão e editável depois) e a regra de que o tema visual pode ser refinado depois sem alterar cálculos.

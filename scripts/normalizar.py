@@ -4,7 +4,7 @@
 Entrada: dados/brutos/radar_pcto_delegado.json e radar_fgv_policia_civil.json
 Saída (em dados/):
   disciplinas.json            códigos e nomes de disciplinas (união dos radares)
-  modelo_params.json          parâmetros do modelo (recência, suavização, faixas)
+  (parâmetros do modelo: em config/, não mais gerados aqui)
   provas/provas.json          metadados de cada prova (banca, UF, ano, cargo)
   provas/questoes.csv         questões classificadas + gabarito (sem enunciado)
   provas/estrutura.csv        nº de questões por disciplina em cada prova
@@ -98,8 +98,11 @@ def main():
     # ---- parâmetros do modelo (idênticos nos dois radares; confere)
     p1, p2 = dados["delegado"]["params"], dados["policia_civil"]["params"]
     assert p1 == p2, "parâmetros divergem entre os radares"
-    with open(os.path.join(SAIDA, "modelo_params.json"), "w", encoding="utf-8", newline="\n") as f:
-        json.dump(p1, f, ensure_ascii=False, indent=1)
+    # Desde 18/11/2026 os parâmetros vivem em config/ (recencia.json, faixas.json); dados/modelo_params.json foi removido.
+    with open(os.path.join(RAIZ, "config", "recencia.json"), encoding="utf-8") as f:
+        rec_fgv = json.load(f)["FGV"]
+    if rec_fgv != p1["REC"]:
+        print("AVISO: a recência FGV dos brutos difere de config/recencia.json; a config prevalece.")
 
     # ---- provas (sem duplicar a mesma prova que aparece nos dois radares)
     provas = {}

@@ -269,7 +269,7 @@ a{color:var(--accent)}
 </section>
 
 <footer>
-  Modelo herdado dos Radares FGV: participação ponderada por recência e tipo de cargo, suavizada e ajustada ao edital (75% histórico e 25% ênfase). Faixas: A ≥ 7,3 questões, B ≥ 4,0, C abaixo, em 100.
+  Modelo herdado dos Radares FGV: participação ponderada por recência e tipo de cargo, suavizada e ajustada ao edital (75% histórico e 25% ênfase). Faixas: A ≥ __FAIXA_A__ questões, B ≥ __FAIXA_B__, C abaixo, em 100.
   Estimativa probabilística, não garantia. O PC-TO 2026 ainda não tem banca nem edital; trabalhe com vários cenários.
   Gerado em <span id="gerado"></span>.
 </footer>
@@ -514,7 +514,8 @@ def gerar(chave):
              "nomes": nomes, "provas": provas, "questoes": questoes, "ranking": ranking,
              "n_questoes": len(n_fgv), "n_provas_fgv": len({q[0] for q in n_fgv}), "n_outras": len({q[0] for q in questoes if provas[q[0]]["banca"] != "FGV"}), "gerado_em": cen["_meta"]["gerado_em"]}
     carga = json.dumps(dados, ensure_ascii=False).replace("</", "<\\/")
-    html = (MODELO.replace("__TITULO__", cfg["titulo"] + " · PC-TO").replace("__NOTA_LOCAL__", cfg["nota_local"]).replace("__DADOS__", carga))
+    fa, fb = (f"{v:.1f}".replace(".", ",") for v in (cen["_meta"]["params"]["FAIXA_A"], cen["_meta"]["params"]["FAIXA_B"]))
+    html = (MODELO.replace("__TITULO__", cfg["titulo"] + " · PC-TO").replace("__FAIXA_A__", fa).replace("__FAIXA_B__", fb).replace("__NOTA_LOCAL__", cfg["nota_local"]).replace("__DADOS__", carga))
     saida = os.path.join(RAIZ, "paineis", cfg["saida"])
     os.makedirs(os.path.dirname(saida), exist_ok=True)
     with open(saida, "w", encoding="utf-8", newline="\n") as f:
