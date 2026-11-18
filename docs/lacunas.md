@@ -48,5 +48,6 @@ O que **não** se sabe ou não foi feito. Lacuna é registrada, nunca preenchida
 |---|---|
 | Páginas testadas em Chrome sem janela até 500 px; **celular real não testado** | abrir no celular e avisar problemas |
 | "p. N": links `#page=N` são ignorados por navegadores de celular | usar o texto "p. N" (já exibido) |
-| Artefatos publicados no Claude ("Previsão PC-TO" e os radares antigos) estão desatualizados em relação a estes | republicar só se o usuário pedir |
+| Artefatos antigos no Claude ("Previsão PC-TO", "Radar PC-TO Delegado", "Radar FGV Polícia Civil") estão desatualizados; os radares novos e o planejador estão publicados em https://claude.ai/artifact/HUzFiVU2iz5tCA1ppFVmbR | republicar só se o usuário pedir |
+| No artefato publicado, o link com filtros (`#chave=valor`) entre páginas pode não carregar o filtro; downloads e impressão são bloqueados (o planejador mostra o texto para copiar) | abrir os arquivos locais de `paineis/` quando precisar de download ou impressão |
 | Fontes na pilha de reserva (sem WOFF2 embutido), por decisão do usuário | embutir se quiser a tipografia original |

@@ -34,6 +34,9 @@ def _mix(cargo):
     return f"Cebraspe {round(h['peso_cebraspe'] * 100)}% + FGV {round(h['peso_fgv'] * 100)}%"
 
 
+PUBLICO = "--publico" in sys.argv  # build para publicar como artefato: paineis/publico/, sem dados pessoais
+
+
 CARGOS = {
     "delegado": {
         "cen": "cenarios_banca.json", "saida": "radar_pcto_delegado.html", "ficha": "delegado",
@@ -226,10 +229,17 @@ def gerar(chave):
         "biblio": {"drive_raiz": bib.conf()["pasta_drive"].rsplit("/provas", 1)[0], "com_pg": sum(1 for b in base if b[8]),
                    "verif": max((r.get("ultima_verificacao", "") for r in reg.values()), default="")},
     }
+    if PUBLICO:  # página publicada: sem a cópia pessoal no Drive (caminho do computador do usuário)
+        dados["biblio"]["drive_raiz"] = ""
+        for pv in dados["provas"]:
+            for pt in pv["partes"]:
+                pt["drive"] = []
     carga = json.dumps(dados, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     with open(os.path.join(AQUI, "radar_pcto_modelo.html"), encoding="utf-8") as f:
         html = f.read().replace("__TITULO__", k["titulo"]).replace("__DADOS__", carga)
-    saida = os.path.join(RAIZ, "paineis", k["saida"])
+    pasta = os.path.join(RAIZ, "paineis", "publico") if PUBLICO else os.path.join(RAIZ, "paineis")
+    os.makedirs(pasta, exist_ok=True)
+    saida = os.path.join(pasta, k["saida"])
     with open(saida, "w", encoding="utf-8", newline="\n") as f:
         f.write(html)
     print(f"{saida} {os.path.getsize(saida)} bytes | {len(base)} questões na base ({n_lidas} no cálculo) | "
@@ -263,7 +273,9 @@ def gerar_hub():
 
 
 if __name__ == "__main__":
-    alvo = sys.argv[1] if len(sys.argv) > 1 else "todos"
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    alvo = args[0] if args else "todos"
     for c in (CARGOS if alvo == "todos" else [alvo]):
         gerar(c)
-    gerar_hub()
+    if not PUBLICO:
+        gerar_hub()

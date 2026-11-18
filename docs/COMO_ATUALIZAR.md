@@ -103,6 +103,14 @@ py -3 -X utf8 -I scripts/gerar_planejador.py    # paineis/planejador.html + mate
 - O progresso fica no navegador; faça “Exportar progresso” de vez em quando (backup) e “Importar progresso” para levar a outro navegador.
 - Quando o edital sair: troque a data da prova na página; o cenário oficial entra pelos radares (seção 13) e o planejador recalcula ao ser gerado de novo.
 
+## 5d. Publicar como artefato
+
+```
+py -3 -X utf8 -I scripts/publicar_artefatos.py   # monta paineis/publico/ (sem Drive nem dados pessoais)
+```
+
+Depois peça ao Claude: "republique os radares e o planejador" (mesmo link: https://claude.ai/artifact/HUzFiVU2iz5tCA1ppFVmbR). Rode antes `construir_cenarios.py`, `gerar_radar.py`, `gerar_planejador.py` e `testes.py`. No artefato, o .ics e o JSON de progresso aparecem como texto para copiar (downloads são bloqueados lá); filtros por `#hash` entre páginas podem não passar no visualizador.
+
 ## 6. Parâmetros do modelo (config/)
 
 Nenhum número do modelo fica no código. Para mudar um critério (sempre com autorização registrada na seção 16 do CLAUDE.md), edite:

@@ -114,6 +114,7 @@ footer{font-size:12px;color:var(--muted);display:grid;gap:6px}
     <button class="f" id="b-limpar">Apagar progresso deste cargo</button>
   </div>
   <div class="note" id="salvo" aria-live="polite"></div>
+  <div id="saida-txt" class="panel" hidden><h3 id="saida-tit"></h3><div class="note">Este ambiente não permite baixar arquivos: copie o texto e salve num arquivo com o nome indicado.</div><textarea id="saida-area" rows="8" readonly style="width:100%;font-family:var(--f-mono);font-size:12px"></textarea><div class="acoes"><button class="f prim" id="saida-copiar">Copiar texto</button><button class="f" id="saida-fechar">Fechar</button></div></div>
 </section>
 
 <section class="panel" id="resumo" aria-live="polite"></section>
@@ -308,7 +309,15 @@ function ics(P){
   L.push('END:VCALENDAR');
   return L.join('\r\n') + '\r\n';
 }
+const NO_VISUALIZADOR = !!window.claude;  // página publicada: downloads e impressão são bloqueados pelo visualizador
 function baixar(nome, texto, tipo){
+  if (NO_VISUALIZADOR) {
+    document.getElementById('saida-tit').textContent = 'Arquivo: ' + nome;
+    const ar = document.getElementById('saida-area'); ar.value = texto;
+    document.getElementById('saida-txt').hidden = false; ar.focus(); ar.select();
+    document.getElementById('saida-txt').scrollIntoView({behavior:'smooth', block:'center'});
+    return;
+  }
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([texto], {type: tipo})); a.download = nome;
   document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
 }
@@ -456,6 +465,9 @@ on('i-disc', 'change', e => { E.disc = e.target.value; render(); });
 on('a-busca', 'input', () => renderAss(ULT));
 on('b-replan', 'click', () => { replanejar(ULT); render(); });
 on('b-ics', 'click', () => baixar('planejador_' + E.cargo + '.ics', ics(ULT), 'text/calendar'));
+if (NO_VISUALIZADOR) document.getElementById('b-print').hidden = true;
+on('saida-fechar', 'click', () => { document.getElementById('saida-txt').hidden = true; });
+on('saida-copiar', 'click', () => { const ar = document.getElementById('saida-area'); ar.select(); const ok = () => { document.getElementById('salvo').textContent = 'Texto copiado.'; }; try { navigator.clipboard.writeText(ar.value).then(ok, () => { document.execCommand('copy'); ok(); }); } catch (e) { try { document.execCommand('copy'); ok(); } catch (e2) {} } });
 on('b-print', 'click', () => { document.querySelectorAll('details.sem').forEach(d => d.open = true); window.print(); });
 on('b-exp', 'click', () => baixar('progresso_planejador_' + E.cargo + '_' + hoje() + '.json', JSON.stringify({tipo:'pcto_planejador', versao:1, exportado_em: hoje(), estado: E}, null, 1), 'application/json'));
 on('b-imp', 'change', e => { const f = e.target.files[0]; if (!f) return; f.text().then(t => { try { const j = JSON.parse(t); if (j.tipo !== 'pcto_planejador' || !D.cargos[j.estado.cargo]) throw new Error('arquivo não é um progresso do planejador'); E = Object.assign(padrao(j.estado.cargo), j.estado); render(); document.getElementById('salvo').textContent = 'Progresso importado.'; } catch(err) { document.getElementById('salvo').textContent = 'Não foi possível importar: ' + err.message; } }); e.target.value = ''; });

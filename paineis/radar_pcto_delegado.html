@@ -644,15 +644,16 @@ function bibSit(p){
   return s.length === 1 && s[0] === 'ok' ? '<span style="color:var(--good)">ok</span> em '+dt : '<span style="color:var(--warn)">'+esc(s.join(', '))+'</span>'+(dt?' em '+dt:'');
 }
 function renderBib(){
+  const COM_DRIVE = !!X.biblio.drive_raiz;  // build público não mostra a cópia pessoal no Drive
   const A = 'biblioteca', sit = {definitivo:'definitivo',preliminar:'preliminar',oficial:'oficial'};
   const mb = modo(A,'cenario_banca'), mp = modo(A,'prova');
   const vis = PV.map((p,i) => i).filter(i => (S.banca === 'Comparar' || mb !== 'F' || PV[i].banca === S.banca) && (S.prova === '' || mp !== 'F' || i === +S.prova));
   const dest = i => (mb === 'D' && S.banca !== 'Comparar' && PV[i].banca === S.banca && S.prova === '') || (mp === 'D' && S.prova !== '' && i === +S.prova);
-  document.getElementById('bib').innerHTML = '<thead><tr><th>Banca</th><th>Prova</th><th class="h">Edital / prova</th><th>Formato</th><th>Uso</th><th class="h">Peso</th><th class="h">Lidas</th><th>Gabarito</th><th>Arquivos oficiais</th><th>Cópia no Drive</th><th>Link verificado</th></tr></thead><tbody>'
+  document.getElementById('bib').innerHTML = '<thead><tr><th>Banca</th><th>Prova</th><th class="h">Edital / prova</th><th>Formato</th><th>Uso</th><th class="h">Peso</th><th class="h">Lidas</th><th>Gabarito</th><th>Arquivos oficiais</th>' + (COM_DRIVE ? '<th>Cópia no Drive</th>' : '') + '<th>Link verificado</th></tr></thead><tbody>'
     + vis.map(i => { const p = PV[i]; return '<tr'+(dest(i)?' class="dest"':'')+'><td><span class="pill '+CORB[p.banca]+'">'+esc(p.banca)+'</span></td><td>'+esc(p.nome)+'</td><td class="h">'+(p.ano_edital||'?')+' / '+p.ano_prova+'</td><td>'+esc({mc5:'5 alt.',mc4:'4 alt.',ce:'C/E'}[p.formato]||p.formato||'–')+(p.formato==='ce'?' <span class="tag">formato diferente</span>':'')+'</td><td>'+esc(p.uso)+'</td><td class="h">'+(p.peso>0?f2(p.peso):'fora')+'</td><td class="h">'+p.lidas+'/'+p.n+'</td><td>'+esc(sit[p.gabsit]||p.gabsit)+'</td><td class="note">'
       + ((p.partes && p.partes.length) ? p.partes.map(x => '<a href="'+esc(x.caderno)+'" target="_blank" rel="noopener">'+esc(x.nome)+' ('+x.ini+'–'+x.fim+')</a>'+(x.gabarito?' · <a href="'+esc(x.gabarito)+'" target="_blank" rel="noopener">gab.</a>':'')).join('<br>') : (p.pagina ? '<a href="'+esc(p.pagina)+'" target="_blank" rel="noopener">página do concurso</a> (sem caderno na base)' : '–'))
       + (p.gabobs ? '<br><span style="color:var(--warn)">'+esc(p.gabobs)+'</span>' : '')
-      + '</td><td class="note">' + bibDrive(p) + '</td><td class="note">' + bibSit(p) + '</td></tr>'; }).join('') + '</tbody>';
+      + '</td>' + (COM_DRIVE ? '<td class="note">' + bibDrive(p) + '</td>' : '') + '<td class="note">' + bibSit(p) + '</td></tr>'; }).join('') + '</tbody>';
 }
 function popularSub(){
   const subs = [...new Set(Q.filter(r => !S.disc || r[2] === S.disc).map(r => r[3]))].sort((a,b) => a.localeCompare(b,'pt-BR'));
