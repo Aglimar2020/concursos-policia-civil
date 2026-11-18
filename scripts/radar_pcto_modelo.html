@@ -111,6 +111,18 @@ button.f.mini{font-size:11px;padding:1px 8px;vertical-align:middle}
 .panel,section[id]{scroll-margin-top:64px}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (max-width:640px){
+  table.cartoes, table.cartoes tbody{display:block;width:100%}
+  table.cartoes tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;width:100%}
+  table.cartoes td{display:block;min-width:0}
+  table.cartoes td.larga, table.cartoes td[colspan]{grid-column:1/-1}
+  table.cartoes thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  table.cartoes tr{border:1px solid var(--line);border-radius:6px;padding:6px 10px;margin:0 0 8px;background:var(--panel)}
+  table.cartoes td{border:0;padding:3px 0;overflow-wrap:anywhere;text-align:left !important}
+  table.cartoes td[data-l]::before{content:attr(data-l);display:block;font:500 10px/1.5 var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  table.cartoes td.num{font-family:var(--f-mono)}
+  .scroll.tall:has(table.cartoes){max-height:none}
+}
 [hidden]{display:none !important}
 </style>
 </head>
@@ -744,6 +756,17 @@ document.getElementById('gerado').textContent = X.gerado_em;
 try { if (window.matchMedia('(max-width:640px)').matches) document.getElementById('gbar').open = false; } catch(e) {}
 montarBarra(); renderConcurso(); lerHash(location.hash); aplicar();
 window.RADAR = {S, aplicar, mudar, lerHash, hashDe, estadoInicial, contagens: () => ({assuntos: CONT_ASS.slice(), base: CONT_BASE.slice()}), modo};
+
+// tabelas de texto viram cartões no celular (CSS em @media); rótulos tirados do cabeçalho de cada tabela
+(function(){
+  const ids = ['asstab','bco','bib','obs-tab','cmp-estilo','plan'];
+  function rotular(t){
+    const hs = [...t.querySelectorAll('thead th')].map(h => h.textContent.trim());
+    t.querySelectorAll('tbody tr').forEach(tr => [...tr.children].forEach((td,i) => { if (td.hasAttribute('colspan')) return; const l = hs[i]; if (l) td.setAttribute('data-l', l); else td.removeAttribute('data-l'); td.classList.toggle('larga', td.textContent.trim().length > 26 || !!td.querySelector('details,ol,ul')); }));
+  }
+  ids.forEach(id => { const t = document.getElementById(id); if (!t) return; t.classList.add('cartoes'); rotular(t);
+    try { let busy = false; new MutationObserver(() => { if (busy) return; busy = true; rotular(t); busy = false; }).observe(t, {childList:true, subtree:true}); } catch(e) {} });
+})();
 </script>
 </body>
 </html>
