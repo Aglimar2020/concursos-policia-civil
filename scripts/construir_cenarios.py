@@ -196,7 +196,7 @@ def cenarios_pcto(cargo, cen, nomes, params):
     out.append(cenario("PCTO_HIPOTESE" + suf, f"PC-TO 2026: hipótese Cebraspe {round(pc * 100)}% + FGV {round(pf * 100)}% ({total} questões)", "Cebraspe", "hipotese", total,
                        em_total(r["hipotese"]), nomes, params, selo,
                        f"Cenário-hipótese do PC-TO (seção 5): {round(pc * 100)}% da previsão Cebraspe + {round(pf * 100)}% de {h['cenario_fgv']}, "
-                       f"com a regra de presença {ini}–{fim} e renormalização para {total} questões. Pesos iniciais, a calibrar pelo backtest. "
+                       f"com a regra de presença {ini}–{fim} e renormalização para {total} questões. Mistura adotada pelo usuário em 18/11/2026 após o backtest (docs/backtest.md). "
                        f"Selo 4.6: '{selo}' ({n_rec} provas Cebraspe do cargo desde {cfg.carregar('faixas')['selo_confianca']['ano_minimo']}; edital do PC-TO não publicado).",
                        r["fontes_presenca"] + [h["cenario_fgv"]],
                        ["Hipótese, não é edital: disciplinas e pesos reais só com o edital do PC-TO."] + notas(r["hipotese"], r["fora_hipotese"])

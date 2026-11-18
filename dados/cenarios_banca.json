@@ -2018,125 +2018,125 @@
   },
   {
    "id": "PCTO_HIPOTESE",
-   "nome": "PC-TO 2026: hipótese Cebraspe 75% + FGV 25% (100 questões)",
+   "nome": "PC-TO 2026: hipótese Cebraspe 70% + FGV 30% (100 questões)",
    "banca": "Cebraspe",
    "tipo": "hipotese",
    "total": 100,
    "tipo_itens": "disciplinas",
    "completo": true,
    "confianca": "media",
-   "resumo_confianca": "Cenário-hipótese do PC-TO (seção 5): 75% da previsão Cebraspe + 25% de FGV_GERAL, com a regra de presença 2025–2026 e renormalização para 100 questões. Pesos iniciais, a calibrar pelo backtest. Selo 4.6: 'media' (8 provas Cebraspe do cargo desde 2021; edital do PC-TO não publicado).",
+   "resumo_confianca": "Cenário-hipótese do PC-TO (seção 5): 70% da previsão Cebraspe + 30% de FGV_GERAL, com a regra de presença 2025–2026 e renormalização para 100 questões. Mistura adotada pelo usuário em 18/11/2026 após o backtest (docs/backtest.md). Selo 4.6: 'media' (8 provas Cebraspe do cargo desde 2021; edital do PC-TO não publicado).",
    "itens": [
     {
      "codigo": "DP",
      "nome": "Direito Penal",
-     "esp": 13.08,
-     "esp100": 13.08,
+     "esp": 13.21,
+     "esp100": 13.21,
      "faixa": "A"
     },
     {
      "codigo": "LPE",
      "nome": "Legislação Penal Especial",
-     "esp": 12.51,
-     "esp100": 12.51,
+     "esp": 12.65,
+     "esp100": 12.65,
      "faixa": "A"
     },
     {
      "codigo": "DPP",
      "nome": "Direito Processual Penal",
-     "esp": 12.38,
-     "esp100": 12.38,
+     "esp": 12.5,
+     "esp100": 12.5,
      "faixa": "A"
     },
     {
      "codigo": "DA",
      "nome": "Direito Administrativo",
-     "esp": 11.33,
-     "esp100": 11.33,
+     "esp": 11.3,
+     "esp100": 11.3,
      "faixa": "A"
     },
     {
      "codigo": "DC",
      "nome": "Direito Constitucional",
-     "esp": 10.77,
-     "esp100": 10.77,
+     "esp": 10.89,
+     "esp100": 10.89,
      "faixa": "A"
     },
     {
      "codigo": "ML",
      "nome": "Medicina Legal e Ciências Forenses",
-     "esp": 8.03,
-     "esp100": 8.03,
+     "esp": 7.96,
+     "esp100": 7.96,
      "faixa": "A"
-    },
-    {
-     "codigo": "DCIV",
-     "nome": "Direito Civil e do Consumidor",
-     "esp": 5.85,
-     "esp100": 5.85,
-     "faixa": "B"
     },
     {
      "codigo": "CRIM",
      "nome": "Criminologia",
-     "esp": 5.83,
-     "esp100": 5.83,
+     "esp": 5.75,
+     "esp100": 5.75,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DCIV",
+     "nome": "Direito Civil e do Consumidor",
+     "esp": 5.71,
+     "esp100": 5.71,
      "faixa": "B"
     },
     {
      "codigo": "DH",
      "nome": "Direitos Humanos",
-     "esp": 4.36,
-     "esp100": 4.36,
+     "esp": 4.61,
+     "esp100": 4.61,
      "faixa": "B"
     },
     {
      "codigo": "DAMB",
      "nome": "Direito Ambiental",
-     "esp": 4.17,
-     "esp100": 4.17,
+     "esp": 4.01,
+     "esp100": 4.01,
      "faixa": "B"
     },
     {
      "codigo": "LI",
      "nome": "Legislação Institucional",
-     "esp": 3.33,
-     "esp100": 3.33,
+     "esp": 3.53,
+     "esp100": 3.53,
      "faixa": "C"
     },
     {
      "codigo": "DFT",
      "nome": "Direito Financeiro e Tributário",
-     "esp": 3.22,
-     "esp100": 3.22,
+     "esp": 3.11,
+     "esp100": 3.11,
      "faixa": "C"
     },
     {
      "codigo": "DPC",
      "nome": "Direito Processual Civil",
-     "esp": 1.99,
-     "esp100": 1.99,
+     "esp": 1.86,
+     "esp100": 1.86,
      "faixa": "C"
     },
     {
      "codigo": "DEMP",
      "nome": "Direito Empresarial",
-     "esp": 1.87,
-     "esp100": 1.87,
+     "esp": 1.74,
+     "esp100": 1.74,
      "faixa": "C"
     },
     {
      "codigo": "DDIG",
      "nome": "Direito Digital",
-     "esp": 0.65,
-     "esp100": 0.65,
+     "esp": 0.61,
+     "esp100": 0.61,
      "faixa": "C"
     },
     {
      "codigo": "DAGR",
      "nome": "Direito Agrário",
-     "esp": 0.61,
-     "esp100": 0.61,
+     "esp": 0.57,
+     "esp100": 0.57,
      "faixa": "C"
     }
    ],
@@ -2165,19 +2165,19 @@
     {
      "codigo": "LP",
      "nome": "Língua Portuguesa",
-     "esp100_retirado": 1.46,
+     "esp100_retirado": 1.36,
      "ressalva": "Língua Portuguesa: nenhuma prova ou edital Cebraspe de Delegado de 2025–26 a traz (CE 2025, MA 2026, DF 2026, PE 2026). Fica fora do número; a discursiva avalia a língua portuguesa e a expressão escrita (TR). Aguardando o edital do PC-TO."
     },
     {
      "codigo": "INF",
      "nome": "Informática e Tecnologia",
-     "esp100_retirado": 0.75,
+     "esp100_retirado": 0.7,
      "ressalva": "Informática: nenhuma prova ou edital Cebraspe de Delegado de 2025–26 a traz. Fica fora do número até o edital do PC-TO."
     },
     {
      "codigo": "DEL",
      "nome": "Direito Eleitoral",
-     "esp100_retirado": 0.17,
+     "esp100_retirado": 0.15,
      "ressalva": "Direito Eleitoral: sem presença Cebraspe do cargo em 2025–2026. Aguardando o edital do PC-TO."
     }
    ]

@@ -2064,139 +2064,139 @@
   },
   {
    "id": "PCTO_HIPOTESE_OI",
-   "nome": "PC-TO 2026: hipótese Cebraspe 85% + FGV 15% (80 questões)",
+   "nome": "PC-TO 2026: hipótese Cebraspe 90% + FGV 10% (80 questões)",
    "banca": "Cebraspe",
    "tipo": "hipotese",
    "total": 80,
    "tipo_itens": "disciplinas",
    "completo": true,
    "confianca": "media",
-   "resumo_confianca": "Cenário-hipótese do PC-TO (seção 5): 85% da previsão Cebraspe + 15% de FGV_GERAL_OI, com a regra de presença 2025–2026 e renormalização para 80 questões. Pesos iniciais, a calibrar pelo backtest. Selo 4.6: 'media' (5 provas Cebraspe do cargo desde 2021; edital do PC-TO não publicado).",
+   "resumo_confianca": "Cenário-hipótese do PC-TO (seção 5): 90% da previsão Cebraspe + 10% de FGV_GERAL_OI, com a regra de presença 2025–2026 e renormalização para 80 questões. Mistura adotada pelo usuário em 18/11/2026 após o backtest (docs/backtest.md). Selo 4.6: 'media' (5 provas Cebraspe do cargo desde 2021; edital do PC-TO não publicado).",
    "itens": [
     {
      "codigo": "LP",
      "nome": "Língua Portuguesa",
-     "esp": 10.15,
-     "esp100": 12.68,
+     "esp": 9.92,
+     "esp100": 12.4,
      "faixa": "A"
     },
     {
      "codigo": "INF",
      "nome": "Informática e Tecnologia",
-     "esp": 9.25,
-     "esp100": 11.56,
+     "esp": 9.24,
+     "esp100": 11.55,
      "faixa": "A"
     },
     {
      "codigo": "DP",
      "nome": "Direito Penal",
-     "esp": 8.43,
-     "esp100": 10.54,
+     "esp": 8.55,
+     "esp100": 10.69,
      "faixa": "A"
     },
     {
      "codigo": "DPP",
      "nome": "Direito Processual Penal",
-     "esp": 7.62,
-     "esp100": 9.53,
+     "esp": 7.74,
+     "esp100": 9.68,
      "faixa": "A"
     },
     {
      "codigo": "DC",
      "nome": "Direito Constitucional",
-     "esp": 7.09,
-     "esp100": 8.86,
+     "esp": 7.04,
+     "esp100": 8.8,
      "faixa": "A"
     },
     {
      "codigo": "LPE",
      "nome": "Legislação Penal Especial",
-     "esp": 6.81,
-     "esp100": 8.52,
+     "esp": 6.94,
+     "esp100": 8.67,
      "faixa": "A"
     },
     {
      "codigo": "DA",
      "nome": "Direito Administrativo",
-     "esp": 6.72,
-     "esp100": 8.4,
+     "esp": 6.73,
+     "esp100": 8.41,
      "faixa": "A"
-    },
-    {
-     "codigo": "RLM",
-     "nome": "Raciocínio Lógico e Matemática",
-     "esp": 3.55,
-     "esp100": 4.44,
-     "faixa": "B"
     },
     {
      "codigo": "CONT",
      "nome": "Contabilidade",
-     "esp": 3.53,
-     "esp100": 4.41,
+     "esp": 3.57,
+     "esp100": 4.46,
+     "faixa": "B"
+    },
+    {
+     "codigo": "RLM",
+     "nome": "Raciocínio Lógico e Matemática",
+     "esp": 3.5,
+     "esp100": 4.37,
      "faixa": "B"
     },
     {
      "codigo": "DH",
      "nome": "Direitos Humanos",
-     "esp": 3.07,
-     "esp100": 3.84,
+     "esp": 3.09,
+     "esp100": 3.86,
      "faixa": "C"
     },
     {
      "codigo": "REG",
      "nome": "Conhecimentos Regionais",
-     "esp": 2.59,
-     "esp100": 3.24,
+     "esp": 2.56,
+     "esp100": 3.2,
      "faixa": "C"
     },
     {
      "codigo": "ML",
      "nome": "Medicina Legal e Ciências Forenses",
-     "esp": 2.46,
-     "esp100": 3.08,
+     "esp": 2.4,
+     "esp100": 3.0,
      "faixa": "C"
     },
     {
      "codigo": "ADM",
      "nome": "Noções de Administração",
-     "esp": 2.27,
+     "esp": 2.26,
      "esp100": 2.83,
      "faixa": "C"
     },
     {
      "codigo": "EST",
      "nome": "Estatística",
-     "esp": 2.08,
-     "esp100": 2.6,
+     "esp": 2.14,
+     "esp100": 2.67,
      "faixa": "C"
     },
     {
      "codigo": "LI",
      "nome": "Legislação Institucional",
-     "esp": 2.04,
-     "esp100": 2.55,
+     "esp": 1.95,
+     "esp100": 2.43,
      "faixa": "C"
     },
     {
      "codigo": "CRIM",
      "nome": "Criminologia",
-     "esp": 1.3,
-     "esp100": 1.62,
+     "esp": 1.27,
+     "esp100": 1.59,
      "faixa": "C"
     },
     {
      "codigo": "ETI",
      "nome": "Ética no Serviço Público",
-     "esp": 0.85,
-     "esp100": 1.06,
+     "esp": 0.9,
+     "esp100": 1.12,
      "faixa": "C"
     },
     {
      "codigo": "ATU",
      "nome": "Atualidades",
-     "esp": 0.19,
-     "esp100": 0.24,
+     "esp": 0.2,
+     "esp100": 0.25,
      "faixa": "C"
     }
    ],
@@ -2220,13 +2220,13 @@
     {
      "codigo": "ARQ",
      "nome": "Arquivologia",
-     "esp100_retirado": 1.11,
+     "esp100_retirado": 1.13,
      "ressalva": "Arquivologia: nenhum edital Cebraspe de 2026 a traz. Fica fora do número até o edital do PC-TO."
     },
     {
      "codigo": "DEL",
      "nome": "Direito Eleitoral",
-     "esp100_retirado": 0.14,
+     "esp100_retirado": 0.15,
      "ressalva": "Direito Eleitoral: sem presença Cebraspe do cargo em 2025–2026. Aguardando o edital do PC-TO."
     },
     {

@@ -28,13 +28,19 @@ D = os.path.join(RAIZ, "dados")
 NOTA_LOCAL = ("No Tocantins, o estatuto vigente da Polícia Civil é a Lei 3.461/2019 (decisão de 17/11/2026); a Lei 1.818/2007 "
               "(servidores civis) não entra. O edital de 2014 cobrou o estatuto da época (Lei 1.654/2006) e conhecimentos do TO. "
               "Legislação Institucional e Conhecimentos Regionais: se o edital cobrar.")
+def _mix(cargo):
+    """Rótulo da mistura Cebraspe × FGV lido de config/cenarios_*.json (nunca fixo no texto)."""
+    h = cfg.cenarios(cargo)["hipotese_pcto"]
+    return f"Cebraspe {round(h['peso_cebraspe'] * 100)}% + FGV {round(h['peso_fgv'] * 100)}%"
+
+
 CARGOS = {
     "delegado": {
         "cen": "cenarios_banca.json", "saida": "radar_pcto_delegado.html", "ficha": "delegado",
         "titulo": "Radar PC-TO Delegado 2026", "cargo_txt": "Delegado",
         "eyebrow": "Polícia Civil do Tocantins 2026 · Delegado · Cebraspe (contratado) e histórico FGV",
         "hip": "PCTO_HIPOTESE", "perfil_fgv": "FGV_GERAL", "perfil_ceb": "CEBRASPE_MEDIA", "aroeira": "AROEIRA_TO14",
-        "vistas": [("PCTO_HIPOTESE", "PC-TO 2026: hipótese (Cebraspe 75% + FGV 25%)", "hip"),
+        "vistas": [("PCTO_HIPOTESE", "PC-TO 2026: hipótese (" + _mix("delegado") + ")", "hip"),
                    ("CEBRASPE", "Previsão Cebraspe", "ceb"), ("CEBRASPE_RECENTE", "Cebraspe 2025–26", "ceb"),
                    ("CEBRASPE_MEDIA", "Cebraspe: média ponderada", "ceb"), ("CEBRASPE_PE26", "PC-PE 2026 (edital Cebraspe)", "ceb"),
                    ("CEBRASPE_MA26", "PC-MA 2026 (prova Cebraspe)", "ceb"), ("FGV_GERAL", "FGV geral", "fgv"),
@@ -51,7 +57,7 @@ CARGOS = {
         "titulo": "Radar PC-TO Oficial Investigador 2026", "cargo_txt": "agente, investigador e escrivão",
         "eyebrow": "Polícia Civil do Tocantins 2026 · Oficial Investigador · Cebraspe (contratado) e histórico FGV",
         "hip": "PCTO_HIPOTESE_OI", "perfil_fgv": "FGV_GERAL_OI", "perfil_ceb": "CEBRASPE_MEDIA_OI", "aroeira": "AROEIRA_TO14_AGT",
-        "vistas": [("PCTO_HIPOTESE_OI", "PC-TO 2026: hipótese (Cebraspe 85% + FGV 15%)", "hip"),
+        "vistas": [("PCTO_HIPOTESE_OI", "PC-TO 2026: hipótese (" + _mix("oi") + ")", "hip"),
                    ("CEBRASPE_OI", "Previsão Cebraspe", "ceb"), ("CEBRASPE_MEDIA_OI", "Cebraspe: média ponderada", "ceb"),
                    ("CEBRASPE_MA26_OI", "PC-MA 2026 OI (edital Cebraspe)", "ceb"), ("FGV_GERAL_OI", "FGV geral", "fgv"),
                    ("FGV_PR26_OI", "PC-PR 2026 Agente (FGV)", "fgv"), ("AROEIRA_TO14_AGT", "TO 2014 Agente (Aroeira, outra banca)", "to")],
@@ -198,7 +204,7 @@ def gerar(chave):
               f"({cfg.fmt_peso(par['suavizacao_presenca'])} pela presença). Hipótese do PC-TO: previsão Cebraspe (50% editais/provas 2025–26 + 50% média ponderada) "
               f"misturada com a FGV ({cfg.fmt_peso(h['peso_cebraspe'])} × Cebraspe + {cfg.fmt_peso(h['peso_fgv'])} × FGV), com a regra de presença 2025–26 e renormalização "
               f"para {total} questões. Faixas em % da prova: A ≥ {cfg.fmt_peso(par['faixas']['A'])}%, B ≥ {cfg.fmt_peso(par['faixas']['B'])}%. "
-              "Pesos iniciais, a validar pelo backtest (seção 4.7). Parâmetros em config/.")
+              "Mistura Cebraspe × FGV adotada em 18/11/2026 com base no backtest (docs/backtest.md; diferença entre misturas pequena, não conclusiva). Parâmetros em config/.")
     n_lidas = sum(1 for q in linhas if PV[q["prova_id"]]["banca"] in m.BANCAS)
     dados = {
         "titulo": k["titulo"], "eyebrow": k["eyebrow"], "cargo_txt": k["cargo_txt"],
