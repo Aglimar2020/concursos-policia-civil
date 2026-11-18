@@ -576,8 +576,15 @@
     {
      "codigo": "DP",
      "nome": "Direito Penal",
-     "esp": 10,
-     "esp100": 16.67,
+     "esp": 9,
+     "esp100": 15.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DC",
+     "nome": "Direito Constitucional",
+     "esp": 8,
+     "esp100": 13.33,
      "faixa": "A"
     },
     {
@@ -585,13 +592,6 @@
      "nome": "Direito Processual Penal",
      "esp": 8,
      "esp100": 13.33,
-     "faixa": "A"
-    },
-    {
-     "codigo": "DC",
-     "nome": "Direito Constitucional",
-     "esp": 7,
-     "esp100": 11.67,
      "faixa": "A"
     },
     {
@@ -687,8 +687,8 @@
     {
      "codigo": "DPP",
      "nome": "Direito Processual Penal",
-     "esp": 9,
-     "esp100": 15.0,
+     "esp": 8,
+     "esp100": 13.33,
      "faixa": "A"
     },
     {
@@ -713,15 +713,15 @@
      "faixa": "A"
     },
     {
-     "codigo": "INF",
-     "nome": "Informática e Tecnologia",
-     "esp": 5,
-     "esp100": 8.33,
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 6,
+     "esp100": 10.0,
      "faixa": "A"
     },
     {
-     "codigo": "LPE",
-     "nome": "Legislação Penal Especial",
+     "codigo": "INF",
+     "nome": "Informática e Tecnologia",
      "esp": 5,
      "esp100": 8.33,
      "faixa": "A"
@@ -1498,13 +1498,6 @@
      "faixa": "A"
     },
     {
-     "codigo": "DP",
-     "nome": "Direito Penal",
-     "esp": 9,
-     "esp100": 15.0,
-     "faixa": "A"
-    },
-    {
      "codigo": "DPP",
      "nome": "Direito Processual Penal",
      "esp": 9,
@@ -1519,11 +1512,18 @@
      "faixa": "A"
     },
     {
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 8,
+     "esp100": 13.33,
+     "faixa": "A"
+    },
+    {
      "codigo": "LPE",
      "nome": "Legislação Penal Especial",
-     "esp": 2,
-     "esp100": 3.33,
-     "faixa": "C"
+     "esp": 3,
+     "esp100": 5.0,
+     "faixa": "B"
     }
    ],
    "fontes": [
@@ -1654,15 +1654,15 @@
     {
      "codigo": "DP",
      "nome": "Direito Penal",
-     "esp": 11.64,
-     "esp100": 11.64,
+     "esp": 11.41,
+     "esp100": 11.41,
      "faixa": "A"
     },
     {
      "codigo": "DPP",
      "nome": "Direito Processual Penal",
-     "esp": 11.21,
-     "esp100": 11.21,
+     "esp": 11.07,
+     "esp100": 11.07,
      "faixa": "A"
     },
     {
@@ -1675,15 +1675,15 @@
     {
      "codigo": "LPE",
      "nome": "Legislação Penal Especial",
-     "esp": 10.2,
-     "esp100": 10.2,
+     "esp": 10.43,
+     "esp100": 10.43,
      "faixa": "A"
     },
     {
      "codigo": "DC",
      "nome": "Direito Constitucional",
-     "esp": 9.16,
-     "esp100": 9.16,
+     "esp": 9.3,
+     "esp100": 9.3,
      "faixa": "A"
     },
     {
@@ -1917,29 +1917,29 @@
     {
      "codigo": "DP",
      "nome": "Direito Penal",
-     "esp": 8.78,
-     "esp100": 10.97,
+     "esp": 8.68,
+     "esp100": 10.86,
      "faixa": "A"
     },
     {
      "codigo": "DPP",
      "nome": "Direito Processual Penal",
-     "esp": 7.79,
-     "esp100": 9.74,
+     "esp": 7.74,
+     "esp100": 9.67,
      "faixa": "A"
     },
     {
      "codigo": "LPE",
      "nome": "Legislação Penal Especial",
-     "esp": 7.38,
-     "esp100": 9.23,
+     "esp": 7.48,
+     "esp100": 9.34,
      "faixa": "A"
     },
     {
      "codigo": "DC",
      "nome": "Direito Constitucional",
-     "esp": 6.96,
-     "esp100": 8.7,
+     "esp": 7.02,
+     "esp100": 8.77,
      "faixa": "A"
     },
     {
@@ -2090,29 +2090,29 @@
     {
      "codigo": "DP",
      "nome": "Direito Penal",
-     "esp": 8.55,
-     "esp100": 10.69,
+     "esp": 8.46,
+     "esp100": 10.58,
      "faixa": "A"
     },
     {
      "codigo": "DPP",
      "nome": "Direito Processual Penal",
-     "esp": 7.57,
-     "esp100": 9.46,
+     "esp": 7.52,
+     "esp100": 9.4,
      "faixa": "A"
     },
     {
      "codigo": "LPE",
      "nome": "Legislação Penal Especial",
-     "esp": 7.11,
-     "esp100": 8.89,
+     "esp": 7.2,
+     "esp100": 9.0,
      "faixa": "A"
     },
     {
      "codigo": "DC",
      "nome": "Direito Constitucional",
-     "esp": 7.04,
-     "esp100": 8.8,
+     "esp": 7.09,
+     "esp100": 8.87,
      "faixa": "A"
     },
     {

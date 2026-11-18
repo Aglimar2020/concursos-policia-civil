@@ -201,6 +201,44 @@ for n, sub in {67: A_GES_, 68: A_LEG, 69: A_GES_, 70: A_GES_, 71: A_GES_, 72: A_
 OVERRIDES[("PCMA17_ESC", 12)] = ("ARQ", A_GES_, None)
 
 
+# ---- correções da releitura completa dos cadernos (todas as 880 questões conferidas item a item, 18/11/2026) ----
+# (prova, nº) -> (disciplina, subtema, assunto). Valem sobre as regras acima.
+CORRECOES = {
+    ("PCMA17_ESC", 49): ("LPE", "Interceptação telefônica", "Interceptação telefônica como meio de prova (caso)"),
+    ("PCMA17_ESC", 38): ("DP", "Interpretação do Código Penal", "Interpretação analógica (qualificadoras do homicídio)"),
+    ("PCPB21_AGT", 24): ("DP", "Crimes contra a família", "Subtração de incapazes: perdão judicial"),
+    ("PCPE16_AGT", 42): ("DP", "Lei penal no tempo e no espaço", "Lugar do crime (estelionato)"),
+    ("PCPE16_ESC", 49): ("LPE", "Crimes ambientais", "Penas restritivas de direitos nos crimes ambientais"),
+    ("PCMA17_ESC", 44): ("DP", "Crimes contra a Administração Pública e a Justiça", "Favorecimento real e isenção de pena por parentesco"),
+    ("PCMA17_INV", 37): ("DC", "Poderes, processo legislativo e controle", "Súmula vinculante: reclamação (algemas)"),
+    ("PCPB21_ESC", 47): ("LPE", "Crimes ambientais", "Caça ilegal e estado de necessidade (Lei 9.605)"),
+    ("PCMA17_INV", 30): ("DC", "Direitos e garantias fundamentais e remédios", "Direitos sociais"),
+    ("PCRO22_AGT", 82): ("DC", "Direitos e garantias fundamentais e remédios", "Gratuidade de habeas corpus e habeas data"),
+    ("PCPB21_ESC", 18): ("DA", "Organização administrativa", "Sociedade de economia mista: natureza e contratação de pessoal"),
+    ("PCRO22_AGT", 88): ("DA", "Princípios e serviços públicos", "Princípio da indisponibilidade dos bens públicos"),
+    ("PCRO22_AGT", 86): ("LI", "Direitos, vantagens e afastamentos", "Estatuto da PC-RO: servidor preso (garantias)"),
+    ("PCRO22_AGT", 87): ("LI", "Carreira, provimento e promoção", "Provimento originário de cargo (RJU de RO)"),
+    ("PCMA17_INV", 1): ("LP", "Gramática – outros", "Aspectos gramaticais do texto (concordância e vírgulas)"),
+    ("PCMA17_ESC", 1): ("LP", "Gramática – outros", "Aspectos gramaticais do texto (concordância e vírgulas)"),
+    ("PCMA17_INV", 5): ("LP", "Coesão, coerência e conectores", "Conector \"já que\" e substituição"),
+    ("PCMA17_ESC", 5): ("LP", "Coesão, coerência e conectores", "Conector \"já que\" e substituição"),
+}
+for g in ("PCGO16_AGT", "PCGO16_ESC"):  # GO 2016: itens 16 a 20 de Informática estavam com subtemas trocados; 22, 23 e 41 não são "crimes"
+    CORRECOES[(g, 16)] = ("INF", "Editores de texto e planilhas", "Inserção de seções em textos e planilhas")
+    CORRECOES[(g, 17)] = ("INF", "Segurança da informação", "Backup da pasta Meus Documentos (Windows 10)")
+    CORRECOES[(g, 18)] = ("INF", "Segurança da informação", "Mecanismos de proteção do ambiente computacional")
+    CORRECOES[(g, 19)] = ("INF", "Segurança da informação", "Cavalo de Troia (trojan)")
+    CORRECOES[(g, 20)] = ("INF", "Segurança da informação", "Procedimentos de becape")
+    CORRECOES[(g, 22)] = ("LPE", "ECA", "ECA: medidas para ato infracional")
+    CORRECOES[(g, 23)] = ("LPE", "ECA", "ECA: viagem de criança e adolescente")
+    CORRECOES[(g, 41)] = ("LPE", "Juizados Especiais", "Juizado Especial Cível Federal: competência")
+OVERRIDES.update(CORRECOES)
+
+# subtemas que a 1ª passada tirou da taxonomia por falta de uso e que a releitura mostrou serem necessários
+RESTAURAR = {("LPE", "ECA"): "ECA fora do campo penal (medidas socioeducativas, viagem de menores)",
+             ("LPE", "Juizados Especiais"): "Juizados Especiais cíveis (a releitura achou item cível, não criminal)"}
+
+
 def ler(path):
     with open(path, encoding="utf-8-sig", newline="") as f:
         return list(csv.DictReader(f))
@@ -217,6 +255,25 @@ def reclassificar(q):
             return dn, sn, q["assunto"]
     s = RENOMEAR.get((q["disciplina"], q["subtema"]), q["subtema"])
     return q["disciplina"], s, q["assunto"]
+
+
+def restaurar_subtemas():
+    """Recria subtemas da taxonomia que a limpeza tirou mas que a releitura voltou a usar (e tira o nome de sinônimos)."""
+    with open(TAX, encoding="utf-8") as f:
+        raiz = json.load(f)
+    tax = raiz["disciplinas"]
+    mudou = False
+    for (d, sub), motivo in RESTAURAR.items():
+        for outro in tax[d]["assuntos"].values():
+            if sub in outro.get("sinonimos", []):
+                outro["sinonimos"].remove(sub)
+                mudou = True
+        if sub not in tax[d]["assuntos"]:
+            tax[d]["assuntos"][sub] = {"sinonimos": [], "origem": ["Cebraspe"], "decisao": f"E14 ({DATA}): restaurado na releitura completa: {motivo}"}
+            mudou = True
+    if mudou:
+        with open(TAX, "w", encoding="utf-8", newline="\n") as f:
+            json.dump(raiz, f, ensure_ascii=False, indent=1)
 
 
 def limpar_taxonomia():
@@ -252,9 +309,11 @@ def main():
     ja = all((q["disciplina"], q["subtema"], q["assunto"]) == novo[(q["prova_id"], int(q["numero"]))] for q in alvo)
     if ja and "--forcar" not in sys.argv:
         print("Base já reclassificada pela E14; nada a fazer (use --forcar para refazer).")
+        restaurar_subtemas()
         rem = limpar_taxonomia()
         print(f"Subtemas removidos da taxonomia: {len(rem)}")
         return
+    restaurar_subtemas()
     with open(TAX, encoding="utf-8") as f:
         tax = json.load(f)["disciplinas"]
     ruins = sorted({(d, s) for d, s, _ in novo.values() if d not in tax or s not in tax[d]["assuntos"]})

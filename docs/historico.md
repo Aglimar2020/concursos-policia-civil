@@ -22,7 +22,8 @@ Resumo das etapas que levaram a pasta do projeto "radares multibanca" ao projeto
 | E13 | `c313c47` | teste de acerto do método (`docs/backtest.md`) |
 | – | `2e62033` | mistura 70/30 (Delegado) e 90/10 (Oficial Investigador), pelo backtest |
 | E14 | `6e08ea4` | documentação: metodologia, lacunas, histórico, guia de atualização |
-| – | (este commit) | reclassificação das 11 provas Cebraspe da linha OI com o vocabulário da FGV (880 questões; assuntos em comum com a FGV de 33 para 100) |
+| – | `fe4335e` | reclassificação das 11 provas Cebraspe da linha OI com o vocabulário da FGV (880 questões; assuntos em comum com a FGV de 33 para 100) |
+| – | (este commit) | releitura completa e conferência item a item das 880 questões da linha OI: 33 correções, 3 mudanças de disciplina; assuntos em comum 98, assuntos de ouro 12 |
 
 ## Decisões do usuário em ordem
 
@@ -30,7 +31,7 @@ Resumo das etapas que levaram a pasta do projeto "radares multibanca" ao projeto
 - 18/11 (desenho): Cebraspe como banca principal; mistura inicial 75/25 e 85/15; Aroeira 2014 fora do cálculo; Português e Informática fora do Delegado; Conhecimentos Regionais e Legislação Institucional "se o edital cobrar".
 - 18/11 (E6 a E9): REG de outro estado fora do ranking; ARQ mantida; HTML dos radares publicados lidos e salvos em `paineis/modelo/`; fontes na pilha de reserva; cores das bancas (FGV roxo, Cebraspe magenta).
 - 18/11 (E10 a E13): baixar todos os cadernos oficiais; espelhar em `G:\Meu Drive\concursos-policia-civil\provas`; inclusão das 8 provas fora da base fica para depois; PC-PB 2021 agente, q19 e q20 anuladas; mistura 70/30 e 90/10.
-- 18/11 (após a E14): reclassificar a linha OI do Cebraspe com o vocabulário da FGV (4 mudanças de disciplina: prisão temporária DPP → LPE).
+- 18/11 (após a E14): reclassificar a linha OI do Cebraspe com o vocabulário da FGV (4 mudanças de disciplina: prisão temporária DPP → LPE); em seguida, releitura completa dos cadernos item a item (33 correções, 3 mudanças de disciplina).
 
 ## Números de partida e de chegada
 

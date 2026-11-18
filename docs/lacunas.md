@@ -26,7 +26,7 @@ O que **não** se sabe ou não foi feito. Lacuna é registrada, nunca preenchida
 | Cadernos PC-PE 2023/24 (só gabaritos) e PC-GO 2016 Delegado (nada publicado) | provas fora da base | incluir se aparecerem |
 | 8 provas Cebraspe publicadas e fora da base (Delegado: SE 2018, MA 2017, MT 2017; linha OI: DF 2019, DF 2020, SE 2021 agente e escrivão, RO 2022 escrivão) | Delegado iria a 12 provas e a linha OI a 16 | etapa própria: baixar, classificar item a item, recalcular |
 | Provas "aguardando" (PC-MA 2026 OI, PC-AL 2026, PC-PE 2026) | a linha OI não tem prova Cebraspe depois de 2022 | incluir o caderno quando forem aplicadas |
-| Linha OI no Cebraspe reclassificada com o vocabulário da FGV (18/11/2026), mas só os itens de descritor genérico foram relidos nos cadernos; os demais seguiram o descritor já gravado | pode haver item fora do lugar (não verificado item a item) | conferir amostras ou reler os cadernos, como na E8 |
+| Linha OI no Cebraspe: as 880 questões foram conferidas item a item contra os cadernos oficiais em 18/11/2026 (33 correções). Não se conferiu, nessa passada, a resposta certa de cada questão, só a matéria | resíduo de erro de julgamento em itens que misturam matérias (ex.: GO 2016 q62) | revisão por amostra quando o edital sair |
 | Cadernos de tipos diferentes (FGV) | mapeia-se só o tipo 1 / único; as páginas de outros tipos diferem | avisar na tabela (já avisado na biblioteca) |
 
 ## Sobre o modelo

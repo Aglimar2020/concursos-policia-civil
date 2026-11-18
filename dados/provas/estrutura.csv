@@ -203,8 +203,8 @@ PCMA17_INV,Cebraspe,investigador_agente,INF,5,True
 PCMA17_INV,Cebraspe,investigador_agente,RLM,3,True
 PCMA17_INV,Cebraspe,investigador_agente,DA,6,True
 PCMA17_INV,Cebraspe,investigador_agente,LI,3,True
-PCMA17_INV,Cebraspe,investigador_agente,DC,7,True
-PCMA17_INV,Cebraspe,investigador_agente,DP,10,True
+PCMA17_INV,Cebraspe,investigador_agente,DC,8,True
+PCMA17_INV,Cebraspe,investigador_agente,DP,9,True
 PCMA17_INV,Cebraspe,investigador_agente,DPP,8,True
 PCMA17_INV,Cebraspe,investigador_agente,LPE,6,True
 PCMA17_ESC,Cebraspe,escrivao,LP,6,True
@@ -218,8 +218,8 @@ PCMA17_ESC,Cebraspe,escrivao,DA,7,True
 PCMA17_ESC,Cebraspe,escrivao,LI,3,True
 PCMA17_ESC,Cebraspe,escrivao,DC,7,True
 PCMA17_ESC,Cebraspe,escrivao,DP,9,True
-PCMA17_ESC,Cebraspe,escrivao,DPP,9,True
-PCMA17_ESC,Cebraspe,escrivao,LPE,5,True
+PCMA17_ESC,Cebraspe,escrivao,DPP,8,True
+PCMA17_ESC,Cebraspe,escrivao,LPE,6,True
 PCDF26_DEL,Cebraspe,delegado,DA,17,True
 PCDF26_DEL,Cebraspe,delegado,LI,4,True
 PCDF26_DEL,Cebraspe,delegado,DC,14,True
@@ -376,8 +376,8 @@ PCPE16_ESC,Cebraspe,escrivao,LP,12,True
 PCPE16_ESC,Cebraspe,escrivao,INF,8,True
 PCPE16_ESC,Cebraspe,escrivao,DC,10,True
 PCPE16_ESC,Cebraspe,escrivao,DA,10,True
-PCPE16_ESC,Cebraspe,escrivao,DP,9,True
-PCPE16_ESC,Cebraspe,escrivao,LPE,2,True
+PCPE16_ESC,Cebraspe,escrivao,DP,8,True
+PCPE16_ESC,Cebraspe,escrivao,LPE,3,True
 PCPE16_ESC,Cebraspe,escrivao,DPP,9,True
 PCGO16_ESC,Cebraspe,escrivao,LP,8,True
 PCGO16_ESC,Cebraspe,escrivao,REG,6,True

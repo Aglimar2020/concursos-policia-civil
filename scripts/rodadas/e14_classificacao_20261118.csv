@@ -1,9 +1,9 @@
 prova_id,numero,disciplina,subtema,assunto
-PCMA17_INV,1,LP,Reescrita e correção de frases,Correção gramatical e substituição
+PCMA17_INV,1,LP,Gramática – outros,Aspectos gramaticais do texto (concordância e vírgulas)
 PCMA17_INV,2,LP,Pontuação,Pontuação do texto
 PCMA17_INV,3,LP,Reescrita e correção de frases,Reescrita de período
 PCMA17_INV,4,LP,Sintaxe e orações,Função sintática de trecho
-PCMA17_INV,5,LP,Reescrita e correção de frases,Correção e sentido de trecho
+PCMA17_INV,5,LP,"Coesão, coerência e conectores","Conector ""já que"" e substituição"
 PCMA17_INV,6,ADM,Funções e teoria da administração,Funções da administração e objetivos organizacionais
 PCMA17_INV,7,ADM,"Comportamento, motivação e liderança",Liderança e motivação em delegacia
 PCMA17_INV,8,ETI,Ética no serviço público,Ética e decisão entre honesto e desonesto
@@ -28,14 +28,14 @@ PCMA17_INV,26,DA,Poderes administrativos e abuso de poder,Poder de polícia
 PCMA17_INV,27,LI,Organização e atribuições,Funções da Polícia Civil do MA (Lei 8.508/2006)
 PCMA17_INV,28,LI,"Direitos, vantagens e afastamentos",Licenças no RJU do MA (Lei 6.107/1994)
 PCMA17_INV,29,LI,"Direitos, vantagens e afastamentos",Prerrogativas no RJU do MA
-PCMA17_INV,30,DC,Ordem social,Direitos sociais
+PCMA17_INV,30,DC,Direitos e garantias fundamentais e remédios,Direitos sociais
 PCMA17_INV,31,DC,Princípios fundamentais e outros,Princípios fundamentais da CF
 PCMA17_INV,32,DC,Direitos políticos e partidos,Improbidade e suspensão de direitos políticos
 PCMA17_INV,33,DC,Organização do Estado e competências,Organização político-administrativa
 PCMA17_INV,34,DC,"Poderes, processo legislativo e controle",Delegação de atribuições do Presidente
 PCMA17_INV,35,DC,Segurança pública (art. 144) e defesa do Estado,Atribuições das polícias civis
 PCMA17_INV,36,DC,"Poderes, processo legislativo e controle",Ministério Público: ingresso na carreira
-PCMA17_INV,37,DP,Crimes contra a Administração Pública e a Justiça,Falsificação com participação de agentes penitenciários
+PCMA17_INV,37,DC,"Poderes, processo legislativo e controle",Súmula vinculante: reclamação (algemas)
 PCMA17_INV,38,DP,Ilicitude e excludentes,Legítima defesa em cumprimento de mandado de prisão
 PCMA17_INV,39,DP,Crimes contra a Administração Pública e a Justiça,Concussão ou corrupção por investigador
 PCMA17_INV,40,DP,Crimes contra a dignidade sexual,Ação penal no estupro
@@ -59,11 +59,11 @@ PCMA17_INV,57,LPE,Lei de Tortura,Constrangimento para obter confissão
 PCMA17_INV,58,LPE,Lavagem de dinheiro,Ocultação de bens e ação penal
 PCMA17_INV,59,LPE,Crimes de trânsito (CTB),Infração de trânsito média
 PCMA17_INV,60,LPE,Estatuto do Idoso,Crimes do Estatuto do Idoso
-PCMA17_ESC,1,LP,Reescrita e correção de frases,Correção gramatical e substituição
+PCMA17_ESC,1,LP,Gramática – outros,Aspectos gramaticais do texto (concordância e vírgulas)
 PCMA17_ESC,2,LP,Pontuação,Pontuação do texto
 PCMA17_ESC,3,LP,Reescrita e correção de frases,Reescrita de período
 PCMA17_ESC,4,LP,Sintaxe e orações,Função sintática de trecho
-PCMA17_ESC,5,LP,Reescrita e correção de frases,Correção e sentido de trecho
+PCMA17_ESC,5,LP,"Coesão, coerência e conectores","Conector ""já que"" e substituição"
 PCMA17_ESC,6,LP,Redação oficial,Tipo de correspondência oficial (conduta na requisição de materiais)
 PCMA17_ESC,7,ATU,Atualidades,Trabalho análogo ao escravo
 PCMA17_ESC,8,ATU,Atualidades,Rebeliões em presídios em 2017
@@ -96,18 +96,18 @@ PCMA17_ESC,34,DC,Segurança pública (art. 144) e defesa do Estado,Subordinaçã
 PCMA17_ESC,35,DC,Funções essenciais à Justiça,Ministério Público: funções
 PCMA17_ESC,36,DC,Administração pública (arts. 37 a 41),Funções de confiança
 PCMA17_ESC,37,DC,Direitos e garantias fundamentais e remédios,Habeas corpus: legitimidade e cabimento
-PCMA17_ESC,38,DP,Crimes contra a pessoa,Homicídio qualificado
+PCMA17_ESC,38,DP,Interpretação do Código Penal,Interpretação analógica (qualificadoras do homicídio)
 PCMA17_ESC,39,DP,Lei penal no tempo e no espaço,Retroatividade benéfica da lei penal
 PCMA17_ESC,40,DP,Crimes contra a dignidade sexual,Estupro e vítima vulnerável
 PCMA17_ESC,41,DP,Crimes contra a Administração Pública e a Justiça,Exploração de prestígio junto a delegado
 PCMA17_ESC,42,DP,Culpabilidade e imputabilidade,Imputabilidade
 PCMA17_ESC,43,DP,Concurso de pessoas,Convite para subtração e participação
-PCMA17_ESC,44,DP,Crimes contra o patrimônio,Furto e favorecimento por familiar
+PCMA17_ESC,44,DP,Crimes contra a Administração Pública e a Justiça,Favorecimento real e isenção de pena por parentesco
 PCMA17_ESC,45,DP,"Iter criminis, tentativa e desistência",Crimes que admitem tentativa
 PCMA17_ESC,46,DP,Ilicitude e excludentes,Uso de força por policial em prisão
 PCMA17_ESC,47,DPP,Lei processual e princípios,Aplicação da lei processual penal
 PCMA17_ESC,48,DPP,Inquérito policial e investigação,Prazo do inquérito (caso hipotético)
-PCMA17_ESC,49,DPP,Inquérito policial e investigação,Diligências (caso hipotético)
+PCMA17_ESC,49,LPE,Interceptação telefônica,Interceptação telefônica como meio de prova (caso)
 PCMA17_ESC,50,DPP,"Prisão preventiva, cautelares e liberdade provisória",Prisão de Maria (caso hipotético)
 PCMA17_ESC,51,DPP,"Prisão preventiva, cautelares e liberdade provisória",Pedido de liberdade após preventiva (caso hipotético)
 PCMA17_ESC,52,DPP,Ação penal,Representação como condição de procedibilidade
@@ -142,7 +142,7 @@ PCPB21_AGT,20,DC,Direitos e garantias fundamentais e remédios,Direitos dos trab
 PCPB21_AGT,21,DP,Teoria do crime,Crime preterdoloso
 PCPB21_AGT,22,DP,Crimes contra a Administração Pública e a Justiça,Corrupção ativa e passiva
 PCPB21_AGT,23,DP,Crimes contra a Administração Pública e a Justiça,Peculato
-PCPB21_AGT,24,DP,Crimes contra o patrimônio,Furto: perdão judicial e privilégio
+PCPB21_AGT,24,DP,Crimes contra a família,Subtração de incapazes: perdão judicial
 PCPB21_AGT,25,DP,Crimes contra a pessoa,Induzimento ao suicídio de adolescente
 PCPB21_AGT,26,DP,Culpabilidade e imputabilidade,Causas de exclusão da imputabilidade
 PCPB21_AGT,27,DP,Crimes contra o patrimônio,Furto/roubo em casa do pai (imunidade)
@@ -240,7 +240,7 @@ PCPE16_AGT,38,DA,Princípios e serviços públicos,Serviços públicos e organiz
 PCPE16_AGT,39,DA,Atos e processo administrativo,Lei 9.784/1999
 PCPE16_AGT,40,DA,Controle da Administração,Controle da administração
 PCPE16_AGT,41,DP,Princípios penais,Princípios do direito penal
-PCPE16_AGT,42,DP,Crimes contra o patrimônio,Estelionato (fraude bancária)
+PCPE16_AGT,42,DP,Lei penal no tempo e no espaço,Lugar do crime (estelionato)
 PCPE16_AGT,43,DP,Teoria do crime,"Tipicidade, ilicitude e culpabilidade"
 PCPE16_AGT,44,DP,Culpabilidade e imputabilidade,Imputabilidade penal
 PCPE16_AGT,45,DP,"Iter criminis, tentativa e desistência",Desistência voluntária e concurso (caso)
@@ -340,13 +340,13 @@ PCRO22_AGT,78,DC,Direitos e garantias fundamentais e remédios,Trabalhadores dom
 PCRO22_AGT,79,DC,Direitos e garantias fundamentais e remédios,Aplicação imediata dos direitos fundamentais
 PCRO22_AGT,80,DC,Princípios fundamentais e outros,Símbolos da República
 PCRO22_AGT,81,DC,Direitos e garantias fundamentais e remédios,Trabalho do menor
-PCRO22_AGT,82,DC,Ordem social,Ações gratuitas (ordem social)
+PCRO22_AGT,82,DC,Direitos e garantias fundamentais e remédios,Gratuidade de habeas corpus e habeas data
 PCRO22_AGT,83,DC,Direitos e garantias fundamentais e remédios,Créditos trabalhistas e prescrição
 PCRO22_AGT,84,DC,Ordem social,Ordem social (itens)
 PCRO22_AGT,85,DC,Direitos políticos e partidos,Elegibilidade do militar
-PCRO22_AGT,86,LI,Regime disciplinar,Estatuto da Polícia Civil de Rondônia
-PCRO22_AGT,87,LI,Regime jurídico dos servidores estaduais,Regime jurídico dos servidores civis de Rondônia
-PCRO22_AGT,88,DA,Bens públicos e intervenção na propriedade,Dever de gerir e conservar bens públicos
+PCRO22_AGT,86,LI,"Direitos, vantagens e afastamentos",Estatuto da PC-RO: servidor preso (garantias)
+PCRO22_AGT,87,LI,"Carreira, provimento e promoção",Provimento originário de cargo (RJU de RO)
+PCRO22_AGT,88,DA,Princípios e serviços públicos,Princípio da indisponibilidade dos bens públicos
 PCRO22_AGT,89,DA,Organização administrativa,Descentralização por lei
 PCRO22_AGT,90,DA,Poderes administrativos e abuso de poder,Poder regulamentar (decreto)
 PCRO22_AGT,91,DA,Atos e processo administrativo,Atos normativos gerais
@@ -374,14 +374,14 @@ PCGO16_AGT,12,REG,"História, geografia e economia de Goiás","História, geogra
 PCGO16_AGT,13,REG,"História, geografia e economia de Goiás","História, geografia e economia de Goiás"
 PCGO16_AGT,14,REG,"História, geografia e economia de Goiás","História, geografia e economia de Goiás"
 PCGO16_AGT,15,INF,Windows e sistema operacional,Informática: sistema operacional
-PCGO16_AGT,16,INF,Segurança da informação,Segurança da informação
-PCGO16_AGT,17,INF,Segurança da informação,Backup
-PCGO16_AGT,18,INF,"Internet, navegadores e e-mail",Internet e correio eletrônico
-PCGO16_AGT,19,INF,Editores de texto e planilhas,Editores e planilhas
-PCGO16_AGT,20,INF,Redes e nuvem,Redes e nuvem
+PCGO16_AGT,16,INF,Editores de texto e planilhas,Inserção de seções em textos e planilhas
+PCGO16_AGT,17,INF,Segurança da informação,Backup da pasta Meus Documentos (Windows 10)
+PCGO16_AGT,18,INF,Segurança da informação,Mecanismos de proteção do ambiente computacional
+PCGO16_AGT,19,INF,Segurança da informação,Cavalo de Troia (trojan)
+PCGO16_AGT,20,INF,Segurança da informação,Procedimentos de becape
 PCGO16_AGT,21,LPE,Outras leis especiais,Retenção de documento
-PCGO16_AGT,22,LPE,ECA – crimes,ECA: infrações penais
-PCGO16_AGT,23,LPE,ECA – crimes,ECA: infrações penais
+PCGO16_AGT,22,LPE,ECA,ECA: medidas para ato infracional
+PCGO16_AGT,23,LPE,ECA,ECA: viagem de criança e adolescente
 PCGO16_AGT,24,LPE,Estatuto do Idoso,Estatuto do Idoso
 PCGO16_AGT,25,LPE,Interceptação telefônica,Lei 9.296/1996
 PCGO16_AGT,26,DPP,"Prisão preventiva, cautelares e liberdade provisória",Fiança
@@ -399,7 +399,7 @@ PCGO16_AGT,37,LPE,Execução Penal (LEP),Lei de Execução Penal
 PCGO16_AGT,38,LPE,Juizados Especiais Criminais,Lei 9.099/1995
 PCGO16_AGT,39,LPE,Juizados Especiais Criminais,Lei 9.099/1995
 PCGO16_AGT,40,LPE,Juizados Especiais Criminais,Lei 9.099/1995
-PCGO16_AGT,41,LPE,Juizados Especiais Criminais,Lei 9.099/1995
+PCGO16_AGT,41,LPE,Juizados Especiais,Juizado Especial Cível Federal: competência
 PCGO16_AGT,42,LPE,Execução Penal (LEP),Lei de Execução Penal
 PCGO16_AGT,43,LPE,Outras leis especiais,Crimes contra a economia popular
 PCGO16_AGT,44,LPE,Outras leis especiais,Crimes contra as relações de consumo (CDC)
@@ -446,7 +446,7 @@ PCPB21_ESC,14,EST,Amostragem,Amostragem estratificada
 PCPB21_ESC,15,DC,Nacionalidade,Perda da nacionalidade por fraude
 PCPB21_ESC,16,DC,Direitos e garantias fundamentais e remédios,Presunção de inocência
 PCPB21_ESC,17,DC,Direitos e garantias fundamentais e remédios,"Greve, sindicalização e associação"
-PCPB21_ESC,18,DA,Licitações e contratos,Sociedade de economia mista e contratação
+PCPB21_ESC,18,DA,Organização administrativa,Sociedade de economia mista: natureza e contratação de pessoal
 PCPB21_ESC,19,LI,Regime disciplinar,Regime disciplinar do policial civil (PB): infrações e sanções
 PCPB21_ESC,20,DA,Agentes públicos e regime disciplinar,Invalidação judicial de demissão
 PCPB21_ESC,21,DP,Crimes contra o patrimônio,Roubo e extorsão (simulacro de arma)
@@ -475,7 +475,7 @@ PCPB21_ESC,43,LPE,Lei Maria da Penha,Violência doméstica (caso)
 PCPB21_ESC,44,LPE,Estatuto do Desarmamento,Lei 10.826/2003
 PCPB21_ESC,45,LPE,Lei de Drogas,Tráfico e associação (caso)
 PCPB21_ESC,46,LPE,Identificação criminal,Identificação criminal de preso em flagrante
-PCPB21_ESC,47,LPE,Estatuto do Idoso,Crimes contra o idoso (caso)
+PCPB21_ESC,47,LPE,Crimes ambientais,Caça ilegal e estado de necessidade (Lei 9.605)
 PCPB21_ESC,48,LPE,Organizações Criminosas,Lei 12.850/2013
 PCPB21_ESC,49,LPE,Abuso de Autoridade,Lei 13.869/2019 (itens)
 PCPB21_ESC,50,LPE,ECA – crimes,Pornografia infantil (caso)
@@ -557,7 +557,7 @@ PCPE16_ESC,45,DP,Crimes contra a pessoa,Crimes contra a pessoa e imputabilidade
 PCPE16_ESC,46,DP,Crimes contra a pessoa,Crimes contra a pessoa e o patrimônio
 PCPE16_ESC,47,DP,Crimes contra a dignidade sexual,Dignidade sexual e crimes contra a família
 PCPE16_ESC,48,DP,Crimes contra a Administração Pública e a Justiça,Crimes contra a administração pública
-PCPE16_ESC,49,DP,Aplicação da pena,Penas restritivas de direitos
+PCPE16_ESC,49,LPE,Crimes ambientais,Penas restritivas de direitos nos crimes ambientais
 PCPE16_ESC,50,LPE,Abuso de Autoridade,Lei 4.898/1965 (revogada pela Lei 13.869/2019)
 PCPE16_ESC,51,DPP,Inquérito policial e investigação,Inquérito policial
 PCPE16_ESC,52,DPP,Inquérito policial e investigação,Arquivamento do inquérito
@@ -584,14 +584,14 @@ PCGO16_ESC,12,REG,"História, geografia e economia de Goiás","História, geogra
 PCGO16_ESC,13,REG,"História, geografia e economia de Goiás","História, geografia e economia de Goiás"
 PCGO16_ESC,14,REG,"História, geografia e economia de Goiás","História, geografia e economia de Goiás"
 PCGO16_ESC,15,INF,Windows e sistema operacional,Informática: sistema operacional
-PCGO16_ESC,16,INF,Segurança da informação,Segurança da informação
-PCGO16_ESC,17,INF,Segurança da informação,Backup
-PCGO16_ESC,18,INF,"Internet, navegadores e e-mail",Internet e correio eletrônico
-PCGO16_ESC,19,INF,Editores de texto e planilhas,Editores e planilhas
-PCGO16_ESC,20,INF,Redes e nuvem,Redes e nuvem
+PCGO16_ESC,16,INF,Editores de texto e planilhas,Inserção de seções em textos e planilhas
+PCGO16_ESC,17,INF,Segurança da informação,Backup da pasta Meus Documentos (Windows 10)
+PCGO16_ESC,18,INF,Segurança da informação,Mecanismos de proteção do ambiente computacional
+PCGO16_ESC,19,INF,Segurança da informação,Cavalo de Troia (trojan)
+PCGO16_ESC,20,INF,Segurança da informação,Procedimentos de becape
 PCGO16_ESC,21,LPE,Outras leis especiais,Retenção de documento
-PCGO16_ESC,22,LPE,ECA – crimes,ECA: infrações penais
-PCGO16_ESC,23,LPE,ECA – crimes,ECA: infrações penais
+PCGO16_ESC,22,LPE,ECA,ECA: medidas para ato infracional
+PCGO16_ESC,23,LPE,ECA,ECA: viagem de criança e adolescente
 PCGO16_ESC,24,LPE,Estatuto do Idoso,Estatuto do Idoso
 PCGO16_ESC,25,LPE,Interceptação telefônica,Lei 9.296/1996
 PCGO16_ESC,26,DPP,"Prisão preventiva, cautelares e liberdade provisória",Fiança
@@ -609,7 +609,7 @@ PCGO16_ESC,37,LPE,Execução Penal (LEP),Lei de Execução Penal
 PCGO16_ESC,38,LPE,Juizados Especiais Criminais,Lei 9.099/1995
 PCGO16_ESC,39,LPE,Juizados Especiais Criminais,Lei 9.099/1995
 PCGO16_ESC,40,LPE,Juizados Especiais Criminais,Lei 9.099/1995
-PCGO16_ESC,41,LPE,Juizados Especiais Criminais,Lei 9.099/1995
+PCGO16_ESC,41,LPE,Juizados Especiais,Juizado Especial Cível Federal: competência
 PCGO16_ESC,42,LPE,Execução Penal (LEP),Lei de Execução Penal
 PCGO16_ESC,43,LPE,Outras leis especiais,Crimes contra a economia popular
 PCGO16_ESC,44,LPE,Outras leis especiais,Crimes contra as relações de consumo (CDC)

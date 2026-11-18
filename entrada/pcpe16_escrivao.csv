@@ -47,7 +47,7 @@ numero,disciplina,subtema,assunto,gabarito,gabarito_situacao,status,obs
 46,DP,Crimes contra a pessoa,Crimes contra a pessoa e o patrimônio,B,definitivo,normal,
 47,DP,Crimes contra a dignidade sexual,Dignidade sexual e crimes contra a família,B,definitivo,normal,
 48,DP,Crimes contra a Administração Pública e a Justiça,Crimes contra a administração pública,D,definitivo,normal,
-49,DP,Aplicação da pena,Penas restritivas de direitos,D,definitivo,normal,
+49,LPE,Crimes ambientais,Penas restritivas de direitos nos crimes ambientais,D,definitivo,normal,E14 18/11/2026: disciplina era DP
 50,LPE,Abuso de Autoridade,Lei 4.898/1965 (revogada pela Lei 13.869/2019),D,definitivo,normal,
 51,DPP,Inquérito policial e investigação,Inquérito policial,A,definitivo,normal,
 52,DPP,Inquérito policial e investigação,Arquivamento do inquérito,E,definitivo,normal,
