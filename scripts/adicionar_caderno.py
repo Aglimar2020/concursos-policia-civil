@@ -2,7 +2,7 @@
 """Inclui um caderno de prova já classificado na base e atualiza o painel.
 
 Entrada: um CSV com UMA linha por questão (modelo em entrada/modelo_questoes.csv):
-  numero, disciplina, subtema, assunto, gabarito, gabarito_situacao
+  numero, disciplina, subtema, assunto, gabarito, gabarito_situacao (definitivo/preliminar/oficial), status (normal/anulada), obs
 Guarde só a classificação e o gabarito. Não cole enunciados.
 
 O script:
@@ -19,7 +19,7 @@ Exemplo (PC-MA Delegado, depois de 01/11/2026):
       --prova-id PCMA26_DEL --banca Cebraspe --uf MA --ano 2026 `
       --cargo Delegado --grupo-cargo delegado --nome "PC-MA – Delegado de Polícia Civil" `
       --url-caderno https://... --url-gabarito https://... `
-      --gabarito-situacao "Gabarito preliminar" --edital-id PCMA26_DEL
+      --gabarito-situacao preliminar --edital-id PCMA26_DEL
 """
 import argparse
 import csv
@@ -31,10 +31,12 @@ import sys
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = os.path.join(RAIZ, "dados")
 P = os.path.join(D, "provas")
-CAMPOS_Q = ["prova_id", "banca", "uf", "ano", "grupo_cargo", "numero", "disciplina", "subtema", "assunto", "gabarito", "gabarito_situacao"]
 CAMPOS_E = ["prova_id", "banca", "grupo_cargo", "disciplina", "n_questoes", "fonte_oficial"]
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import configuracao as cfg  # noqa: E402  (pesos de cargo em config/pesos_cargo.json, com exceções por banca)
+import esquema  # noqa: E402  (colunas e regras da seção 9.1)
+
+CAMPOS_Q = esquema.CAMPOS_Q
 
 
 def peso_cargo(banca, grupo):
@@ -77,6 +79,13 @@ def validar(linhas, conhecidas, total_esperado):
             avisos.append(f"linha {i}: disciplina nova {l['disciplina']!r} (cadastre em dados/disciplinas.json)")
         if not (l.get("gabarito") or "").strip():
             avisos.append(f"linha {i}: gabarito vazio (questão {l['numero']})")
+        sit = l.get("gabarito_situacao") or ""
+        if sit and esquema.normalizar_situacao(sit) is None and not esquema.eh_anulada(l.get("gabarito"), sit):
+            erros.append(f"linha {i}: gabarito_situacao inválida ({sit!r}); use definitivo, preliminar ou oficial")
+        if l.get("status") and l["status"] not in esquema.STATUS:
+            erros.append(f"linha {i}: status inválido ({l['status']!r}); use normal ou anulada")
+        if l.get("status") == "anulada" and (l.get("gabarito") or "").strip().upper() not in ("X", "ANULADA"):
+            erros.append(f"linha {i}: questão anulada deve ter gabarito X")
         if len(l.get("assunto", "")) > 200:
             avisos.append(f"linha {i}: assunto muito longo; parece enunciado colado. Guarde só a classificação.")
     if len(nums) != len(set(nums)):
@@ -92,18 +101,23 @@ def main():
     ap.add_argument("--prova-id", required=True)
     ap.add_argument("--banca", required=True)
     ap.add_argument("--uf", required=True)
-    ap.add_argument("--ano", type=int, required=True)
+    ap.add_argument("--ano", type=int, required=True, help="ano de APLICAÇÃO da prova (vira ano e ano_prova)")
+    ap.add_argument("--ano-edital", type=int, default=None, help="ano do edital (se conhecido; senão fica como lacuna)")
+    ap.add_argument("--formato", choices=["ce", "mc5", "mc4"], default=None, help="padrão: inferido das letras do gabarito")
     ap.add_argument("--cargo", required=True, help="nome do cargo, ex.: Delegado")
     ap.add_argument("--grupo-cargo", required=True, choices=cfg.grupos_cargo())
     ap.add_argument("--nome", required=True)
     ap.add_argument("--total", type=int, default=0, help="nº de questões da prova (para conferir)")
     ap.add_argument("--url-caderno", default="")
     ap.add_argument("--url-gabarito", default="")
-    ap.add_argument("--gabarito-situacao", default="Gabarito preliminar")
+    ap.add_argument("--gabarito-situacao", default="preliminar", help="definitivo | preliminar | oficial")
     ap.add_argument("--fonte-oficial", choices=["sim", "nao"], default="sim")
     ap.add_argument("--edital-id", default="")
     ap.add_argument("--sem-painel", action="store_true")
     a = ap.parse_args()
+    a.gabarito_situacao = esquema.normalizar_situacao(a.gabarito_situacao)
+    if a.gabarito_situacao is None:
+        ap.error("--gabarito-situacao deve ser definitivo, preliminar ou oficial")
 
     with open(os.path.join(D, "disciplinas.json"), encoding="utf-8") as f:
         conhecidas = {x["codigo"] for x in json.load(f)}
@@ -121,10 +135,13 @@ def main():
     existentes = ler_csv(q_path)
     novas = []
     for l in sorted(linhas, key=lambda x: int(x["numero"])):
+        anulada = l.get("status") == "anulada" or esquema.eh_anulada(l.get("gabarito"), l.get("gabarito_situacao"))
         novas.append({"prova_id": a.prova_id, "banca": a.banca, "uf": a.uf, "ano": a.ano, "grupo_cargo": a.grupo_cargo,
                       "numero": int(l["numero"]), "disciplina": l["disciplina"], "subtema": l.get("subtema", ""),
-                      "assunto": l["assunto"], "gabarito": (l.get("gabarito") or "").strip(),
-                      "gabarito_situacao": (l.get("gabarito_situacao") or a.gabarito_situacao)})
+                      "assunto": l["assunto"], "gabarito": esquema.ANULADA_GAB if anulada else (l.get("gabarito") or "").strip(),
+                      "gabarito_situacao": esquema.normalizar_situacao(l.get("gabarito_situacao")) or a.gabarito_situacao,
+                      "status": "anulada" if anulada else "normal", "obs": (l.get("obs") or "").strip()})
+    formato = a.formato or esquema.inferir_formato(q["gabarito"] for q in novas)
     with open(q_path, "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=CAMPOS_Q)
         w.writeheader()
@@ -137,7 +154,10 @@ def main():
         provas = json.load(f)
     antigo = next((p for p in provas if p["id"] == a.prova_id), None)
     if antigo is None:
-        reg = {"id": a.prova_id, "banca": a.banca, "uf": a.uf, "ano": a.ano, "nome": a.nome, "cargo": a.cargo,
+        reg = {"id": a.prova_id, "banca": a.banca, "uf": a.uf, "ano": a.ano, "ano_prova": a.ano, "ano_edital": a.ano_edital,
+               "ano_edital_fonte": "informado em --ano-edital" if a.ano_edital else "não verificado",
+               "formato": formato, "formato_fonte": "informado em --formato" if a.formato else "inferido das letras do gabarito",
+               "nome": a.nome, "cargo": a.cargo,
                "grupo_cargo": a.grupo_cargo, "n_questoes": len(novas), "uso": "completa",
                "peso_cargo": peso_cargo(a.banca, a.grupo_cargo), "peso_no_radar": {}, "gabarito_situacao": a.gabarito_situacao,
                "url_caderno": a.url_caderno, "url_gabarito": a.url_gabarito, "url_pagina": "",
@@ -145,9 +165,14 @@ def main():
         provas.append(reg)
     else:
         reg = dict(antigo)
-        reg.update({"banca": a.banca, "uf": a.uf, "ano": a.ano, "nome": a.nome, "cargo": a.cargo, "grupo_cargo": a.grupo_cargo,
+        reg.update({"banca": a.banca, "uf": a.uf, "ano": a.ano, "ano_prova": a.ano, "formato": formato,
+                    "nome": a.nome, "cargo": a.cargo, "grupo_cargo": a.grupo_cargo,
                     "n_questoes": len(novas), "peso_cargo": peso_cargo(a.banca, a.grupo_cargo),
                     "gabarito_situacao": a.gabarito_situacao, "fonte_oficial": a.fonte_oficial == "sim"})
+        if a.formato:
+            reg["formato_fonte"] = "informado em --formato"
+        if a.ano_edital:
+            reg["ano_edital"], reg["ano_edital_fonte"] = a.ano_edital, "informado em --ano-edital"
         if a.url_caderno:
             reg["url_caderno"] = a.url_caderno
         if a.url_gabarito:

@@ -1,4 +1,4 @@
-numero,disciplina,subtema,assunto,gabarito,gabarito_situacao
-1,DP,Aplicação da pena,Dosimetria da pena e circunstâncias judiciais,C,Gabarito preliminar
-2,DPP,Prova,Cadeia de custódia e provas ilícitas,A,Gabarito preliminar
-3,DC,Direitos e garantias fundamentais,Remédios constitucionais,E,Gabarito preliminar
+numero,disciplina,subtema,assunto,gabarito,gabarito_situacao,status,obs
+1,DP,Aplicação da pena,Dosimetria da pena e circunstâncias judiciais,C,preliminar,normal,
+2,DPP,Prova,Cadeia de custódia e provas ilícitas,A,preliminar,normal,
+3,DC,Direitos e garantias fundamentais,Remédios constitucionais,E,preliminar,normal,

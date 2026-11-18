@@ -2172,13 +2172,15 @@
    "uf": "TO",
    "orgao": "PC-TO",
    "ano": 2026,
-   "banca": null,
-   "status": "autorizado",
+   "banca": "Cebraspe",
+   "status": "banca_definida",
    "edital_confirmado": false,
    "caderno": "nao_aplicada",
    "prova": null,
    "ressalvas": [
-    "Banca não definida: os radares trabalham com cenários de banca, não com previsão única."
+    "Banca e números vêm do contrato noticiado em 16/11/2026 e do Termo de Referência de 04/09/2026, lido por resumos de imprensa e imagens; o documento original não foi conferido. O edital pode divergir do TR.",
+    "Divergência: reportagens anteriores falavam em 60 + 9 CR para Delegado (381 imediatas + 71 CR no total); o TR traz 69 e 452 vagas, sem cadastro de reserva. Prevalece o TR.",
+    "Disciplinas, pesos e datas ainda são projeção: os radares trabalham com cenários (Cebraspe como principal)."
    ]
   },
   {

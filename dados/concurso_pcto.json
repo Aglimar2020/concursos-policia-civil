@@ -1,0 +1,103 @@
+{
+ "_meta": {
+  "descricao": "Ficha do concurso PC-TO 2026 (seção 3 do CLAUDE.md): separa o que está no Termo de Referência (confirmado_tr) do que é projeção.",
+  "data_consulta": "2026-11-18",
+  "fonte_oficial": false,
+  "modo": "hipotese",
+  "aviso": "O TR foi lido por resumos de imprensa e imagens enviadas pelo usuário; o original não foi conferido. Tudo aqui é preliminar até o edital. Ao sair o edital: preencher com fonte_oficial = true, mudar modo para edital_oficial e registrar as diferenças em relação ao TR.",
+  "valores_status": {
+   "confirmado_tr": "consta do Termo de Referência (preliminar; conferir no original e no edital)",
+   "noticia": "imprensa ou preparatório (fonte_oficial = false)",
+   "projecao": "hipótese do modelo; não existe em documento oficial"
+  }
+ },
+ "banca": {
+  "nome": "Cebraspe",
+  "status": "noticia",
+  "contrato": {"noticiado_em": "2026-11-16", "orgao": "SECAD", "valor_estimado": 6428748.99, "valor_oficial": false},
+  "fonte": null,
+  "fonte_descricao": "Extrato de contrato noticiado pela imprensa em 16/11/2026 (URL não registrada)"
+ },
+ "edital": {"publicado": false, "prazo_oficial": null},
+ "termo_de_referencia": {
+  "assinado_em": "2026-09-04",
+  "original_conferido": false,
+  "fonte": null,
+  "fonte_descricao": "Resumos de imprensa e imagens enviadas pelo usuário (URL e arquivo original não registrados)"
+ },
+ "cargos": {
+  "delegado": {
+   "status": "confirmado_tr",
+   "vagas": 69,
+   "distribuicao": {"ampla": 49, "pcd": 7, "negros": 7, "indigenas": 3, "quilombolas": 3},
+   "cadastro_reserva": false,
+   "objetiva": {"questoes": 100, "alternativas": 5, "formato": "mc5"},
+   "discursiva": "2 questões de conhecimentos específicos + 1 peça prático-profissional (tarde, mesmo dia da objetiva)",
+   "discursivas_corrigidas": {"ampla": 245, "pcd": 35, "negros": 35, "indigenas": 15, "quilombolas": 15, "regra": "5 × vagas por grupo"},
+   "fases": ["objetiva e discursiva", "avaliação psicológica", "exame médico", "teste de aptidão física", "prova oral", "títulos (10%)", "investigação social", "curso de formação ESPOL/TO"],
+   "taxa_estimada": 290,
+   "prova_oral": {"status": "noticia", "disciplinas": ["Direito Administrativo", "Direito Constitucional", "Direito Penal", "Direito Processual Penal", "Legislação Penal Especial"]}
+  },
+  "oficial_investigador": {
+   "status": "confirmado_tr",
+   "vagas": 323,
+   "distribuicao": {"ampla": 227, "pcd": 32, "negros": 32, "indigenas": 16, "quilombolas": 16},
+   "cadastro_reserva": false,
+   "objetiva": {"questoes": 80, "alternativas": 5, "formato": "mc5"},
+   "discursiva": "1 redação sobre conhecimentos específicos (turno único, mesmo dia)",
+   "discursivas_corrigidas": {"ampla": 1135, "pcd": 160, "negros": 160, "indigenas": 80, "quilombolas": 80, "regra": "5 × vagas por grupo"},
+   "fases": ["objetiva e discursiva", "avaliação psicológica", "exame médico", "teste de aptidão física", "investigação social", "curso de formação ESPOL/TO"],
+   "taxa_estimada": 210,
+   "cargo_unificado": {"status": "noticia", "nota": "Lei 4.653/2025 unificou escrivão e investigador em Oficial Investigador de Polícia (nível superior e CNH), segundo a imprensa; confirmar no edital."}
+  },
+  "perito_oficial": {
+   "status": "confirmado_tr",
+   "vagas": 60,
+   "areas": 14,
+   "reserva": "só Medicina Legal tem reserva (40 vagas: 28/4/4/2/2)",
+   "cadastro_reserva": false,
+   "objetiva": {"questoes": 80, "comuns": 30, "especificas": 50, "alternativas": 5, "formato": "mc5"},
+   "discursiva": "2 questões da área",
+   "discursivas_corrigidas": "só Medicina Legal: 140/20/20/10/10",
+   "fases": 6,
+   "taxa_estimada": 250,
+   "fora_do_escopo_dos_radares": true
+  }
+ },
+ "outros_pontos_tr": {
+  "status": "confirmado_tr",
+  "itens": [
+   "2 etapas (contêm as 6 ou 8 fases)",
+   "avaliação da língua portuguesa e da expressão escrita na discursiva",
+   "banco de itens inéditos maior que o aplicado, com várias versões de prova (cadernos de tipos diferentes)",
+   "exigências para a banca: parque gráfico, sala cofre 24 h, experiência com ≥ 50% dos inscritos estimados",
+   "inscrição estimada em 35 mil",
+   "provas em Palmas, Araguaína e Gurupi",
+   "testes físicos: corrida de 12 min, flexão de braço, abdominal e Shuttle Run, com filmagem; índices a definir",
+   "exame toxicológico"
+  ]
+ },
+ "legislacao_local": {
+  "estatuto_pc_to": {"lei": "Lei 3.461/2019", "status": "decisao_usuario", "decidido_em": "2026-11-17"},
+  "fora": ["Lei 1.818/2007 (servidores civis)"],
+  "referencia_2014": "Lei 1.654/2006 (estatuto da época, cobrado no edital Aroeira 2014)",
+  "candidatas_tr_delegado": {"status": "confirmado_tr", "leis": ["Lei federal 14.735/2023 (Lei Orgânica Nacional das Polícias Civis)", "Lei estadual 2.314/2010 (redação da Lei 4.948/2025)"], "pendente": "conferir no edital qual conjunto será cobrado em Legislação Institucional"},
+  "conhecimentos_regionais": {"status": "noticia", "nota": "Lei estadual exigiria História e Geografia do Tocantins no edital (segundo a Gran Cursos); conferir a lei."}
+ },
+ "projecao": {
+  "status": "projecao",
+  "itens": ["disciplinas e nº de questões por disciplina", "pesos", "conteúdo programático", "datas", "regras de pontuação e eliminação por disciplina"],
+  "origem": "cenários em config/cenarios_delegado.json e config/cenarios_oi.json (Cebraspe como principal)"
+ },
+ "divergencias": [
+  {"tema": "vagas imediatas e cadastro de reserva", "versoes": ["reportagens: 381 imediatas + 71 CR; Delegado 60 + 9 CR", "TR: 69 Delegado e 452 no total, sem cadastro de reserva"], "prevalece": "TR"},
+  {"tema": "valor do contrato", "versoes": ["TR/estimativa: R$ 6.612.900,00", "contrato noticiado: R$ 6.428.748,99"], "prevalece": "sem efeito nos cálculos"},
+  {"tema": "etapas", "versoes": ["TR: 2 etapas", "Método Policial: 6 fases"], "prevalece": "as 2 etapas do TR contêm as 6 ou 8 fases"}
+ ],
+ "lacunas": [
+  "URL do extrato do contrato com o Cebraspe",
+  "arquivo ou URL do Termo de Referência original",
+  "texto da lei estadual que exigiria História e Geografia do TO",
+  "edital do PC-TO 2026 (não publicado)"
+ ]
+}

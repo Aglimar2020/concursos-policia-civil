@@ -12,7 +12,7 @@ py -3 -X utf8 -I scripts/adicionar_caderno.py entrada/pcma26_delegado.csv `
   --prova-id PCMA26_DEL --banca Cebraspe --uf MA --ano 2026 `
   --cargo Delegado --grupo-cargo delegado --nome "PC-MA – Delegado de Polícia Civil" `
   --total 100 --url-caderno <link> --url-gabarito <link> `
-  --gabarito-situacao "Gabarito preliminar" --edital-id PCMA26_DEL
+  --gabarito-situacao preliminar --edital-id PCMA26_DEL
 ```
 
 (No PowerShell, a continuação de linha é a crase `` ` ``; no cmd, `^`; no Git Bash, Linux ou macOS, `\`.)
@@ -47,7 +47,9 @@ Ao editar à mão, mantenha os campos `edital_oficial.confirmado`, `caderno.stat
 ## 4. Regras
 
 - Prova marcada como "gabarito preliminar" deve ser reprocessada quando sair o definitivo.
-- Questão anulada: gabarito `X`, situação "Anulada".
+- Colunas de cada questão (seção 9.1): `gabarito_situacao` = `definitivo`, `preliminar` ou `oficial` (publicado sem indicação de definitivo); `status` = `normal` ou `anulada`; `obs` = nota de classificação, se houver.
+- Questão anulada: gabarito `X` e `status` = `anulada`. Ela continua contando no total e na disciplina da prova; sai só da conferência de gabarito.
+- `provas.json` traz `ano_prova` (aplicação, usado na recência), `ano_edital` (com `ano_edital_fonte`; vazio = lacuna) e `formato` (`ce`, `mc5` ou `mc4`, inferido das letras do gabarito quando não informado com `--formato`).
 - Nada de enunciados nem textos de prova na base.
 
 ## 5. Travas de segurança (18/11/2026)

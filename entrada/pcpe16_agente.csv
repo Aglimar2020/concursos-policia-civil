@@ -1,61 +1,61 @@
-numero,disciplina,subtema,assunto,gabarito,gabarito_situacao
-1,LP,Interpretação e gramática,Interpretação de texto e gramática,B,Gabarito definitivo
-2,LP,Interpretação e gramática,Interpretação de texto e gramática,C,Gabarito definitivo
-3,LP,Interpretação e gramática,Interpretação de texto e gramática,A,Gabarito definitivo
-4,LP,Interpretação e gramática,Interpretação de texto e gramática,C,Gabarito definitivo
-5,LP,Interpretação e gramática,Interpretação de texto e gramática,E,Gabarito definitivo
-6,LP,Interpretação e gramática,Interpretação de texto e gramática,A,Gabarito definitivo
-7,LP,Interpretação e gramática,Interpretação de texto e gramática,B,Gabarito definitivo
-8,LP,Interpretação e gramática,Interpretação de texto e gramática,A,Gabarito definitivo
-9,LP,Redação oficial,"Manual de Redação: aviso, ofício, vocativo e fecho",C,Gabarito definitivo
-10,LP,Redação oficial,"Manual de Redação: aviso, ofício, vocativo e fecho",C,Gabarito definitivo
-11,LP,Redação oficial,"Manual de Redação: aviso, ofício, vocativo e fecho",X,Gabarito definitivo
-12,LP,Redação oficial,"Manual de Redação: aviso, ofício, vocativo e fecho",B,Gabarito definitivo
-13,INF,Editores de texto e planilhas,Excel: compartilhamento de pasta,E,Gabarito definitivo
-14,INF,"Internet, navegadores e e-mail",Google Chrome,E,Gabarito definitivo
-15,INF,Windows e Linux,Windows 8.1: contas de usuário,B,Gabarito definitivo
-16,INF,Windows e Linux,Linux: uso de CPU,A,Gabarito definitivo
-17,INF,"Internet, navegadores e e-mail",Operadores de busca do Google,D,Gabarito definitivo
-18,INF,Editores de texto e planilhas,BrOffice Writer,B,Gabarito definitivo
-19,INF,Redes e nuvem,Armazenamento em nuvem,D,Gabarito definitivo
-20,INF,Windows e Linux,Windows: pastas,D,Gabarito definitivo
-21,DC,Princípios fundamentais e teoria da Constituição,Poder constituinte,D,Gabarito definitivo
-22,DC,Direitos e garantias individuais,Direitos e garantias fundamentais,A,Gabarito definitivo
-23,DC,Princípios fundamentais e teoria da Constituição,Princípios das relações internacionais,A,Gabarito definitivo
-24,DC,Poderes e processo legislativo,Responsabilidade do presidente da República,E,Gabarito definitivo
-25,DC,Princípios fundamentais e teoria da Constituição,Eficácia das normas constitucionais,B,Gabarito definitivo
-26,DC,Organização do Estado,Organização político-administrativa,D,Gabarito definitivo
-27,DC,Administração pública e servidores,Administração pública (art. 37),E,Gabarito definitivo
-28,DC,Poderes e processo legislativo,Processo legislativo,E,Gabarito definitivo
-29,DC,Poderes e processo legislativo,Conselho Nacional de Justiça,D,Gabarito definitivo
-30,DC,Organização do Estado,CF e Constituição de Pernambuco,D,Gabarito definitivo
-31,DA,Fontes e princípios,Fontes do direito administrativo,A,Gabarito definitivo
-32,DA,Atos administrativos,Ato administrativo: conceito e elementos,B,Gabarito definitivo
-33,DA,Responsabilidade civil do Estado,Responsabilidade civil e direito de regresso,X,Gabarito definitivo
-34,DA,Poderes administrativos e abuso de poder,Poder de polícia e uso da força (prisão em flagrante),E,Gabarito definitivo
-35,DA,Atos administrativos,Revogação por conveniência (autotutela),C,Gabarito definitivo
-36,LI,Regime disciplinar,Estatuto da Polícia Civil de Pernambuco,A,Gabarito definitivo
-37,DA,Licitações e contratos,"Licitações, contratos e convênios",B,Gabarito definitivo
-38,DA,Serviços públicos,Serviços públicos e organização administrativa,B,Gabarito definitivo
-39,DA,Processo administrativo,Lei 9.784/1999,E,Gabarito definitivo
-40,DA,Controle da administração,Controle da administração,E,Gabarito definitivo
-41,DP,Aplicação da lei penal,Princípios do direito penal,C,Gabarito definitivo
-42,DP,Crimes contra o patrimônio,Estelionato (fraude bancária),X,Gabarito definitivo
-43,DP,Ilicitude e culpabilidade,"Tipicidade, ilicitude e culpabilidade",C,Gabarito definitivo
-44,DP,Ilicitude e culpabilidade,Imputabilidade penal,D,Gabarito definitivo
-45,DP,Teoria do crime,Desistência voluntária e concurso (caso),E,Gabarito definitivo
-46,DP,Crimes contra o patrimônio,Crimes contra o patrimônio (caso),B,Gabarito definitivo
-47,DP,Crimes contra a pessoa,Crimes contra a pessoa,E,Gabarito definitivo
-48,DP,Crimes contra a pessoa,Violação de domicílio e lesão (ex-cônjuges),D,Gabarito definitivo
-49,DP,Crimes contra a administração pública,Crimes contra a administração pública,E,Gabarito definitivo
-50,LPE,Lei de Tortura,Tortura por policiais militares (confissão),A,Gabarito definitivo
-51,DPP,Inquérito policial,Cadáver e providências da autoridade policial,E,Gabarito definitivo
-52,DPP,Competência,Competência: homicídio em navio,E,Gabarito definitivo
-53,DPP,Inquérito policial,Inquérito policial,E,Gabarito definitivo
-54,DPP,Ação penal,Ação penal,D,Gabarito definitivo
-55,DPP,Competência,Competência,C,Gabarito definitivo
-56,DPP,Provas,Produção de provas,E,Gabarito definitivo
-57,DPP,Lei processual e princípios,Sujeitos processuais,D,Gabarito definitivo
-58,DPP,Prisões e medidas cautelares,"Prisão, liberdade provisória e cautelares",B,Gabarito definitivo
-59,DPP,Habeas corpus e recursos,Habeas corpus,A,Gabarito definitivo
-60,DPP,Inquérito policial,Investigação criminal,B,Gabarito definitivo
+numero,disciplina,subtema,assunto,gabarito,gabarito_situacao,status,obs
+1,LP,Interpretação e gramática,Interpretação de texto e gramática,B,definitivo,normal,
+2,LP,Interpretação e gramática,Interpretação de texto e gramática,C,definitivo,normal,
+3,LP,Interpretação e gramática,Interpretação de texto e gramática,A,definitivo,normal,
+4,LP,Interpretação e gramática,Interpretação de texto e gramática,C,definitivo,normal,
+5,LP,Interpretação e gramática,Interpretação de texto e gramática,E,definitivo,normal,
+6,LP,Interpretação e gramática,Interpretação de texto e gramática,A,definitivo,normal,
+7,LP,Interpretação e gramática,Interpretação de texto e gramática,B,definitivo,normal,
+8,LP,Interpretação e gramática,Interpretação de texto e gramática,A,definitivo,normal,
+9,LP,Redação oficial,"Manual de Redação: aviso, ofício, vocativo e fecho",C,definitivo,normal,
+10,LP,Redação oficial,"Manual de Redação: aviso, ofício, vocativo e fecho",C,definitivo,normal,
+11,LP,Redação oficial,"Manual de Redação: aviso, ofício, vocativo e fecho",X,definitivo,anulada,
+12,LP,Redação oficial,"Manual de Redação: aviso, ofício, vocativo e fecho",B,definitivo,normal,
+13,INF,Editores de texto e planilhas,Excel: compartilhamento de pasta,E,definitivo,normal,
+14,INF,"Internet, navegadores e e-mail",Google Chrome,E,definitivo,normal,
+15,INF,Windows e Linux,Windows 8.1: contas de usuário,B,definitivo,normal,
+16,INF,Windows e Linux,Linux: uso de CPU,A,definitivo,normal,
+17,INF,"Internet, navegadores e e-mail",Operadores de busca do Google,D,definitivo,normal,
+18,INF,Editores de texto e planilhas,BrOffice Writer,B,definitivo,normal,
+19,INF,Redes e nuvem,Armazenamento em nuvem,D,definitivo,normal,
+20,INF,Windows e Linux,Windows: pastas,D,definitivo,normal,
+21,DC,Princípios fundamentais e teoria da Constituição,Poder constituinte,D,definitivo,normal,
+22,DC,Direitos e garantias individuais,Direitos e garantias fundamentais,A,definitivo,normal,
+23,DC,Princípios fundamentais e teoria da Constituição,Princípios das relações internacionais,A,definitivo,normal,
+24,DC,Poderes e processo legislativo,Responsabilidade do presidente da República,E,definitivo,normal,
+25,DC,Princípios fundamentais e teoria da Constituição,Eficácia das normas constitucionais,B,definitivo,normal,
+26,DC,Organização do Estado,Organização político-administrativa,D,definitivo,normal,
+27,DC,Administração pública e servidores,Administração pública (art. 37),E,definitivo,normal,
+28,DC,Poderes e processo legislativo,Processo legislativo,E,definitivo,normal,
+29,DC,Poderes e processo legislativo,Conselho Nacional de Justiça,D,definitivo,normal,
+30,DC,Organização do Estado,CF e Constituição de Pernambuco,D,definitivo,normal,
+31,DA,Fontes e princípios,Fontes do direito administrativo,A,definitivo,normal,
+32,DA,Atos administrativos,Ato administrativo: conceito e elementos,B,definitivo,normal,
+33,DA,Responsabilidade civil do Estado,Responsabilidade civil e direito de regresso,X,definitivo,anulada,
+34,DA,Poderes administrativos e abuso de poder,Poder de polícia e uso da força (prisão em flagrante),E,definitivo,normal,
+35,DA,Atos administrativos,Revogação por conveniência (autotutela),C,definitivo,normal,
+36,LI,Regime disciplinar,Estatuto da Polícia Civil de Pernambuco,A,definitivo,normal,
+37,DA,Licitações e contratos,"Licitações, contratos e convênios",B,definitivo,normal,
+38,DA,Serviços públicos,Serviços públicos e organização administrativa,B,definitivo,normal,
+39,DA,Processo administrativo,Lei 9.784/1999,E,definitivo,normal,
+40,DA,Controle da administração,Controle da administração,E,definitivo,normal,
+41,DP,Aplicação da lei penal,Princípios do direito penal,C,definitivo,normal,
+42,DP,Crimes contra o patrimônio,Estelionato (fraude bancária),X,definitivo,anulada,
+43,DP,Ilicitude e culpabilidade,"Tipicidade, ilicitude e culpabilidade",C,definitivo,normal,
+44,DP,Ilicitude e culpabilidade,Imputabilidade penal,D,definitivo,normal,
+45,DP,Teoria do crime,Desistência voluntária e concurso (caso),E,definitivo,normal,
+46,DP,Crimes contra o patrimônio,Crimes contra o patrimônio (caso),B,definitivo,normal,
+47,DP,Crimes contra a pessoa,Crimes contra a pessoa,E,definitivo,normal,
+48,DP,Crimes contra a pessoa,Violação de domicílio e lesão (ex-cônjuges),D,definitivo,normal,
+49,DP,Crimes contra a administração pública,Crimes contra a administração pública,E,definitivo,normal,
+50,LPE,Lei de Tortura,Tortura por policiais militares (confissão),A,definitivo,normal,
+51,DPP,Inquérito policial,Cadáver e providências da autoridade policial,E,definitivo,normal,
+52,DPP,Competência,Competência: homicídio em navio,E,definitivo,normal,
+53,DPP,Inquérito policial,Inquérito policial,E,definitivo,normal,
+54,DPP,Ação penal,Ação penal,D,definitivo,normal,
+55,DPP,Competência,Competência,C,definitivo,normal,
+56,DPP,Provas,Produção de provas,E,definitivo,normal,
+57,DPP,Lei processual e princípios,Sujeitos processuais,D,definitivo,normal,
+58,DPP,Prisões e medidas cautelares,"Prisão, liberdade provisória e cautelares",B,definitivo,normal,
+59,DPP,Habeas corpus e recursos,Habeas corpus,A,definitivo,normal,
+60,DPP,Inquérito policial,Investigação criminal,B,definitivo,normal,

@@ -309,8 +309,8 @@ docs/                          metodologia.md, lacunas.md, backtest.md, COMO_ATU
 4. **Lei de estatuto/Legislação Institucional** (seção 3.4): Lei 3.461/2019 × Leis 14.735/2023 e 2.314/2010 (red. 4.948/2025).
 5. **Incluir as 8 provas do Cebraspe ainda fora da base** (3 de Delegado antigas, 5 da linha OI) e quais.
 6. **Conferir o TR original** quando o usuário conseguir o arquivo (números de vagas, fases, discursivas).
-7. **Formato de cada prova Cebraspe na base** (só DF 2026, AL 2023 e AL 2021 estão marcadas como Certo/Errado; MA 2026 OI e PE 2026 têm 5 opções); preencher o campo `formato`.
-8. Pendências de dados: gabarito definitivo do PC-MA Delegado 2026; cadernos PC-PE 2023/24; conferência item a item do PC-AL 2021 (cópia QConcursos); gabarito preliminar do PC-PR 2026 (definitivo de 11/11/2026 já aplicado no projeto de origem: reaplicar aqui).
+7. ~~Formato de cada prova Cebraspe na base~~: resolvido em 18/11/2026 (E5). Campo `formato` em `provas.json`, inferido das letras do gabarito: 34 `mc5`, 4 `ce` (DF 2026, AL 2023, AL 2021 agente e escrivão), 2 `mc4` (Aroeira 2014).
+8. Pendências de dados: gabarito definitivo do PC-MA Delegado 2026; cadernos PC-PE 2023/24; conferência item a item do PC-AL 2021 (cópia QConcursos); gabarito do PC-PR 2026: definitivo de 11/11/2026 já consta da base (`gabarito_obs` em `provas.json`). `ano_edital` sem fonte em 15 provas FGV (lacuna; ver `scripts/testes.py`).
 9. Provas do FGV com número de **cadernos tipo** diferentes: mapear só o tipo disponível e avisar.
 
 ## 15. Estado em 18/11/2026
@@ -323,6 +323,7 @@ docs/                          metodologia.md, lacunas.md, backtest.md, COMO_ATU
 
 ## 16. Registro de decisões e histórico
 
+- 18/11/2026 (usuário, etapa E5): base no **esquema da seção 9.1**. `questoes.csv` ganhou `status` (normal/anulada) e `obs`; `gabarito_situacao` = definitivo/preliminar/oficial ("oficial" = publicado sem indicação de definitivo, herdado dos radares FGV). 73 anuladas fora da regra corrigidas (71 do Cebraspe com X e situação "definitivo"; 2 do PC-AM 2022 Delegado com gabarito "ANULADA"); total de 108 anuladas, que continuam contando no total e na disciplina. Notas antes misturadas na situação foram para `obs` (11 do PC-RJ 2022 Inspetor, 8 do PC-PI 2025 Delegado). `provas.json`: `ano_prova`, `ano_edital` (Cebraspe pela chave; FGV só RJ 2022 e PR 2026 Delegado; Aroeira 2014; 15 provas sem fonte = lacuna), `formato`. Nenhuma classificação mudou. `PCTO26` em `editais.json` atualizado (Cebraspe, 69/323/60, sem CR, `fonte_oficial = false`); ficha nova em `dados/concurso_pcto.json`. Migração: `scripts/rodadas/migrar_e5_20261118.py`.
 - 18/11/2026 (usuário, etapa E4): recência do Cebraspe nos anos intermediários por **interpolação linear** entre os pontos decididos: 2016 = 0,35; 2017 = 0,425; 2018 = 0,5; 2019 = 0,5625; 2020 = 0,625; 2021 = 0,6875; 2022 = 0,75; 2023 = 0,8333; 2024 = 0,9167; 2025–26 = 1. Substitui AL 2023 = 0,85 e AL 2021 = 0,7, que estavam fixos no código sem registro (a previsão usava ainda outra regra: 2023 → 0,75, 2021 → 0,5). Efeito: `CEBRASPE_MEDIA` e `CEBRASPE_MEDIA_OI` mudam no máximo 0,03 ponto; nenhuma faixa nem questão da previsão muda. Parâmetros passaram para `config/` (recencia, pesos_cargo, faixas, cenarios_delegado, cenarios_oi, filtros, tema); `dados/modelo_params.json` removido. Cores propostas para as bancas (alteráveis): FGV roxo, Cebraspe magenta (`config/tema.json`).
 
 - 18/11/2026 (usuário): 10.4 ampliada: hub inicial por cargo, barra global de filtros, matriz de vínculo por aba (disciplina e faixa filtram Pareto e mapa de calor, com detalhe assunto × prova) e Pareto interno opcional por disciplina.

@@ -199,22 +199,25 @@
    "cargo": "Delegado, Oficial Investigador e Perito",
    "grupo_cargo": "delegado",
    "ano": 2026,
-   "banca": null,
-   "status": "autorizado",
+   "banca": "Cebraspe",
+   "status": "banca_definida",
    "vagas": {
     "total": 452,
+    "imediatas": 452,
+    "cadastro_reserva": 0,
     "delegado": 69,
-    "delegado_imediatas": 60,
-    "delegado_cadastro_reserva": 9
+    "oficial_investigador": 323,
+    "perito_oficial": 60
    },
    "datas": {},
    "fonte_oficial": false,
    "fontes": [
-    "Radar PC-TO Delegado (informação de 21/08/2026)",
-    "Levantamento exceto FGV (22/10/2026)"
+    "Contrato com o Cebraspe noticiado em 16/11/2026 (extrato firmado com a SECAD; imprensa)",
+    "Termo de Referência assinado em 04/09/2026, conhecido por resumos de imprensa e imagens enviadas pelo usuário; original não conferido",
+    "Detalhamento (confirmado × projeção, com fontes): dados/concurso_pcto.json"
    ],
-   "observacao": "Comissão formada, banca e edital ainda não definidos. Último edital: Fundação Aroeira, 2014. Radares usam cenários de banca.",
-   "ultima_verificacao": "2026-10-22",
+   "observacao": "Banca contratada: Cebraspe. Edital ainda não publicado (sem prazo oficial). Último edital: Fundação Aroeira, 2014.",
+   "ultima_verificacao": "2026-11-18",
    "cargos_painel": [
     "delegado",
     "oficial_investigador"
@@ -222,7 +225,7 @@
    "edital_oficial": {
     "confirmado": false,
     "url": "",
-    "nota": "Edital ainda não publicado."
+    "nota": "Edital ainda não publicado (sem prazo oficial)."
    },
    "caderno": {
     "status": "nao_aplicada",
@@ -230,7 +233,9 @@
     "nota": "Sem prova marcada."
    },
    "ressalvas": [
-    "Banca não definida: os radares trabalham com cenários de banca, não com previsão única."
+    "Banca e números vêm do contrato noticiado em 16/11/2026 e do Termo de Referência de 04/09/2026, lido por resumos de imprensa e imagens; o documento original não foi conferido. O edital pode divergir do TR.",
+    "Divergência: reportagens anteriores falavam em 60 + 9 CR para Delegado (381 imediatas + 71 CR no total); o TR traz 69 e 452 vagas, sem cadastro de reserva. Prevalece o TR.",
+    "Disciplinas, pesos e datas ainda são projeção: os radares trabalham com cenários (Cebraspe como principal)."
    ]
   },
   {

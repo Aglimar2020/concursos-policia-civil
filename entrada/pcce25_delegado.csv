@@ -1,101 +1,101 @@
-numero,disciplina,subtema,assunto,gabarito,gabarito_situacao
-1,REG,Constituição do Estado do Ceará,Conselho de Segurança Pública,D,Gabarito definitivo
-2,DC,Competência legislativa,Lei estadual sobre procedimento processual,D,Gabarito definitivo
-3,REG,Constituição do Estado do Ceará,Estrutura do Ministério Público,B,Gabarito definitivo
-4,DP,Crimes contra a Administração Pública,Corrupção ativa e conduta de agente,B,Gabarito definitivo
-5,REG,Constituição do Estado do Ceará,Educação ambiental,X,Gabarito definitivo
-6,DC,Processo legislativo,PEC e projeto de lei na sessão legislativa,E,Gabarito definitivo
-7,DC,Remédios constitucionais,Mandado de segurança coletivo,B,Gabarito definitivo
-8,DC,Direitos políticos,Incapacidade civil e perda da naturalização,D,Gabarito definitivo
-9,DC,Direitos e garantias,Crimes inafiançáveis e imprescritíveis,C,Gabarito definitivo
-10,DH,Convenção de Mérida,Medidas anticorrupção e função pública,A,Gabarito definitivo
-11,DA,Concurso público,Exame psicotécnico,X,Gabarito definitivo
-12,DA,Processo administrativo disciplinar,PAD e jurisprudência,D,Gabarito definitivo
-13,DA,Processo administrativo federal,Decisão coordenada,B,Gabarito definitivo
-14,DA,Processo administrativo federal,Prioridade de tramitação,A,Gabarito definitivo
-15,DA,Improbidade administrativa,Ato culposo de delegado,B,Gabarito definitivo
-16,DA,Intervenção na propriedade,Jurisprudência do STJ,A,Gabarito definitivo
-17,DA,Bens públicos,Jurisprudência do STJ,E,Gabarito definitivo
-18,DA,Licitações e contratos,Jurisprudência do STJ,X,Gabarito definitivo
-19,DA,Processo administrativo disciplinar,Entendimento do STJ,B,Gabarito definitivo
-20,LI,Lei Orgânica Nacional das Polícias Civis,Lei 14.735/2023,A,Gabarito definitivo
-21,DP,Teoria do crime,Imputação objetiva,D,Gabarito definitivo
-22,DP,Escolas penais,Evolução histórica e metodológica,E,Gabarito definitivo
-23,DP,Princípios penais,Insignificância,D,Gabarito definitivo
-24,DP,Interpretação do Código Penal,Jurisprudência dos tribunais superiores,C,Gabarito definitivo
-25,DP,Concurso aparente de normas,Princípios,C,Gabarito definitivo
-26,DP,Omissão penalmente relevante,Crimes omissivos,D,Gabarito definitivo
-27,DP,Aplicação da lei penal no espaço,Genocídio no exterior,C,Gabarito definitivo
-28,DP,Prescrição penal,Termos iniciais e causas suspensivas,B,Gabarito definitivo
-29,DP,Crimes contra o respeito aos mortos,Fotografia de cadáver,B,Gabarito definitivo
-30,DP,Parte geral e especial,Interpretação sistemática,X,Gabarito definitivo
-31,DPP,Princípios processuais,Princípio do processo penal,C,Gabarito definitivo
-32,DPP,Ação penal privada,Papel do Ministério Público,C,Gabarito definitivo
-33,DPP,Exceções,Litispendência,D,Gabarito definitivo
-34,DPP,Competência,Flagrante em concurso material,E,Gabarito definitivo
-35,DPP,Ação civil ex delicto,Estupro e danos,C,Gabarito definitivo
-36,DPP,Provas,Audiência e prova,D,Gabarito definitivo
-37,DPP,Denúncia,Denúncia do Ministério Público,E,Gabarito definitivo
-38,DPP,Prisão em flagrante,Flagrante por particular,A,Gabarito definitivo
-39,DPP,Inquérito policial,Arquivamento,A,Gabarito definitivo
-40,DPP,Jurisdição e competência,Competência,B,Gabarito definitivo
-41,LPE,Lei de Combate ao Racismo,Lei 7.716/1989,D,Gabarito definitivo
-42,LPE,ECA,Material com conteúdo ilícito,D,Gabarito definitivo
-43,LPE,Crimes eleitorais,"Calúnia, injúria e difamação",C,Gabarito definitivo
-44,LPE,Crimes de trânsito,Transação penal,D,Gabarito definitivo
-45,LPE,Juizados Especiais,Transação penal em ação privada,D,Gabarito definitivo
-46,LPE,Lei de Drogas,Redução de pena no tráfico,C,Gabarito definitivo
-47,LPE,Lei Maria da Penha,Medidas protetivas de urgência,X,Gabarito definitivo
-48,LPE,Lavagem de dinheiro,Dados cadastrais,X,Gabarito definitivo
-49,LPE,Violência contra criança,Lei 14.344/2022,B,Gabarito definitivo
-50,ML,Documentos médico-legais,Acidente de trabalho e lesão,E,Gabarito definitivo
-51,ML,Exame de corpo de delito,Competência e perícia,D,Gabarito definitivo
-52,ML,Lesões corporais,Instrumentos e lesões,B,Gabarito definitivo
-53,ML,Lesões por ação química,Cáusticos,E,Gabarito definitivo
-54,ML,Cronotanatognose,Fenômenos cadavéricos,A,Gabarito definitivo
-55,ML,Infanticídio,Binômio materno-fetal,E,Gabarito definitivo
-56,ML,Identificação humana,Estimativa de sexo no esqueleto,C,Gabarito definitivo
-57,ML,Lesões por arma de fogo,Alta energia,D,Gabarito definitivo
-58,CRIM,Teorias abolicionistas,Epistemologia,E,Gabarito definitivo
-59,CRIM,Teorias sociológicas do crime,Desorganização social,C,Gabarito definitivo
-60,CRIM,Criminologia crítica,Baratta e sistema carcerário,E,Gabarito definitivo
-61,CRIM,Controle social,Controle formal e informal,C,Gabarito definitivo
-62,CRIM,Seletividade do sistema penal,Prisões e jovens,B,Gabarito definitivo
-63,CRIM,Delinquente,Escolas criminológicas,A,Gabarito definitivo
-64,CRIM,Conceito de delito,Direito penal e criminologia,A,Gabarito definitivo
-65,CRIM,Escola positivista,Lombroso,D,Gabarito definitivo
-66,CRIM,Escola clássica,Finalidade da pena,D,Gabarito definitivo
-67,DCIV,Pessoa natural,Capacidade e personalidade,X,Gabarito definitivo
-68,DCIV,LINDB,Aplicação da lei,A,Gabarito definitivo
-69,DCIV,Propriedade,Aquisição,E,Gabarito definitivo
-70,DEMP,Sociedades,"Transformação, incorporação, fusão e cisão",D,Gabarito definitivo
-71,DCIV,Responsabilidade civil,Culpa e negligência,E,Gabarito definitivo
-72,DEMP,Sociedade limitada,Administração,X,Gabarito definitivo
-73,DEMP,Recuperação,Judicial e extrajudicial,C,Gabarito definitivo
-74,DEMP,Falência,Processo falimentar,D,Gabarito definitivo
-75,DEMP,Títulos de crédito,Pagamento parcial,D,Gabarito definitivo
-76,DPC,Normas fundamentais,Boa-fé e venire contra factum,D,Gabarito definitivo
-77,DPC,Competência,STF e STJ,E,Gabarito definitivo
-78,DPC,Tutelas provisórias,Tutela cautelar,D,Gabarito definitivo
-79,DPC,Competência,Modificação,X,Gabarito definitivo
-80,DPC,Provas,Confissão judicial,C,Gabarito definitivo
-81,DPC,Competência,Foro competente,E,Gabarito definitivo
-82,DPC,Jurisdição,Efeitos das decisões,X,Gabarito definitivo
-83,DPC,Provas em espécie,Provas,E,Gabarito definitivo
-84,DPC,Tutela de urgência,Cessação da eficácia,C,Gabarito definitivo
-85,DFT,Sistema tributário nacional,Normas gerais,D,Gabarito definitivo
-86,DFT,Fato gerador,CTN e STJ,A,Gabarito definitivo
-87,DFT,Fato gerador,Tributos e jurisprudência,E,Gabarito definitivo
-88,DFT,Obrigação tributária,Sujeitos ativo e passivo,D,Gabarito definitivo
-89,DFT,Capacidade e domicílio tributário,CTN,A,Gabarito definitivo
-90,DFT,Limitações ao poder de tributar,Competência,D,Gabarito definitivo
-91,DFT,Prescrição e decadência,Responsabilidade solidária,C,Gabarito definitivo
-92,DFT,Crédito tributário,Suspensão e extinção,C,Gabarito definitivo
-93,DAMB,Princípios ambientais,Inversão do ônus da prova,C,Gabarito definitivo
-94,DAMB,Código Florestal,Uso de fogo,B,Gabarito definitivo
-95,DAMB,Sanções ambientais,Condutas lesivas,A,Gabarito definitivo
-96,DAMB,Decreto 6.514/2008,Reincidência,X,Gabarito definitivo
-97,DAMB,Decreto 6.514/2008,Advertência,C,Gabarito definitivo
-98,DAMB,Lei 9.605/1998,Agravantes,C,Gabarito definitivo
-99,DAMB,Unidades de conservação,Lei 9.985/2000,A,Gabarito definitivo
-100,DAMB,Reparação do dano,Responsabilidade ambiental,D,Gabarito definitivo
+numero,disciplina,subtema,assunto,gabarito,gabarito_situacao,status,obs
+1,REG,Constituição do Estado do Ceará,Conselho de Segurança Pública,D,definitivo,normal,
+2,DC,Competência legislativa,Lei estadual sobre procedimento processual,D,definitivo,normal,
+3,REG,Constituição do Estado do Ceará,Estrutura do Ministério Público,B,definitivo,normal,
+4,DP,Crimes contra a Administração Pública,Corrupção ativa e conduta de agente,B,definitivo,normal,
+5,REG,Constituição do Estado do Ceará,Educação ambiental,X,definitivo,anulada,
+6,DC,Processo legislativo,PEC e projeto de lei na sessão legislativa,E,definitivo,normal,
+7,DC,Remédios constitucionais,Mandado de segurança coletivo,B,definitivo,normal,
+8,DC,Direitos políticos,Incapacidade civil e perda da naturalização,D,definitivo,normal,
+9,DC,Direitos e garantias,Crimes inafiançáveis e imprescritíveis,C,definitivo,normal,
+10,DH,Convenção de Mérida,Medidas anticorrupção e função pública,A,definitivo,normal,
+11,DA,Concurso público,Exame psicotécnico,X,definitivo,anulada,
+12,DA,Processo administrativo disciplinar,PAD e jurisprudência,D,definitivo,normal,
+13,DA,Processo administrativo federal,Decisão coordenada,B,definitivo,normal,
+14,DA,Processo administrativo federal,Prioridade de tramitação,A,definitivo,normal,
+15,DA,Improbidade administrativa,Ato culposo de delegado,B,definitivo,normal,
+16,DA,Intervenção na propriedade,Jurisprudência do STJ,A,definitivo,normal,
+17,DA,Bens públicos,Jurisprudência do STJ,E,definitivo,normal,
+18,DA,Licitações e contratos,Jurisprudência do STJ,X,definitivo,anulada,
+19,DA,Processo administrativo disciplinar,Entendimento do STJ,B,definitivo,normal,
+20,LI,Lei Orgânica Nacional das Polícias Civis,Lei 14.735/2023,A,definitivo,normal,
+21,DP,Teoria do crime,Imputação objetiva,D,definitivo,normal,
+22,DP,Escolas penais,Evolução histórica e metodológica,E,definitivo,normal,
+23,DP,Princípios penais,Insignificância,D,definitivo,normal,
+24,DP,Interpretação do Código Penal,Jurisprudência dos tribunais superiores,C,definitivo,normal,
+25,DP,Concurso aparente de normas,Princípios,C,definitivo,normal,
+26,DP,Omissão penalmente relevante,Crimes omissivos,D,definitivo,normal,
+27,DP,Aplicação da lei penal no espaço,Genocídio no exterior,C,definitivo,normal,
+28,DP,Prescrição penal,Termos iniciais e causas suspensivas,B,definitivo,normal,
+29,DP,Crimes contra o respeito aos mortos,Fotografia de cadáver,B,definitivo,normal,
+30,DP,Parte geral e especial,Interpretação sistemática,X,definitivo,anulada,
+31,DPP,Princípios processuais,Princípio do processo penal,C,definitivo,normal,
+32,DPP,Ação penal privada,Papel do Ministério Público,C,definitivo,normal,
+33,DPP,Exceções,Litispendência,D,definitivo,normal,
+34,DPP,Competência,Flagrante em concurso material,E,definitivo,normal,
+35,DPP,Ação civil ex delicto,Estupro e danos,C,definitivo,normal,
+36,DPP,Provas,Audiência e prova,D,definitivo,normal,
+37,DPP,Denúncia,Denúncia do Ministério Público,E,definitivo,normal,
+38,DPP,Prisão em flagrante,Flagrante por particular,A,definitivo,normal,
+39,DPP,Inquérito policial,Arquivamento,A,definitivo,normal,
+40,DPP,Jurisdição e competência,Competência,B,definitivo,normal,
+41,LPE,Lei de Combate ao Racismo,Lei 7.716/1989,D,definitivo,normal,
+42,LPE,ECA,Material com conteúdo ilícito,D,definitivo,normal,
+43,LPE,Crimes eleitorais,"Calúnia, injúria e difamação",C,definitivo,normal,
+44,LPE,Crimes de trânsito,Transação penal,D,definitivo,normal,
+45,LPE,Juizados Especiais,Transação penal em ação privada,D,definitivo,normal,
+46,LPE,Lei de Drogas,Redução de pena no tráfico,C,definitivo,normal,
+47,LPE,Lei Maria da Penha,Medidas protetivas de urgência,X,definitivo,anulada,
+48,LPE,Lavagem de dinheiro,Dados cadastrais,X,definitivo,anulada,
+49,LPE,Violência contra criança,Lei 14.344/2022,B,definitivo,normal,
+50,ML,Documentos médico-legais,Acidente de trabalho e lesão,E,definitivo,normal,
+51,ML,Exame de corpo de delito,Competência e perícia,D,definitivo,normal,
+52,ML,Lesões corporais,Instrumentos e lesões,B,definitivo,normal,
+53,ML,Lesões por ação química,Cáusticos,E,definitivo,normal,
+54,ML,Cronotanatognose,Fenômenos cadavéricos,A,definitivo,normal,
+55,ML,Infanticídio,Binômio materno-fetal,E,definitivo,normal,
+56,ML,Identificação humana,Estimativa de sexo no esqueleto,C,definitivo,normal,
+57,ML,Lesões por arma de fogo,Alta energia,D,definitivo,normal,
+58,CRIM,Teorias abolicionistas,Epistemologia,E,definitivo,normal,
+59,CRIM,Teorias sociológicas do crime,Desorganização social,C,definitivo,normal,
+60,CRIM,Criminologia crítica,Baratta e sistema carcerário,E,definitivo,normal,
+61,CRIM,Controle social,Controle formal e informal,C,definitivo,normal,
+62,CRIM,Seletividade do sistema penal,Prisões e jovens,B,definitivo,normal,
+63,CRIM,Delinquente,Escolas criminológicas,A,definitivo,normal,
+64,CRIM,Conceito de delito,Direito penal e criminologia,A,definitivo,normal,
+65,CRIM,Escola positivista,Lombroso,D,definitivo,normal,
+66,CRIM,Escola clássica,Finalidade da pena,D,definitivo,normal,
+67,DCIV,Pessoa natural,Capacidade e personalidade,X,definitivo,anulada,
+68,DCIV,LINDB,Aplicação da lei,A,definitivo,normal,
+69,DCIV,Propriedade,Aquisição,E,definitivo,normal,
+70,DEMP,Sociedades,"Transformação, incorporação, fusão e cisão",D,definitivo,normal,
+71,DCIV,Responsabilidade civil,Culpa e negligência,E,definitivo,normal,
+72,DEMP,Sociedade limitada,Administração,X,definitivo,anulada,
+73,DEMP,Recuperação,Judicial e extrajudicial,C,definitivo,normal,
+74,DEMP,Falência,Processo falimentar,D,definitivo,normal,
+75,DEMP,Títulos de crédito,Pagamento parcial,D,definitivo,normal,
+76,DPC,Normas fundamentais,Boa-fé e venire contra factum,D,definitivo,normal,
+77,DPC,Competência,STF e STJ,E,definitivo,normal,
+78,DPC,Tutelas provisórias,Tutela cautelar,D,definitivo,normal,
+79,DPC,Competência,Modificação,X,definitivo,anulada,
+80,DPC,Provas,Confissão judicial,C,definitivo,normal,
+81,DPC,Competência,Foro competente,E,definitivo,normal,
+82,DPC,Jurisdição,Efeitos das decisões,X,definitivo,anulada,
+83,DPC,Provas em espécie,Provas,E,definitivo,normal,
+84,DPC,Tutela de urgência,Cessação da eficácia,C,definitivo,normal,
+85,DFT,Sistema tributário nacional,Normas gerais,D,definitivo,normal,
+86,DFT,Fato gerador,CTN e STJ,A,definitivo,normal,
+87,DFT,Fato gerador,Tributos e jurisprudência,E,definitivo,normal,
+88,DFT,Obrigação tributária,Sujeitos ativo e passivo,D,definitivo,normal,
+89,DFT,Capacidade e domicílio tributário,CTN,A,definitivo,normal,
+90,DFT,Limitações ao poder de tributar,Competência,D,definitivo,normal,
+91,DFT,Prescrição e decadência,Responsabilidade solidária,C,definitivo,normal,
+92,DFT,Crédito tributário,Suspensão e extinção,C,definitivo,normal,
+93,DAMB,Princípios ambientais,Inversão do ônus da prova,C,definitivo,normal,
+94,DAMB,Código Florestal,Uso de fogo,B,definitivo,normal,
+95,DAMB,Sanções ambientais,Condutas lesivas,A,definitivo,normal,
+96,DAMB,Decreto 6.514/2008,Reincidência,X,definitivo,anulada,
+97,DAMB,Decreto 6.514/2008,Advertência,C,definitivo,normal,
+98,DAMB,Lei 9.605/1998,Agravantes,C,definitivo,normal,
+99,DAMB,Unidades de conservação,Lei 9.985/2000,A,definitivo,normal,
+100,DAMB,Reparação do dano,Responsabilidade ambiental,D,definitivo,normal,

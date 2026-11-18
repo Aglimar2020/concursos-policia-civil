@@ -1,81 +1,81 @@
-numero,disciplina,subtema,assunto,gabarito,gabarito_situacao
-1,LP,Interpretação e gramática do texto,Prova aplicada,D,Gabarito definitivo
-2,LP,Interpretação e gramática do texto,Prova aplicada,C,Gabarito definitivo
-3,LP,Interpretação e gramática do texto,Prova aplicada,A,Gabarito definitivo
-4,LP,Interpretação e gramática do texto,Prova aplicada,E,Gabarito definitivo
-5,LP,Interpretação e gramática do texto,Prova aplicada,E,Gabarito definitivo
-6,LP,Interpretação e gramática do texto,Prova aplicada,A,Gabarito definitivo
-7,INF,"Memória, malware e edição colaborativa",Prova aplicada,A,Gabarito definitivo
-8,INF,"Memória, malware e edição colaborativa",Prova aplicada,C,Gabarito definitivo
-9,INF,"Memória, malware e edição colaborativa",Prova aplicada,D,Gabarito definitivo
-10,DCIV,Direito Civil e responsabilidade civil,Prova aplicada,D,Gabarito definitivo
-11,DCIV,Direito Civil e responsabilidade civil,Prova aplicada,E,Gabarito definitivo
-12,DCIV,Direito Civil e responsabilidade civil,Prova aplicada,A,Gabarito definitivo
-13,DA,"Direito Administrativo, PAD e contratação",Prova aplicada,E,Gabarito definitivo
-14,DA,"Direito Administrativo, PAD e contratação",Prova aplicada,B,Gabarito definitivo
-15,DA,"Direito Administrativo, PAD e contratação",Prova aplicada,A,Gabarito definitivo
-16,DA,"Direito Administrativo, PAD e contratação",Prova aplicada,C,Gabarito definitivo
-17,DFT,"Orçamento, despesa e direito tributário",Prova aplicada,E,Gabarito definitivo
-18,DFT,"Orçamento, despesa e direito tributário",Prova aplicada,A,Gabarito definitivo
-19,DFT,"Orçamento, despesa e direito tributário",Prova aplicada,C,Gabarito definitivo
-20,DFT,"Orçamento, despesa e direito tributário",Prova aplicada,C,Gabarito definitivo
-21,DC,Direito Constitucional,Prova aplicada,E,Gabarito definitivo
-22,DC,Direito Constitucional,Prova aplicada,B,Gabarito definitivo
-23,DC,Direito Constitucional,Prova aplicada,B,Gabarito definitivo
-24,DC,Direito Constitucional,Prova aplicada,B,Gabarito definitivo
-25,DC,Direito Constitucional,Prova aplicada,B,Gabarito definitivo
-26,DC,Direito Constitucional,Prova aplicada,E,Gabarito definitivo
-27,DC,Direito Constitucional,Prova aplicada,C,Gabarito definitivo
-28,DC,Direito Constitucional,Prova aplicada,C,Gabarito definitivo
-29,DC,Direito Constitucional,Prova aplicada,E,Gabarito definitivo
-30,DP,Direito Penal,Prova aplicada,D,Gabarito definitivo
-31,DP,Direito Penal,Prova aplicada,B,Gabarito definitivo
-32,DP,Direito Penal,Prova aplicada,B,Gabarito definitivo
-33,DP,Direito Penal,Prova aplicada,D,Gabarito definitivo
-34,DP,Direito Penal,Prova aplicada,A,Gabarito definitivo
-35,DP,Direito Penal,Prova aplicada,B,Gabarito definitivo
-36,DP,Direito Penal,Prova aplicada,E,Gabarito definitivo
-37,DP,Direito Penal,Prova aplicada,E,Gabarito definitivo
-38,DP,Direito Penal,Prova aplicada,B,Gabarito definitivo
-39,DP,Direito Penal,Prova aplicada,B,Gabarito definitivo
-40,DP,Direito Penal,Prova aplicada,E,Gabarito definitivo
-41,DPP,Processo penal e investigação,Prova aplicada,B,Gabarito definitivo
-42,DPP,Processo penal e investigação,Prova aplicada,B,Gabarito definitivo
-43,DPP,Processo penal e investigação,Prova aplicada,D,Gabarito definitivo
-44,DPP,Processo penal e investigação,Prova aplicada,B,Gabarito definitivo
-45,DPP,Processo penal e investigação,Prova aplicada,E,Gabarito definitivo
-46,DPP,Processo penal e investigação,Prova aplicada,E,Gabarito definitivo
-47,DPP,Processo penal e investigação,Prova aplicada,A,Gabarito definitivo
-48,DPP,Processo penal e investigação,Prova aplicada,D,Gabarito definitivo
-49,DPP,Processo penal e investigação,Prova aplicada,X,Gabarito definitivo
-50,DPP,Processo penal e investigação,Prova aplicada,A,Gabarito definitivo
-51,DPP,Processo penal e investigação,Prova aplicada,B,Gabarito definitivo
-52,LPE,Legislação penal e processual penal especial,Prova aplicada,E,Gabarito definitivo
-53,LPE,Legislação penal e processual penal especial,Prova aplicada,D,Gabarito definitivo
-54,LPE,Legislação penal e processual penal especial,Prova aplicada,B,Gabarito definitivo
-55,LPE,Legislação penal e processual penal especial,Prova aplicada,B,Gabarito definitivo
-56,LPE,Legislação penal e processual penal especial,Prova aplicada,A,Gabarito definitivo
-57,LPE,Legislação penal e processual penal especial,Prova aplicada,D,Gabarito definitivo
-58,LPE,Legislação penal e processual penal especial,Prova aplicada,E,Gabarito definitivo
-59,LPE,Legislação penal e processual penal especial,Prova aplicada,C,Gabarito definitivo
-60,LPE,Legislação penal e processual penal especial,Prova aplicada,X,Gabarito definitivo
-61,LPE,Legislação penal e processual penal especial,Prova aplicada,C,Gabarito definitivo
-62,LPE,Legislação penal e processual penal especial,Prova aplicada,A,Gabarito definitivo
-63,ML,Medicina legal e perícia,Prova aplicada,E,Gabarito definitivo
-64,ML,Medicina legal e perícia,Prova aplicada,A,Gabarito definitivo
-65,ML,Medicina legal e perícia,Prova aplicada,C,Gabarito definitivo
-66,ML,Medicina legal e perícia,Prova aplicada,E,Gabarito definitivo
-67,ML,Medicina legal e perícia,Prova aplicada,C,Gabarito definitivo
-68,ML,Medicina legal e perícia,Prova aplicada,D,Gabarito definitivo
-69,ML,Medicina legal e perícia,Prova aplicada,B,Gabarito definitivo
-70,ML,Medicina legal e perícia,Prova aplicada,B,Gabarito definitivo
-71,ML,Medicina legal e perícia,Prova aplicada,E,Gabarito definitivo
-72,ML,Medicina legal e perícia,Prova aplicada,D,Gabarito definitivo
-73,ML,Medicina legal e perícia,Prova aplicada,D,Gabarito definitivo
-74,CRIM,Criminologia,Prova aplicada,B,Gabarito definitivo
-75,CRIM,Criminologia,Prova aplicada,C,Gabarito definitivo
-76,CRIM,Criminologia,Prova aplicada,D,Gabarito definitivo
-77,CRIM,Criminologia,Prova aplicada,D,Gabarito definitivo
-78,CRIM,Criminologia,Prova aplicada,E,Gabarito definitivo
-79,CRIM,Criminologia,Prova aplicada,B,Gabarito definitivo
-80,DP,Princípio da ofensividade,Prova aplicada,A,Gabarito definitivo
+numero,disciplina,subtema,assunto,gabarito,gabarito_situacao,status,obs
+1,LP,Interpretação e gramática do texto,Prova aplicada,D,definitivo,normal,
+2,LP,Interpretação e gramática do texto,Prova aplicada,C,definitivo,normal,
+3,LP,Interpretação e gramática do texto,Prova aplicada,A,definitivo,normal,
+4,LP,Interpretação e gramática do texto,Prova aplicada,E,definitivo,normal,
+5,LP,Interpretação e gramática do texto,Prova aplicada,E,definitivo,normal,
+6,LP,Interpretação e gramática do texto,Prova aplicada,A,definitivo,normal,
+7,INF,"Memória, malware e edição colaborativa",Prova aplicada,A,definitivo,normal,
+8,INF,"Memória, malware e edição colaborativa",Prova aplicada,C,definitivo,normal,
+9,INF,"Memória, malware e edição colaborativa",Prova aplicada,D,definitivo,normal,
+10,DCIV,Direito Civil e responsabilidade civil,Prova aplicada,D,definitivo,normal,
+11,DCIV,Direito Civil e responsabilidade civil,Prova aplicada,E,definitivo,normal,
+12,DCIV,Direito Civil e responsabilidade civil,Prova aplicada,A,definitivo,normal,
+13,DA,"Direito Administrativo, PAD e contratação",Prova aplicada,E,definitivo,normal,
+14,DA,"Direito Administrativo, PAD e contratação",Prova aplicada,B,definitivo,normal,
+15,DA,"Direito Administrativo, PAD e contratação",Prova aplicada,A,definitivo,normal,
+16,DA,"Direito Administrativo, PAD e contratação",Prova aplicada,C,definitivo,normal,
+17,DFT,"Orçamento, despesa e direito tributário",Prova aplicada,E,definitivo,normal,
+18,DFT,"Orçamento, despesa e direito tributário",Prova aplicada,A,definitivo,normal,
+19,DFT,"Orçamento, despesa e direito tributário",Prova aplicada,C,definitivo,normal,
+20,DFT,"Orçamento, despesa e direito tributário",Prova aplicada,C,definitivo,normal,
+21,DC,Direito Constitucional,Prova aplicada,E,definitivo,normal,
+22,DC,Direito Constitucional,Prova aplicada,B,definitivo,normal,
+23,DC,Direito Constitucional,Prova aplicada,B,definitivo,normal,
+24,DC,Direito Constitucional,Prova aplicada,B,definitivo,normal,
+25,DC,Direito Constitucional,Prova aplicada,B,definitivo,normal,
+26,DC,Direito Constitucional,Prova aplicada,E,definitivo,normal,
+27,DC,Direito Constitucional,Prova aplicada,C,definitivo,normal,
+28,DC,Direito Constitucional,Prova aplicada,C,definitivo,normal,
+29,DC,Direito Constitucional,Prova aplicada,E,definitivo,normal,
+30,DP,Direito Penal,Prova aplicada,D,definitivo,normal,
+31,DP,Direito Penal,Prova aplicada,B,definitivo,normal,
+32,DP,Direito Penal,Prova aplicada,B,definitivo,normal,
+33,DP,Direito Penal,Prova aplicada,D,definitivo,normal,
+34,DP,Direito Penal,Prova aplicada,A,definitivo,normal,
+35,DP,Direito Penal,Prova aplicada,B,definitivo,normal,
+36,DP,Direito Penal,Prova aplicada,E,definitivo,normal,
+37,DP,Direito Penal,Prova aplicada,E,definitivo,normal,
+38,DP,Direito Penal,Prova aplicada,B,definitivo,normal,
+39,DP,Direito Penal,Prova aplicada,B,definitivo,normal,
+40,DP,Direito Penal,Prova aplicada,E,definitivo,normal,
+41,DPP,Processo penal e investigação,Prova aplicada,B,definitivo,normal,
+42,DPP,Processo penal e investigação,Prova aplicada,B,definitivo,normal,
+43,DPP,Processo penal e investigação,Prova aplicada,D,definitivo,normal,
+44,DPP,Processo penal e investigação,Prova aplicada,B,definitivo,normal,
+45,DPP,Processo penal e investigação,Prova aplicada,E,definitivo,normal,
+46,DPP,Processo penal e investigação,Prova aplicada,E,definitivo,normal,
+47,DPP,Processo penal e investigação,Prova aplicada,A,definitivo,normal,
+48,DPP,Processo penal e investigação,Prova aplicada,D,definitivo,normal,
+49,DPP,Processo penal e investigação,Prova aplicada,X,definitivo,anulada,
+50,DPP,Processo penal e investigação,Prova aplicada,A,definitivo,normal,
+51,DPP,Processo penal e investigação,Prova aplicada,B,definitivo,normal,
+52,LPE,Legislação penal e processual penal especial,Prova aplicada,E,definitivo,normal,
+53,LPE,Legislação penal e processual penal especial,Prova aplicada,D,definitivo,normal,
+54,LPE,Legislação penal e processual penal especial,Prova aplicada,B,definitivo,normal,
+55,LPE,Legislação penal e processual penal especial,Prova aplicada,B,definitivo,normal,
+56,LPE,Legislação penal e processual penal especial,Prova aplicada,A,definitivo,normal,
+57,LPE,Legislação penal e processual penal especial,Prova aplicada,D,definitivo,normal,
+58,LPE,Legislação penal e processual penal especial,Prova aplicada,E,definitivo,normal,
+59,LPE,Legislação penal e processual penal especial,Prova aplicada,C,definitivo,normal,
+60,LPE,Legislação penal e processual penal especial,Prova aplicada,X,definitivo,anulada,
+61,LPE,Legislação penal e processual penal especial,Prova aplicada,C,definitivo,normal,
+62,LPE,Legislação penal e processual penal especial,Prova aplicada,A,definitivo,normal,
+63,ML,Medicina legal e perícia,Prova aplicada,E,definitivo,normal,
+64,ML,Medicina legal e perícia,Prova aplicada,A,definitivo,normal,
+65,ML,Medicina legal e perícia,Prova aplicada,C,definitivo,normal,
+66,ML,Medicina legal e perícia,Prova aplicada,E,definitivo,normal,
+67,ML,Medicina legal e perícia,Prova aplicada,C,definitivo,normal,
+68,ML,Medicina legal e perícia,Prova aplicada,D,definitivo,normal,
+69,ML,Medicina legal e perícia,Prova aplicada,B,definitivo,normal,
+70,ML,Medicina legal e perícia,Prova aplicada,B,definitivo,normal,
+71,ML,Medicina legal e perícia,Prova aplicada,E,definitivo,normal,
+72,ML,Medicina legal e perícia,Prova aplicada,D,definitivo,normal,
+73,ML,Medicina legal e perícia,Prova aplicada,D,definitivo,normal,
+74,CRIM,Criminologia,Prova aplicada,B,definitivo,normal,
+75,CRIM,Criminologia,Prova aplicada,C,definitivo,normal,
+76,CRIM,Criminologia,Prova aplicada,D,definitivo,normal,
+77,CRIM,Criminologia,Prova aplicada,D,definitivo,normal,
+78,CRIM,Criminologia,Prova aplicada,E,definitivo,normal,
+79,CRIM,Criminologia,Prova aplicada,B,definitivo,normal,
+80,DP,Princípio da ofensividade,Prova aplicada,A,definitivo,normal,

@@ -434,7 +434,7 @@ function renderBanco(){
     const top = Object.entries(porTema).sort((a,b) => b[1]-a[1]).slice(0,6).map(([k,n]) => esc(k)+' ('+n+')').join('; ');
     document.getElementById('b-resumo').innerHTML = '<b>'+esc(p.nome)+' ('+p.ano+')</b>: '+todas.length+' questões classificadas'+(p.uso==='parcial'?' (fonte parcial)':'')+', '+Object.keys(todas.reduce((o,x) => (o[x[2]]=1,o),{})).length+' disciplinas. Temas com mais questões: '+top+'.';
   } else document.getElementById('b-resumo').textContent = r.length + ' questões' + (r.length > 400 ? ' (mostrando 400; use os filtros)' : '') + ' em todos os concursos.';
-  document.querySelector('#bco tbody').innerHTML = r.slice(0,400).map(x => { const p = PV[x[0]], warn = !/^Gabarito (oficial|definitivo)/i.test(x[6]);
+  document.querySelector('#bco tbody').innerHTML = r.slice(0,400).map(x => { const p = PV[x[0]], warn = !/^Gabarito (oficial|definitivo)$/i.test(x[6]);
     return '<tr><td class="note">'+esc(p.label)+' <span class="muted">'+esc(p.cargo)+'</span></td><td class="num">'+x[1]+'</td><td class="note"><b>'+esc(NOME[x[2]]||x[2])+'</b><br>'+esc(x[3])+'</td><td>'+esc(x[4])+'</td><td class="num" style="font-weight:600;text-align:center">'+(show?esc(x[5]||'–'):'•')+'</td><td class="note"'+(warn?' style="color:var(--warn)"':'')+'>'+esc(x[6])+'</td></tr>'; }).join('') || '<tr><td colspan="6" class="note">Nenhuma questão com esse filtro.</td></tr>';
 }
 function popularSubtemas(){
@@ -487,6 +487,12 @@ renderCmp(); renderHeat(); renderPanorama(); popularSubtemas(); renderBanco(); r
 """
 
 
+def situacao_exibida(r):
+    """Texto da coluna Situação: Anulada | Gabarito definitivo/preliminar/oficial, mais a nota (obs), se houver."""
+    t = "Anulada" if r["status"] == "anulada" else "Gabarito " + r["gabarito_situacao"]
+    return t + (" · " + r["obs"] if r.get("obs") else "")
+
+
 def rotulo(p):
     return f"{p['uf']} {p['ano']}"
 
@@ -505,7 +511,7 @@ def gerar(chave):
         peso = p["peso_no_radar"].get(cfg["radar_peso"], p["peso_cargo"])
         provas.append({"id": i, "label": rotulo(p), "nome": p["nome"], "cargo": p["cargo"], "banca": p["banca"], "uf": p["uf"], "ano": p["ano"],
                        "uso": p["uso"], "peso": peso, "n": p["n_questoes"]})
-    questoes = [[idx[r["prova_id"]], int(r["numero"]), r["disciplina"], r["subtema"], r["assunto"], r["gabarito"], r["gabarito_situacao"]]
+    questoes = [[idx[r["prova_id"]], int(r["numero"]), r["disciplina"], r["subtema"], r["assunto"], r["gabarito"], situacao_exibida(r)]
                 for r in sorted(linhas, key=lambda r: (idx[r["prova_id"]], int(r["numero"])))]
     ranking = js("provas", cfg["ranking"])
     n_fgv = [q for q in questoes if provas[q[0]]["banca"] == "FGV"]

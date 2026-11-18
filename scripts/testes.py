@@ -81,19 +81,19 @@ ok_ou_falha(G, "toda questão tem gabarito",
             [f"{r['prova_id']} q{r['numero']}" for r in Q if not r["gabarito"].strip()])
 ok_ou_falha(G, "toda questão tem situação do gabarito",
             [f"{r['prova_id']} q{r['numero']}" for r in Q if not r["gabarito_situacao"].strip()])
-anul = defaultdict(int)
-for r in Q:
-    if r["gabarito"].strip().upper() == "X" and r["gabarito_situacao"] != "Anulada":
-        anul[r["prova_id"]] += 1
-ok_ou_falha(G, f"gabarito X tem situação 'Anulada' ({sum(anul.values())} itens fora da regra; contagem = provas)",
-            [f"{k}: {v}" for k, v in sorted(anul.items())], amostra=20)
-inv = [r for r in Q if r["gabarito_situacao"] == "Anulada" and r["gabarito"].strip().upper() != "X"]
-ok_ou_falha(G, "situação 'Anulada' tem gabarito X", [f"{r['prova_id']} q{r['numero']}" for r in inv])
-ok_ou_falha(G, "provas.json registra preliminar/definitivo",
-            [i for i, p in PV.items() if not str(p.get("gabarito_situacao", "")).strip()], amostra=20)
-grafias = sorted({r["gabarito_situacao"] for r in Q})
-reg(G, "grafias de gabarito_situacao", "FALHA" if len(grafias) > 4 else "OK",
-    f"{len(grafias)} valores: " + " | ".join(grafias))
+SIT, STA = ("definitivo", "preliminar", "oficial"), ("normal", "anulada")   # seção 9.1 (scripts/esquema.py)
+ok_ou_falha(G, "colunas status e obs existem (seção 9.1)", [c for c in ("status", "obs") if Q and c not in Q[0]])
+ok_ou_falha(G, "gabarito_situacao ∈ definitivo/preliminar/oficial",
+            sorted({r["gabarito_situacao"] for r in Q} - set(SIT)))
+ok_ou_falha(G, "status ∈ normal/anulada", sorted({r.get("status", "") for r in Q} - set(STA)))
+ok_ou_falha(G, "status anulada ⇔ gabarito X",
+            [f"{r['prova_id']} q{r['numero']}" for r in Q if (r.get("status") == "anulada") != (r["gabarito"].strip().upper() == "X")],
+            ok_msg=f"{sum(1 for r in Q if r.get('status') == 'anulada')} anuladas")
+ok_ou_falha(G, "provas.json: gabarito_situacao ∈ definitivo/preliminar/oficial",
+            [f"{i}: {p.get('gabarito_situacao')!r}" for i, p in PV.items() if p.get("gabarito_situacao") not in SIT], amostra=20)
+ok_ou_falha(G, "situação da prova = situação das questões",
+            [f"{i}: prova {p.get('gabarito_situacao')} × questões {sorted({r['gabarito_situacao'] for r in Q if r['prova_id'] == i})}"
+             for i, p in PV.items() if {r["gabarito_situacao"] for r in Q if r["prova_id"] == i} != {p.get("gabarito_situacao")}])
 
 # ---------------------------------------------------------------- 3. sem enunciado (seção 2)
 G = "Sem enunciado"
@@ -132,7 +132,7 @@ for nome in sorted(os.listdir(ent_dir)) if os.path.isdir(ent_dir) else []:
         continue
     if len(linhas) != len(por[alvo]):
         dif_ent.append(f"{nome}: {len(linhas)} linhas × {len(por[alvo])} na base")
-    n = sum(1 for l in linhas for c in ("disciplina", "subtema", "assunto", "gabarito", "gabarito_situacao")
+    n = sum(1 for l in linhas for c in ("disciplina", "subtema", "assunto", "gabarito", "gabarito_situacao", "status", "obs")
             if por[alvo].get(l["numero"], {}).get(c) != l[c])
     if n:
         dif_ent.append(f"{nome} × {alvo}: {n} campos diferentes")
@@ -205,6 +205,14 @@ if os.path.isdir(CFGD):
             elif (p["ano"], p["n_questoes"]) != (x["ano_prova"], x["total"]):
                 lst.append(f"{x['id']}: config {x['ano_prova']}/{x['total']} × provas.json {p['ano']}/{p['n_questoes']}")
     ok_ou_falha(G, "listas de config/cenarios_*.json batem com provas.json (ano e total)", lst)
+    fm = []
+    for arq in ("cenarios_delegado.json", "cenarios_oi.json"):
+        for x in ler_json(CFGD, arq)["provas_cebraspe"]:
+            esperado = "ce" if x["formato_rotulo"] == "Certo/errado" else "mc"
+            real = (PV.get(x["id"]) or {}).get("formato") or ""
+            if not real.startswith(esperado):
+                fm.append(f"{x['id']}: config {x['formato_rotulo']} × provas.json {real}")
+    ok_ou_falha(G, "formato_rotulo da config = formato de provas.json", fm)
     fx = ler_json(CFGD, "faixas.json")["faixas"]
     ok_ou_falha(G, "cortes de faixa dos cenários gravados = config/faixas.json",
                 [arq for arq in ("cenarios_banca.json", "cenarios_banca_oi.json")
@@ -228,12 +236,23 @@ ok_ou_falha(G, "sem dependência de CDN (fontes ou scripts externos)", cdn)
 
 # ---------------------------------------------------------------- 9. ainda não verificáveis
 G = "Pendentes"
-tem = lambda campo: any(campo in p for p in provas)
-for campo, etapa in (("formato", "E5"), ("ano_edital", "E5"), ("ano_prova", "E5")):
-    if tem(campo):
-        ok_ou_falha(G, f"campo '{campo}' em todas as provas", [i for i, p in PV.items() if campo not in p])
-    else:
-        reg(G, f"campo '{campo}' em provas.json", "PENDENTE", f"campo não existe ainda ({etapa})")
+letras = defaultdict(set)
+for r in Q:
+    if r.get("status") != "anulada":
+        letras[r["prova_id"]].add(r["gabarito"].strip().upper())
+def _fmt(ls):
+    if ls and ls <= {"C", "E"} and len(ls) == 2: return "ce"
+    if ls <= set("ABCDE") and "E" in ls: return "mc5"
+    if ls <= set("ABCD") and "D" in ls: return "mc4"
+    return None
+G = "Provas (9.1)"
+ok_ou_falha(G, "formato ∈ ce/mc5/mc4 em todas as provas", [f"{i}: {p.get('formato')!r}" for i, p in PV.items() if p.get("formato") not in ("ce", "mc5", "mc4")])
+ok_ou_falha(G, "formato coerente com as letras do gabarito", [f"{i}: {p.get('formato')} × letras {''.join(sorted(letras[i]))}" for i, p in PV.items() if p.get("formato") != _fmt(letras[i])])
+ok_ou_falha(G, "ano_prova = ano", [i for i, p in PV.items() if p.get("ano_prova") != p.get("ano")])
+ok_ou_falha(G, "ano_edital <= ano_prova", [f"{i}: {p['ano_edital']} > {p['ano_prova']}" for i, p in PV.items() if p.get("ano_edital") and p["ano_edital"] > p.get("ano_prova", 0)])
+sem_ed = [i for i, p in PV.items() if not p.get("ano_edital")]
+reg(G, "ano_edital com fonte", "PENDENTE" if sem_ed else "OK", (f"{len(sem_ed)} provas sem fonte (lacuna registrada): " + ", ".join(sem_ed)) if sem_ed else "")
+G = "Pendentes"
 if "pg" in (Q[0] if Q else {}):
     ok_ou_falha(G, "nº de questões com pg = n", [i for i in PV if sum(1 for r in Q if r["prova_id"] == i and r.get("pg")) != cont_prova[i]])
 else:

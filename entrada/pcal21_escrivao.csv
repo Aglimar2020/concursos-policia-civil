@@ -1,121 +1,121 @@
-numero,disciplina,subtema,assunto,gabarito,gabarito_situacao
-1,LP,Interpretação e gramática,Interpretação e gramática de textos,E,Gabarito definitivo
-2,LP,Interpretação e gramática,Interpretação e gramática de textos,C,Gabarito definitivo
-3,LP,Interpretação e gramática,Interpretação e gramática de textos,C,Gabarito definitivo
-4,LP,Interpretação e gramática,Interpretação e gramática de textos,E,Gabarito definitivo
-5,LP,Interpretação e gramática,Interpretação e gramática de textos,C,Gabarito definitivo
-6,LP,Interpretação e gramática,Interpretação e gramática de textos,C,Gabarito definitivo
-7,LP,Interpretação e gramática,Interpretação e gramática de textos,E,Gabarito definitivo
-8,LP,Interpretação e gramática,Interpretação e gramática de textos,E,Gabarito definitivo
-9,LP,Interpretação e gramática,Interpretação e gramática de textos,C,Gabarito definitivo
-10,LP,Interpretação e gramática,Interpretação e gramática de textos,C,Gabarito definitivo
-11,LP,Interpretação e gramática,Interpretação e gramática de textos,C,Gabarito definitivo
-12,LP,Interpretação e gramática,Interpretação e gramática de textos,X,Gabarito definitivo
-13,LP,Interpretação e gramática,Interpretação e gramática de textos,E,Gabarito definitivo
-14,LP,Interpretação e gramática,Interpretação e gramática de textos,C,Gabarito definitivo
-15,LP,Interpretação e gramática,Interpretação e gramática de textos,C,Gabarito definitivo
-16,LP,Interpretação e gramática,Interpretação e gramática de textos,E,Gabarito definitivo
-17,LP,Interpretação e gramática,Interpretação e gramática de textos,E,Gabarito definitivo
-18,LP,Interpretação e gramática,Interpretação e gramática de textos,C,Gabarito definitivo
-19,LP,Interpretação e gramática,Interpretação e gramática de textos,C,Gabarito definitivo
-20,LP,Interpretação e gramática,Interpretação e gramática de textos,X,Gabarito definitivo
-21,ETI,Ética no serviço público,Objeto da ética,C,Gabarito definitivo
-22,ETI,Ética no serviço público,Ética e regras morais,C,Gabarito definitivo
-23,ETI,Ética no serviço público,Ética e legalidade no serviço público,E,Gabarito definitivo
-24,ETI,Ética no serviço público,"Ética, democracia e cidadania",E,Gabarito definitivo
-25,ETI,Ética no serviço público,Ética e valores pessoais (Código de Ética do servidor de AL),E,Gabarito definitivo
-26,ETI,Ética no serviço público,Decoro e princípios morais do servidor,C,Gabarito definitivo
-27,ETI,Ética no serviço público,Vedações ao servidor (Código de Ética),C,Gabarito definitivo
-28,ETI,Ética no serviço público,Serviço excepcional gratuito e conflito de interesses,E,Gabarito definitivo
-29,ETI,Ética no serviço público,Comissão de Ética: decisões e sigilo,C,Gabarito definitivo
-30,ETI,Ética no serviço público,Escolha entre opções legais e bem comum,E,Gabarito definitivo
-31,DH,Sistema interamericano,Convenção Americana: finalidade da pena privativa de liberdade,E,Gabarito definitivo
-32,DH,Sistema interamericano,Convenção Americana: pena de morte,C,Gabarito definitivo
-33,DH,Sistema interamericano,Convenção Americana: direitos políticos,C,Gabarito definitivo
-34,DH,Sistema interamericano,Convenção Americana: liberdade pessoal do réu,E,Gabarito definitivo
-35,DH,Sistema interamericano,Convenção Americana: proibição da apologia ao ódio,C,Gabarito definitivo
-36,DH,Teoria geral e incorporação de tratados,Direitos humanos na CF: trabalho noturno do menor,C,Gabarito definitivo
-37,DH,Teoria geral e incorporação de tratados,Universalidade dos direitos humanos,E,Gabarito definitivo
-38,DH,Sistema global (ONU) e tratados,Declaração Universal dos Direitos Humanos,C,Gabarito definitivo
-39,DH,Teoria geral e incorporação de tratados,Mecanismos de garantia dos direitos humanos,X,Gabarito definitivo
-40,DH,Teoria geral e incorporação de tratados,Conceito de direitos humanos,C,Gabarito definitivo
-41,DH,Teoria geral e incorporação de tratados,Programa Nacional de Direitos Humanos,E,Gabarito definitivo
-42,DH,Teoria geral e incorporação de tratados,Direitos fundamentais na CF de 1988 e tratados,C,Gabarito definitivo
-43,INF,Redes e nuvem,Tipos de rede (MAN),E,Gabarito definitivo
-44,INF,Redes e nuvem,Meios de transmissão (cabo coaxial),E,Gabarito definitivo
-45,INF,"Internet, navegadores e e-mail",Pesquisa no Google,C,Gabarito definitivo
-46,INF,Redes e nuvem,Computação em nuvem,C,Gabarito definitivo
-47,INF,Windows e Linux,Windows 10: nomes de arquivos,E,Gabarito definitivo
-48,INF,Windows e Linux,Windows 10: criptografia de arquivo,X,Gabarito definitivo
-49,INF,Segurança da informação,Vírus e worms,E,Gabarito definitivo
-50,INF,Segurança da informação,Detecção heurística em antimalware,C,Gabarito definitivo
-51,DA,Licitações e contratos,Contratação direta,C,Gabarito definitivo
-52,DA,Licitações e contratos,Vinculação ao edital,C,Gabarito definitivo
-53,DA,Licitações e contratos,Contratação de parente e princípios,E,Gabarito definitivo
-54,DA,Licitações e contratos,Modalidade leilão,E,Gabarito definitivo
-55,DA,Organização administrativa,Sociedade de economia mista,E,Gabarito definitivo
-56,DA,Poderes administrativos e abuso de poder,Poder de polícia,E,Gabarito definitivo
-57,DA,Poderes administrativos e abuso de poder,Poder hierárquico: ordem ilegal,C,Gabarito definitivo
-58,DA,Poderes administrativos e abuso de poder,Poder disciplinar,E,Gabarito definitivo
-59,DA,Controle da administração,Mandado de segurança contra sanção,E,Gabarito definitivo
-60,DA,Responsabilidade civil do Estado,Responsabilidade do Estado,C,Gabarito definitivo
-61,DA,Responsabilidade civil do Estado,Requisitos da responsabilidade civil,E,Gabarito definitivo
-62,DA,Servidores públicos (regime jurídico),Cargo em comissão,C,Gabarito definitivo
-63,DA,Atos administrativos,Classificação dos atos,C,Gabarito definitivo
-64,DA,Atos administrativos,Presunção de legitimidade,C,Gabarito definitivo
-65,DC,Direitos e garantias individuais,Interceptação telefônica e reserva de jurisdição,E,Gabarito definitivo
-66,DC,Direitos e garantias individuais,Inviolabilidade de domicílio,E,Gabarito definitivo
-67,DC,Direitos e garantias individuais,Prova ilícita,C,Gabarito definitivo
-68,DC,Direitos e garantias individuais,Direito ao silêncio,C,Gabarito definitivo
-69,DC,Direitos e garantias individuais,Comunicação da prisão ao juiz,C,Gabarito definitivo
-70,DC,Remédios constitucionais,Habeas corpus x mandado de segurança,E,Gabarito definitivo
-71,DC,Direitos sociais,Segurança como direito social,C,Gabarito definitivo
-72,DC,Nacionalidade e direitos políticos,Perda da nacionalidade,E,Gabarito definitivo
-73,DC,Nacionalidade e direitos políticos,Improbidade e direitos políticos,E,Gabarito definitivo
-74,DC,Segurança pública (art. 144),Direção das polícias civis,C,Gabarito definitivo
-75,DC,Segurança pública (art. 144),Competência da polícia civil,X,Gabarito definitivo
-76,DC,Administração pública e servidores,Remuneração por subsídio,C,Gabarito definitivo
-77,DP,Crimes contra a pessoa,Qualificadora (tipificação),C,Gabarito definitivo
-78,DP,Crimes contra a pessoa,Lesão corporal em violência doméstica,C,Gabarito definitivo
-79,DP,Crimes contra a pessoa,Maus-tratos,E,Gabarito definitivo
-80,DP,Crimes contra a pessoa,Ameaça,E,Gabarito definitivo
-81,DP,Crimes contra a pessoa,Consentimento para o aborto,E,Gabarito definitivo
-82,DP,Crimes contra a pessoa,Calúnia,C,Gabarito definitivo
-83,DP,Crimes contra a pessoa,Injúria e retratação,E,Gabarito definitivo
-84,DP,Punibilidade e penas,Indulto,C,Gabarito definitivo
-85,DP,Punibilidade e penas,Indulto e crimes comuns,E,Gabarito definitivo
-86,DP,Crimes contra o patrimônio,Furto e insignificância,C,Gabarito definitivo
-87,DP,Crimes contra o patrimônio,Furto qualificado (rompimento de obstáculo),E,Gabarito definitivo
-88,DP,Crimes contra o patrimônio,Estelionato contra idoso,C,Gabarito definitivo
-89,DP,Crimes contra a administração pública,Corrupção ativa,C,Gabarito definitivo
-90,DP,Crimes contra a administração pública,Corrupção ativa: flagrante,E,Gabarito definitivo
-91,DP,Crimes contra o patrimônio,Extorsão,C,Gabarito definitivo
-92,LPE,Juizados Especiais,Menor potencial ofensivo,E,Gabarito definitivo
-93,DPP,Prisões e medidas cautelares,Prisão e pena abstrata,C,Gabarito definitivo
-94,DPP,Prisões e medidas cautelares,Flagrante forjado,E,Gabarito definitivo
-95,DPP,Inquérito policial,Sigilo e interesse público no inquérito,E,Gabarito definitivo
-96,DPP,Prisões e medidas cautelares,Relaxamento da prisão ilegal,C,Gabarito definitivo
-97,DPP,Prisões e medidas cautelares,Crime hediondo e prisão,E,Gabarito definitivo
-98,LPE,Identificação criminal,Identificação criminal,C,Gabarito definitivo
-99,DPP,Provas,Confissão e direito ao silêncio,C,Gabarito definitivo
-100,DPP,Provas,Busca domiciliar,E,Gabarito definitivo
-101,DPP,Inquérito policial,Prazo do inquérito,C,Gabarito definitivo
-102,DPP,Lei processual e princípios,Lei processual nova mais benéfica,E,Gabarito definitivo
-103,DPP,Lei processual e princípios,Interpretação da lei processual,C,Gabarito definitivo
-104,LPE,Juizados Especiais,Suspensão condicional do processo,C,Gabarito definitivo
-105,LPE,Juizados Especiais,Transação penal,E,Gabarito definitivo
-106,LPE,Juizados Especiais,Transação penal: pena restritiva e multa,E,Gabarito definitivo
-107,LI,Regime jurídico dos servidores estaduais,Requisitos de ingresso no serviço público,E,Gabarito definitivo
-108,LI,Regime jurídico dos servidores estaduais,Adicionais de insalubridade e periculosidade,C,Gabarito definitivo
-109,LI,Regime jurídico dos servidores estaduais,Concessão e interrupção de férias/licenças,C,Gabarito definitivo
-110,LI,Regime jurídico dos servidores estaduais,Investidura regular em cargo,E,Gabarito definitivo
-111,LI,Regime jurídico dos servidores estaduais,Remoção de ofício,E,Gabarito definitivo
-112,REG,Constituição do Estado de Alagoas,Finalidades do Estado,C,Gabarito definitivo
-113,REG,Constituição do Estado de Alagoas,Iniciativa de leis,E,Gabarito definitivo
-114,REG,Constituição do Estado de Alagoas,Criação de cargos por lei,C,Gabarito definitivo
-115,REG,Constituição do Estado de Alagoas,Atribuições indelegáveis do governador,E,Gabarito definitivo
-116,REG,Constituição do Estado de Alagoas,Subordinação dos municípios,E,Gabarito definitivo
-117,LI,Estatuto e organização da Polícia Civil,Acumulação e exercício de outra atividade,C,Gabarito definitivo
-118,LI,Estatuto e organização da Polícia Civil,Precedência hierárquica na Polícia Civil,C,Gabarito definitivo
-119,LI,Estatuto e organização da Polícia Civil,Gratificação por serviço extraordinário,E,Gabarito definitivo
-120,LI,Estatuto e organização da Polícia Civil,Conselho Superior de Polícia,E,Gabarito definitivo
+numero,disciplina,subtema,assunto,gabarito,gabarito_situacao,status,obs
+1,LP,Interpretação e gramática,Interpretação e gramática de textos,E,definitivo,normal,
+2,LP,Interpretação e gramática,Interpretação e gramática de textos,C,definitivo,normal,
+3,LP,Interpretação e gramática,Interpretação e gramática de textos,C,definitivo,normal,
+4,LP,Interpretação e gramática,Interpretação e gramática de textos,E,definitivo,normal,
+5,LP,Interpretação e gramática,Interpretação e gramática de textos,C,definitivo,normal,
+6,LP,Interpretação e gramática,Interpretação e gramática de textos,C,definitivo,normal,
+7,LP,Interpretação e gramática,Interpretação e gramática de textos,E,definitivo,normal,
+8,LP,Interpretação e gramática,Interpretação e gramática de textos,E,definitivo,normal,
+9,LP,Interpretação e gramática,Interpretação e gramática de textos,C,definitivo,normal,
+10,LP,Interpretação e gramática,Interpretação e gramática de textos,C,definitivo,normal,
+11,LP,Interpretação e gramática,Interpretação e gramática de textos,C,definitivo,normal,
+12,LP,Interpretação e gramática,Interpretação e gramática de textos,X,definitivo,anulada,
+13,LP,Interpretação e gramática,Interpretação e gramática de textos,E,definitivo,normal,
+14,LP,Interpretação e gramática,Interpretação e gramática de textos,C,definitivo,normal,
+15,LP,Interpretação e gramática,Interpretação e gramática de textos,C,definitivo,normal,
+16,LP,Interpretação e gramática,Interpretação e gramática de textos,E,definitivo,normal,
+17,LP,Interpretação e gramática,Interpretação e gramática de textos,E,definitivo,normal,
+18,LP,Interpretação e gramática,Interpretação e gramática de textos,C,definitivo,normal,
+19,LP,Interpretação e gramática,Interpretação e gramática de textos,C,definitivo,normal,
+20,LP,Interpretação e gramática,Interpretação e gramática de textos,X,definitivo,anulada,
+21,ETI,Ética no serviço público,Objeto da ética,C,definitivo,normal,
+22,ETI,Ética no serviço público,Ética e regras morais,C,definitivo,normal,
+23,ETI,Ética no serviço público,Ética e legalidade no serviço público,E,definitivo,normal,
+24,ETI,Ética no serviço público,"Ética, democracia e cidadania",E,definitivo,normal,
+25,ETI,Ética no serviço público,Ética e valores pessoais (Código de Ética do servidor de AL),E,definitivo,normal,
+26,ETI,Ética no serviço público,Decoro e princípios morais do servidor,C,definitivo,normal,
+27,ETI,Ética no serviço público,Vedações ao servidor (Código de Ética),C,definitivo,normal,
+28,ETI,Ética no serviço público,Serviço excepcional gratuito e conflito de interesses,E,definitivo,normal,
+29,ETI,Ética no serviço público,Comissão de Ética: decisões e sigilo,C,definitivo,normal,
+30,ETI,Ética no serviço público,Escolha entre opções legais e bem comum,E,definitivo,normal,
+31,DH,Sistema interamericano,Convenção Americana: finalidade da pena privativa de liberdade,E,definitivo,normal,
+32,DH,Sistema interamericano,Convenção Americana: pena de morte,C,definitivo,normal,
+33,DH,Sistema interamericano,Convenção Americana: direitos políticos,C,definitivo,normal,
+34,DH,Sistema interamericano,Convenção Americana: liberdade pessoal do réu,E,definitivo,normal,
+35,DH,Sistema interamericano,Convenção Americana: proibição da apologia ao ódio,C,definitivo,normal,
+36,DH,Teoria geral e incorporação de tratados,Direitos humanos na CF: trabalho noturno do menor,C,definitivo,normal,
+37,DH,Teoria geral e incorporação de tratados,Universalidade dos direitos humanos,E,definitivo,normal,
+38,DH,Sistema global (ONU) e tratados,Declaração Universal dos Direitos Humanos,C,definitivo,normal,
+39,DH,Teoria geral e incorporação de tratados,Mecanismos de garantia dos direitos humanos,X,definitivo,anulada,
+40,DH,Teoria geral e incorporação de tratados,Conceito de direitos humanos,C,definitivo,normal,
+41,DH,Teoria geral e incorporação de tratados,Programa Nacional de Direitos Humanos,E,definitivo,normal,
+42,DH,Teoria geral e incorporação de tratados,Direitos fundamentais na CF de 1988 e tratados,C,definitivo,normal,
+43,INF,Redes e nuvem,Tipos de rede (MAN),E,definitivo,normal,
+44,INF,Redes e nuvem,Meios de transmissão (cabo coaxial),E,definitivo,normal,
+45,INF,"Internet, navegadores e e-mail",Pesquisa no Google,C,definitivo,normal,
+46,INF,Redes e nuvem,Computação em nuvem,C,definitivo,normal,
+47,INF,Windows e Linux,Windows 10: nomes de arquivos,E,definitivo,normal,
+48,INF,Windows e Linux,Windows 10: criptografia de arquivo,X,definitivo,anulada,
+49,INF,Segurança da informação,Vírus e worms,E,definitivo,normal,
+50,INF,Segurança da informação,Detecção heurística em antimalware,C,definitivo,normal,
+51,DA,Licitações e contratos,Contratação direta,C,definitivo,normal,
+52,DA,Licitações e contratos,Vinculação ao edital,C,definitivo,normal,
+53,DA,Licitações e contratos,Contratação de parente e princípios,E,definitivo,normal,
+54,DA,Licitações e contratos,Modalidade leilão,E,definitivo,normal,
+55,DA,Organização administrativa,Sociedade de economia mista,E,definitivo,normal,
+56,DA,Poderes administrativos e abuso de poder,Poder de polícia,E,definitivo,normal,
+57,DA,Poderes administrativos e abuso de poder,Poder hierárquico: ordem ilegal,C,definitivo,normal,
+58,DA,Poderes administrativos e abuso de poder,Poder disciplinar,E,definitivo,normal,
+59,DA,Controle da administração,Mandado de segurança contra sanção,E,definitivo,normal,
+60,DA,Responsabilidade civil do Estado,Responsabilidade do Estado,C,definitivo,normal,
+61,DA,Responsabilidade civil do Estado,Requisitos da responsabilidade civil,E,definitivo,normal,
+62,DA,Servidores públicos (regime jurídico),Cargo em comissão,C,definitivo,normal,
+63,DA,Atos administrativos,Classificação dos atos,C,definitivo,normal,
+64,DA,Atos administrativos,Presunção de legitimidade,C,definitivo,normal,
+65,DC,Direitos e garantias individuais,Interceptação telefônica e reserva de jurisdição,E,definitivo,normal,
+66,DC,Direitos e garantias individuais,Inviolabilidade de domicílio,E,definitivo,normal,
+67,DC,Direitos e garantias individuais,Prova ilícita,C,definitivo,normal,
+68,DC,Direitos e garantias individuais,Direito ao silêncio,C,definitivo,normal,
+69,DC,Direitos e garantias individuais,Comunicação da prisão ao juiz,C,definitivo,normal,
+70,DC,Remédios constitucionais,Habeas corpus x mandado de segurança,E,definitivo,normal,
+71,DC,Direitos sociais,Segurança como direito social,C,definitivo,normal,
+72,DC,Nacionalidade e direitos políticos,Perda da nacionalidade,E,definitivo,normal,
+73,DC,Nacionalidade e direitos políticos,Improbidade e direitos políticos,E,definitivo,normal,
+74,DC,Segurança pública (art. 144),Direção das polícias civis,C,definitivo,normal,
+75,DC,Segurança pública (art. 144),Competência da polícia civil,X,definitivo,anulada,
+76,DC,Administração pública e servidores,Remuneração por subsídio,C,definitivo,normal,
+77,DP,Crimes contra a pessoa,Qualificadora (tipificação),C,definitivo,normal,
+78,DP,Crimes contra a pessoa,Lesão corporal em violência doméstica,C,definitivo,normal,
+79,DP,Crimes contra a pessoa,Maus-tratos,E,definitivo,normal,
+80,DP,Crimes contra a pessoa,Ameaça,E,definitivo,normal,
+81,DP,Crimes contra a pessoa,Consentimento para o aborto,E,definitivo,normal,
+82,DP,Crimes contra a pessoa,Calúnia,C,definitivo,normal,
+83,DP,Crimes contra a pessoa,Injúria e retratação,E,definitivo,normal,
+84,DP,Punibilidade e penas,Indulto,C,definitivo,normal,
+85,DP,Punibilidade e penas,Indulto e crimes comuns,E,definitivo,normal,
+86,DP,Crimes contra o patrimônio,Furto e insignificância,C,definitivo,normal,
+87,DP,Crimes contra o patrimônio,Furto qualificado (rompimento de obstáculo),E,definitivo,normal,
+88,DP,Crimes contra o patrimônio,Estelionato contra idoso,C,definitivo,normal,
+89,DP,Crimes contra a administração pública,Corrupção ativa,C,definitivo,normal,
+90,DP,Crimes contra a administração pública,Corrupção ativa: flagrante,E,definitivo,normal,
+91,DP,Crimes contra o patrimônio,Extorsão,C,definitivo,normal,
+92,LPE,Juizados Especiais,Menor potencial ofensivo,E,definitivo,normal,
+93,DPP,Prisões e medidas cautelares,Prisão e pena abstrata,C,definitivo,normal,
+94,DPP,Prisões e medidas cautelares,Flagrante forjado,E,definitivo,normal,
+95,DPP,Inquérito policial,Sigilo e interesse público no inquérito,E,definitivo,normal,
+96,DPP,Prisões e medidas cautelares,Relaxamento da prisão ilegal,C,definitivo,normal,
+97,DPP,Prisões e medidas cautelares,Crime hediondo e prisão,E,definitivo,normal,
+98,LPE,Identificação criminal,Identificação criminal,C,definitivo,normal,
+99,DPP,Provas,Confissão e direito ao silêncio,C,definitivo,normal,
+100,DPP,Provas,Busca domiciliar,E,definitivo,normal,
+101,DPP,Inquérito policial,Prazo do inquérito,C,definitivo,normal,
+102,DPP,Lei processual e princípios,Lei processual nova mais benéfica,E,definitivo,normal,
+103,DPP,Lei processual e princípios,Interpretação da lei processual,C,definitivo,normal,
+104,LPE,Juizados Especiais,Suspensão condicional do processo,C,definitivo,normal,
+105,LPE,Juizados Especiais,Transação penal,E,definitivo,normal,
+106,LPE,Juizados Especiais,Transação penal: pena restritiva e multa,E,definitivo,normal,
+107,LI,Regime jurídico dos servidores estaduais,Requisitos de ingresso no serviço público,E,definitivo,normal,
+108,LI,Regime jurídico dos servidores estaduais,Adicionais de insalubridade e periculosidade,C,definitivo,normal,
+109,LI,Regime jurídico dos servidores estaduais,Concessão e interrupção de férias/licenças,C,definitivo,normal,
+110,LI,Regime jurídico dos servidores estaduais,Investidura regular em cargo,E,definitivo,normal,
+111,LI,Regime jurídico dos servidores estaduais,Remoção de ofício,E,definitivo,normal,
+112,REG,Constituição do Estado de Alagoas,Finalidades do Estado,C,definitivo,normal,
+113,REG,Constituição do Estado de Alagoas,Iniciativa de leis,E,definitivo,normal,
+114,REG,Constituição do Estado de Alagoas,Criação de cargos por lei,C,definitivo,normal,
+115,REG,Constituição do Estado de Alagoas,Atribuições indelegáveis do governador,E,definitivo,normal,
+116,REG,Constituição do Estado de Alagoas,Subordinação dos municípios,E,definitivo,normal,
+117,LI,Estatuto e organização da Polícia Civil,Acumulação e exercício de outra atividade,C,definitivo,normal,
+118,LI,Estatuto e organização da Polícia Civil,Precedência hierárquica na Polícia Civil,C,definitivo,normal,
+119,LI,Estatuto e organização da Polícia Civil,Gratificação por serviço extraordinário,E,definitivo,normal,
+120,LI,Estatuto e organização da Polícia Civil,Conselho Superior de Polícia,E,definitivo,normal,

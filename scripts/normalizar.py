@@ -21,6 +21,9 @@ import json
 import os
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import esquema  # noqa: E402  (seção 9.1)
+
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BRUTOS = os.path.join(RAIZ, "dados", "brutos")
 SAIDA = os.path.join(RAIZ, "dados")
@@ -155,7 +158,8 @@ def main():
                 "disciplina": dc, "subtema": subtema, "assunto": assunto,
                 "gabarito": gab or "", "gabarito_situacao": sit,
             })
-    campos = list(linhas[0].keys())
+    linhas = esquema.migrar_linhas(linhas)  # status, obs e situação padronizada (seção 9.1)
+    campos = esquema.CAMPOS_Q
     with open(os.path.join(PROVAS, "questoes.csv"), "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=campos)
         w.writeheader()

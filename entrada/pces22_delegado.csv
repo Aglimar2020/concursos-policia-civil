@@ -1,81 +1,81 @@
-numero,disciplina,subtema,assunto,gabarito,gabarito_situacao
-1,LP,Interpretação e gramática do texto,Prova aplicada,E,Gabarito definitivo
-2,LP,Interpretação e gramática do texto,Prova aplicada,B,Gabarito definitivo
-3,LP,Interpretação e gramática do texto,Prova aplicada,E,Gabarito definitivo
-4,LP,Interpretação e gramática do texto,Prova aplicada,D,Gabarito definitivo
-5,LP,Interpretação e gramática do texto,Prova aplicada,A,Gabarito definitivo
-6,LP,Interpretação e gramática do texto,Prova aplicada,D,Gabarito definitivo
-7,LP,Interpretação e gramática do texto,Prova aplicada,E,Gabarito definitivo
-8,LP,Interpretação e gramática do texto,Prova aplicada,D,Gabarito definitivo
-9,LP,Interpretação e gramática do texto,Prova aplicada,D,Gabarito definitivo
-10,INF,"Navegador, hardware, planilha e segurança",Prova aplicada,C,Gabarito definitivo
-11,INF,"Navegador, hardware, planilha e segurança",Prova aplicada,E,Gabarito definitivo
-12,INF,"Navegador, hardware, planilha e segurança",Prova aplicada,A,Gabarito definitivo
-13,INF,"Navegador, hardware, planilha e segurança",Prova aplicada,B,Gabarito definitivo
-14,INF,"Navegador, hardware, planilha e segurança",Prova aplicada,A,Gabarito definitivo
-15,LI,Estatuto dos Policiais Civis do ES e PAD,Prova aplicada,A,Gabarito definitivo
-16,LI,Estatuto dos Policiais Civis do ES e PAD,Prova aplicada,D,Gabarito definitivo
-17,LI,Estatuto dos Policiais Civis do ES e PAD,Prova aplicada,B,Gabarito definitivo
-18,LI,Estatuto dos Policiais Civis do ES e PAD,Prova aplicada,B,Gabarito definitivo
-19,LI,Estatuto dos Policiais Civis do ES e PAD,Prova aplicada,C,Gabarito definitivo
-20,LI,Estatuto dos Policiais Civis do ES e PAD,Prova aplicada,D,Gabarito definitivo
-21,LPE,Lei de Drogas,Prova aplicada,B,Gabarito definitivo
-22,DP,Direito Penal,Prova aplicada,C,Gabarito definitivo
-23,DP,Direito Penal,Prova aplicada,X,Gabarito definitivo
-24,DP,Direito Penal,Prova aplicada,A,Gabarito definitivo
-25,DP,Direito Penal,Prova aplicada,B,Gabarito definitivo
-26,DP,Direito Penal,Prova aplicada,C,Gabarito definitivo
-27,DP,Direito Penal,Prova aplicada,A,Gabarito definitivo
-28,DP,Direito Penal,Prova aplicada,B,Gabarito definitivo
-29,DPP,Processo penal e investigação,Prova aplicada,E,Gabarito definitivo
-30,DPP,Processo penal e investigação,Prova aplicada,A,Gabarito definitivo
-31,DPP,Processo penal e investigação,Prova aplicada,X,Gabarito definitivo
-32,DPP,Processo penal e investigação,Prova aplicada,D,Gabarito definitivo
-33,DPP,Processo penal e investigação,Prova aplicada,E,Gabarito definitivo
-34,DPP,Processo penal e investigação,Prova aplicada,B,Gabarito definitivo
-35,DPP,Processo penal e investigação,Prova aplicada,C,Gabarito definitivo
-36,DA,Direito Administrativo,Prova aplicada,B,Gabarito definitivo
-37,DA,Direito Administrativo,Prova aplicada,C,Gabarito definitivo
-38,DA,Direito Administrativo,Prova aplicada,A,Gabarito definitivo
-39,DA,Direito Administrativo,Prova aplicada,C,Gabarito definitivo
-40,DA,Direito Administrativo,Prova aplicada,C,Gabarito definitivo
-41,DA,Direito Administrativo,Prova aplicada,A,Gabarito definitivo
-42,DA,Direito Administrativo,Prova aplicada,D,Gabarito definitivo
-43,DC,Direito Constitucional,Prova aplicada,D,Gabarito definitivo
-44,DC,Direito Constitucional,Prova aplicada,E,Gabarito definitivo
-45,DC,Direito Constitucional,Prova aplicada,X,Gabarito definitivo
-46,DC,Direito Constitucional,Prova aplicada,B,Gabarito definitivo
-47,DC,Direito Constitucional,Prova aplicada,A,Gabarito definitivo
-48,DC,Direito Constitucional,Prova aplicada,C,Gabarito definitivo
-49,DC,Direito Constitucional,Prova aplicada,A,Gabarito definitivo
-50,DH,"Direitos humanos, tortura e Sistema Interamericano",Prova aplicada,X,Gabarito definitivo
-51,DH,"Direitos humanos, tortura e Sistema Interamericano",Prova aplicada,D,Gabarito definitivo
-52,DH,"Direitos humanos, tortura e Sistema Interamericano",Prova aplicada,C,Gabarito definitivo
-53,DH,"Direitos humanos, tortura e Sistema Interamericano",Prova aplicada,A,Gabarito definitivo
-54,DH,"Direitos humanos, tortura e Sistema Interamericano",Prova aplicada,E,Gabarito definitivo
-55,DH,"Direitos humanos, tortura e Sistema Interamericano",Prova aplicada,D,Gabarito definitivo
-56,DH,"Direitos humanos, tortura e Sistema Interamericano",Prova aplicada,X,Gabarito definitivo
-57,DCIV,Direito Civil,Prova aplicada,D,Gabarito definitivo
-58,DCIV,Direito Civil,Prova aplicada,B,Gabarito definitivo
-59,DCIV,Direito Civil,Prova aplicada,E,Gabarito definitivo
-60,DCIV,Direito Civil,Prova aplicada,X,Gabarito definitivo
-61,DCIV,Direito Civil,Prova aplicada,B,Gabarito definitivo
-62,DCIV,Direito Civil,Prova aplicada,C,Gabarito definitivo
-63,ML,Medicina legal,Prova aplicada,C,Gabarito definitivo
-64,ML,Medicina legal,Prova aplicada,E,Gabarito definitivo
-65,ML,Medicina legal,Prova aplicada,C,Gabarito definitivo
-66,ML,Medicina legal,Prova aplicada,B,Gabarito definitivo
-67,ML,Medicina legal,Prova aplicada,B,Gabarito definitivo
-68,ML,Medicina legal,Prova aplicada,C,Gabarito definitivo
-69,CRIM,Criminologia,Prova aplicada,A,Gabarito definitivo
-70,CRIM,Criminologia,Prova aplicada,A,Gabarito definitivo
-71,CRIM,Criminologia,Prova aplicada,B,Gabarito definitivo
-72,CRIM,Criminologia,Prova aplicada,C,Gabarito definitivo
-73,CRIM,Criminologia,Prova aplicada,C,Gabarito definitivo
-74,CRIM,Criminologia,Prova aplicada,A,Gabarito definitivo
-75,LPE,Legislação penal especial,Prova aplicada,C,Gabarito definitivo
-76,LPE,Legislação penal especial,Prova aplicada,A,Gabarito definitivo
-77,LPE,Legislação penal especial,Prova aplicada,E,Gabarito definitivo
-78,LPE,Legislação penal especial,Prova aplicada,C,Gabarito definitivo
-79,LPE,Legislação penal especial,Prova aplicada,B,Gabarito definitivo
-80,LPE,Legislação penal especial,Prova aplicada,B,Gabarito definitivo
+numero,disciplina,subtema,assunto,gabarito,gabarito_situacao,status,obs
+1,LP,Interpretação e gramática do texto,Prova aplicada,E,definitivo,normal,
+2,LP,Interpretação e gramática do texto,Prova aplicada,B,definitivo,normal,
+3,LP,Interpretação e gramática do texto,Prova aplicada,E,definitivo,normal,
+4,LP,Interpretação e gramática do texto,Prova aplicada,D,definitivo,normal,
+5,LP,Interpretação e gramática do texto,Prova aplicada,A,definitivo,normal,
+6,LP,Interpretação e gramática do texto,Prova aplicada,D,definitivo,normal,
+7,LP,Interpretação e gramática do texto,Prova aplicada,E,definitivo,normal,
+8,LP,Interpretação e gramática do texto,Prova aplicada,D,definitivo,normal,
+9,LP,Interpretação e gramática do texto,Prova aplicada,D,definitivo,normal,
+10,INF,"Navegador, hardware, planilha e segurança",Prova aplicada,C,definitivo,normal,
+11,INF,"Navegador, hardware, planilha e segurança",Prova aplicada,E,definitivo,normal,
+12,INF,"Navegador, hardware, planilha e segurança",Prova aplicada,A,definitivo,normal,
+13,INF,"Navegador, hardware, planilha e segurança",Prova aplicada,B,definitivo,normal,
+14,INF,"Navegador, hardware, planilha e segurança",Prova aplicada,A,definitivo,normal,
+15,LI,Estatuto dos Policiais Civis do ES e PAD,Prova aplicada,A,definitivo,normal,
+16,LI,Estatuto dos Policiais Civis do ES e PAD,Prova aplicada,D,definitivo,normal,
+17,LI,Estatuto dos Policiais Civis do ES e PAD,Prova aplicada,B,definitivo,normal,
+18,LI,Estatuto dos Policiais Civis do ES e PAD,Prova aplicada,B,definitivo,normal,
+19,LI,Estatuto dos Policiais Civis do ES e PAD,Prova aplicada,C,definitivo,normal,
+20,LI,Estatuto dos Policiais Civis do ES e PAD,Prova aplicada,D,definitivo,normal,
+21,LPE,Lei de Drogas,Prova aplicada,B,definitivo,normal,
+22,DP,Direito Penal,Prova aplicada,C,definitivo,normal,
+23,DP,Direito Penal,Prova aplicada,X,definitivo,anulada,
+24,DP,Direito Penal,Prova aplicada,A,definitivo,normal,
+25,DP,Direito Penal,Prova aplicada,B,definitivo,normal,
+26,DP,Direito Penal,Prova aplicada,C,definitivo,normal,
+27,DP,Direito Penal,Prova aplicada,A,definitivo,normal,
+28,DP,Direito Penal,Prova aplicada,B,definitivo,normal,
+29,DPP,Processo penal e investigação,Prova aplicada,E,definitivo,normal,
+30,DPP,Processo penal e investigação,Prova aplicada,A,definitivo,normal,
+31,DPP,Processo penal e investigação,Prova aplicada,X,definitivo,anulada,
+32,DPP,Processo penal e investigação,Prova aplicada,D,definitivo,normal,
+33,DPP,Processo penal e investigação,Prova aplicada,E,definitivo,normal,
+34,DPP,Processo penal e investigação,Prova aplicada,B,definitivo,normal,
+35,DPP,Processo penal e investigação,Prova aplicada,C,definitivo,normal,
+36,DA,Direito Administrativo,Prova aplicada,B,definitivo,normal,
+37,DA,Direito Administrativo,Prova aplicada,C,definitivo,normal,
+38,DA,Direito Administrativo,Prova aplicada,A,definitivo,normal,
+39,DA,Direito Administrativo,Prova aplicada,C,definitivo,normal,
+40,DA,Direito Administrativo,Prova aplicada,C,definitivo,normal,
+41,DA,Direito Administrativo,Prova aplicada,A,definitivo,normal,
+42,DA,Direito Administrativo,Prova aplicada,D,definitivo,normal,
+43,DC,Direito Constitucional,Prova aplicada,D,definitivo,normal,
+44,DC,Direito Constitucional,Prova aplicada,E,definitivo,normal,
+45,DC,Direito Constitucional,Prova aplicada,X,definitivo,anulada,
+46,DC,Direito Constitucional,Prova aplicada,B,definitivo,normal,
+47,DC,Direito Constitucional,Prova aplicada,A,definitivo,normal,
+48,DC,Direito Constitucional,Prova aplicada,C,definitivo,normal,
+49,DC,Direito Constitucional,Prova aplicada,A,definitivo,normal,
+50,DH,"Direitos humanos, tortura e Sistema Interamericano",Prova aplicada,X,definitivo,anulada,
+51,DH,"Direitos humanos, tortura e Sistema Interamericano",Prova aplicada,D,definitivo,normal,
+52,DH,"Direitos humanos, tortura e Sistema Interamericano",Prova aplicada,C,definitivo,normal,
+53,DH,"Direitos humanos, tortura e Sistema Interamericano",Prova aplicada,A,definitivo,normal,
+54,DH,"Direitos humanos, tortura e Sistema Interamericano",Prova aplicada,E,definitivo,normal,
+55,DH,"Direitos humanos, tortura e Sistema Interamericano",Prova aplicada,D,definitivo,normal,
+56,DH,"Direitos humanos, tortura e Sistema Interamericano",Prova aplicada,X,definitivo,anulada,
+57,DCIV,Direito Civil,Prova aplicada,D,definitivo,normal,
+58,DCIV,Direito Civil,Prova aplicada,B,definitivo,normal,
+59,DCIV,Direito Civil,Prova aplicada,E,definitivo,normal,
+60,DCIV,Direito Civil,Prova aplicada,X,definitivo,anulada,
+61,DCIV,Direito Civil,Prova aplicada,B,definitivo,normal,
+62,DCIV,Direito Civil,Prova aplicada,C,definitivo,normal,
+63,ML,Medicina legal,Prova aplicada,C,definitivo,normal,
+64,ML,Medicina legal,Prova aplicada,E,definitivo,normal,
+65,ML,Medicina legal,Prova aplicada,C,definitivo,normal,
+66,ML,Medicina legal,Prova aplicada,B,definitivo,normal,
+67,ML,Medicina legal,Prova aplicada,B,definitivo,normal,
+68,ML,Medicina legal,Prova aplicada,C,definitivo,normal,
+69,CRIM,Criminologia,Prova aplicada,A,definitivo,normal,
+70,CRIM,Criminologia,Prova aplicada,A,definitivo,normal,
+71,CRIM,Criminologia,Prova aplicada,B,definitivo,normal,
+72,CRIM,Criminologia,Prova aplicada,C,definitivo,normal,
+73,CRIM,Criminologia,Prova aplicada,C,definitivo,normal,
+74,CRIM,Criminologia,Prova aplicada,A,definitivo,normal,
+75,LPE,Legislação penal especial,Prova aplicada,C,definitivo,normal,
+76,LPE,Legislação penal especial,Prova aplicada,A,definitivo,normal,
+77,LPE,Legislação penal especial,Prova aplicada,E,definitivo,normal,
+78,LPE,Legislação penal especial,Prova aplicada,C,definitivo,normal,
+79,LPE,Legislação penal especial,Prova aplicada,B,definitivo,normal,
+80,LPE,Legislação penal especial,Prova aplicada,B,definitivo,normal,
