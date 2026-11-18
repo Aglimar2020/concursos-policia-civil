@@ -16,6 +16,7 @@ Uso: py -3 -X utf8 -I scripts/construir_cenarios.py
 """
 import json
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -124,7 +125,7 @@ def locais_cebraspe(lista):
         if not c:
             continue
         li, reg = c.get("LI", 0), c.get("REG", 0)
-        saida.append({"uf": rot.split("-")[1][:2].strip().upper() if rot.startswith("PC-") else "PE", "prova": rot + " (prova aplicada)", "banca": "Cebraspe",
+        saida.append({"uf": (re.search(r"-([A-Z]{2})", rot) or [None, "PE"])[1], "prova": rot + " (prova aplicada)", "banca": "Cebraspe",
                       "total": total, "li": li, "reg": reg, "pct": round((li + reg) * 100.0 / total, 1), "origem": f"prova aplicada ({ano})"})
     return saida
 
@@ -266,13 +267,13 @@ def delegado(nomes, editais, ed):
                         "Classificação de disciplina e tema feita pelo modelo a partir do enunciado e do bloco da prova; revise se algum tema parecer fora do lugar."]))
     for pid, cid, rot, ano, total, w, url in [t for t in CEB_DEL if t[0] not in ("PCMA26_DEL", "PCDF26_DEL")]:
         cen.append(cenario(cid, f"Cebraspe, {rot} (prova aplicada)", "Cebraspe", "estrutura_oficial", total, contar_prova(pid), nomes, params, "baixa" if ano < 2020 else "media",
-                           f"Prova aplicada de Delegado: {total} questões classificadas, gabarito definitivo. Lida no site do Cebraspe em 17/11/2026.",
+                           f"Prova aplicada de Delegado: {total} questões classificadas, gabarito definitivo. Lida nos cadernos oficiais do Cebraspe (17 e 18/11/2026).",
                            [url] if url else [],
                            ["Classificação de disciplina e tema feita pelo modelo a partir do caderno; revise se algum tema parecer fora do lugar.",
-                            "O desenho de cada edital muda; use junto com a média Cebraspe." ] + (["Prova de 2016: referência histórica, de 10 anos atrás."] if ano < 2020 else [])))
+                            "O desenho de cada edital muda; use junto com a média Cebraspe." ] + ([f"Prova de {ano}: referência histórica, de {2026 - ano} anos atrás."] if ano < 2020 else [])))
     esp_med = media_cebraspe(CEB_DEL)
     cen.append(cenario("CEBRASPE_MEDIA", f"Cebraspe, média ponderada das provas de Delegado ({len(CEB_DEL)} provas)", "Cebraspe", "historico_provas", 100, esp_med, nomes, params, "media",
-                       "Média do perfil por disciplina de 9 provas aplicadas de Delegado (MA 2026, DF 2026, CE 2025, AL 2023, RJ 2022, ES 2022, PB 2022, RO 2022, PE 2016), com peso por recência (" + texto_pesos(CEB_DEL) + ").",
+                       f"Média do perfil por disciplina de {len(CEB_DEL)} provas aplicadas de Delegado (" + ", ".join(t[2] for t in CEB_DEL) + "), com peso por recência (" + texto_pesos(CEB_DEL) + ").",
                        [], ["As provas variam de 80 a 120 questões e de 12 a 15 disciplinas; a média mostra o que o Cebraspe repete, não o desenho do edital do Tocantins.",
                             "Disciplinas regionais (REG) e institucionais (LI) refletem o estado de cada prova, não o Tocantins."]))
     ba = ed["PCBA26"]
@@ -330,12 +331,12 @@ def oficial_investigador(nomes, editais, ed):
                            ["Prova de 2018, de outro formato que o edital de 2026 (que tem 100 questões e 15 disciplinas).", "Classificação de disciplina e tema feita pelo modelo."]))
     for pid, cid, rot, ano, total, w, url in CEB_OI_LISTA:
         cen.append(cenario(cid, f"Cebraspe, {rot} (prova aplicada)", "Cebraspe", "estrutura_oficial", total, contar_prova(pid), nomes, params, "baixa",
-                           f"Prova aplicada: {total} questões classificadas, gabarito definitivo. Lida no site do Cebraspe em 17/11/2026.",
+                           f"Prova aplicada: {total} questões classificadas, gabarito definitivo. Lida nos cadernos oficiais do Cebraspe (17 e 18/11/2026).",
                            [url], ["Classificação de disciplina e tema feita pelo modelo a partir do caderno.", "Cargo de agente e escrivão: a mistura de disciplinas gerais (Língua Portuguesa, Informática, Estatística, Contabilidade, Administração) varia por concurso."]
-                           + (["Prova de 2016: referência histórica, de 10 anos atrás."] if ano < 2020 else [])))
+                           + ([f"Prova de {ano}: referência histórica, de {2026 - ano} anos atrás."] if ano < 2020 else [])))
     esp_med_oi = media_cebraspe(CEB_OI_LISTA, extra=CEB_OI_MA17)
     cen.append(cenario("CEBRASPE_MEDIA_OI", f"Cebraspe, média ponderada das provas de agente, investigador e escrivão ({len(CEB_OI_TODAS)} provas)", "Cebraspe", "historico_provas", 100, esp_med_oi, nomes, params, "media",
-                       "Média do perfil por disciplina de 11 provas aplicadas: agente e investigador (PB 2022, RO 2022, AL 2021, PE 2016, GO 2016, MA 2018 Investigador) e escrivão (PB 2022, AL 2021, PE 2016, GO 2016, MA 2018), com peso só por recência. O escrivão tem o mesmo peso do agente, pois o Cebraspe cobra conteúdo muito parecido nos dois cargos.",
+                       f"Média do perfil por disciplina de {len(CEB_OI_TODAS)} provas aplicadas de agente, investigador e escrivão (" + ", ".join(t[2] for t in CEB_OI_TODAS) + "), com peso só por recência. O escrivão tem o mesmo peso do agente, pois o Cebraspe cobra conteúdo muito parecido nos dois cargos.",
                        [], ["Os editais de agente do Cebraspe diferem bastante entre si (de 60 a 100 questões).", "Disciplinas regionais (REG) e institucionais (LI) refletem o estado de cada prova, não o Tocantins."]))
     ap = ed["PCAP26_OI"]
     pd_ap = dict(ap["prova"]["por_disciplina"])

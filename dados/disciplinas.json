@@ -162,5 +162,11 @@
   "nome": "Direito Eleitoral",
   "bloco": "Jurídicas",
   "nomes_alternativos": []
+ },
+ {
+  "codigo": "ING",
+  "nome": "Língua Inglesa",
+  "bloco": "Gerais",
+  "nomes_alternativos": []
  }
 ]

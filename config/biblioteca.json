@@ -24,7 +24,7 @@
    "padrao": 16
   },
   "divergencias_conferidas": {
-   "_nota": "Ida × volta divergentes, conferidas à mão em 18/11/2026 (E10): a ida caiu nas instruções da capa ('1. Você receberá...', '1' das instruções); a volta acerta.",
+   "_nota": "Ida × volta divergentes, conferidas à mão em 18/11/2026 (E10): a ida caiu nas instruções da capa ('1. Você receberá...', '1' das instruções); a volta acerta. PCDF19_ESC 1-7 (E15): a ida caiu nas instruções da capa; a volta acerta (conferido nas páginas).",
    "PCRN21_DEL": [
     1
    ],
@@ -47,7 +47,29 @@
     13,
     14,
     15
+   ],
+   "PCDF19_ESC": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
    ]
+  },
+  "paginas_manuais": {
+   "_nota": "PDFs sem camada de texto: faixa de itens -> página do PDF, lida à mão nas imagens das páginas (18/11/2026).",
+   "PCDF20_AGT": {
+    "Conhecimentos básicos": {
+     "1-10": 2,
+     "11-17": 3,
+     "18-24": 4,
+     "25-36": 5,
+     "37-43": 6,
+     "44-50": 7
+    }
+   }
   }
  }
 }

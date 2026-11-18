@@ -1,0 +1,871 @@
+prova_id,numero,disciplina,subtema,assunto
+PCDF19_ESC,1,LP,Verbos e vozes verbais,Substituição de locução verbal e sentido
+PCDF19_ESC,2,LP,Discurso direto e indireto,Formas verbais que citam interlocutor
+PCDF19_ESC,3,LP,Pontuação,Supressão de vírgula entre coordenadas
+PCDF19_ESC,4,LP,Morfologia e ortografia,"Classificação de ""a"" (preposição e artigo)"
+PCDF19_ESC,5,LP,Reescrita e correção de frases,Reescrita de trecho sobre cortes
+PCDF19_ESC,6,LP,Interpretação e compreensão de texto,Objetivo principal do texto
+PCDF19_ESC,7,LP,Interpretação e compreensão de texto,Aspectos da lei do feminicídio no texto
+PCDF19_ESC,8,LP,"Semântica, vocabulário e figuras","Definição de ""asilo"" como recurso"
+PCDF19_ESC,9,LP,Tipologia e gêneros textuais,Texto argumentativo e provas
+PCDF19_ESC,10,LP,Reescrita e correção de frases,"Substituição de ""assim"""
+PCDF19_ESC,11,LP,Sintaxe e orações,"Função de ""pelo gênero"""
+PCDF19_ESC,12,LP,Interpretação e compreensão de texto,Processos desaparecidos no DF
+PCDF19_ESC,13,LP,Interpretação e compreensão de texto,Nominação do feminicídio
+PCDF19_ESC,14,LP,Reescrita e correção de frases,"Inserção de ""que"" após ""outras"""
+PCDF19_ESC,15,LP,Sintaxe e orações,Função da oração do último período
+PCDF19_ESC,16,LP,Interpretação e compreensão de texto,Lembranças da personagem e violência
+PCDF19_ESC,17,LP,"Semântica, vocabulário e figuras",Metáfora do fio dental
+PCDF19_ESC,18,LP,Sintaxe e orações,"Valor da partícula ""se"""
+PCDF19_ESC,19,LP,"Semântica, vocabulário e figuras","Substituição de ""esganiçada"""
+PCDF19_ESC,20,LP,Pronomes,"Deslocamento do pronome ""me"""
+PCDF19_ESC,21,LP,Verbos e vozes verbais,"Locuções verbais ""tinha levado"""
+PCDF19_ESC,22,LP,Interpretação e compreensão de texto,"Tratamento ""princesa"""
+PCDF19_ESC,23,ING,Compreensão de texto em inglês,Referência de verbos no primeiro parágrafo
+PCDF19_ESC,24,ING,Compreensão de texto em inglês,"Referência da expressão ""this hardship"""
+PCDF19_ESC,25,ING,Compreensão de texto em inglês,Nome do programa Cops Mentoring Kids
+PCDF19_ESC,26,ING,Vocabulário e expressões em inglês,"Expressões ""upstanding"" e ""law-abiding"""
+PCDF19_ESC,27,ING,Compreensão de texto em inglês,Autoestima e valores dos jovens
+PCDF19_ESC,28,ING,Compreensão de texto em inglês,Sistema nervoso e estresse
+PCDF19_ESC,29,ING,Compreensão de texto em inglês,Estudo sobre estresse e cabelo grisalho
+PCDF19_ESC,30,ING,Compreensão de texto em inglês,Melanócitos
+PCDF19_ESC,31,ING,Vocabulário e expressões em inglês,"Sentido de ""likely"""
+PCDF19_ESC,32,ING,Compreensão de texto em inglês,Efeitos do sistema nervoso simpático
+PCDF19_ESC,33,REG,"História, geografia e economia do Distrito Federal",Brasília como metrópole nacional
+PCDF19_ESC,34,REG,"História, geografia e economia do Distrito Federal",Brasília como centro polarizador
+PCDF19_ESC,35,REG,RIDE do Distrito Federal e Entorno,Criação da RIDE
+PCDF19_ESC,36,REG,"História, geografia e economia do Distrito Federal",Dispersão de águas e nascentes
+PCDF19_ESC,37,REG,"História, geografia e economia do Distrito Federal",PAD-DF e produção agrícola
+PCDF19_ESC,38,REG,"História, geografia e economia do Distrito Federal",Planaltina e Brazlândia
+PCDF19_ESC,39,LI,Regime disciplinar,Incompatibilidade do escrivão e atividade liberal
+PCDF19_ESC,40,LI,"Direitos, vantagens e afastamentos",Prisão especial do policial civil
+PCDF19_ESC,41,LI,Organização e atribuições,Divisão de Registros Criminais
+PCDF19_ESC,42,LI,"Carreira, provimento e promoção",Transferência e ascensão por ato do diretor-geral
+PCDF19_ESC,43,LI,"Direitos, vantagens e afastamentos",Cessão de escrivão a tribunal superior
+PCDF19_ESC,44,LI,Organização e atribuições,Ouvidoria da Polícia Civil
+PCDF19_ESC,45,DA,Improbidade administrativa,Penalidade e dano ao patrimônio público
+PCDF19_ESC,46,DA,Improbidade administrativa,Perda da função pública após trânsito em julgado
+PCDF19_ESC,47,DA,Improbidade administrativa,Remuneração durante afastamento
+PCDF19_ESC,48,LI,Organização e atribuições,Princípios institucionais da PCDF
+PCDF19_ESC,49,LI,Organização e atribuições,"Institutos de Criminalística, Medicina Legal e Identificação"
+PCDF19_ESC,50,LI,Organização e atribuições,Independência funcional na polícia judiciária
+PCDF19_ESC,51,DC,Direitos e garantias fundamentais e remédios,Estrangeiro e devido processo legal
+PCDF19_ESC,52,DC,Direitos e garantias fundamentais e remédios,Inviolabilidade de domicílio
+PCDF19_ESC,53,DC,Nacionalidade,Extradição de estrangeiro por tráfico
+PCDF19_ESC,54,DC,Segurança pública (art. 144) e defesa do Estado,Competências das forças policiais
+PCDF19_ESC,55,DPP,Competência,Competência no latrocínio (juiz singular)
+PCDF19_ESC,56,DC,Direitos e garantias fundamentais e remédios,"Tráfico: inafiançável, sem graça ou anistia"
+PCDF19_ESC,57,DC,Direitos e garantias fundamentais e remédios,Habeas corpus impetrado por estrangeiro
+PCDF19_ESC,58,DC,Princípios fundamentais e outros,Relações internacionais: repúdio ao racismo
+PCDF19_ESC,59,DC,Direitos e garantias fundamentais e remédios,Vedação da pena de morte
+PCDF19_ESC,60,DC,Direitos e garantias fundamentais e remédios,Identificação do responsável pelo interrogatório
+PCDF19_ESC,61,DA,Agentes públicos e regime disciplinar,Defesa técnica em processo disciplinar
+PCDF19_ESC,62,DP,Lei penal no tempo e no espaço,Irretroatividade da lei penal
+PCDF19_ESC,63,DP,Crimes contra o patrimônio,Extorsão e estelionato
+PCDF19_ESC,64,DP,Lei penal no tempo e no espaço,Pena cumprida no exterior (mesmos fatos)
+PCDF19_ESC,65,DP,Lei penal no tempo e no espaço,Lugar do crime: Brasil e Paraguai
+PCDF19_ESC,66,DP,Crimes contra a Administração Pública e a Justiça,Desacato e dolo (símbolos da polícia)
+PCDF19_ESC,67,DP,Crimes contra a Administração Pública e a Justiça,Exigência de vantagem por agente de polícia
+PCDF19_ESC,68,DP,Crimes contra a Administração Pública e a Justiça,Funcionário sem atribuição que recebe vantagem
+PCDF19_ESC,69,DP,Crimes contra a Administração Pública e a Justiça,Desobediência a ordem legal
+PCDF19_ESC,70,DP,Crimes contra o patrimônio,Roubo impróprio e tentativa
+PCDF19_ESC,71,DP,Crimes contra o patrimônio,Subtração entre cônjuges (imunidade)
+PCDF19_ESC,72,DP,Crimes contra a pessoa,Lesão corporal leve em violência doméstica
+PCDF19_ESC,73,DP,Crimes contra a pessoa,Calúnia
+PCDF19_ESC,74,DPP,Inquérito policial e investigação,Contraditório e ampla defesa no inquérito
+PCDF19_ESC,75,DPP,Inquérito policial e investigação,Instauração do inquérito por notícia da mídia
+PCDF19_ESC,76,DPP,Prisão em flagrante,Flagrante e prisão preventiva ou temporária
+PCDF19_ESC,77,DPP,Provas e busca e apreensão,Exame de corpo de delito do conduzido
+PCDF19_ESC,78,DPP,Audiência de custódia,Relaxamento do flagrante pelo delegado
+PCDF19_ESC,79,LPE,Juizados Especiais Criminais,Termo circunstanciado e indiciamento
+PCDF19_ESC,80,LPE,Juizados Especiais Criminais,Indiciamento e suspensão condicional do processo
+PCDF19_ESC,81,LPE,Juizados Especiais Criminais,Médio potencial ofensivo e suspensão do processo
+PCDF19_ESC,82,DPP,Prisão em flagrante,Auto de prisão sem testemunhas
+PCDF19_ESC,83,DPP,Prisão em flagrante,Lavratura do auto na falta do escrivão
+PCDF19_ESC,84,DPP,Prisão em flagrante,Silêncio do preso e comunicação da prisão
+PCDF19_ESC,85,DC,Direitos e garantias fundamentais e remédios,Identificação dos responsáveis pelo interrogatório
+PCDF19_ESC,86,DH,Sistema global (ONU) e tratados,Declaração Universal dos Direitos Humanos de 1948
+PCDF19_ESC,87,DH,Teoria geral e incorporação de tratados,Fundamentos da igualdade entre os homens
+PCDF19_ESC,88,DH,Teoria geral e incorporação de tratados,Positivação dos direitos humanos no pós-guerra
+PCDF19_ESC,89,DH,Teoria geral e incorporação de tratados,Incidente de deslocamento de competência
+PCDF19_ESC,90,DH,Teoria geral e incorporação de tratados,Prevalência dos direitos humanos (CF)
+PCDF19_ESC,91,DH,Teoria geral e incorporação de tratados,Tratados de direitos humanos e emendas constitucionais
+PCDF19_ESC,92,DH,Teoria geral e incorporação de tratados,Programa Nacional de Direitos Humanos: força normativa
+PCDF19_ESC,93,INF,"Internet, navegadores e e-mail",HTTPS e endereço seguro
+PCDF19_ESC,94,INF,"Internet, navegadores e e-mail",Operadores de busca do Google
+PCDF19_ESC,95,INF,Redes e protocolos,Acesso remoto a computador em rede
+PCDF19_ESC,96,INF,"Internet, navegadores e e-mail",Favoritos do Chrome e sincronização
+PCDF19_ESC,97,INF,"Internet, navegadores e e-mail",IMAP e SMTP no Gmail
+PCDF19_ESC,98,INF,Editores de texto e planilhas,PowerPoint: slide mestre
+PCDF19_ESC,99,INF,Editores de texto (Word/Writer),Word: controle de alterações
+PCDF19_ESC,100,INF,Editores de texto (Word/Writer),Word: limpar toda a formatação
+PCDF19_ESC,101,INF,Planilhas (Excel/Calc),Excel: referência mista ao arrastar fórmula
+PCDF19_ESC,102,INF,Planilhas (Excel/Calc),Excel: função SOMA em intervalo
+PCDF19_ESC,103,INF,Redes e protocolos,Modelo OSI: interconexão de redes
+PCDF19_ESC,104,INF,Redes e protocolos,Modelo OSI: camadas
+PCDF19_ESC,105,INF,Redes e protocolos,Protocolo PPP
+PCDF19_ESC,106,INF,Programação,DTD e formatação de informação (XML)
+PCDF19_ESC,107,INF,Segurança da informação,Worms
+PCDF19_ESC,108,INF,Segurança da informação,Firewall de proxy
+PCDF19_ESC,109,RLM,Análise combinatória e conjuntos,Senhas: quantidade máxima de possibilidades
+PCDF19_ESC,110,RLM,Análise combinatória e conjuntos,Senhas sem informação de data
+PCDF19_ESC,111,RLM,Aritmética e problemas,Candidatos que acertam 80% das questões
+PCDF19_ESC,112,RLM,Porcentagem,Concorrência do concurso por vaga
+PCDF19_ESC,113,RLM,Sequências e padrões,Progressão aritmética de apostas
+PCDF19_ESC,114,RLM,Sequências e padrões,Prêmio após erros sucessivos
+PCDF19_ESC,115,RLM,Lógica proposicional e argumentação,Equivalência de condicionais
+PCDF19_ESC,116,RLM,Lógica proposicional e argumentação,Tabela-verdade de composta
+PCDF19_ESC,117,RLM,Lógica proposicional e argumentação,Negação de proposição universal
+PCDF19_ESC,118,RLM,Análise combinatória e conjuntos,Permutação circular com restrição
+PCDF19_ESC,119,RLM,Análise combinatória e conjuntos,Conjuntos de suspeitos (tabela)
+PCDF19_ESC,120,RLM,Aritmética e problemas,Número da casa por propriedades numéricas
+PCDF20_AGT,1,LP,Tipologia e gêneros textuais,Tipologia predominante do texto
+PCDF20_AGT,2,LP,Interpretação e compreensão de texto,Personagem e hábitos cotidianos
+PCDF20_AGT,3,LP,Interpretação e compreensão de texto,Texto como roteiro
+PCDF20_AGT,4,LP,Interpretação e compreensão de texto,Sequência de ações e modo imperativo
+PCDF20_AGT,5,LP,Interpretação e compreensão de texto,"Sentido de ""homem moderno"""
+PCDF20_AGT,6,LP,Pronomes,"Antecedente do pronome relativo ""onde"""
+PCDF20_AGT,7,LP,Pronomes,"Valor reflexivo de ""se"""
+PCDF20_AGT,8,LP,"Semântica, vocabulário e figuras","Sentido de ""assomar"""
+PCDF20_AGT,9,LP,Regência e crase,Crase facultativa antes de possessivo
+PCDF20_AGT,10,LP,Pontuação,Parênteses e digressão
+PCDF20_AGT,11,LP,Interpretação e compreensão de texto,Revolução da ignorância
+PCDF20_AGT,12,LP,Interpretação e compreensão de texto,Ciência atual e tradições antigas
+PCDF20_AGT,13,LP,Interpretação e compreensão de texto,Ciência e crença em verdades absolutas
+PCDF20_AGT,14,LP,Interpretação e compreensão de texto,Darwin e a ciência moderna
+PCDF20_AGT,15,LP,Verbos e vozes verbais,"Substituição de ""têm"" por ""há"""
+PCDF20_AGT,16,LP,Pronomes,"Classificação do ""que"" na locução ""visto que"""
+PCDF20_AGT,17,LP,Sintaxe e orações,Oração comparativa
+PCDF20_AGT,18,LP,Reescrita e correção de frases,Reescrita do último parágrafo
+PCDF20_AGT,19,LP,Pontuação,Dois-pontos para explicitar o problema
+PCDF20_AGT,20,LP,Sintaxe e orações,"Agente do verbo ""obter"" (oração reduzida)"
+PCDF20_AGT,21,ING,Compreensão de texto em inglês,"Referência de ""their"" a law enforcement leaders"
+PCDF20_AGT,22,ING,Compreensão de texto em inglês,Impressões digitais como método recente
+PCDF20_AGT,23,ING,Vocabulário e expressões em inglês,"Expressão ""ever-expanding array"""
+PCDF20_AGT,24,ING,Vocabulário e expressões em inglês,"Substituição de ""comprehensive"" e ""report"""
+PCDF20_AGT,25,ING,Vocabulário e expressões em inglês,"Expressão ""In a nutshell"""
+PCDF20_AGT,26,ING,Compreensão de texto em inglês,Variedade da carreira policial
+PCDF20_AGT,27,ING,Vocabulário e expressões em inglês,"""Heinous crimes"" e ""petty crimes"""
+PCDF20_AGT,28,ING,Vocabulário e expressões em inglês,"Expressão ""keep up to date with"""
+PCDF20_AGT,29,ING,Vocabulário e expressões em inglês,"Advérbio ""alternatively"""
+PCDF20_AGT,30,REG,"História, geografia e economia do Distrito Federal",Estação Ecológica de Águas Emendadas
+PCDF20_AGT,31,REG,"História, geografia e economia do Distrito Federal",Parque Nacional de Brasília e abastecimento
+PCDF20_AGT,32,REG,RIDE do Distrito Federal e Entorno,RIDE: serviços de água em Águas Lindas
+PCDF20_AGT,33,REG,RIDE do Distrito Federal e Entorno,RIDE: novos municípios
+PCDF20_AGT,34,REG,RIDE do Distrito Federal e Entorno,RIDE: municípios integrantes
+PCDF20_AGT,35,LI,"Direitos, vantagens e afastamentos",Adicionais de insalubridade e periculosidade (Lei 8.112)
+PCDF20_AGT,36,LI,"Carreira, provimento e promoção",Nomeação em caráter efetivo ou em comissão (Lei 8.112)
+PCDF20_AGT,37,LI,"Carreira, provimento e promoção",Readaptação e aposentadoria (Lei 8.112)
+PCDF20_AGT,38,LI,"Carreira, provimento e promoção",Ingresso na carreira de perito (Lei 9.264)
+PCDF20_AGT,39,LI,Regime disciplinar,Comissão permanente de disciplina da PCDF
+PCDF20_AGT,40,LI,Organização e atribuições,Direção da PCDF por delegado de carreira
+PCDF20_AGT,41,LPE,Abuso de Autoridade,Cumprimento de mandado de busca fora do horário
+PCDF20_AGT,42,DA,Improbidade administrativa,Acordo de não persecução cível
+PCDF20_AGT,43,RLM,Análise combinatória e conjuntos,Cumprimentos entre moças e rapazes (princípio multiplicativo)
+PCDF20_AGT,44,RLM,Análise combinatória e conjuntos,Cumprimentos entre moças (combinação simples)
+PCDF20_AGT,45,RLM,Razão e proporção,Proporcionalidade entre cumprimentos e rapazes
+PCDF20_AGT,46,RLM,Razão e proporção,Proporcionalidade do total de cumprimentos
+PCDF20_AGT,47,RLM,Lógica proposicional e argumentação,Afirmações dos suspeitos e culpados
+PCDF20_AGT,48,RLM,Lógica proposicional e argumentação,Equivalência de condicionais
+PCDF20_AGT,49,RLM,Probabilidade,Probabilidade de escolher os dois culpados
+PCDF20_AGT,50,RLM,Aritmética e problemas,Idades dos cinco suspeitos
+PCDF20_AGT,51,DA,Agentes públicos e regime disciplinar,Penalidade sem previsão legal expressa
+PCDF20_AGT,52,DA,Atos e processo administrativo,Competência como requisito do ato
+PCDF20_AGT,53,DA,Poderes administrativos e abuso de poder,Poder disciplinar e poder de polícia
+PCDF20_AGT,54,DA,Licitações e contratos,Calamidade pública e dispensa de licitação
+PCDF20_AGT,55,DA,Licitações e contratos,Cadastramento e habilitação (Lei 8.666)
+PCDF20_AGT,56,DA,Responsabilidade civil do Estado,Culpa concorrente da vítima
+PCDF20_AGT,57,DC,Direitos e garantias fundamentais e remédios,Norma internacional como direito fundamental
+PCDF20_AGT,58,DC,Direitos e garantias fundamentais e remédios,Eficácia horizontal dos direitos fundamentais
+PCDF20_AGT,59,DC,Segurança pública (art. 144) e defesa do Estado,Polícia civil: direção e atribuições
+PCDF20_AGT,60,DC,Segurança pública (art. 144) e defesa do Estado,Greve dos policiais civis
+PCDF20_AGT,61,DP,Lei penal no tempo e no espaço,Crimes em embaixadas estrangeiras
+PCDF20_AGT,62,DP,Lei penal no tempo e no espaço,Abolitio criminis
+PCDF20_AGT,63,DP,Aplicação da pena,Contagem do dia da prisão
+PCDF20_AGT,64,DP,Lei penal no tempo e no espaço,Lei temporária e ultratividade
+PCDF20_AGT,65,DP,Crimes contra a pessoa,Lesão corporal seguida de morte
+PCDF20_AGT,66,DP,Crimes contra o patrimônio,Receptação e isenção de pena do autor do crime anterior
+PCDF20_AGT,67,LPE,Crimes Hediondos,Hediondos: inafiançáveis e prescrição
+PCDF20_AGT,68,DP,Crimes contra a Administração Pública e a Justiça,Prevaricação
+PCDF20_AGT,69,DPP,Lei processual no tempo,Aplicação da norma processual penal
+PCDF20_AGT,70,DPP,Inquérito policial e investigação,Indiciamento
+PCDF20_AGT,71,DPP,Inquérito policial e investigação,Elementos do inquérito na condenação
+PCDF20_AGT,72,DPP,Inquérito policial e investigação,Início do inquérito em ação condicionada
+PCDF20_AGT,73,DPP,"Prisão preventiva, cautelares e liberdade provisória",Liberdade provisória em infração afiançável
+PCDF20_AGT,74,DPP,Prisão em flagrante,Flagrante presumido sem perseguição
+PCDF20_AGT,75,LPE,Juizados Especiais Criminais,Citação no crime de menor potencial ofensivo
+PCDF20_AGT,76,DPP,Tribunal do Júri,Votação sigilosa no júri
+PCDF20_AGT,77,DC,Direitos e garantias fundamentais e remédios,Liberdade de culto e Estado laico
+PCDF20_AGT,78,DH,Teoria geral e incorporação de tratados,Liberdade de consciência e gerações de direitos
+PCDF20_AGT,79,DH,Direitos humanos e não discriminação,Reparação por discriminação
+PCDF20_AGT,80,DH,Teoria geral e incorporação de tratados,Tratados de direitos humanos após a EC 45
+PCDF20_AGT,81,DH,Direitos humanos e atividade policial,Comunicação da prisão a familiar
+PCDF20_AGT,82,DH,Teoria geral e incorporação de tratados,Programas Nacionais de Direitos Humanos
+PCDF20_AGT,83,INF,Windows e sistema operacional,Interrupções em arquiteturas computacionais
+PCDF20_AGT,84,INF,Windows e sistema operacional,Programa de Linux no Windows 10
+PCDF20_AGT,85,INF,Redes e protocolos,VPN e tráfego seguro
+PCDF20_AGT,86,INF,Segurança da informação,VPN e acesso a webmail
+PCDF20_AGT,87,INF,"Internet, navegadores e e-mail",Pesquisa exata restrita ao sítio da PCDF
+PCDF20_AGT,88,INF,Windows e sistema operacional,Android: interação entre aplicativos
+PCDF20_AGT,89,INF,Planilhas (Excel/Calc),Média de crimes em planilha
+PCDF20_AGT,90,INF,"Banco de dados, IA e software",Mineração de dados e detecção de fraudes
+PCDF20_AGT,91,INF,"Banco de dados, IA e software",Python e aprendizado de máquina
+PCDF20_AGT,92,INF,Programação,Documentação de biblioteca de API
+PCDF20_AGT,93,INF,Arquivos e extensões,Metadados de arquivos de imagem
+PCDF20_AGT,94,INF,Sistemas de informação e teoria da informação,Codificação de fonte
+PCDF20_AGT,95,INF,Sistemas de informação e teoria da informação,Dados e informação
+PCDF20_AGT,96,INF,"Banco de dados, IA e software",Primeira forma normal
+PCDF20_AGT,97,EST,Inferência estatística,Valor esperado da média amostral
+PCDF20_AGT,98,EST,Inferência estatística,Correlação entre média e variância amostrais
+PCDF20_AGT,99,EST,Medidas de dispersão,Variância da distribuição uniforme
+PCDF20_AGT,100,EST,Inferência estatística,Distribuição t de Student
+PCDF20_AGT,101,EST,Inferência estatística,Variância da média amostral
+PCDF20_AGT,102,EST,Probabilidade,Probabilidade pontual em variável contínua
+PCDF20_AGT,103,EST,Inferência estatística,Estimação por máxima verossimilhança
+PCDF20_AGT,104,EST,Amostragem,Amostragem estratificada
+PCDF20_AGT,105,EST,Inferência estatística,Potência do teste de hipótese
+PCDF20_AGT,106,EST,Inferência estatística,Nível de significância e potência
+PCDF20_AGT,107,EST,Inferência estatística,Tamanho da amostra e potência
+PCDF20_AGT,108,EST,Regressão e correlação,Regressão e exogeneidade
+PCDF20_AGT,109,CONT,Normas e conceitos contábeis,Foco e objeto da contabilidade
+PCDF20_AGT,110,CONT,Balanço patrimonial e patrimônio,Equação patrimonial antes do resultado
+PCDF20_AGT,111,CONT,Escrituração e regime de competência,Fatos modificativos
+PCDF20_AGT,112,CONT,Escrituração e regime de competência,Contas devedoras e credoras
+PCDF20_AGT,113,CONT,Escrituração e regime de competência,Plano de contas
+PCDF20_AGT,114,CONT,Escrituração e regime de competência,Duplicata descontada e partida de segunda fórmula
+PCDF20_AGT,115,CONT,Escrituração e regime de competência,Imposto de renda retido na fonte
+PCDF20_AGT,116,CONT,Escrituração e regime de competência,Variação monetária ativa
+PCDF20_AGT,117,CONT,Escrituração e regime de competência,Provisão para créditos de liquidação duvidosa
+PCDF20_AGT,118,CONT,Depreciação,Baixa de bem totalmente depreciado
+PCDF20_AGT,119,CONT,Escrituração e regime de competência,Encargos financeiros pagos antecipadamente
+PCDF20_AGT,120,CONT,Escrituração e regime de competência,Desconto por antecipação de aluguéis
+PCMA17_DEL,1,LP,Interpretação e compreensão de texto,Cultura da paz: condições
+PCMA17_DEL,2,LP,Tipologia e gêneros textuais,Estrutura expositivo-argumentativa
+PCMA17_DEL,3,LP,Interpretação e compreensão de texto,Gestão de conflitos e erradicação da pobreza
+PCMA17_DEL,4,LP,"Coesão, coerência e conectores","Valor semântico de ""então"""
+PCMA17_DEL,5,LP,Gramática – outros,Aspectos linguísticos de período do texto
+PCMA17_DEL,6,DCIV,Responsabilidade civil,Reparação civil: quem responde
+PCMA17_DEL,7,DCIV,Parte geral e pessoas,Início da personalidade civil
+PCMA17_DEL,8,DCIV,LINDB,Repristinação
+PCMA17_DEL,9,DCIV,Bens,Classificação de bens (usufruto e herança)
+PCMA17_DEL,10,DCIV,Negócio jurídico,Condição impossível
+PCMA17_DEL,11,DPC,Competência,Ação civil pública por improbidade: competência
+PCMA17_DEL,12,DPC,Competência e sua modificação,Incompetência relativa
+PCMA17_DEL,13,DPC,Tutelas provisórias,Tutela antecipada requerida em caráter antecedente
+PCMA17_DEL,14,DAGR,Reforma agrária e questão fundiária,Desapropriação para reforma agrária (Lei 8.629)
+PCMA17_DEL,15,DAGR,Reforma agrária e questão fundiária,Usucapião especial rural
+PCMA17_DEL,16,DFT,Obrigação tributária,Responsabilidade do sócio administrador na importação
+PCMA17_DEL,17,DFT,Crédito tributário,Notificação do lançamento fora do domicílio fiscal
+PCMA17_DEL,18,DEMP,Sociedade limitada,Responsabilidade dos sócios com capital não integralizado
+PCMA17_DEL,19,LPE,Outras leis especiais,Crimes contra a propriedade industrial: concorrência desleal
+PCMA17_DEL,20,LPE,Outras leis especiais,Crimes da Lei de Falências: procedimento penal
+PCMA17_DEL,21,DA,Organização administrativa,Autarquias e administração indireta
+PCMA17_DEL,22,DA,Atos e processo administrativo,Convalidação de atos administrativos
+PCMA17_DEL,23,DA,Atos e processo administrativo,Recurso administrativo (processo administrativo)
+PCMA17_DEL,24,DA,Poderes administrativos e abuso de poder,Poder hierárquico e poder regulamentar
+PCMA17_DEL,25,DA,Princípios e serviços públicos,Corte de serviço essencial por inadimplência
+PCMA17_DEL,26,DA,Licitações e contratos,Procedimento licitatório e legislação aplicável
+PCMA17_DEL,27,DA,Licitações e contratos,Pregão na contratação de vigilância
+PCMA17_DEL,28,DA,Princípios e serviços públicos,Extinção da concessão por caducidade
+PCMA17_DEL,29,DA,Agentes públicos e regime disciplinar,Processo administrativo disciplinar (falta funcional)
+PCMA17_DEL,30,DA,Improbidade administrativa,Ressarcimento ao erário: imprescritibilidade
+PCMA17_DEL,31,DA,Bens públicos e intervenção na propriedade,Modalidades de intervenção do Estado na propriedade
+PCMA17_DEL,32,DA,Responsabilidade civil do Estado,Responsabilidade civil do Estado e usuários do serviço
+PCMA17_DEL,33,DC,Teoria da Constituição,Classificação das Constituições quanto à origem
+PCMA17_DEL,34,DC,Teoria da Constituição,Poder constituinte originário
+PCMA17_DEL,35,DC,Interpretação constitucional,Técnicas de interpretação constitucional
+PCMA17_DEL,36,DC,"Poderes, processo legislativo e controle",Funções de chefe de governo do presidente da República
+PCMA17_DEL,37,DC,Segurança pública (art. 144) e defesa do Estado,Atribuições das polícias civis
+PCMA17_DEL,38,DH,Convenção de Mérida,Entrega vigiada
+PCMA17_DEL,39,DH,Teoria geral e incorporação de tratados,Convenção de Viena: adesão a tratado
+PCMA17_DEL,40,DC,Funções essenciais à Justiça,"Advocacia: honorários, prisão e atuação"
+PCMA17_DEL,41,DC,Princípios fundamentais e outros,Princípios da ordem econômica: justiça social
+PCMA17_DEL,42,DC,Constituição do Estado do Maranhão,Bens do Estado do Maranhão
+PCMA17_DEL,43,DC,Direitos e garantias fundamentais e remédios,Inviolabilidade de domicílio e polícia judiciária
+PCMA17_DEL,44,DP,Princípios penais,Princípio da alteridade
+PCMA17_DEL,45,ML,Exame de corpo de delito,Quem pode fazer o exame e quando iniciar
+PCMA17_DEL,46,ML,Tanatologia,Fenômenos cadavéricos
+PCMA17_DEL,47,ML,Traumatologia e balística,Lesões do tórax: profundidade e extensão
+PCMA17_DEL,48,ML,Sexologia forense,Exame necroscópico: lesões genitais
+PCMA17_DEL,49,ML,Papiloscopia,Perícia dactiloscópica no cadáver
+PCMA17_DEL,50,ML,Psiquiatria forense,Transtorno de personalidade e imputabilidade
+PCMA17_DEL,51,DP,Princípios penais,Direito penal e poder punitivo
+PCMA17_DEL,52,DP,Lei penal no tempo e no espaço,Irretroatividade e lei penal mais benéfica
+PCMA17_DEL,53,DP,Lei penal no tempo e no espaço,"Lugar do crime, territorialidade e extraterritorialidade"
+PCMA17_DEL,54,DP,Aplicação da pena,Teorias das funções da pena
+PCMA17_DEL,55,DP,Interpretação do Código Penal,Analogia no direito penal
+PCMA17_DEL,56,DP,Teoria do crime,Classificação dos crimes
+PCMA17_DEL,57,DP,Crimes contra o patrimônio,Furto em estabelecimento comercial (subtração com intenção)
+PCMA17_DEL,58,DP,Concurso de pessoas,Roubo em bando e participação de menor importância
+PCMA17_DEL,59,DP,Aplicação da pena,Livramento condicional e novo crime
+PCMA17_DEL,60,LPE,Juizados Especiais Criminais,Transação penal e efeitos em contravenção (jogo do bicho)
+PCMA17_DEL,61,DP,Omissão penalmente relevante,Omissão de médico (criança asmática)
+PCMA17_DEL,62,DP,Aplicação da pena,Penas e medidas de segurança (tribunais superiores)
+PCMA17_DEL,63,DP,Crimes contra a dignidade sexual,Crimes sexuais e tribunais superiores
+PCMA17_DEL,64,DP,Crimes contra o patrimônio,Crimes contra a propriedade imaterial
+PCMA17_DEL,65,DP,Crimes contra a Administração Pública e a Justiça,Crimes contra a administração pública
+PCMA17_DEL,66,DPP,Princípios processuais,In dubio pro reo na absolvição por falta de provas
+PCMA17_DEL,67,DPP,Lei processual no tempo,Repristinação na lei processual penal
+PCMA17_DEL,68,DPP,Provas e busca e apreensão,Reprodução simulada dos fatos
+PCMA17_DEL,69,DP,Crimes contra a dignidade sexual,Estupro de vulnerável (vítima embriagada)
+PCMA17_DEL,70,DPP,Competência,Competência no homicídio por deputado estadual
+PCMA17_DEL,71,DPP,Inquérito policial e investigação,Arquivamento do inquérito e nova ação penal
+PCMA17_DEL,72,DPP,Medidas assecuratórias,Sequestro de bens adquiridos com o crime
+PCMA17_DEL,73,DPP,Inquérito policial e investigação,Arquivamento por extinção da punibilidade
+PCMA17_DEL,74,LPE,Juizados Especiais Criminais,Citação por edital e acusado não encontrado
+PCMA17_DEL,75,DPP,Inquérito policial e investigação,Atribuição do delegado-geral na instauração
+PCMA17_DEL,76,DPP,Provas e busca e apreensão,Provas no processo penal (itens)
+PCMA17_DEL,77,DPP,"Prisão preventiva, cautelares e liberdade provisória","Prisão, cautelares, fiança e liberdade provisória"
+PCMA17_DEL,78,LPE,Estatuto do Desarmamento,Estatuto do Desarmamento
+PCMA17_DEL,79,LPE,Lei Maria da Penha,Lei Maria da Penha
+PCMA17_DEL,80,LPE,Organizações Criminosas,Requisitos do crime de organização criminosa
+PCMA17_DEL,81,LPE,Prisão temporária,Representação pela prisão temporária
+PCMA17_DEL,82,LPE,Execução Penal (LEP),Remição na execução da pena
+PCMA17_DEL,83,LPE,Outras leis especiais,Crimes do Código de Defesa do Consumidor
+PCMA17_DEL,84,LPE,Crimes ambientais,Lei 9.605/1998: sanções penais
+PCMA17_DEL,85,DPP,Inquérito policial e investigação,Prazo de conclusão do inquérito em leis especiais
+PCMA17_DEL,86,LPE,Crimes Hediondos,Crimes hediondos
+PCMA17_DEL,87,LPE,Juizados Especiais Criminais,Composição civil dos danos
+PCMA17_DEL,88,LPE,ECA,ECA: medidas socioeducativas
+PCMA17_DEL,89,LPE,Lavagem de dinheiro,Colaboração premiada na lavagem de capitais
+PCMA17_DEL,90,LPE,Lei de Drogas,Processamento do tráfico de drogas
+PCMA17_DEL,91,LPE,Crimes de trânsito (CTB),Crimes de trânsito
+PCMA17_DEL,92,LPE,Outras leis especiais,Legislação especial penal e processual penal
+PCMA17_DEL,93,CRIM,"Conceito, objeto e métodos",Interdisciplinaridade e método empírico
+PCMA17_DEL,94,CRIM,Política criminal,Funções da criminologia e da política criminal
+PCMA17_DEL,95,CRIM,Criminologia crítica,Criminologia crítica e o crime contra a vítima
+PCMA17_DEL,96,CRIM,Teorias sociológicas do crime,Teoria de Sutherland (associação diferencial)
+PCMA17_DEL,97,CRIM,Teorias sociológicas do crime,Teoria das atividades rotineiras
+PCMA17_DEL,98,CRIM,Criminologias críticas e contemporâneas,Paradigma da reação social
+PCMA17_DEL,99,CRIM,Prevenção do delito e teorias da pena,"Prevenção primária, secundária e terciária"
+PCMA17_DEL,100,CRIM,Vitimologia,Papel da vítima e modelos de reação ao crime
+PCRO22_ESC,1,LP,Interpretação e compreensão de texto,Ideias do texto sobre justiça
+PCRO22_ESC,2,LP,Interpretação e compreensão de texto,Ideia de justiça no texto
+PCRO22_ESC,3,LP,Tipologia e gêneros textuais,Tipologia predominante do texto
+PCRO22_ESC,4,LP,Interpretação e compreensão de texto,"Sentido de ""nem sempre eles andam juntos"""
+PCRO22_ESC,5,LP,Interpretação e compreensão de texto,A justiça no terceiro parágrafo
+PCRO22_ESC,6,LP,Interpretação e compreensão de texto,Criação de um direito justo
+PCRO22_ESC,7,LP,"Coesão, coerência e conectores","Referente do vocábulo ""Isso"""
+PCRO22_ESC,8,LP,Reescrita e correção de frases,Substituição de termo mantendo sentido
+PCRO22_ESC,9,LP,"Coesão, coerência e conectores","Substituição de ""por seu turno"""
+PCRO22_ESC,10,LP,Reescrita e correção de frases,Correção gramatical e coerência (itens)
+PCRO22_ESC,11,LP,"Semântica, vocabulário e figuras","Sentido de ""desiderato"""
+PCRO22_ESC,12,LP,Pronomes,"Formas pronominais ""o"" e ""-lo"""
+PCRO22_ESC,13,LP,Gramática – outros,Aspectos linguísticos do texto
+PCRO22_ESC,14,LP,Sintaxe e orações,Segmento que funciona como sujeito
+PCRO22_ESC,15,LP,Reescrita e correção de frases,Reescrita de trecho do último parágrafo
+PCRO22_ESC,16,RLM,Razão e proporção,Proporção de candidatas no total
+PCRO22_ESC,17,RLM,Lógica proposicional e argumentação,Linhas da tabela-verdade
+PCRO22_ESC,18,RLM,Lógica proposicional e argumentação,Negação de proposição
+PCRO22_ESC,19,RLM,Lógica proposicional e argumentação,Proposição também verdadeira
+PCRO22_ESC,20,RLM,Análise combinatória e conjuntos,Proposições formadas com a troca de componentes
+PCRO22_ESC,21,REG,"História, geografia e economia de Rondônia",Rondonização da Amazônia
+PCRO22_ESC,22,REG,"História, geografia e economia de Rondônia",Impacto das usinas do Baixo Madeira
+PCRO22_ESC,23,REG,"História, geografia e economia de Rondônia",Neopentecostalismo na Amazônia
+PCRO22_ESC,24,REG,"História, geografia e economia de Rondônia",Mão de obra dos seringais do Alto Madeira
+PCRO22_ESC,25,REG,"História, geografia e economia de Rondônia",Atividades humanas e mudanças climáticas
+PCRO22_ESC,26,REG,"História, geografia e economia de Rondônia",Forte Príncipe da Beira e BR 364
+PCRO22_ESC,27,REG,"História, geografia e economia de Rondônia",Aspectos gerais de história e geografia
+PCRO22_ESC,28,REG,"História, geografia e economia de Rondônia",Hidrovia do rio Madeira
+PCRO22_ESC,29,REG,"História, geografia e economia de Rondônia",Seringal e organização do trabalho
+PCRO22_ESC,30,REG,"História, geografia e economia de Rondônia",Impactos da BR 364
+PCRO22_ESC,31,EST,Medidas de posição,Mediana de variável binária
+PCRO22_ESC,32,EST,Medidas de dispersão,Desvio padrão de transformação linear
+PCRO22_ESC,33,EST,Probabilidade,Partição do espaço amostral
+PCRO22_ESC,34,EST,Probabilidade,Probabilidade condicional (reincidência)
+PCRO22_ESC,35,EST,Amostragem,Estimação de proporção por amostragem
+PCRO22_ESC,36,INF,Windows e sistema operacional,Instalação de impressora USB no Windows 10
+PCRO22_ESC,37,INF,Editores de texto (Word/Writer),Formato padrão do arquivo do Word
+PCRO22_ESC,38,INF,Editores de texto (Word/Writer),Write: salvar em PDF
+PCRO22_ESC,39,INF,Editores de texto (Word/Writer),Write: assinatura digital
+PCRO22_ESC,40,INF,Editores de texto (Word/Writer),Write: imprimir a seleção
+PCRO22_ESC,41,INF,Editores de texto (Word/Writer),Word: realce das marcas de revisão
+PCRO22_ESC,42,INF,"Internet, navegadores e e-mail",Edge: lista de favoritos
+PCRO22_ESC,43,INF,Editores de texto (Word/Writer),Word: quebra de página mantendo formatação
+PCRO22_ESC,44,INF,Windows e sistema operacional,Compartilhamento de arquivo na rede local
+PCRO22_ESC,45,INF,Editores de texto (Word/Writer),Word: opções de autocorreção
+PCRO22_ESC,46,ADM,Funções e teoria da administração,Abordagem clássica da administração
+PCRO22_ESC,47,ADM,Administração pública gerencial,Reforma administrativa de 1930
+PCRO22_ESC,48,ADM,Funções e teoria da administração,Funções administrativas sobre ideias e pessoas
+PCRO22_ESC,49,ADM,Funções e teoria da administração,Função de controle
+PCRO22_ESC,50,ADM,Estrutura e organização,Estrutura organizacional verticalizada
+PCRO22_ESC,51,ADM,"Comportamento, motivação e liderança",Estilo de liderança autocrática
+PCRO22_ESC,52,ADM,"Comportamento, motivação e liderança",Necessidades primárias e secundárias na motivação
+PCRO22_ESC,53,ADM,Controle e indicadores,Gestão da qualidade no serviço público
+PCRO22_ESC,54,DA,Organização administrativa,Natureza jurídica das agências reguladoras
+PCRO22_ESC,55,ADM,Estrutura e organização,Gestão de processos no setor público
+PCRO22_ESC,56,CONT,DRE e DFC,Elementos de desempenho financeiro
+PCRO22_ESC,57,CONT,Balanço patrimonial e patrimônio,Situação líquida patrimonial
+PCRO22_ESC,58,CONT,Escrituração e regime de competência,Fato administrativo modificativo
+PCRO22_ESC,59,CONT,Escrituração e regime de competência,Contas de natureza devedora
+PCRO22_ESC,60,CONT,Escrituração e regime de competência,Classificação de contas no plano de contas
+PCRO22_ESC,61,CONT,Escrituração e regime de competência,Consumo de material de expediente
+PCRO22_ESC,62,CONT,Escrituração e regime de competência,Conciliação bancária
+PCRO22_ESC,63,CONT,Normas e conceitos contábeis,CPC 26: passivos financeiros
+PCRO22_ESC,64,CONT,DRE e DFC,Resultado do exercício
+PCRO22_ESC,65,DFT,Orçamento público,Etapas da receita orçamentária
+PCRO22_ESC,66,LPE,Prisão temporária,Prisão temporária
+PCRO22_ESC,67,DPP,Prisão em flagrante,Auto de prisão em flagrante
+PCRO22_ESC,68,DPP,Provas e busca e apreensão,Busca e apreensão em residência
+PCRO22_ESC,69,DPP,Provas e busca e apreensão,Testemunhas no CPP
+PCRO22_ESC,70,DPP,Inquérito policial e investigação,Instauração do inquérito e manifestação da vítima
+PCRO22_ESC,71,DPP,Inquérito policial e investigação,Inquérito policial
+PCRO22_ESC,72,DP,Crimes contra a Administração Pública e a Justiça,Comunicação falsa de crime (ocorrência policial falsa)
+PCRO22_ESC,73,DP,Ilicitude e excludentes,Legítima defesa e excesso
+PCRO22_ESC,74,DP,Concurso de pessoas,Instigação de inimputável a ato infracional
+PCRO22_ESC,75,DP,Culpabilidade e imputabilidade,Embriaguez completa
+PCRO22_ESC,76,DH,Sistema global (ONU) e tratados,Declaração Universal dos Direitos Humanos
+PCRO22_ESC,77,DH,Sistema interamericano,Composição da Corte Interamericana
+PCRO22_ESC,78,DC,Ordem social,Ordem social na CF (itens)
+PCRO22_ESC,79,DC,Segurança pública (art. 144) e defesa do Estado,Polícia ostensiva e ordem pública
+PCRO22_ESC,80,DC,Ordem social,Meio ambiente equilibrado (art. 225)
+PCRO22_ESC,81,DC,Direitos e garantias fundamentais e remédios,Ação popular
+PCRO22_ESC,82,DC,Direitos políticos e partidos,Improbidade e direitos políticos
+PCRO22_ESC,83,DC,Direitos e garantias fundamentais e remédios,Hipóteses de pena na CF
+PCRO22_ESC,84,DC,Direitos e garantias fundamentais e remédios,Legitimado ao mandado de segurança coletivo
+PCRO22_ESC,85,DC,Direitos e garantias fundamentais e remédios,Inviolabilidade do domicílio
+PCRO22_ESC,86,LI,"Carreira, provimento e promoção",Estágio probatório de policial civil de Rondônia
+PCRO22_ESC,87,LI,Regime disciplinar,Competência para demissão de policial civil
+PCRO22_ESC,88,LI,"Carreira, provimento e promoção",Relotação de servidor a pedido
+PCRO22_ESC,89,DA,Organização administrativa,Desconcentração de competências
+PCRO22_ESC,90,DA,Princípios e serviços públicos,Princípio da motivação
+PCRO22_ESC,91,DA,Organização administrativa,Empresa pública
+PCRO22_ESC,92,DA,Atos e processo administrativo,Vício de competência: usurpação de função
+PCRO22_ESC,93,DA,Atos e processo administrativo,Licença como ato administrativo
+PCRO22_ESC,94,DA,Poderes administrativos e abuso de poder,Poder discricionário
+PCRO22_ESC,95,DA,Agentes públicos e regime disciplinar,Retribuição pecuniária do servidor
+PCRO22_ESC,96,ML,Documentos médico-legais,Atestado médico
+PCRO22_ESC,97,ML,Traumatologia e balística,Hematoma
+PCRO22_ESC,98,ML,Tanatologia,Fenômenos cadavéricos e sinais de morte
+PCRO22_ESC,99,ML,Sexologia forense,Parafilias: zoofilia
+PCRO22_ESC,100,ML,Toxicologia forense,Tolerância
+PCSE18_DEL,1,LP,Interpretação e compreensão de texto,Papel da polícia no Estado democrático
+PCSE18_DEL,2,LP,Interpretação e compreensão de texto,Policiamento comunitário e participação social
+PCSE18_DEL,3,LP,"Coesão, coerência e conectores","Retomada da expressão ""a polícia"""
+PCSE18_DEL,4,LP,"Coesão, coerência e conectores","Valor comparativo de ""como"""
+PCSE18_DEL,5,LP,Pontuação,Eliminação de vírgula
+PCSE18_DEL,6,LP,Sintaxe e orações,Função de oração subordinada
+PCSE18_DEL,7,LP,Reescrita e correção de frases,Reescrita do último período
+PCSE18_DEL,8,LP,Tipologia e gêneros textuais,Tipologia predominante do texto
+PCSE18_DEL,9,LP,Interpretação e compreensão de texto,Espaço destinado a grupos vulneráveis (DAGV)
+PCSE18_DEL,10,LP,Reescrita e correção de frases,"Substituição em ""a um público específico"""
+PCSE18_DEL,11,LP,Sintaxe e orações,Complementos nominais no texto
+PCSE18_DEL,12,LP,"Semântica, vocabulário e figuras","Associação entre grades, proteção e prisão"
+PCSE18_DEL,13,LP,Reescrita e correção de frases,Supressão de termos e coerência de verso
+PCSE18_DEL,14,LP,Pronomes,"Colocação do pronome ""me"""
+PCSE18_DEL,15,LI,"Direitos, vantagens e afastamentos",Subsídio dos delegados de Sergipe
+PCSE18_DEL,16,LI,"Carreira, provimento e promoção",Acumulação transitória de atribuições
+PCSE18_DEL,17,LI,"Carreira, provimento e promoção",Função comissionada anterior e exercício
+PCSE18_DEL,18,LI,"Direitos, vantagens e afastamentos",Afastamento por mandato em entidade de classe
+PCSE18_DEL,19,LI,"Carreira, provimento e promoção",Delegado-geral: classe final da carreira
+PCSE18_DEL,20,LI,"Carreira, provimento e promoção",Carreira única de delegado
+PCSE18_DEL,21,LI,"Carreira, provimento e promoção",Interstício para promoção
+PCSE18_DEL,22,LI,Regime disciplinar,Vedação de acumulação com outro cargo
+PCSE18_DEL,23,LI,"Carreira, provimento e promoção",Remoção de delegado
+PCSE18_DEL,24,LI,Organização e atribuições,Designação em escala de expediente
+PCSE18_DEL,25,REG,"História, geografia e economia de Sergipe",Capitania de Sergipe Del Rey e setor primário
+PCSE18_DEL,26,REG,"História, geografia e economia de Sergipe",Influência indígena na ocupação
+PCSE18_DEL,27,REG,"História, geografia e economia de Sergipe",Aracaju na hierarquia urbana
+PCSE18_DEL,28,REG,"História, geografia e economia de Sergipe",Clima tropical úmido e extrativismo
+PCSE18_DEL,29,REG,"História, geografia e economia de Sergipe",Vegetação do litoral ao sertão
+PCSE18_DEL,30,REG,"História, geografia e economia de Sergipe",Metropolização de Aracaju
+PCSE18_DEL,31,DA,Improbidade administrativa,Prisão ilegal e ato de improbidade
+PCSE18_DEL,32,DA,Improbidade administrativa,Punição administrativa e improbidade
+PCSE18_DEL,33,DA,Responsabilidade civil do Estado,Responsabilidade civil dos agentes: dolo ou culpa
+PCSE18_DEL,34,DA,Organização administrativa,Descentralização e desconcentração
+PCSE18_DEL,35,DA,Organização administrativa,Desconcentração dentro da mesma entidade
+PCSE18_DEL,36,DA,Organização administrativa,Centralização administrativa
+PCSE18_DEL,37,DA,Atos e processo administrativo,Anulação e revogação: efeitos
+PCSE18_DEL,38,DA,Atos e processo administrativo,Cassação de ato administrativo
+PCSE18_DEL,39,DA,Atos e processo administrativo,Anulação e revogação: fundamentos
+PCSE18_DEL,40,DA,Poderes administrativos e abuso de poder,Atributos do poder de polícia
+PCSE18_DEL,41,DA,Poderes administrativos e abuso de poder,Polícia administrativa e polícia judiciária
+PCSE18_DEL,42,DA,Poderes administrativos e abuso de poder,Indelegabilidade do poder de polícia
+PCSE18_DEL,43,DC,Segurança pública (art. 144) e defesa do Estado,Segurança pública: dever do Estado
+PCSE18_DEL,44,DC,Segurança pública (art. 144) e defesa do Estado,Subordinação das polícias aos governadores
+PCSE18_DEL,45,DC,Segurança pública (art. 144) e defesa do Estado,Atribuições das polícias civis
+PCSE18_DEL,46,DC,Segurança pública (art. 144) e defesa do Estado,Normas gerais sobre organização das polícias civis
+PCSE18_DEL,47,DC,Segurança pública (art. 144) e defesa do Estado,Segurança pública e poder constituinte originário
+PCSE18_DEL,48,DP,Princípios penais,Legalidade penal
+PCSE18_DEL,49,DC,Direitos e garantias fundamentais e remédios,Intranscendência da pena
+PCSE18_DEL,50,DC,Direitos e garantias fundamentais e remédios,Comunicação da prisão ao juiz e à família
+PCSE18_DEL,51,DPP,Inquérito policial e investigação,Natureza inquisitiva e contraditório no inquérito
+PCSE18_DEL,52,DPP,"Prisão: regras gerais (algemas, BNMP)",Uso de algemas
+PCSE18_DEL,53,DPC,Competência,Foro da ação de reparação de danos
+PCSE18_DEL,54,DPC,Competência,Competência absoluta do foro
+PCSE18_DEL,55,DPC,Competência e sua modificação,Impugnação da competência do foro
+PCSE18_DEL,56,DCIV,Responsabilidade civil,Responsabilidade do condomínio por objeto lançado
+PCSE18_DEL,57,DCIV,Responsabilidade civil,Direito de regresso contra o morador
+PCSE18_DEL,58,DEMP,Empresário e sociedades empresárias,Nome empresarial do tipo denominação
+PCSE18_DEL,59,DCIV,Direito do consumidor,Inversão do ônus da prova na ação civil pública
+PCSE18_DEL,60,DCIV,Direito do consumidor,Atuação do Ministério Público na ação coletiva
+PCSE18_DEL,61,DCIV,Direito do consumidor,Legitimidade da associação e custas na ação coletiva
+PCSE18_DEL,62,DCIV,Direito do consumidor,Ações coletivas com mesma causa de pedir
+PCSE18_DEL,63,DCIV,Direito do consumidor,Sociedade limitada como consumidora
+PCSE18_DEL,64,DCIV,Direito do consumidor,Sociedade em comum como consumidora
+PCSE18_DEL,65,DEMP,Sociedades,Contratos de sociedades e prazos
+PCSE18_DEL,66,DEMP,Sociedades,Sociedade sem registro: responsabilidade dos sócios
+PCSE18_DEL,67,DEMP,Sociedade limitada,Regência supletiva pela lei das sociedades anônimas
+PCSE18_DEL,68,DCIV,LINDB,Nova lei e contrato em curso
+PCSE18_DEL,69,DCIV,LINDB,Revogação e ato jurídico perfeito
+PCSE18_DEL,70,DEMP,Empresário e sociedades empresárias,Incapaz como empresário individual
+PCSE18_DEL,71,DEMP,Empresário e sociedades empresárias,Condenado por crime falimentar e registro
+PCSE18_DEL,72,DEMP,Empresário e sociedades empresárias,Transformação de empresário individual em sociedade
+PCSE18_DEL,73,LPE,Juizados Especiais Criminais,Confisco e transação penal (motocicleta)
+PCSE18_DEL,74,LPE,Juizados Especiais Criminais,Coisa julgada na transação penal
+PCSE18_DEL,75,LPE,Juizados Especiais Criminais,Extinção da punibilidade e confisco
+PCSE18_DEL,76,LPE,Juizados Especiais Criminais,Circunstâncias do delito e oferta da transação
+PCSE18_DEL,77,LPE,Juizados Especiais Criminais,Condenação após transação inviabilizada
+PCSE18_DEL,78,DP,Concurso de pessoas,Participação de menor importância
+PCSE18_DEL,79,DP,Concurso de pessoas,Autoria mediata
+PCSE18_DEL,80,DP,Concurso de pessoas,Autor intelectual
+PCSE18_DEL,81,DP,Concurso de pessoas,Participação necessária imprópria
+PCSE18_DEL,82,DP,Concurso de pessoas,Autoria colateral
+PCSE18_DEL,83,DP,Concurso de pessoas,Autoria imprópria
+PCSE18_DEL,84,DP,Concurso de pessoas,Ajuste prévio entre os agentes
+PCSE18_DEL,85,DP,Concurso de pessoas,Teoria objetivo-subjetiva (domínio do fato)
+PCSE18_DEL,86,DP,Aplicação da pena,Planejamento prévio como agravante
+PCSE18_DEL,87,DP,Aplicação da pena,Premeditação
+PCSE18_DEL,88,DP,Aplicação da pena,Premeditação e tempo entre motivação e crime
+PCSE18_DEL,89,DP,Crimes contra a pessoa,Homicídio com veneno: qualificadora e agravante
+PCSE18_DEL,90,DP,Crimes contra a pessoa,Homicídio com emboscada
+PCSE18_DEL,91,DP,Ilicitude e excludentes,Legítima defesa justificante
+PCSE18_DEL,92,DP,Ilicitude e excludentes,Legítima defesa putativa
+PCSE18_DEL,93,DP,Crimes contra a pessoa,Homicídio privilegiado (emoção)
+PCSE18_DEL,94,DP,Aplicação da pena,Atenuante com efeito sobre a culpabilidade
+PCSE18_DEL,95,DP,Culpabilidade e imputabilidade,Inexigibilidade de conduta diversa
+PCSE18_DEL,96,DP,Crimes contra a pessoa,Homicídio por motivo torpe e vínculo familiar
+PCSE18_DEL,97,LPE,Estatuto do Idoso,Desvio de valores de idosa por empregado de banco
+PCSE18_DEL,98,LPE,Estatuto do Idoso,Crimes do Estatuto do Idoso e Lei 9.099
+PCSE18_DEL,99,LPE,ECA,ECA: ato infracional de furto
+PCSE18_DEL,100,LPE,ECA,ECA: evasão de adolescente em semiliberdade
+PCSE18_DEL,101,LPE,Outras leis especiais,Omissão de advertência em publicidade (CDC)
+PCSE18_DEL,102,LPE,Estatuto do Desarmamento,Porte de arma desmuniciada
+PCSE18_DEL,103,LPE,Estatuto do Desarmamento,Porte por policial militar reformado
+PCSE18_DEL,104,LPE,Crimes de trânsito (CTB),Omissão de socorro após colisão
+PCSE18_DEL,105,LPE,Lei de Drogas,Depósito de drogas em flagrante
+PCSE18_DEL,106,LPE,Organizações Criminosas,Investigação de organização criminosa
+PCSE18_DEL,107,LPE,Abuso de Autoridade,Prolongamento de prisão temporária e representação
+PCSE18_DEL,108,LPE,Lei de Tortura,Violência por discriminação de orientação sexual
+PCSE18_DEL,109,DAMB,Licenciamento e infrações ambientais,Licença ambiental e competência do IBAMA
+PCSE18_DEL,110,DAMB,Código Florestal,Exploração econômica de manguezal
+PCSE18_DEL,111,DAMB,Código Florestal,Manguezal em área urbana
+PCSE18_DEL,112,DAMB,Responsabilidade ambiental,Responsabilidade objetiva por danos ambientais
+PCSE18_DEL,113,LPE,Crimes ambientais,Responsabilidade penal da pessoa jurídica
+PCSE18_DEL,114,LPE,Crimes ambientais,Responsabilidade penal dos sócios
+PCSE18_DEL,115,LPE,Crimes ambientais,Pessoa jurídica e atividade ilegal
+PCSE18_DEL,116,DAMB,Princípios ambientais,Crueldade com animais e vaquejada
+PCSE18_DEL,117,DEL,Eleições e registro de candidatura,Pesquisa eleitoral: registro e informações
+PCSE18_DEL,118,DEL,Crimes eleitorais,Pesquisa sem registro: responsabilidade penal
+PCSE18_DEL,119,DEL,Eleições e registro de candidatura,Pesquisa eleitoral: efeitos do registro
+PCSE18_DEL,120,DEL,Eleições e registro de candidatura,Captação ilícita de sufrágio: prazo
+PCSE18_DEL,121,DEL,Eleições e registro de candidatura,Captação de sufrágio: período de apuração
+PCSE18_DEL,122,DEL,Eleições e registro de candidatura,Captação de sufrágio: culpa e recurso
+PCSE18_DEL,123,DEMP,Empresário e sociedades empresárias,Registro e arquivamento na junta comercial
+PCSE18_DEL,124,DEMP,Empresário e sociedades empresárias,Certidão negativa e alteração do contrato
+PCSE18_DEL,125,DFT,Sistema tributário e fiscalização,Regime compartilhado de arrecadação (Simples)
+PCSE18_DEL,126,LPE,Crimes contra a ordem tributária,Pena de multa em crime tributário
+PCSE18_DEL,127,LPE,Crimes contra a ordem tributária,Falsificação de nota fiscal: pena
+PCSE18_DEL,128,LPE,Crimes contra a ordem tributária,Provocação do MP em crime tributário
+PCSE18_DEL,129,CRIM,"Conceito, objeto e métodos",Criminologia como ciência empírica
+PCSE18_DEL,130,CRIM,Política criminal,"Criminologia, política criminal e direito penal"
+PCSE18_DEL,131,CRIM,"Conceito, objeto e métodos",Pesquisa criminológica científica
+PCSE18_DEL,132,CRIM,Teorias sociológicas do crime,Teorias de consenso e de conflito
+PCSE18_DEL,133,CRIM,Teorias sociológicas do crime,Teoria do consenso e orientação conservadora
+PCSE18_DEL,134,CRIM,Teorias sociológicas do crime,Teorias de conflito e orientação progressista
+PCSE18_DEL,135,CRIM,Prevenção do delito e teorias da pena,Prevenção indireta das causas do crime
+PCSE18_DEL,136,CRIM,Prevenção do delito e teorias da pena,Prevenção situacional (espaço urbano)
+PCSE18_DEL,137,CRIM,Prevenção do delito e teorias da pena,Prevenção terciária
+PCSE18_DEL,138,CRIM,Vitimologia,Revitimização (vitimização secundária)
+PCSE18_DEL,139,CRIM,Conceito de delito,Feminicídio como delito na criminologia
+PCSE18_DEL,140,CRIM,Cifras da criminalidade,Cifra oculta nos crimes sexuais
+PCSE18_DEL,141,ML,Identificação humana,Procedimento de identificação por comparação
+PCSE18_DEL,142,ML,Toxicologia forense,Ácido lisérgico: efeitos
+PCSE18_DEL,143,ML,Psiquiatria forense,Epilepsia: capacidade civil e imputabilidade
+PCSE18_DEL,144,ML,Energia elétrica,Eletroplessão e fulguração
+PCSE18_DEL,145,ML,Tanatologia,Comoriência
+PCSE18_DEL,146,ML,Perícia e laudo,Laudo cadavérico: peritos
+PCSE18_DEL,147,ML,Asfixias e causa jurídica da morte,Sinais de asfixia na necropsia
+PCSE18_DEL,148,ML,Asfixias e causa jurídica da morte,Obstrução das vias aéreas
+PCSE18_DEL,149,ML,Cronotanatognose,Rigidez cadavérica após o óbito
+PCSE18_DEL,150,ML,Asfixias e causa jurídica da morte,Causa jurídica da morte: natural
+PCSE21_AGT,1,LP,Interpretação e compreensão de texto,Lei do stalking e proteção das mulheres
+PCSE21_AGT,2,LP,Interpretação e compreensão de texto,Stalking e violência que leva à morte
+PCSE21_AGT,3,LP,Interpretação e compreensão de texto,Autoria da proposta de tipificação do stalking
+PCSE21_AGT,4,LP,Reescrita e correção de frases,"Substituição de ""embora"" por ""apesar de"""
+PCSE21_AGT,5,LP,Pontuação,Substituição de travessão
+PCSE21_AGT,6,LP,Pronomes,"Referente do pronome ""lhe"""
+PCSE21_AGT,7,LP,Reescrita e correção de frases,Reescrita de trecho sobre perseguição por ex-companheiro
+PCSE21_AGT,8,LP,Verbos e vozes verbais,"""Havia tempos"": substituição do verbo haver"
+PCSE21_AGT,9,LP,Regência e crase,"Crase antes de ""à saúde da vítima"""
+PCSE21_AGT,10,LP,"Semântica, vocabulário e figuras","Substituição de ""imensuráveis"""
+PCSE21_AGT,11,REG,"História, geografia e economia de Sergipe",Transferência da capital para Aracaju
+PCSE21_AGT,12,REG,"História, geografia e economia de Sergipe",Crescimento urbano de Aracaju e industrialização
+PCSE21_AGT,13,REG,"História, geografia e economia de Sergipe",Açúcar e economia fundadora
+PCSE21_AGT,14,REG,"História, geografia e economia de Sergipe",Capitania de Sergipe Del Rey
+PCSE21_AGT,15,REG,"História, geografia e economia de Sergipe",Cobertura florestal e ocupação urbana
+PCSE21_AGT,16,REG,"História, geografia e economia de Sergipe",Exportações do estado
+PCSE21_AGT,17,REG,"História, geografia e economia de Sergipe",Indígenas Xokó em Porto da Folha
+PCSE21_AGT,18,REG,"História, geografia e economia de Sergipe",Produção agrícola e fertilidade do solo
+PCSE21_AGT,19,ETI,Ética no serviço público,Coerência e universalização na escolha ética
+PCSE21_AGT,20,ETI,Ética no serviço público,Práticas sociais inovadoras e ética
+PCSE21_AGT,21,ETI,Ética no serviço público,Código de ética do serviço público
+PCSE21_AGT,22,ETI,Ética no serviço público,Regras constitutivas e atuação do servidor
+PCSE21_AGT,23,DC,Direitos e garantias fundamentais e remédios,Mandado de segurança coletivo
+PCSE21_AGT,24,DH,Teoria geral e incorporação de tratados,Regras de direitos humanos da CF
+PCSE21_AGT,25,DH,Teoria geral e incorporação de tratados,Código de Hamurabi e direitos humanos
+PCSE21_AGT,26,DH,Teoria geral e incorporação de tratados,Direitos fundamentais e direitos humanos
+PCSE21_AGT,27,RLM,Sequências e padrões,Lâmpadas: estado em T = 45 s
+PCSE21_AGT,28,RLM,Sequências e padrões,Lâmpadas: estado em T = 285 s
+PCSE21_AGT,29,RLM,Sequências e padrões,Lâmpadas: múltiplos de 180
+PCSE21_AGT,30,RLM,Sequências e padrões,Lâmpadas: estado em T = 845 s
+PCSE21_AGT,31,LI,"Carreira, provimento e promoção",Nomeação como forma de provimento efetivo
+PCSE21_AGT,32,LI,"Carreira, provimento e promoção",Posse e exercício: prazo
+PCSE21_AGT,33,LI,"Carreira, provimento e promoção",Nomeação de aprovado em concurso
+PCSE21_AGT,34,LI,"Carreira, provimento e promoção",Exoneração no estágio probatório
+PCSE21_AGT,35,LI,Regime jurídico dos servidores estaduais,Alcance da Lei Estadual 2.148/1997
+PCSE21_AGT,36,DA,Responsabilidade civil do Estado,Direito de regresso contra agente de polícia
+PCSE21_AGT,37,DA,Responsabilidade civil do Estado,Fuga de preso e responsabilidade objetiva
+PCSE21_AGT,38,DA,Responsabilidade civil do Estado,Disparo por policial e responsabilidade do estado
+PCSE21_AGT,39,DA,Responsabilidade civil do Estado,Concessionária e dano ao usuário
+PCSE21_AGT,40,DA,Responsabilidade civil do Estado,Excludente de responsabilidade em disparo policial
+PCSE21_AGT,41,DC,Direitos e garantias fundamentais e remédios,Aplicabilidade das normas de direitos fundamentais
+PCSE21_AGT,42,DC,Direitos e garantias fundamentais e remédios,Crimes inafiançáveis e imprescritíveis
+PCSE21_AGT,43,DC,Direitos políticos e partidos,Inelegibilidade e limites à vida política
+PCSE21_AGT,44,DC,Direitos e garantias fundamentais e remédios,Liberdade de expressão e anonimato
+PCSE21_AGT,45,DC,Ordem social,Outras fontes de custeio da seguridade
+PCSE21_AGT,46,DC,Ordem social,Recuperação da degradação por mineradora
+PCSE21_AGT,47,DC,Ordem social,Usufruto dos índios
+PCSE21_AGT,48,DC,"Poderes, processo legislativo e controle",Presidencialismo e chefia de Estado e governo
+PCSE21_AGT,49,DC,Segurança pública (art. 144) e defesa do Estado,Polícia judiciária da União
+PCSE21_AGT,50,DC,Segurança pública (art. 144) e defesa do Estado,Subordinação das polícias civis
+PCSE21_AGT,51,DPP,Audiência de custódia,Perguntas ao preso na apresentação
+PCSE21_AGT,52,DPP,Audiência de custódia,Audiência de custódia em todas as prisões
+PCSE21_AGT,53,DPP,"Prisão preventiva, cautelares e liberdade provisória",Prisão domiciliar
+PCSE21_AGT,54,LPE,Prisão temporária,Crimes que admitem prisão temporária
+PCSE21_AGT,55,DPP,Audiência de custódia,Audiência de custódia no tráfico de drogas
+PCSE21_AGT,56,DP,Lei penal no tempo e no espaço,Sucessão de leis penais no tempo
+PCSE21_AGT,57,DP,Lei penal no tempo e no espaço,Crime cometido no exterior por naturalizado
+PCSE21_AGT,58,DC,"Poderes, processo legislativo e controle",Medida provisória e matéria penal
+PCSE21_AGT,59,LPE,Outras leis especiais,Tráfico de pessoas: requisição de dados
+PCSE21_AGT,60,DPP,Inquérito policial e investigação,Indiciamento formal
+PCSE21_AGT,61,DPP,Inquérito policial e investigação,Inquérito em ação penal privada
+PCSE21_AGT,62,DPP,Provas e busca e apreensão,Provas não repetíveis na investigação
+PCSE21_AGT,63,LPE,Lei de Drogas,Descumprimento das penas do usuário
+PCSE21_AGT,64,LPE,Lei de Drogas,Pena de prestação de serviços do usuário
+PCSE21_AGT,65,LPE,Lavagem de dinheiro,Infração antecedente e proveito econômico
+PCSE21_AGT,66,LPE,Lavagem de dinheiro,Afastamento de servidor indiciado
+PCSE21_AGT,67,LPE,Lavagem de dinheiro,Medidas cautelares na investigação
+PCSE21_AGT,68,LPE,Abuso de Autoridade,Interrogatório durante repouso noturno
+PCSE21_AGT,69,LPE,Abuso de Autoridade,Ação penal e inquérito de ofício
+PCSE21_AGT,70,LPE,Abuso de Autoridade,Perda do cargo por condenação
+PCSE21_AGT,71,EST,Probabilidade,Independência de variáveis
+PCSE21_AGT,72,EST,Medidas de dispersão,Variância
+PCSE21_AGT,73,EST,Probabilidade,Probabilidade de P(X ≥ 1)
+PCSE21_AGT,74,EST,Inferência estatística,Valor esperado e amostra de tamanho 16
+PCSE21_AGT,75,EST,Inferência estatística,Estatística t de Student sob a hipótese nula
+PCSE21_AGT,76,EST,Inferência estatística,Teste de hipótese e nível de significância
+PCSE21_AGT,77,EST,Inferência estatística,P-valor e potência do teste
+PCSE21_AGT,78,EST,Inferência estatística,Desvio padrão da média amostral
+PCSE21_AGT,79,CONT,Escrituração e regime de competência,Partida de terceira fórmula
+PCSE21_AGT,80,CONT,Normas e conceitos contábeis,Conceito de contabilidade e equação patrimonial
+PCSE21_AGT,81,CONT,Depreciação,Depreciação acumulada e patrimônio líquido
+PCSE21_AGT,82,CONT,Escrituração e regime de competência,Fato modificativo e fato permutativo
+PCSE21_AGT,83,CONT,Escrituração e regime de competência,Registro inicial de bem adquirido no exterior
+PCSE21_AGT,84,CONT,Escrituração e regime de competência,Saldos devedores e credores no balancete
+PCSE21_AGT,85,CONT,Normas e conceitos contábeis,Custos de transação e mensuração de passivos
+PCSE21_AGT,86,CONT,DRE e DFC,Demonstração do resultado do exercício
+PCSE21_AGT,87,INF,Redes e nuvem,Nuvem: arquivos e intranet
+PCSE21_AGT,88,INF,"Internet, navegadores e e-mail",Outlook: bloquear remetente
+PCSE21_AGT,89,INF,Arquivos e extensões,Metadados de arquivo no Windows 10
+PCSE21_AGT,90,INF,Segurança da informação,Protocolo SSL no acesso ao e-mail
+PCSE21_AGT,91,INF,Segurança da informação,Ransomware e criptografia no e-mail
+PCSE21_AGT,92,INF,Segurança da informação,BitLocker e criptografia de disco
+PCSE21_AGT,93,INF,Segurança da informação,Infecção por cavalo de Troia
+PCSE21_AGT,94,INF,Planilhas (Excel/Calc),Preenchimento de tabela em planilha
+PCSE21_AGT,95,ML,Traumatologia e balística,Lesões perfurocontusas por projétil
+PCSE21_AGT,96,LPE,ECA,Internação de adolescente em estabelecimento educacional
+PCSE21_AGT,97,ML,Traumatologia e balística,Tiros à distância no exame necroscópico
+PCSE21_AGT,98,ML,Perícia e laudo,Prontuário médico-legal
+PCSE21_AGT,99,ML,Sexologia forense,Conjunção carnal no exame pericial
+PCSE21_AGT,100,ML,Traumatologia e balística,Lesões contundentes (ação contusa)
+PCSE21_ESC,1,LP,Interpretação e compreensão de texto,Lei do stalking e proteção das mulheres
+PCSE21_ESC,2,LP,Interpretação e compreensão de texto,Stalking e violência que leva à morte
+PCSE21_ESC,3,LP,Interpretação e compreensão de texto,Autoria da proposta de tipificação do stalking
+PCSE21_ESC,4,LP,Reescrita e correção de frases,"Substituição de ""embora"" por ""apesar de"""
+PCSE21_ESC,5,LP,Pontuação,Substituição de travessão
+PCSE21_ESC,6,LP,Pronomes,"Referente do pronome ""lhe"""
+PCSE21_ESC,7,LP,Reescrita e correção de frases,Reescrita de trecho sobre perseguição por ex-companheiro
+PCSE21_ESC,8,LP,Verbos e vozes verbais,"""Havia tempos"": substituição do verbo haver"
+PCSE21_ESC,9,LP,Regência e crase,"Crase antes de ""à saúde da vítima"""
+PCSE21_ESC,10,LP,"Semântica, vocabulário e figuras","Substituição de ""imensuráveis"""
+PCSE21_ESC,11,REG,"História, geografia e economia de Sergipe",Transferência da capital para Aracaju
+PCSE21_ESC,12,REG,"História, geografia e economia de Sergipe",Crescimento urbano de Aracaju e industrialização
+PCSE21_ESC,13,REG,"História, geografia e economia de Sergipe",Açúcar e economia fundadora
+PCSE21_ESC,14,REG,"História, geografia e economia de Sergipe",Capitania de Sergipe Del Rey
+PCSE21_ESC,15,REG,"História, geografia e economia de Sergipe",Cobertura florestal e ocupação urbana
+PCSE21_ESC,16,REG,"História, geografia e economia de Sergipe",Exportações do estado
+PCSE21_ESC,17,REG,"História, geografia e economia de Sergipe",Indígenas Xokó em Porto da Folha
+PCSE21_ESC,18,REG,"História, geografia e economia de Sergipe",Produção agrícola e fertilidade do solo
+PCSE21_ESC,19,ETI,Ética no serviço público,Coerência e universalização na escolha ética
+PCSE21_ESC,20,ETI,Ética no serviço público,Práticas sociais inovadoras e ética
+PCSE21_ESC,21,ETI,Ética no serviço público,Código de ética do serviço público
+PCSE21_ESC,22,ETI,Ética no serviço público,Regras constitutivas e atuação do servidor
+PCSE21_ESC,23,DC,Direitos e garantias fundamentais e remédios,Mandado de segurança coletivo
+PCSE21_ESC,24,DH,Teoria geral e incorporação de tratados,Regras de direitos humanos da CF
+PCSE21_ESC,25,DH,Teoria geral e incorporação de tratados,Código de Hamurabi e direitos humanos
+PCSE21_ESC,26,DH,Teoria geral e incorporação de tratados,Direitos fundamentais e direitos humanos
+PCSE21_ESC,27,RLM,Sequências e padrões,Lâmpadas: estado em T = 45 s
+PCSE21_ESC,28,RLM,Sequências e padrões,Lâmpadas: estado em T = 285 s
+PCSE21_ESC,29,RLM,Sequências e padrões,Lâmpadas: múltiplos de 180
+PCSE21_ESC,30,RLM,Sequências e padrões,Lâmpadas: estado em T = 845 s
+PCSE21_ESC,31,LI,"Carreira, provimento e promoção",Nomeação de aprovado em concurso
+PCSE21_ESC,32,LI,"Carreira, provimento e promoção",Exoneração no estágio probatório
+PCSE21_ESC,33,LI,Regime jurídico dos servidores estaduais,Alcance da Lei Estadual 2.148/1997
+PCSE21_ESC,34,DA,Responsabilidade civil do Estado,Direito de regresso contra agente de polícia
+PCSE21_ESC,35,DA,Responsabilidade civil do Estado,Fuga de preso e responsabilidade objetiva
+PCSE21_ESC,36,DA,Responsabilidade civil do Estado,Concessionária e dano ao usuário
+PCSE21_ESC,37,DA,Responsabilidade civil do Estado,Disparo por policial e responsabilidade do estado
+PCSE21_ESC,38,DA,Responsabilidade civil do Estado,Excludente de responsabilidade em disparo policial
+PCSE21_ESC,39,DC,Direitos e garantias fundamentais e remédios,Crimes inafiançáveis e imprescritíveis
+PCSE21_ESC,40,DC,Direitos políticos e partidos,Inelegibilidade e limites à vida política
+PCSE21_ESC,41,DC,Direitos e garantias fundamentais e remédios,Liberdade de expressão e anonimato
+PCSE21_ESC,42,DC,Ordem social,Recuperação da degradação por mineradora
+PCSE21_ESC,43,DC,Ordem social,Usufruto dos índios
+PCSE21_ESC,44,DC,"Poderes, processo legislativo e controle",Presidencialismo e chefia de Estado e governo
+PCSE21_ESC,45,DC,Segurança pública (art. 144) e defesa do Estado,Polícia judiciária da União
+PCSE21_ESC,46,DC,Segurança pública (art. 144) e defesa do Estado,Subordinação das polícias civis
+PCSE21_ESC,47,LPE,Prisão temporária,Crimes que admitem prisão temporária
+PCSE21_ESC,48,DPP,Audiência de custódia,Perguntas ao preso na apresentação
+PCSE21_ESC,49,DPP,Audiência de custódia,Audiência de custódia em todas as prisões
+PCSE21_ESC,50,DPP,Audiência de custódia,Audiência de custódia no tráfico de drogas
+PCSE21_ESC,51,DP,Lei penal no tempo e no espaço,Crime cometido no exterior por naturalizado
+PCSE21_ESC,52,DP,Lei penal no tempo e no espaço,Sucessão de leis penais no tempo
+PCSE21_ESC,53,DPP,Inquérito policial e investigação,Indiciamento formal
+PCSE21_ESC,54,LPE,Outras leis especiais,Tráfico de pessoas: requisição de dados
+PCSE21_ESC,55,DPP,Inquérito policial e investigação,Inquérito em ação penal privada
+PCSE21_ESC,56,DPP,Provas e busca e apreensão,Provas não repetíveis na investigação
+PCSE21_ESC,57,LPE,Lei de Drogas,Descumprimento das penas do usuário
+PCSE21_ESC,58,LPE,Lei de Drogas,Pena de prestação de serviços do usuário
+PCSE21_ESC,59,LPE,Lavagem de dinheiro,Infração antecedente e proveito econômico
+PCSE21_ESC,60,LPE,Lavagem de dinheiro,Afastamento de servidor indiciado
+PCSE21_ESC,61,LPE,Lavagem de dinheiro,Medidas cautelares na investigação
+PCSE21_ESC,62,LPE,Abuso de Autoridade,Ação penal e inquérito de ofício
+PCSE21_ESC,63,LPE,Abuso de Autoridade,Interrogatório durante repouso noturno
+PCSE21_ESC,64,LPE,Abuso de Autoridade,Perda do cargo por condenação
+PCSE21_ESC,65,EST,Probabilidade,Probabilidade de P(X ≥ 1)
+PCSE21_ESC,66,EST,Medidas de dispersão,Variância
+PCSE21_ESC,67,EST,Inferência estatística,Valor esperado e amostra de tamanho 16
+PCSE21_ESC,68,EST,Inferência estatística,P-valor e potência do teste
+PCSE21_ESC,69,EST,Inferência estatística,Estatística t de Student sob a hipótese nula
+PCSE21_ESC,70,EST,Inferência estatística,Desvio padrão da média amostral
+PCSE21_ESC,71,CONT,Normas e conceitos contábeis,Conceito de contabilidade e equação patrimonial
+PCSE21_ESC,72,CONT,Escrituração e regime de competência,Partida de terceira fórmula
+PCSE21_ESC,73,CONT,Depreciação,Depreciação acumulada e patrimônio líquido
+PCSE21_ESC,74,CONT,Escrituração e regime de competência,Fato modificativo e fato permutativo
+PCSE21_ESC,75,CONT,Escrituração e regime de competência,Registro inicial de bem adquirido no exterior
+PCSE21_ESC,76,CONT,Escrituração e regime de competência,Saldos devedores e credores no balancete
+PCSE21_ESC,77,CONT,Normas e conceitos contábeis,Custos de transação e mensuração de passivos
+PCSE21_ESC,78,CONT,DRE e DFC,Demonstração do resultado do exercício
+PCSE21_ESC,79,INF,Segurança da informação,Infecção por cavalo de Troia
+PCSE21_ESC,80,INF,"Internet, navegadores e e-mail",Outlook: bloquear remetente
+PCSE21_ESC,81,INF,Arquivos e extensões,Metadados de arquivo no Windows 10
+PCSE21_ESC,82,INF,Segurança da informação,Protocolo SSL no acesso ao e-mail
+PCSE21_ESC,83,INF,Segurança da informação,Ransomware e criptografia no e-mail
+PCSE21_ESC,84,INF,Planilhas (Excel/Calc),Preenchimento de tabela em planilha
+PCSE21_ESC,85,ML,Traumatologia e balística,Lesões perfurocontusas por projétil
+PCSE21_ESC,86,LPE,ECA,Internação de adolescente em estabelecimento educacional
+PCSE21_ESC,87,ML,Traumatologia e balística,Tiros à distância no exame necroscópico
+PCSE21_ESC,88,ML,Sexologia forense,Conjunção carnal no exame pericial
+PCSE21_ESC,89,ML,Perícia e laudo,Prontuário médico-legal
+PCSE21_ESC,90,ML,Traumatologia e balística,Lesões contundentes (ação contusa)
+PCSE21_ESC,91,ARQ,Gestão documental e ciclo vital,Valor primário e secundário dos documentos
+PCSE21_ESC,92,ARQ,Legislação e preservação,NOBRADE: área de conteúdo e estrutura
+PCSE21_ESC,93,ARQ,Legislação e preservação,Documentos de órgãos extintos do estado
+PCSE21_ESC,94,ARQ,Gestão documental e ciclo vital,Classificação e vínculo arquivístico
+PCSE21_ESC,95,ARQ,Gestão documental e ciclo vital,Plano de destinação
+PCSE21_ESC,96,ARQ,Gestão documental e ciclo vital,Metadados do documento de arquivo
+PCSE21_ESC,97,ARQ,Legislação e preservação,Formas de aquisição: emulação
+PCSE21_ESC,98,ARQ,Gestão documental e ciclo vital,Tipo documental: relatório
+PCSE21_ESC,99,ARQ,Legislação e preservação,Digitalização e microfilmagem
+PCSE21_ESC,100,ARQ,Gestão documental e ciclo vital,Requisitos do SIGAD
+PJCMT17_DEL,1,LP,Interpretação e compreensão de texto,Direitos do ser humano no texto
+PJCMT17_DEL,2,LP,Pontuação,Inserção de vírgula
+PJCMT17_DEL,3,LP,Reescrita e correção de frases,Reescrita do segundo parágrafo
+PJCMT17_DEL,4,LP,Interpretação e compreensão de texto,Sentido de período sobre a Lei Maior
+PJCMT17_DEL,5,LP,"Coesão, coerência e conectores","Substituição da conjunção ""quando"""
+PJCMT17_DEL,6,LP,Interpretação e compreensão de texto,Ideias do texto
+PJCMT17_DEL,7,LP,"Semântica, vocabulário e figuras","Sentido de ""emana"""
+PJCMT17_DEL,8,LP,"Coesão, coerência e conectores","Referente do termo ""isso"""
+PJCMT17_DEL,9,LP,Interpretação e compreensão de texto,Inferências do texto (itens)
+PJCMT17_DEL,10,LP,Sintaxe e orações,"Emprego de ""se"" em ""rir-se"""
+PJCMT17_DEL,11,LP,Tipologia e gêneros textuais,Gênero textual do texto
+PJCMT17_DEL,12,LP,"Semântica, vocabulário e figuras","Sentido do verbo ""corroborar"""
+PJCMT17_DEL,13,LP,Reescrita e correção de frases,Substituições e correção gramatical
+PJCMT17_DEL,14,LP,Pronomes,"Referente do pronome ""la"""
+PJCMT17_DEL,15,ETI,Ética no serviço público,Ato moral como justa medida (pensamento ético)
+PJCMT17_DEL,16,ETI,Ética no serviço público,Atitude de torcedores japoneses (ética)
+PJCMT17_DEL,17,ETI,Ética no serviço público,Linchamento e ética
+PJCMT17_DEL,18,ETI,Ética no serviço público,Prefeito que aceita presente
+PJCMT17_DEL,19,ETI,Ética no serviço público,Delegado e tráfico de pessoas (asserções éticas)
+PJCMT17_DEL,20,ETI,Ética no serviço público,Taxista que devolve dinheiro
+PJCMT17_DEL,21,REG,"História, geografia e economia de Mato Grosso",Ocupação do território de Mato Grosso
+PJCMT17_DEL,22,REG,"História, geografia e economia de Mato Grosso",Rede urbana de Mato Grosso
+PJCMT17_DEL,23,REG,"História, geografia e economia de Mato Grosso",Fronteira agrícola da mesorregião norte
+PJCMT17_DEL,24,REG,"História, geografia e economia de Mato Grosso",Biomas de Mato Grosso
+PJCMT17_DEL,25,REG,"História, geografia e economia de Mato Grosso",PRODECER nos cerrados
+PJCMT17_DEL,26,REG,"História, geografia e economia de Mato Grosso",Fundação de Cuiabá
+PJCMT17_DEL,27,REG,"História, geografia e economia de Mato Grosso",Capitania de Mato Grosso e Rolim de Moura
+PJCMT17_DEL,28,REG,"História, geografia e economia de Mato Grosso",Guerra da Tríplice Aliança e Mato Grosso
+PJCMT17_DEL,29,REG,"História, geografia e economia de Mato Grosso",Medidas republicanas contra o isolamento
+PJCMT17_DEL,30,REG,"História, geografia e economia de Mato Grosso",História econômica e social recente
+PJCMT17_DEL,31,DA,Atos e processo administrativo,Anulação de ato e vantagem de boa-fé
+PJCMT17_DEL,32,DA,Organização administrativa,Empresa pública: natureza e capital
+PJCMT17_DEL,33,DA,Improbidade administrativa,Indisponibilidade de bens na ação de improbidade
+PJCMT17_DEL,34,DA,Poderes administrativos e abuso de poder,Poder de polícia: fechamento de estabelecimento
+PJCMT17_DEL,35,DA,Bens públicos e intervenção na propriedade,Bem público utilizado pela delegacia
+PJCMT17_DEL,36,DA,Licitações e contratos,Aditamento e prorrogação de contrato
+PJCMT17_DEL,37,DA,Controle da Administração,Fiscalização do TCU em convênio
+PJCMT17_DEL,38,DA,Responsabilidade civil do Estado,Disparos de delegado para evitar violência
+PJCMT17_DEL,39,DA,Bens públicos e intervenção na propriedade,Ocupação temporária de terreno de particular
+PJCMT17_DEL,40,DA,Licitações e contratos,Inexigibilidade de licitação
+PJCMT17_DEL,41,DC,Interpretação constitucional,Método concretista de interpretação
+PJCMT17_DEL,42,DC,"Poderes, processo legislativo e controle",Mandado de segurança contra atos de PEC
+PJCMT17_DEL,43,DPP,Competência,Júri e foro por prerrogativa na Constituição estadual
+PJCMT17_DEL,44,DC,Competência legislativa,Lei estadual sobre prerrogativa de delegados
+PJCMT17_DEL,45,DPP,Competência,Competência da justiça comum estadual
+PJCMT17_DEL,46,DC,Nacionalidade,Nacionalidade de filho de estrangeiros
+PJCMT17_DEL,47,DC,Direitos políticos e partidos,Condenação criminal de parlamentar
+PJCMT17_DEL,48,DC,Direitos e garantias fundamentais e remédios,Habeas corpus e mandado de segurança
+PJCMT17_DEL,49,DC,Organização do Estado e competências,Lei municipal e livre concorrência
+PJCMT17_DEL,50,REG,Constituição do Estado de Mato Grosso,Princípios e objetivos da Constituição estadual
+PJCMT17_DEL,51,DP,Princípios penais,Princípio da insignificância
+PJCMT17_DEL,52,LPE,Estatuto do Desarmamento,Porte de arma de uso permitido
+PJCMT17_DEL,53,DP,Crimes contra o patrimônio,Restrição da liberdade da vítima nos crimes patrimoniais
+PJCMT17_DEL,54,DP,Concurso de crimes,Roubo em ônibus: concurso formal
+PJCMT17_DEL,55,LPE,Lei de Drogas,Informante de traficantes e associação
+PJCMT17_DEL,56,LPE,Lei de Drogas,Dosimetria da pena na Lei de Drogas
+PJCMT17_DEL,57,DP,Concurso de crimes,Crime continuado
+PJCMT17_DEL,58,DP,Crimes contra a dignidade sexual,Crimes sexuais e tribunais superiores
+PJCMT17_DEL,59,LPE,Lavagem de dinheiro,Aquisição de bens com produto de crime antecedente
+PJCMT17_DEL,60,DP,Crimes contra a Administração Pública e a Justiça,Crimes contra a administração pública
+PJCMT17_DEL,61,DPP,Princípios processuais,Paridade de armas
+PJCMT17_DEL,62,DPP,Lei processual no tempo,Lei processual no tempo (Lei 9.099)
+PJCMT17_DEL,63,DPP,"Prisão preventiva, cautelares e liberdade provisória",Prisão e medidas cautelares (itens)
+PJCMT17_DEL,64,DPP,Inquérito policial e investigação,Acesso do advogado aos autos do inquérito
+PJCMT17_DEL,65,DPP,Ação penal,Ação penal
+PJCMT17_DEL,66,DPP,Inquérito policial e investigação,Requerimento de arquivamento pelo MP
+PJCMT17_DEL,67,DPP,"Atos processuais, recursos e exceções",Fluência dos prazos processuais
+PJCMT17_DEL,68,LPE,Interceptação telefônica,Pressupostos da interceptação telefônica
+PJCMT17_DEL,69,DPP,Inquérito policial e investigação,Prova no inquérito policial
+PJCMT17_DEL,70,DPP,Competência,Competência no roubo a agência dos Correios
+PJCMT17_DEL,71,LI,Organização e atribuições,Órgãos de execução programática da PJC/MT
+PJCMT17_DEL,72,LPE,Outras leis especiais,Autorização de empresa de transporte de valores
+PJCMT17_DEL,73,LPE,Outras leis especiais,Produto químico controlado (reciclagem)
+PJCMT17_DEL,74,LI,Regime disciplinar,Penalidade disciplinar a delegado (LC 4/1990)
+PJCMT17_DEL,75,LI,"Direitos, vantagens e afastamentos",Aposentadoria voluntária de policial civil
+PJCMT17_DEL,76,DPP,Inquérito policial e investigação,Inquérito instaurado por delegado
+PJCMT17_DEL,77,DC,Segurança pública (art. 144) e defesa do Estado,Investigação da Polícia Federal em sequestro
+PJCMT17_DEL,78,DH,Sistema interamericano,Convenção Americana: disposições (itens)
+PJCMT17_DEL,79,LPE,Outras leis especiais,Estrangeiro: expulsão e extradição
+PJCMT17_DEL,80,DEL,Crimes eleitorais,Prisão de eleitor 15 dias antes da eleição

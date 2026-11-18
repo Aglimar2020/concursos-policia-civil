@@ -101,6 +101,39 @@
    "formato_rotulo": "Múltipla escolha",
    "gabarito": "definitivo",
    "url": "https://cdn.cebraspe.org.br/concursos/SDS_PE_16_CIVIL/arquivos/257_SDS_PE_001_01.PDF"
+  },
+  {
+   "id": "PCSE18_DEL",
+   "cenario": "CEBRASPE_SE18",
+   "rotulo": "PC-SE 2018",
+   "rotulo_curto": "PC-SE 2018",
+   "ano_prova": 2018,
+   "total": 150,
+   "formato_rotulo": "Certo/errado",
+   "gabarito": "definitivo",
+   "url": "https://cdn.cebraspe.org.br/concursos/PC_SE_18_DELEGADO/arquivos/CONHECIMENTOS_ESPECFICOS_MATRIZ.PDF"
+  },
+  {
+   "id": "PCMA17_DEL",
+   "cenario": "CEBRASPE_MA17_DEL",
+   "rotulo": "PC-MA 2018 (edital 2017)",
+   "rotulo_curto": "PC-MA 2018",
+   "ano_prova": 2018,
+   "total": 100,
+   "formato_rotulo": "Múltipla escolha",
+   "gabarito": "definitivo",
+   "url": "https://cdn.cebraspe.org.br/concursos/PC_MA_17_DELEGADO/arquivos/372_PCMADELEGADO_001_01.PDF"
+  },
+  {
+   "id": "PJCMT17_DEL",
+   "cenario": "CEBRASPE_MT17",
+   "rotulo": "PJC-MT 2017",
+   "rotulo_curto": "PJC-MT 2017",
+   "ano_prova": 2017,
+   "total": 80,
+   "formato_rotulo": "Múltipla escolha",
+   "gabarito": "definitivo",
+   "url": "https://cdn.cebraspe.org.br/concursos/PJC_MT_17_DELEGADO/arquivos/320_PJCMT_001_01.pdf"
   }
  ],
  "previsao": {

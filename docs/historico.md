@@ -23,23 +23,24 @@ Resumo das etapas que levaram a pasta do projeto "radares multibanca" ao projeto
 | – | `2e62033` | mistura 70/30 (Delegado) e 90/10 (Oficial Investigador), pelo backtest |
 | E14 | `6e08ea4` | documentação: metodologia, lacunas, histórico, guia de atualização |
 | – | `fe4335e` | reclassificação das 11 provas Cebraspe da linha OI com o vocabulário da FGV (880 questões; assuntos em comum com a FGV de 33 para 100) |
-| – | (este commit) | releitura completa e conferência item a item das 880 questões da linha OI: 33 correções, 3 mudanças de disciplina; assuntos em comum 98, assuntos de ouro 12 |
+| – | `12963e1` | releitura completa e conferência item a item das 880 questões da linha OI: 33 correções, 3 mudanças de disciplina; assuntos em comum 98, assuntos de ouro 12 |
+| E15 | (este commit) | inclusão das 8 provas Cebraspe que estavam fora da base (870 itens): Delegado 12 provas, linha OI 16; disciplina ING; backtest refeito |
 
 ## Decisões do usuário em ordem
 
 - 17/11: Lei 3.461/2019 = estatuto da PC-TO; Lei 1.818/2007 fora; escrivães Cebraspe com peso de cargo 1,0; regime disciplinar e regime jurídico dos servidores em LI.
 - 18/11 (desenho): Cebraspe como banca principal; mistura inicial 75/25 e 85/15; Aroeira 2014 fora do cálculo; Português e Informática fora do Delegado; Conhecimentos Regionais e Legislação Institucional "se o edital cobrar".
 - 18/11 (E6 a E9): REG de outro estado fora do ranking; ARQ mantida; HTML dos radares publicados lidos e salvos em `paineis/modelo/`; fontes na pilha de reserva; cores das bancas (FGV roxo, Cebraspe magenta).
-- 18/11 (E10 a E13): baixar todos os cadernos oficiais; espelhar em `G:\Meu Drive\concursos-policia-civil\provas`; inclusão das 8 provas fora da base fica para depois; PC-PB 2021 agente, q19 e q20 anuladas; mistura 70/30 e 90/10.
+- 18/11 (E10 a E13): baixar todos os cadernos oficiais; espelhar em `G:\Meu Drive\concursos-policia-civil\provas`; inclusão das 8 provas fora da base ficou para depois (feita na E15); PC-PB 2021 agente, q19 e q20 anuladas; mistura 70/30 e 90/10.
 - 18/11 (após a E14): reclassificar a linha OI do Cebraspe com o vocabulário da FGV (4 mudanças de disciplina: prisão temporária DPP → LPE); em seguida, releitura completa dos cadernos item a item (33 correções, 3 mudanças de disciplina).
 
 ## Números de partida e de chegada
 
 | | Início | Agora |
 |---|---|---|
-| Provas na base | 40 | 40 (as 8 fora da base seguem pendentes) |
-| Questões | 3.266 | 3.266 |
+| Provas na base | 40 | 48 |
+| Questões | 3.266 | 4.136 |
 | Provas Cebraspe de Delegado classificadas item a item | 3 de 9 | 9 de 9 |
-| Questões com "p. N" | 0 | 3.126 |
+| Questões com "p. N" | 0 | 3.996 |
 | Testes automáticos | 0 | 168 (166 OK, 2 pendentes por lacuna de dado) |
 | Páginas | 2 radares antigos, previsão, painel de editais | + radares PC-TO, planejador, página inicial |

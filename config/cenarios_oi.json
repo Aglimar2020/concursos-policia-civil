@@ -125,6 +125,61 @@
    "gabarito": "definitivo",
    "url": "https://cdn.cebraspe.org.br/concursos/PC_MA_17_APC/arquivos/373_SSPMA_APC_001_01.PDF",
    "cenario_proprio_especial": true
+  },
+  {
+   "id": "PCDF19_ESC",
+   "cenario": "CEBRASPE_DF19_ESC",
+   "rotulo": "PC-DF 2021 Escrivão (edital 2019)",
+   "rotulo_curto": "PC-DF 2021 Escrivão",
+   "ano_prova": 2021,
+   "total": 120,
+   "formato_rotulo": "Certo/errado",
+   "gabarito": "definitivo",
+   "url": "https://cdn.cebraspe.org.br/concursos/PC_DF_19_ESCRIVAO/arquivos/MATRIZ_519_PCDF_001_00_BONECA_COMJUSTIFICATIVA.PDF"
+  },
+  {
+   "id": "PCDF20_AGT",
+   "cenario": "CEBRASPE_DF20_AGT",
+   "rotulo": "PC-DF 2021 Agente (edital 2020)",
+   "rotulo_curto": "PC-DF 2021 Agente",
+   "ano_prova": 2021,
+   "total": 120,
+   "formato_rotulo": "Certo/errado",
+   "gabarito": "definitivo",
+   "url": "https://cdn.cebraspe.org.br/concursos/PC_DF_20_AGENTE/arquivos/PCDF_AGENTE_001_COMJUSTIFICATIVA.PDF"
+  },
+  {
+   "id": "PCSE21_AGT",
+   "cenario": "CEBRASPE_SE21_AGT",
+   "rotulo": "PC-SE 2021 Agente de Polícia Judiciária",
+   "rotulo_curto": "PC-SE 2021 Agente",
+   "ano_prova": 2021,
+   "total": 100,
+   "formato_rotulo": "Certo/errado",
+   "gabarito": "definitivo",
+   "url": "https://cdn.cebraspe.org.br/concursos/PC_SE_21/arquivos/605_PCSE_001_01.PDF"
+  },
+  {
+   "id": "PCSE21_ESC",
+   "cenario": "CEBRASPE_SE21_ESC",
+   "rotulo": "PC-SE 2021 Escrivão",
+   "rotulo_curto": "PC-SE 2021 Escrivão",
+   "ano_prova": 2021,
+   "total": 100,
+   "formato_rotulo": "Certo/errado",
+   "gabarito": "definitivo",
+   "url": "https://cdn.cebraspe.org.br/concursos/PC_SE_21/arquivos/605_PCSE_002_01.PDF"
+  },
+  {
+   "id": "PCRO22_ESC",
+   "cenario": "CEBRASPE_RO22_ESC",
+   "rotulo": "PC-RO 2022 Escrivão",
+   "rotulo_curto": "PC-RO 2022 Escrivão",
+   "ano_prova": 2022,
+   "total": 100,
+   "formato_rotulo": "Múltipla escolha",
+   "gabarito": "definitivo",
+   "url": "https://cdn.cebraspe.org.br/concursos/PC_RO_22/arquivos/733_PCROAGENTE_002_01.PDF"
   }
  ],
  "previsao": {

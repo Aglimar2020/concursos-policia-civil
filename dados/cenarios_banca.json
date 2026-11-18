@@ -800,7 +800,7 @@
    "tipo_itens": "disciplinas",
    "completo": true,
    "confianca": "media",
-   "resumo_confianca": "Prova aplicada de Delegado: 100 questões classificadas, gabarito definitivo. Lida no site do Cebraspe em 17/11/2026.",
+   "resumo_confianca": "Prova aplicada de Delegado: 100 questões classificadas, gabarito definitivo. Lida nos cadernos oficiais do Cebraspe (17 e 18/11/2026).",
    "itens": [
     {
      "codigo": "DP",
@@ -925,7 +925,7 @@
    "tipo_itens": "disciplinas",
    "completo": true,
    "confianca": "media",
-   "resumo_confianca": "Prova aplicada de Delegado: 120 questões classificadas, gabarito definitivo. Lida no site do Cebraspe em 17/11/2026.",
+   "resumo_confianca": "Prova aplicada de Delegado: 120 questões classificadas, gabarito definitivo. Lida nos cadernos oficiais do Cebraspe (17 e 18/11/2026).",
    "itens": [
     {
      "codigo": "LP",
@@ -1022,7 +1022,7 @@
    "tipo_itens": "disciplinas",
    "completo": true,
    "confianca": "media",
-   "resumo_confianca": "Prova aplicada de Delegado: 100 questões classificadas, gabarito definitivo. Lida no site do Cebraspe em 17/11/2026.",
+   "resumo_confianca": "Prova aplicada de Delegado: 100 questões classificadas, gabarito definitivo. Lida nos cadernos oficiais do Cebraspe (17 e 18/11/2026).",
    "itens": [
     {
      "codigo": "DA",
@@ -1098,7 +1098,7 @@
    "tipo_itens": "disciplinas",
    "completo": true,
    "confianca": "media",
-   "resumo_confianca": "Prova aplicada de Delegado: 80 questões classificadas, gabarito definitivo. Lida no site do Cebraspe em 17/11/2026.",
+   "resumo_confianca": "Prova aplicada de Delegado: 80 questões classificadas, gabarito definitivo. Lida nos cadernos oficiais do Cebraspe (17 e 18/11/2026).",
    "itens": [
     {
      "codigo": "LP",
@@ -1202,7 +1202,7 @@
    "tipo_itens": "disciplinas",
    "completo": true,
    "confianca": "media",
-   "resumo_confianca": "Prova aplicada de Delegado: 80 questões classificadas, gabarito definitivo. Lida no site do Cebraspe em 17/11/2026.",
+   "resumo_confianca": "Prova aplicada de Delegado: 80 questões classificadas, gabarito definitivo. Lida nos cadernos oficiais do Cebraspe (17 e 18/11/2026).",
    "itens": [
     {
      "codigo": "DP",
@@ -1299,7 +1299,7 @@
    "tipo_itens": "disciplinas",
    "completo": true,
    "confianca": "media",
-   "resumo_confianca": "Prova aplicada de Delegado: 100 questões classificadas, gabarito definitivo. Lida no site do Cebraspe em 17/11/2026.",
+   "resumo_confianca": "Prova aplicada de Delegado: 100 questões classificadas, gabarito definitivo. Lida nos cadernos oficiais do Cebraspe (17 e 18/11/2026).",
    "itens": [
     {
      "codigo": "DPP",
@@ -1410,7 +1410,7 @@
    "tipo_itens": "disciplinas",
    "completo": true,
    "confianca": "baixa",
-   "resumo_confianca": "Prova aplicada de Delegado: 100 questões classificadas, gabarito definitivo. Lida no site do Cebraspe em 17/11/2026.",
+   "resumo_confianca": "Prova aplicada de Delegado: 100 questões classificadas, gabarito definitivo. Lida nos cadernos oficiais do Cebraspe (17 e 18/11/2026).",
    "itens": [
     {
      "codigo": "DPP",
@@ -1521,138 +1521,488 @@
    ]
   },
   {
+   "id": "CEBRASPE_SE18",
+   "nome": "Cebraspe, PC-SE 2018 (prova aplicada)",
+   "banca": "Cebraspe",
+   "tipo": "estrutura_oficial",
+   "total": 150,
+   "tipo_itens": "disciplinas",
+   "completo": true,
+   "confianca": "baixa",
+   "resumo_confianca": "Prova aplicada de Delegado: 150 questões classificadas, gabarito definitivo. Lida nos cadernos oficiais do Cebraspe (17 e 18/11/2026).",
+   "itens": [
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 23,
+     "esp100": 15.33,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 20,
+     "esp100": 13.33,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LP",
+     "nome": "Língua Portuguesa",
+     "esp": 14,
+     "esp100": 9.33,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DA",
+     "nome": "Direito Administrativo",
+     "esp": 12,
+     "esp100": 8.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "CRIM",
+     "nome": "Criminologia",
+     "esp": 12,
+     "esp100": 8.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LI",
+     "nome": "Legislação Institucional",
+     "esp": 10,
+     "esp100": 6.67,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DCIV",
+     "nome": "Direito Civil e do Consumidor",
+     "esp": 10,
+     "esp100": 6.67,
+     "faixa": "B"
+    },
+    {
+     "codigo": "ML",
+     "nome": "Medicina Legal e Ciências Forenses",
+     "esp": 10,
+     "esp100": 6.67,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DEMP",
+     "nome": "Direito Empresarial",
+     "esp": 9,
+     "esp100": 6.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DC",
+     "nome": "Direito Constitucional",
+     "esp": 7,
+     "esp100": 4.67,
+     "faixa": "B"
+    },
+    {
+     "codigo": "REG",
+     "nome": "Conhecimentos Regionais",
+     "esp": 6,
+     "esp100": 4.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DEL",
+     "nome": "Direito Eleitoral",
+     "esp": 6,
+     "esp100": 4.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DAMB",
+     "nome": "Direito Ambiental",
+     "esp": 5,
+     "esp100": 3.33,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DPC",
+     "nome": "Direito Processual Civil",
+     "esp": 3,
+     "esp100": 2.0,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 2,
+     "esp100": 1.33,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DFT",
+     "nome": "Direito Financeiro e Tributário",
+     "esp": 1,
+     "esp100": 0.67,
+     "faixa": "C"
+    }
+   ],
+   "fontes": [
+    "https://cdn.cebraspe.org.br/concursos/PC_SE_18_DELEGADO/arquivos/CONHECIMENTOS_ESPECFICOS_MATRIZ.PDF"
+   ],
+   "ressalvas": [
+    "Classificação de disciplina e tema feita pelo modelo a partir do caderno; revise se algum tema parecer fora do lugar.",
+    "O desenho de cada edital muda; use junto com a média Cebraspe.",
+    "Prova de 2018: referência histórica, de 8 anos atrás."
+   ]
+  },
+  {
+   "id": "CEBRASPE_MA17_DEL",
+   "nome": "Cebraspe, PC-MA 2018 (edital 2017) (prova aplicada)",
+   "banca": "Cebraspe",
+   "tipo": "estrutura_oficial",
+   "total": 100,
+   "tipo_itens": "disciplinas",
+   "completo": true,
+   "confianca": "baixa",
+   "resumo_confianca": "Prova aplicada de Delegado: 100 questões classificadas, gabarito definitivo. Lida nos cadernos oficiais do Cebraspe (17 e 18/11/2026).",
+   "itens": [
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 18,
+     "esp100": 18.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 16,
+     "esp100": 16.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DA",
+     "nome": "Direito Administrativo",
+     "esp": 12,
+     "esp100": 12.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 11,
+     "esp100": 11.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DC",
+     "nome": "Direito Constitucional",
+     "esp": 9,
+     "esp100": 9.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "CRIM",
+     "nome": "Criminologia",
+     "esp": 8,
+     "esp100": 8.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "ML",
+     "nome": "Medicina Legal e Ciências Forenses",
+     "esp": 6,
+     "esp100": 6.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "LP",
+     "nome": "Língua Portuguesa",
+     "esp": 5,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DCIV",
+     "nome": "Direito Civil e do Consumidor",
+     "esp": 5,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DPC",
+     "nome": "Direito Processual Civil",
+     "esp": 3,
+     "esp100": 3.0,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DAGR",
+     "nome": "Direito Agrário",
+     "esp": 2,
+     "esp100": 2.0,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DFT",
+     "nome": "Direito Financeiro e Tributário",
+     "esp": 2,
+     "esp100": 2.0,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DH",
+     "nome": "Direitos Humanos",
+     "esp": 2,
+     "esp100": 2.0,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DEMP",
+     "nome": "Direito Empresarial",
+     "esp": 1,
+     "esp100": 1.0,
+     "faixa": "C"
+    }
+   ],
+   "fontes": [
+    "https://cdn.cebraspe.org.br/concursos/PC_MA_17_DELEGADO/arquivos/372_PCMADELEGADO_001_01.PDF"
+   ],
+   "ressalvas": [
+    "Classificação de disciplina e tema feita pelo modelo a partir do caderno; revise se algum tema parecer fora do lugar.",
+    "O desenho de cada edital muda; use junto com a média Cebraspe.",
+    "Prova de 2018: referência histórica, de 8 anos atrás."
+   ]
+  },
+  {
+   "id": "CEBRASPE_MT17",
+   "nome": "Cebraspe, PJC-MT 2017 (prova aplicada)",
+   "banca": "Cebraspe",
+   "tipo": "estrutura_oficial",
+   "total": 80,
+   "tipo_itens": "disciplinas",
+   "completo": true,
+   "confianca": "baixa",
+   "resumo_confianca": "Prova aplicada de Delegado: 80 questões classificadas, gabarito definitivo. Lida nos cadernos oficiais do Cebraspe (17 e 18/11/2026).",
+   "itens": [
+    {
+     "codigo": "LP",
+     "nome": "Língua Portuguesa",
+     "esp": 14,
+     "esp100": 17.5,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 12,
+     "esp100": 15.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "REG",
+     "nome": "Conhecimentos Regionais",
+     "esp": 11,
+     "esp100": 13.75,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DA",
+     "nome": "Direito Administrativo",
+     "esp": 10,
+     "esp100": 12.5,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DC",
+     "nome": "Direito Constitucional",
+     "esp": 8,
+     "esp100": 10.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 8,
+     "esp100": 10.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "ETI",
+     "nome": "Ética no Serviço Público",
+     "esp": 6,
+     "esp100": 7.5,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 6,
+     "esp100": 7.5,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LI",
+     "nome": "Legislação Institucional",
+     "esp": 3,
+     "esp100": 3.75,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DH",
+     "nome": "Direitos Humanos",
+     "esp": 1,
+     "esp100": 1.25,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DEL",
+     "nome": "Direito Eleitoral",
+     "esp": 1,
+     "esp100": 1.25,
+     "faixa": "C"
+    }
+   ],
+   "fontes": [
+    "https://cdn.cebraspe.org.br/concursos/PJC_MT_17_DELEGADO/arquivos/320_PJCMT_001_01.pdf"
+   ],
+   "ressalvas": [
+    "Classificação de disciplina e tema feita pelo modelo a partir do caderno; revise se algum tema parecer fora do lugar.",
+    "O desenho de cada edital muda; use junto com a média Cebraspe.",
+    "Prova de 2017: referência histórica, de 9 anos atrás."
+   ]
+  },
+  {
    "id": "CEBRASPE_MEDIA",
-   "nome": "Cebraspe, média ponderada das provas de Delegado (9 provas)",
+   "nome": "Cebraspe, média ponderada das provas de Delegado (12 provas)",
    "banca": "Cebraspe",
    "tipo": "historico_provas",
    "total": 100,
    "tipo_itens": "disciplinas",
    "completo": true,
    "confianca": "media",
-   "resumo_confianca": "Média do perfil por disciplina de 9 provas aplicadas de Delegado (MA 2026, DF 2026, CE 2025, AL 2023, RJ 2022, ES 2022, PB 2022, RO 2022, PE 2016), com peso por recência (2025-26 = 1; 2023 = 0,833; 2022 = 0,75; 2016 = 0,35).",
+   "resumo_confianca": "Média do perfil por disciplina de 12 provas aplicadas de Delegado (PC-MA 2026, PC-DF 2026, PC-CE 2025, PC-AL 2023, PC-RJ 2022, PC-ES 2022, PC-PB 2022, PC-RO 2022, SDS/PE 2016, PC-SE 2018, PC-MA 2018 (edital 2017), PJC-MT 2017), com peso por recência (2025-26 = 1; 2023 = 0,833; 2022 = 0,75; 2018 = 0,5; 2017 = 0,425; 2016 = 0,35).",
    "itens": [
     {
      "codigo": "DP",
      "nome": "Direito Penal",
-     "esp": 11.71,
-     "esp100": 11.71,
-     "faixa": "A"
-    },
-    {
-     "codigo": "DPP",
-     "nome": "Direito Processual Penal",
-     "esp": 11.33,
-     "esp100": 11.33,
-     "faixa": "A"
-    },
-    {
-     "codigo": "DA",
-     "nome": "Direito Administrativo",
-     "esp": 10.91,
-     "esp100": 10.91,
+     "esp": 11.85,
+     "esp100": 11.85,
      "faixa": "A"
     },
     {
      "codigo": "LPE",
      "nome": "Legislação Penal Especial",
-     "esp": 10.72,
-     "esp100": 10.72,
+     "esp": 11.38,
+     "esp100": 11.38,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 10.91,
+     "esp100": 10.91,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DA",
+     "nome": "Direito Administrativo",
+     "esp": 10.88,
+     "esp100": 10.88,
      "faixa": "A"
     },
     {
      "codigo": "DC",
      "nome": "Direito Constitucional",
-     "esp": 10.03,
-     "esp100": 10.03,
+     "esp": 9.66,
+     "esp100": 9.66,
      "faixa": "A"
     },
     {
      "codigo": "ML",
      "nome": "Medicina Legal e Ciências Forenses",
-     "esp": 8.53,
-     "esp100": 8.53,
+     "esp": 7.85,
+     "esp100": 7.85,
      "faixa": "A"
     },
     {
      "codigo": "DCIV",
      "nome": "Direito Civil e do Consumidor",
-     "esp": 6.67,
-     "esp100": 6.67,
+     "esp": 6.25,
+     "esp100": 6.25,
      "faixa": "B"
     },
     {
      "codigo": "CRIM",
      "nome": "Criminologia",
-     "esp": 5.3,
-     "esp100": 5.3,
+     "esp": 5.36,
+     "esp100": 5.36,
      "faixa": "B"
     },
     {
      "codigo": "LP",
      "nome": "Língua Portuguesa",
-     "esp": 3.89,
-     "esp100": 3.89,
-     "faixa": "C"
+     "esp": 4.94,
+     "esp100": 4.94,
+     "faixa": "B"
     },
     {
      "codigo": "DAMB",
      "nome": "Direito Ambiental",
-     "esp": 3.56,
-     "esp100": 3.56,
-     "faixa": "C"
-    },
-    {
-     "codigo": "DFT",
-     "nome": "Direito Financeiro e Tributário",
-     "esp": 3.06,
-     "esp100": 3.06,
+     "esp": 3.16,
+     "esp100": 3.16,
      "faixa": "C"
     },
     {
      "codigo": "REG",
      "nome": "Conhecimentos Regionais",
-     "esp": 2.53,
-     "esp100": 2.53,
+     "esp": 3.02,
+     "esp100": 3.02,
      "faixa": "C"
     },
     {
-     "codigo": "DH",
-     "nome": "Direitos Humanos",
-     "esp": 2.37,
-     "esp100": 2.37,
+     "codigo": "DFT",
+     "nome": "Direito Financeiro e Tributário",
+     "esp": 2.71,
+     "esp100": 2.71,
      "faixa": "C"
     },
     {
      "codigo": "LI",
      "nome": "Legislação Institucional",
-     "esp": 2.09,
-     "esp100": 2.09,
+     "esp": 2.31,
+     "esp100": 2.31,
      "faixa": "C"
     },
     {
-     "codigo": "INF",
-     "nome": "Informática e Tecnologia",
-     "esp": 2.01,
-     "esp100": 2.01,
+     "codigo": "DH",
+     "nome": "Direitos Humanos",
+     "esp": 2.15,
+     "esp100": 2.15,
      "faixa": "C"
     },
     {
      "codigo": "DEMP",
      "nome": "Direito Empresarial",
-     "esp": 1.82,
-     "esp100": 1.82,
+     "esp": 1.92,
+     "esp100": 1.92,
      "faixa": "C"
     },
     {
      "codigo": "DPC",
      "nome": "Direito Processual Civil",
-     "esp": 1.81,
-     "esp100": 1.81,
+     "esp": 1.8,
+     "esp100": 1.8,
      "faixa": "C"
     },
     {
-     "codigo": "DDIG",
-     "nome": "Direito Digital",
+     "codigo": "INF",
+     "nome": "Informática e Tecnologia",
+     "esp": 1.68,
+     "esp100": 1.68,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DEL",
+     "nome": "Direito Eleitoral",
      "esp": 0.66,
      "esp100": 0.66,
      "faixa": "C"
@@ -1660,15 +2010,22 @@
     {
      "codigo": "DAGR",
      "nome": "Direito Agrário",
-     "esp": 0.56,
-     "esp100": 0.56,
+     "esp": 0.58,
+     "esp100": 0.58,
      "faixa": "C"
     },
     {
-     "codigo": "DEL",
-     "nome": "Direito Eleitoral",
-     "esp": 0.44,
-     "esp100": 0.44,
+     "codigo": "DDIG",
+     "nome": "Direito Digital",
+     "esp": 0.55,
+     "esp100": 0.55,
+     "faixa": "C"
+    },
+    {
+     "codigo": "ETI",
+     "nome": "Ética no Serviço Público",
+     "esp": 0.37,
+     "esp100": 0.37,
      "faixa": "C"
     }
    ],
@@ -1865,111 +2222,111 @@
     {
      "codigo": "DP",
      "nome": "Direito Penal",
-     "esp": 12.44,
-     "esp100": 12.44,
-     "faixa": "A"
-    },
-    {
-     "codigo": "DPP",
-     "nome": "Direito Processual Penal",
-     "esp": 11.78,
-     "esp100": 11.78,
+     "esp": 12.64,
+     "esp100": 12.64,
      "faixa": "A"
     },
     {
      "codigo": "LPE",
      "nome": "Legislação Penal Especial",
-     "esp": 11.76,
-     "esp100": 11.76,
+     "esp": 12.23,
+     "esp100": 12.23,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 11.67,
+     "esp100": 11.67,
      "faixa": "A"
     },
     {
      "codigo": "DA",
      "nome": "Direito Administrativo",
-     "esp": 11.49,
-     "esp100": 11.49,
+     "esp": 11.58,
+     "esp100": 11.58,
      "faixa": "A"
     },
     {
      "codigo": "DC",
      "nome": "Direito Constitucional",
-     "esp": 10.16,
-     "esp100": 10.16,
+     "esp": 10.06,
+     "esp100": 10.06,
      "faixa": "A"
     },
     {
      "codigo": "ML",
      "nome": "Medicina Legal e Ciências Forenses",
-     "esp": 8.4,
-     "esp100": 8.4,
+     "esp": 8.11,
+     "esp100": 8.11,
      "faixa": "A"
     },
     {
      "codigo": "DCIV",
      "nome": "Direito Civil e do Consumidor",
-     "esp": 6.6,
-     "esp100": 6.6,
+     "esp": 6.44,
+     "esp100": 6.44,
      "faixa": "B"
     },
     {
      "codigo": "CRIM",
      "nome": "Criminologia",
-     "esp": 6.25,
-     "esp100": 6.25,
+     "esp": 6.34,
+     "esp100": 6.34,
      "faixa": "B"
     },
     {
      "codigo": "DAMB",
      "nome": "Direito Ambiental",
-     "esp": 5.02,
-     "esp100": 5.02,
+     "esp": 4.85,
+     "esp100": 4.85,
      "faixa": "B"
     },
     {
      "codigo": "DFT",
      "nome": "Direito Financeiro e Tributário",
-     "esp": 3.78,
-     "esp100": 3.78,
+     "esp": 3.63,
+     "esp100": 3.63,
      "faixa": "C"
     },
     {
      "codigo": "DH",
      "nome": "Direitos Humanos",
-     "esp": 3.11,
-     "esp100": 3.11,
+     "esp": 3.02,
+     "esp100": 3.02,
      "faixa": "C"
     },
     {
      "codigo": "DPC",
      "nome": "Direito Processual Civil",
-     "esp": 2.68,
-     "esp100": 2.68,
+     "esp": 2.7,
+     "esp100": 2.7,
      "faixa": "C"
     },
     {
      "codigo": "DEMP",
      "nome": "Direito Empresarial",
-     "esp": 2.51,
-     "esp100": 2.51,
+     "esp": 2.59,
+     "esp100": 2.59,
      "faixa": "C"
     },
     {
      "codigo": "LI",
      "nome": "Legislação Institucional",
-     "esp": 2.34,
-     "esp100": 2.34,
-     "faixa": "C"
-    },
-    {
-     "codigo": "DDIG",
-     "nome": "Direito Digital",
-     "esp": 0.88,
-     "esp100": 0.88,
+     "esp": 2.48,
+     "esp100": 2.48,
      "faixa": "C"
     },
     {
      "codigo": "DAGR",
      "nome": "Direito Agrário",
+     "esp": 0.84,
+     "esp100": 0.84,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DDIG",
+     "nome": "Direito Digital",
      "esp": 0.83,
      "esp100": 0.83,
      "faixa": "C"
@@ -1987,32 +2344,39 @@
     "Língua Portuguesa: nenhuma prova ou edital Cebraspe de Delegado de 2025–26 a traz (CE 2025, MA 2026, DF 2026, PE 2026). Fica fora do número; a discursiva avalia a língua portuguesa e a expressão escrita (TR). Aguardando o edital do PC-TO.",
     "Informática: nenhuma prova ou edital Cebraspe de Delegado de 2025–26 a traz. Fica fora do número até o edital do PC-TO.",
     "Direito Eleitoral: sem presença Cebraspe do cargo em 2025–2026. Aguardando o edital do PC-TO.",
+    "Ética no Serviço Público: sem presença Cebraspe do cargo em 2025–2026. Aguardando o edital do PC-TO.",
     "Legislação Institucional, se o edital cobrar: referência de conteúdo do TO = Lei 3.461/2019 (estatuto da PC-TO); o TR cita para Delegado a Lei federal 14.735/2023 e a Lei estadual 2.314/2010 (red. Lei 4.948/2025). Conferir no edital. O peso vem do histórico Cebraspe, sem peso inventado."
    ],
    "fora_do_numero": [
     {
      "codigo": "REG",
      "nome": "Conhecimentos Regionais",
-     "esp100_retirado": 2.37,
+     "esp100_retirado": 2.61,
      "ressalva": "Conhecimentos Regionais (História e Geografia do Tocantins): o TR e a lei estadual indicam cobrança, mas nenhuma prova Cebraspe de Delegado traz conteúdo do TO. Aguardando o edital do PC-TO."
     },
     {
      "codigo": "LP",
      "nome": "Língua Portuguesa",
-     "esp100_retirado": 1.95,
+     "esp100_retirado": 2.47,
      "ressalva": "Língua Portuguesa: nenhuma prova ou edital Cebraspe de Delegado de 2025–26 a traz (CE 2025, MA 2026, DF 2026, PE 2026). Fica fora do número; a discursiva avalia a língua portuguesa e a expressão escrita (TR). Aguardando o edital do PC-TO."
     },
     {
      "codigo": "INF",
      "nome": "Informática e Tecnologia",
-     "esp100_retirado": 1.0,
+     "esp100_retirado": 0.84,
      "ressalva": "Informática: nenhuma prova ou edital Cebraspe de Delegado de 2025–26 a traz. Fica fora do número até o edital do PC-TO."
     },
     {
      "codigo": "DEL",
      "nome": "Direito Eleitoral",
-     "esp100_retirado": 0.22,
+     "esp100_retirado": 0.33,
      "ressalva": "Direito Eleitoral: sem presença Cebraspe do cargo em 2025–2026. Aguardando o edital do PC-TO."
+    },
+    {
+     "codigo": "ETI",
+     "nome": "Ética no Serviço Público",
+     "esp100_retirado": 0.18,
+     "ressalva": "Ética no Serviço Público: sem presença Cebraspe do cargo em 2025–2026. Aguardando o edital do PC-TO."
     }
    ]
   },
@@ -2030,111 +2394,111 @@
     {
      "codigo": "DP",
      "nome": "Direito Penal",
-     "esp": 13.21,
-     "esp100": 13.21,
+     "esp": 13.35,
+     "esp100": 13.35,
      "faixa": "A"
     },
     {
      "codigo": "LPE",
      "nome": "Legislação Penal Especial",
-     "esp": 12.65,
-     "esp100": 12.65,
+     "esp": 12.98,
+     "esp100": 12.98,
      "faixa": "A"
     },
     {
      "codigo": "DPP",
      "nome": "Direito Processual Penal",
-     "esp": 12.5,
-     "esp100": 12.5,
+     "esp": 12.43,
+     "esp100": 12.43,
      "faixa": "A"
     },
     {
      "codigo": "DA",
      "nome": "Direito Administrativo",
-     "esp": 11.3,
-     "esp100": 11.3,
+     "esp": 11.36,
+     "esp100": 11.36,
      "faixa": "A"
     },
     {
      "codigo": "DC",
      "nome": "Direito Constitucional",
-     "esp": 10.89,
-     "esp100": 10.89,
+     "esp": 10.83,
+     "esp100": 10.83,
      "faixa": "A"
     },
     {
      "codigo": "ML",
      "nome": "Medicina Legal e Ciências Forenses",
-     "esp": 7.96,
-     "esp100": 7.96,
+     "esp": 7.76,
+     "esp100": 7.76,
      "faixa": "A"
     },
     {
      "codigo": "CRIM",
      "nome": "Criminologia",
-     "esp": 5.75,
-     "esp100": 5.75,
+     "esp": 5.81,
+     "esp100": 5.81,
      "faixa": "B"
     },
     {
      "codigo": "DCIV",
      "nome": "Direito Civil e do Consumidor",
-     "esp": 5.71,
-     "esp100": 5.71,
+     "esp": 5.59,
+     "esp100": 5.59,
      "faixa": "B"
     },
     {
      "codigo": "DH",
      "nome": "Direitos Humanos",
-     "esp": 4.61,
-     "esp100": 4.61,
+     "esp": 4.56,
+     "esp100": 4.56,
      "faixa": "B"
     },
     {
      "codigo": "DAMB",
      "nome": "Direito Ambiental",
-     "esp": 4.01,
-     "esp100": 4.01,
-     "faixa": "B"
+     "esp": 3.88,
+     "esp100": 3.88,
+     "faixa": "C"
     },
     {
      "codigo": "LI",
      "nome": "Legislação Institucional",
-     "esp": 3.53,
-     "esp100": 3.53,
+     "esp": 3.63,
+     "esp100": 3.63,
      "faixa": "C"
     },
     {
      "codigo": "DFT",
      "nome": "Direito Financeiro e Tributário",
-     "esp": 3.11,
-     "esp100": 3.11,
+     "esp": 3.0,
+     "esp100": 3.0,
      "faixa": "C"
     },
     {
      "codigo": "DPC",
      "nome": "Direito Processual Civil",
-     "esp": 1.86,
-     "esp100": 1.86,
+     "esp": 1.87,
+     "esp100": 1.87,
      "faixa": "C"
     },
     {
      "codigo": "DEMP",
      "nome": "Direito Empresarial",
-     "esp": 1.74,
-     "esp100": 1.74,
-     "faixa": "C"
-    },
-    {
-     "codigo": "DDIG",
-     "nome": "Direito Digital",
-     "esp": 0.61,
-     "esp100": 0.61,
+     "esp": 1.79,
+     "esp100": 1.79,
      "faixa": "C"
     },
     {
      "codigo": "DAGR",
      "nome": "Direito Agrário",
+     "esp": 0.58,
+     "esp100": 0.58,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DDIG",
+     "nome": "Direito Digital",
      "esp": 0.57,
      "esp100": 0.57,
      "faixa": "C"
@@ -2153,32 +2517,39 @@
     "Língua Portuguesa: nenhuma prova ou edital Cebraspe de Delegado de 2025–26 a traz (CE 2025, MA 2026, DF 2026, PE 2026). Fica fora do número; a discursiva avalia a língua portuguesa e a expressão escrita (TR). Aguardando o edital do PC-TO.",
     "Informática: nenhuma prova ou edital Cebraspe de Delegado de 2025–26 a traz. Fica fora do número até o edital do PC-TO.",
     "Direito Eleitoral: sem presença Cebraspe do cargo em 2025–2026. Aguardando o edital do PC-TO.",
+    "Ética no Serviço Público: sem presença Cebraspe do cargo em 2025–2026. Aguardando o edital do PC-TO.",
     "Legislação Institucional, se o edital cobrar: referência de conteúdo do TO = Lei 3.461/2019 (estatuto da PC-TO); o TR cita para Delegado a Lei federal 14.735/2023 e a Lei estadual 2.314/2010 (red. Lei 4.948/2025). Conferir no edital. O peso vem do histórico Cebraspe, sem peso inventado."
    ],
    "fora_do_numero": [
     {
      "codigo": "REG",
      "nome": "Conhecimentos Regionais",
-     "esp100_retirado": 2.39,
+     "esp100_retirado": 2.56,
      "ressalva": "Conhecimentos Regionais (História e Geografia do Tocantins): o TR e a lei estadual indicam cobrança, mas nenhuma prova Cebraspe de Delegado traz conteúdo do TO. Aguardando o edital do PC-TO."
     },
     {
      "codigo": "LP",
      "nome": "Língua Portuguesa",
-     "esp100_retirado": 1.36,
+     "esp100_retirado": 1.73,
      "ressalva": "Língua Portuguesa: nenhuma prova ou edital Cebraspe de Delegado de 2025–26 a traz (CE 2025, MA 2026, DF 2026, PE 2026). Fica fora do número; a discursiva avalia a língua portuguesa e a expressão escrita (TR). Aguardando o edital do PC-TO."
     },
     {
      "codigo": "INF",
      "nome": "Informática e Tecnologia",
-     "esp100_retirado": 0.7,
+     "esp100_retirado": 0.59,
      "ressalva": "Informática: nenhuma prova ou edital Cebraspe de Delegado de 2025–26 a traz. Fica fora do número até o edital do PC-TO."
     },
     {
      "codigo": "DEL",
      "nome": "Direito Eleitoral",
-     "esp100_retirado": 0.15,
+     "esp100_retirado": 0.23,
      "ressalva": "Direito Eleitoral: sem presença Cebraspe do cargo em 2025–2026. Aguardando o edital do PC-TO."
+    },
+    {
+     "codigo": "ETI",
+     "nome": "Ética no Serviço Público",
+     "esp100_retirado": 0.13,
+     "ressalva": "Ética no Serviço Público: sem presença Cebraspe do cargo em 2025–2026. Aguardando o edital do PC-TO."
     }
    ]
   }
@@ -2285,7 +2656,7 @@
    "origem": "edital, prova não aplicada"
   },
   {
-   "uf": "CE",
+   "uf": "PE",
    "prova": "PC-CE 2025 (prova aplicada)",
    "banca": "Cebraspe",
    "total": 100,
@@ -2295,7 +2666,7 @@
    "origem": "prova aplicada (2025)"
   },
   {
-   "uf": "AL",
+   "uf": "PE",
    "prova": "PC-AL 2023 (prova aplicada)",
    "banca": "Cebraspe",
    "total": 120,
@@ -2305,7 +2676,7 @@
    "origem": "prova aplicada (2023)"
   },
   {
-   "uf": "RJ",
+   "uf": "PE",
    "prova": "PC-RJ 2022 (prova aplicada)",
    "banca": "Cebraspe",
    "total": 100,
@@ -2315,7 +2686,7 @@
    "origem": "prova aplicada (2022)"
   },
   {
-   "uf": "ES",
+   "uf": "PE",
    "prova": "PC-ES 2022 (prova aplicada)",
    "banca": "Cebraspe",
    "total": 80,
@@ -2325,7 +2696,7 @@
    "origem": "prova aplicada (2022)"
   },
   {
-   "uf": "PB",
+   "uf": "PE",
    "prova": "PC-PB 2022 (prova aplicada)",
    "banca": "Cebraspe",
    "total": 80,
@@ -2335,7 +2706,7 @@
    "origem": "prova aplicada (2022)"
   },
   {
-   "uf": "RO",
+   "uf": "PE",
    "prova": "PC-RO 2022 (prova aplicada)",
    "banca": "Cebraspe",
    "total": 100,
@@ -2353,6 +2724,36 @@
    "reg": 1,
    "pct": 5.0,
    "origem": "prova aplicada (2016)"
+  },
+  {
+   "uf": "PE",
+   "prova": "PC-SE 2018 (prova aplicada)",
+   "banca": "Cebraspe",
+   "total": 150,
+   "li": 10,
+   "reg": 6,
+   "pct": 10.7,
+   "origem": "prova aplicada (2018)"
+  },
+  {
+   "uf": "PE",
+   "prova": "PC-MA 2018 (edital 2017) (prova aplicada)",
+   "banca": "Cebraspe",
+   "total": 100,
+   "li": 0,
+   "reg": 0,
+   "pct": 0.0,
+   "origem": "prova aplicada (2018)"
+  },
+  {
+   "uf": "PE",
+   "prova": "PJC-MT 2017 (prova aplicada)",
+   "banca": "Cebraspe",
+   "total": 80,
+   "li": 3,
+   "reg": 11,
+   "pct": 17.5,
+   "origem": "prova aplicada (2017)"
   }
  ],
  "situacao_uf": [

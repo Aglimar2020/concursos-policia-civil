@@ -14,32 +14,32 @@ Este script só lê a base e não muda parâmetros. A mistura vigente em config/
 
 ## Delegado
 
-Mistura atual: **70/30** (Cebraspe/FGV). Melhor no teste principal: **70/30** (erro médio 27,22 × 27,22 da mistura atual).
+Mistura atual: **70/30** (Cebraspe/FGV). Melhor no teste principal: **75/25** (erro médio 26,89 × 26,91 da mistura atual).
 
 Questões fora do lugar em 100, por mistura Cebraspe/FGV (variante principal):
 
 | Prova-alvo | Ano | Formato | Provas Cebraspe usadas | FGV usadas | 100/0 | 90/10 | 75/25 | 60/40 | 50/50 | 25/75 | 0/100 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| PCES22_DEL | 2022 | mc5 | 4 | 2 | 33,3 | 33,9 | 34,8 | 35,7 | 36,3 | 37,7 | 39,2 |
-| PCPB21_DEL | 2022 | mc5 | 4 | 2 | 25,0 | 23,9 | 22,8 | 21,6 | 21,1 | 21,0 | 22,3 |
-| PCRJ21_DEL | 2022 | mc5 | 4 | 2 | 32,1 | 31,1 | 29,6 | 28,7 | 28,1 | 26,5 | 25,5 |
-| PCRO22_DEL | 2022 | mc5 | 4 | 2 | 25,9 | 25,1 | 24,0 | 23,6 | 23,7 | 24,4 | 26,8 |
-| PCAL22_DEL | 2023 | ce | 5 | 2 | 24,3 | 25,5 | 27,7 | 30,0 | 31,7 | 36,0 | 40,4 |
-| PCCE25_DEL | 2025 | mc5 | 6 | 4 | 31,0 | 30,7 | 30,3 | 29,9 | 29,6 | 29,4 | 29,1 |
-| PCDF26_DEL | 2026 | ce | 8 | 5 | 27,2 | 26,8 | 26,4 | 26,5 | 26,7 | 27,4 | 28,5 |
-| PCMA26_DEL | 2026 | mc5 | 8 | 5 | 24,6 | 23,6 | 22,5 | 22,3 | 22,4 | 22,7 | 23,3 |
-| **Média** | | | | | **27,93** | **27,59** | **27,26** | **27,28** | **27,45** | **28,13** | **29,38** |
+| PCES22_DEL | 2022 | mc5 | 7 | 2 | 31,4 | 32,2 | 33,4 | 34,5 | 35,3 | 37,2 | 39,2 |
+| PCPB21_DEL | 2022 | mc5 | 7 | 2 | 23,9 | 22,7 | 21,3 | 20,5 | 20,4 | 20,6 | 22,3 |
+| PCRJ21_DEL | 2022 | mc5 | 7 | 2 | 32,0 | 31,3 | 30,2 | 29,2 | 28,5 | 26,7 | 25,5 |
+| PCRO22_DEL | 2022 | mc5 | 7 | 2 | 25,9 | 25,1 | 24,0 | 24,0 | 24,0 | 24,4 | 26,8 |
+| PCAL22_DEL | 2023 | ce | 8 | 2 | 24,7 | 25,9 | 27,8 | 30,0 | 31,7 | 36,1 | 40,4 |
+| PCCE25_DEL | 2025 | mc5 | 9 | 4 | 29,8 | 29,7 | 29,6 | 29,5 | 29,4 | 29,2 | 29,1 |
+| PCDF26_DEL | 2026 | ce | 11 | 5 | 26,7 | 26,4 | 26,1 | 26,4 | 26,6 | 27,3 | 28,5 |
+| PCMA26_DEL | 2026 | mc5 | 11 | 5 | 24,3 | 23,6 | 22,7 | 22,5 | 22,6 | 22,8 | 23,3 |
+| **Média** | | | | | **27,33** | **27,10** | **26,89** | **27,07** | **27,31** | **28,05** | **29,38** |
 
 Comparação de variantes (erro médio; mistura atual × melhor mistura de cada variante):
 
 | Variante | Mistura atual | Melhor mistura | Erro na melhor |
 |---|---|---|---|
-| Principal (até o ano do alvo; previsão 50/50; presença; recência deslocada) | 27,22 | 70/30 | 27,22 |
-| Todas as demais provas (seção 5, literal) | 26,74 | 70/30 | 26,74 |
-| Sem a regra de presença | 27,53 | 60/40 | 27,45 |
-| Lado Cebraspe só pela média ponderada (sem os 50% de recentes) | 27,06 | 70/30 | 27,06 |
-| Sem peso de recência (todas as provas com o mesmo peso) | 27,00 | 60/40 | 26,99 |
-| Recência pelo ano absoluto (sem deslocar para o alvo) | 27,28 | 70/30 | 27,28 |
+| Principal (até o ano do alvo; previsão 50/50; presença; recência deslocada) | 26,91 | 75/25 | 26,89 |
+| Todas as demais provas (seção 5, literal) | 26,69 | 70/30 | 26,69 |
+| Sem a regra de presença | 27,45 | 60/40 | 27,40 |
+| Lado Cebraspe só pela média ponderada (sem os 50% de recentes) | 26,53 | 80/20 | 26,45 |
+| Sem peso de recência (todas as provas com o mesmo peso) | 26,73 | 75/25 | 26,71 |
+| Recência pelo ano absoluto (sem deslocar para o alvo) | 26,98 | 75/25 | 26,96 |
 
 Para comparar: copiar a última prova Cebraspe anterior ao alvo erra **37,27**; duas provas Cebraspe recentes do cargo diferem entre si, em média, **34,26** (de 21,2 a 44,0). O erro do método (mistura atual) fica abaixo das duas referências.
 
@@ -47,55 +47,60 @@ Disciplinas com maior erro médio na mistura atual (pontos em 100; positivo = pr
 
 | Disciplina | Erro absoluto médio | Viés médio |
 |---|---|---|
-| LP | 5,13 | -1,94 |
-| CRIM | 4,53 | +0,35 |
-| DC | 3,99 | +1,56 |
-| DA | 3,98 | +0,03 |
-| DH | 3,71 | +0,74 |
-| REG | 3,67 | -0,47 |
-| DAMB | 3,48 | -0,04 |
-| DCIV | 3,21 | -1,79 |
+| LP | 5,06 | -1,31 |
+| CRIM | 4,45 | +0,46 |
+| DA | 3,86 | +0,08 |
+| REG | 3,77 | -0,17 |
+| DC | 3,74 | +1,27 |
+| DH | 3,60 | +0,65 |
+| DAMB | 3,40 | -0,17 |
+| DCIV | 3,19 | -2,06 |
 
 ## Oficial Investigador (linha agente/investigador/escrivão)
 
-Mistura atual: **90/10** (Cebraspe/FGV). Melhor no teste principal: **90/10** (erro médio 26,77 × 26,77 da mistura atual).
+Mistura atual: **90/10** (Cebraspe/FGV). Melhor no teste principal: **70/30** (erro médio 29,44 × 29,82 da mistura atual).
 
 Questões fora do lugar em 100, por mistura Cebraspe/FGV (variante principal):
 
 | Prova-alvo | Ano | Formato | Provas Cebraspe usadas | FGV usadas | 100/0 | 90/10 | 75/25 | 60/40 | 50/50 | 25/75 | 0/100 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| PCAL21_AGT | 2021 | ce | 7 | 2 | 9,2 | 9,5 | 11,1 | 13,2 | 14,7 | 19,1 | 24,7 |
-| PCAL21_ESC | 2021 | ce | 7 | 2 | 9,6 | 10,0 | 11,7 | 13,9 | 15,4 | 19,7 | 24,9 |
-| PCPB21_AGT | 2022 | mc5 | 10 | 6 | 38,3 | 38,5 | 38,8 | 39,1 | 39,3 | 40,4 | 41,7 |
-| PCPB21_ESC | 2022 | mc5 | 10 | 6 | 39,5 | 39,9 | 40,6 | 41,3 | 41,8 | 43,6 | 45,5 |
-| PCRO22_AGT | 2022 | mc5 | 10 | 6 | 37,4 | 35,9 | 33,9 | 33,0 | 32,5 | 31,6 | 32,0 |
-| **Média** | | | | | **26,78** | **26,77** | **27,23** | **28,08** | **28,74** | **30,90** | **33,76** |
+| PCAL21_AGT | 2021 | ce | 11 | 2 | 27,1 | 27,0 | 27,0 | 27,6 | 28,3 | 30,9 | 33,9 |
+| PCAL21_ESC | 2021 | ce | 11 | 2 | 25,4 | 25,2 | 25,3 | 26,1 | 27,1 | 30,0 | 33,5 |
+| PCDF19_ESC | 2021 | ce | 11 | 2 | 28,9 | 28,1 | 26,9 | 25,7 | 24,9 | 23,0 | 24,3 |
+| PCDF20_AGT | 2021 | ce | 11 | 2 | 30,5 | 28,8 | 26,3 | 24,7 | 24,5 | 25,7 | 27,0 |
+| PCSE21_AGT | 2021 | ce | 11 | 2 | 25,9 | 25,8 | 26,2 | 26,6 | 26,9 | 28,3 | 30,4 |
+| PCSE21_ESC | 2021 | ce | 11 | 2 | 31,0 | 31,1 | 31,9 | 32,7 | 33,2 | 34,9 | 37,2 |
+| PCPB21_AGT | 2022 | mc5 | 15 | 6 | 37,8 | 38,2 | 38,8 | 39,4 | 39,7 | 40,7 | 41,7 |
+| PCPB21_ESC | 2022 | mc5 | 15 | 6 | 40,7 | 41,1 | 41,6 | 42,2 | 42,6 | 43,5 | 44,4 |
+| PCRO22_AGT | 2022 | mc5 | 15 | 6 | 27,5 | 26,5 | 25,2 | 24,8 | 24,5 | 24,9 | 26,3 |
+| PCRO22_ESC | 2022 | mc5 | 15 | 6 | 27,5 | 26,5 | 25,2 | 25,1 | 25,2 | 25,9 | 27,3 |
+| **Média** | | | | | **30,23** | **29,82** | **29,45** | **29,48** | **29,70** | **30,78** | **32,61** |
 
 Comparação de variantes (erro médio; mistura atual × melhor mistura de cada variante):
 
 | Variante | Mistura atual | Melhor mistura | Erro na melhor |
 |---|---|---|---|
-| Principal (até o ano do alvo; previsão 50/50; presença; recência deslocada) | 26,77 | 90/10 | 26,77 |
-| Todas as demais provas (seção 5, literal) | 33,91 | 25/75 | 32,56 |
-| Sem a regra de presença | 27,89 | 100/0 | 27,36 |
-| Lado Cebraspe só pela média ponderada (sem os 50% de recentes) | 29,32 | 80/20 | 29,17 |
-| Sem peso de recência (todas as provas com o mesmo peso) | 26,79 | 100/0 | 26,78 |
-| Recência pelo ano absoluto (sem deslocar para o alvo) | 26,64 | 100/0 | 26,64 |
+| Principal (até o ano do alvo; previsão 50/50; presença; recência deslocada) | 29,82 | 70/30 | 29,44 |
+| Todas as demais provas (seção 5, literal) | 30,43 | 40/60 | 29,91 |
+| Sem a regra de presença | 30,22 | 80/20 | 30,09 |
+| Lado Cebraspe só pela média ponderada (sem os 50% de recentes) | 29,83 | 70/30 | 29,63 |
+| Sem peso de recência (todas as provas com o mesmo peso) | 29,80 | 75/25 | 29,53 |
+| Recência pelo ano absoluto (sem deslocar para o alvo) | 29,85 | 70/30 | 29,43 |
 
-Para comparar: copiar a última prova Cebraspe anterior ao alvo erra **32,20**; duas provas Cebraspe recentes do cargo diferem entre si, em média, **41,37** (de 2,5 a 55,0). O erro do método (mistura atual) fica abaixo das duas referências.
+Para comparar: copiar a última prova Cebraspe anterior ao alvo erra **29,72**; duas provas Cebraspe recentes do cargo diferem entre si, em média, **37,31** (de 2,0 a 55,0). O erro do método NÃO fica abaixo das duas referências.
 
 Disciplinas com maior erro médio na mistura atual (pontos em 100; positivo = previu mais do que caiu):
 
 | Disciplina | Erro absoluto médio | Viés médio |
 |---|---|---|
-| LPE | 7,12 | +0,74 |
-| ARQ | 4,79 | -2,21 |
-| CONT | 4,71 | -2,90 |
-| INF | 3,57 | -1,52 |
-| DH | 3,52 | +0,28 |
-| REG | 3,45 | -0,29 |
-| DA | 3,39 | +2,85 |
-| ETI | 3,14 | +0,61 |
+| LPE | 6,10 | +0,87 |
+| CONT | 5,45 | -1,74 |
+| DP | 4,99 | +0,53 |
+| ARQ | 4,14 | -1,14 |
+| DA | 3,61 | +1,55 |
+| EST | 3,23 | -1,21 |
+| INF | 3,19 | -0,86 |
+| LP | 3,18 | +0,97 |
 
 ## Leitura e limites
 

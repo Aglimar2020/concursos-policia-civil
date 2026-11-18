@@ -1381,5 +1381,357 @@
   ],
   "observacao": "Aplicada em 29/08/2021; cancelada pelo Edital 5 (29/10/2021, investigação de fraude) e restabelecida em 2022 pelo Edital 6, que o tornou sem efeito. Gabarito definitivo do Cebraspe. Texto do caderno do Cebraspe sem mapeamento de fonte; classificação feita pela cópia legível do caderno no QConcursos.",
   "classificacao_vocabulario": "vocabulário fino da linha OI (E14, 18/11/2026): subtemas harmonizados com a FGV; gabarito inalterado"
+ },
+ {
+  "id": "PCSE18_DEL",
+  "banca": "Cebraspe",
+  "uf": "SE",
+  "ano": 2018,
+  "ano_prova": 2018,
+  "ano_edital": 2018,
+  "ano_edital_fonte": "cabeçalho do caderno (Aplicação: 2018) e página PC_SE_18_DELEGADO",
+  "formato": "ce",
+  "formato_fonte": "inferido das letras do gabarito",
+  "nome": "PC-SE – Delegado de Polícia (2018)",
+  "cargo": "Delegado",
+  "grupo_cargo": "delegado",
+  "n_questoes": 150,
+  "uso": "completa",
+  "peso_cargo": 1.0,
+  "peso_no_radar": {},
+  "gabarito_situacao": "definitivo",
+  "url_caderno": "https://cdn.cebraspe.org.br/concursos/PC_SE_18_DELEGADO/arquivos/CONHECIMENTOS_GERAIS_MATRIZ.PDF",
+  "url_gabarito": "https://cdn.cebraspe.org.br/concursos/PC_SE_18_DELEGADO/arquivos/GAB_DEFINITIVO_MATRIZ_414_PCSE_CG1.PDF",
+  "url_pagina": "https://www.cebraspe.org.br/concursos/PC_SE_18_DELEGADO",
+  "fonte_oficial": true,
+  "radares_de_origem": [
+   "entrada_manual"
+  ],
+  "partes": [
+   {
+    "nome": "Conhecimentos gerais",
+    "caderno_url": "https://cdn.cebraspe.org.br/concursos/PC_SE_18_DELEGADO/arquivos/CONHECIMENTOS_GERAIS_MATRIZ.PDF",
+    "gabarito_url": "https://cdn.cebraspe.org.br/concursos/PC_SE_18_DELEGADO/arquivos/GAB_DEFINITIVO_MATRIZ_414_PCSE_CG1.PDF",
+    "itens": "1-30",
+    "n": 30,
+    "lido_em": "2026-11-18"
+   },
+   {
+    "nome": "Conhecimentos específicos",
+    "caderno_url": "https://cdn.cebraspe.org.br/concursos/PC_SE_18_DELEGADO/arquivos/CONHECIMENTOS_ESPECFICOS_MATRIZ.PDF",
+    "gabarito_url": "https://cdn.cebraspe.org.br/concursos/PC_SE_18_DELEGADO/arquivos/GAB_DEFINITIVO_MATRIZ_414_PCSE_001_00.PDF",
+    "itens": "31-150",
+    "n": 120,
+    "lido_em": "2026-11-18"
+   }
+  ],
+  "classificacao": "item a item (E15, 18/11/2026); gabarito definitivo oficial lido do PDF; ano da prova: cabeçalho do caderno (Aplicação: 2018) e página PC_SE_18_DELEGADO"
+ },
+ {
+  "id": "PCMA17_DEL",
+  "banca": "Cebraspe",
+  "uf": "MA",
+  "ano": 2018,
+  "ano_prova": 2018,
+  "ano_edital": 2017,
+  "ano_edital_fonte": "gabarito definitivo (Aplicação: 28/1/2018)",
+  "formato": "mc5",
+  "formato_fonte": "inferido das letras do gabarito",
+  "nome": "PC-MA – Delegado de Polícia Civil (edital 2017, prova 28/01/2018)",
+  "cargo": "Delegado",
+  "grupo_cargo": "delegado",
+  "n_questoes": 100,
+  "uso": "completa",
+  "peso_cargo": 1.0,
+  "peso_no_radar": {},
+  "gabarito_situacao": "definitivo",
+  "url_caderno": "https://cdn.cebraspe.org.br/concursos/PC_MA_17_DELEGADO/arquivos/372_PCMADELEGADO_001_01.PDF",
+  "url_gabarito": "https://cdn.cebraspe.org.br/concursos/PC_MA_17_DELEGADO/arquivos/GAB_DEFINITIVO_372_PCMADELEGADO_001_01.PDF",
+  "url_pagina": "https://www.cebraspe.org.br/concursos/PC_MA_17_DELEGADO",
+  "fonte_oficial": true,
+  "radares_de_origem": [
+   "entrada_manual"
+  ],
+  "partes": [
+   {
+    "nome": "Caderno único",
+    "caderno_url": "https://cdn.cebraspe.org.br/concursos/PC_MA_17_DELEGADO/arquivos/372_PCMADELEGADO_001_01.PDF",
+    "gabarito_url": "https://cdn.cebraspe.org.br/concursos/PC_MA_17_DELEGADO/arquivos/GAB_DEFINITIVO_372_PCMADELEGADO_001_01.PDF",
+    "itens": "1-100",
+    "n": 100,
+    "lido_em": "2026-11-18"
+   }
+  ],
+  "classificacao": "item a item (E15, 18/11/2026); gabarito definitivo oficial lido do PDF; ano da prova: gabarito definitivo (Aplicação: 28/1/2018)"
+ },
+ {
+  "id": "PJCMT17_DEL",
+  "banca": "Cebraspe",
+  "uf": "MT",
+  "ano": 2017,
+  "ano_prova": 2017,
+  "ano_edital": 2017,
+  "ano_edital_fonte": "gabarito definitivo (Aplicação: 8/10/2017)",
+  "formato": "mc5",
+  "formato_fonte": "inferido das letras do gabarito",
+  "nome": "PJC-MT – Delegado de Polícia (2017)",
+  "cargo": "Delegado",
+  "grupo_cargo": "delegado",
+  "n_questoes": 80,
+  "uso": "completa",
+  "peso_cargo": 1.0,
+  "peso_no_radar": {},
+  "gabarito_situacao": "definitivo",
+  "url_caderno": "https://cdn.cebraspe.org.br/concursos/PJC_MT_17_DELEGADO/arquivos/320_PJCMT_CG1_01.pdf",
+  "url_gabarito": "https://cdn.cebraspe.org.br/concursos/PJC_MT_17_DELEGADO/arquivos/Gab_Definitivo_320_PJCMT_CG1_01.pdf",
+  "url_pagina": "https://www.cebraspe.org.br/concursos/PJC_MT_17_DELEGADO",
+  "fonte_oficial": true,
+  "radares_de_origem": [
+   "entrada_manual"
+  ],
+  "partes": [
+   {
+    "nome": "Conhecimentos gerais",
+    "caderno_url": "https://cdn.cebraspe.org.br/concursos/PJC_MT_17_DELEGADO/arquivos/320_PJCMT_CG1_01.pdf",
+    "gabarito_url": "https://cdn.cebraspe.org.br/concursos/PJC_MT_17_DELEGADO/arquivos/Gab_Definitivo_320_PJCMT_CG1_01.pdf",
+    "itens": "1-30",
+    "n": 30,
+    "lido_em": "2026-11-18"
+   },
+   {
+    "nome": "Conhecimentos específicos",
+    "caderno_url": "https://cdn.cebraspe.org.br/concursos/PJC_MT_17_DELEGADO/arquivos/320_PJCMT_001_01.pdf",
+    "gabarito_url": "https://cdn.cebraspe.org.br/concursos/PJC_MT_17_DELEGADO/arquivos/Gab_Definitivo_320_PJCMT_001_01.pdf",
+    "itens": "31-80",
+    "n": 50,
+    "lido_em": "2026-11-18"
+   }
+  ],
+  "classificacao": "item a item (E15, 18/11/2026); gabarito definitivo oficial lido do PDF; ano da prova: gabarito definitivo (Aplicação: 8/10/2017)"
+ },
+ {
+  "id": "PCDF19_ESC",
+  "banca": "Cebraspe",
+  "uf": "DF",
+  "ano": 2021,
+  "ano_prova": 2021,
+  "ano_edital": 2019,
+  "ano_edital_fonte": "capa do caderno (Aplicação: 2021) e edital nº 1 de 03/12/2019 (cabeçalho do gabarito)",
+  "formato": "ce",
+  "formato_fonte": "inferido das letras do gabarito",
+  "nome": "PC-DF – Escrivão de Polícia (edital 2019, prova 2021)",
+  "cargo": "Escrivão de Polícia",
+  "grupo_cargo": "escrivao",
+  "n_questoes": 120,
+  "uso": "completa",
+  "peso_cargo": 1.0,
+  "peso_no_radar": {},
+  "gabarito_situacao": "definitivo",
+  "url_caderno": "https://cdn.cebraspe.org.br/concursos/PC_DF_19_ESCRIVAO/arquivos/MATRIZ_519_PCDF_001_00_BONECA_COMJUSTIFICATIVA.PDF",
+  "url_gabarito": "https://cdn.cebraspe.org.br/concursos/PC_DF_19_ESCRIVAO/arquivos/GAB_DEFINITIVO_MATRIZ_519_PCDF_CB1_00.PDF",
+  "url_pagina": "https://www.cebraspe.org.br/concursos/PC_DF_19_ESCRIVAO",
+  "fonte_oficial": true,
+  "radares_de_origem": [
+   "entrada_manual"
+  ],
+  "partes": [
+   {
+    "nome": "Conhecimentos básicos",
+    "caderno_url": "https://cdn.cebraspe.org.br/concursos/PC_DF_19_ESCRIVAO/arquivos/MATRIZ_519_PCDF_001_00_BONECA_COMJUSTIFICATIVA.PDF",
+    "gabarito_url": "https://cdn.cebraspe.org.br/concursos/PC_DF_19_ESCRIVAO/arquivos/GAB_DEFINITIVO_MATRIZ_519_PCDF_CB1_00.PDF",
+    "itens": "1-50",
+    "n": 50,
+    "lido_em": "2026-11-18"
+   },
+   {
+    "nome": "Conhecimentos específicos",
+    "caderno_url": "https://cdn.cebraspe.org.br/concursos/PC_DF_19_ESCRIVAO/arquivos/MATRIZ_519_PCDF_001_00_BONECA_COMJUSTIFICATIVA.PDF",
+    "gabarito_url": "https://cdn.cebraspe.org.br/concursos/PC_DF_19_ESCRIVAO/arquivos/GAB_DEFINITIVO_MATRIZ_519_PCDF_001_00.PDF",
+    "itens": "51-120",
+    "n": 70,
+    "lido_em": "2026-11-18"
+   }
+  ],
+  "classificacao": "item a item (E15, 18/11/2026); gabarito definitivo oficial lido do PDF; ano da prova: capa do caderno (Aplicação: 2021) e edital nº 1 de 03/12/2019 (cabeçalho do gabarito)"
+ },
+ {
+  "id": "PCDF20_AGT",
+  "banca": "Cebraspe",
+  "uf": "DF",
+  "ano": 2021,
+  "ano_prova": 2021,
+  "ano_edital": 2020,
+  "ano_edital_fonte": "capa do caderno (Aplicação: 2021); ano do edital pelo nome da página PC_DF_20_AGENTE (não verificado no edital)",
+  "formato": "ce",
+  "formato_fonte": "inferido das letras do gabarito",
+  "nome": "PC-DF – Agente de Polícia (edital 2020, prova 2021)",
+  "cargo": "Agente de Polícia",
+  "grupo_cargo": "investigador_agente",
+  "n_questoes": 120,
+  "uso": "completa",
+  "peso_cargo": 1.0,
+  "peso_no_radar": {},
+  "gabarito_situacao": "definitivo",
+  "url_caderno": "https://cdn.cebraspe.org.br/concursos/PC_DF_20_AGENTE/arquivos/PCDF_AGENTE_CB1_COMJUSTIFICATIVA.PDF",
+  "url_gabarito": "https://cdn.cebraspe.org.br/concursos/PC_DF_20_AGENTE/arquivos/GAB_DEFINITIVO_MATRIZ_550_PCDF_AGENTE_CB1_00.PDF",
+  "url_pagina": "https://www.cebraspe.org.br/concursos/PC_DF_20_AGENTE",
+  "fonte_oficial": true,
+  "radares_de_origem": [
+   "entrada_manual"
+  ],
+  "partes": [
+   {
+    "nome": "Conhecimentos básicos",
+    "caderno_url": "https://cdn.cebraspe.org.br/concursos/PC_DF_20_AGENTE/arquivos/PCDF_AGENTE_CB1_COMJUSTIFICATIVA.PDF",
+    "gabarito_url": "https://cdn.cebraspe.org.br/concursos/PC_DF_20_AGENTE/arquivos/GAB_DEFINITIVO_MATRIZ_550_PCDF_AGENTE_CB1_00.PDF",
+    "itens": "1-50",
+    "n": 50,
+    "lido_em": "2026-11-18"
+   },
+   {
+    "nome": "Conhecimentos específicos",
+    "caderno_url": "https://cdn.cebraspe.org.br/concursos/PC_DF_20_AGENTE/arquivos/PCDF_AGENTE_001_COMJUSTIFICATIVA.PDF",
+    "gabarito_url": "https://cdn.cebraspe.org.br/concursos/PC_DF_20_AGENTE/arquivos/GAB_DEFINITIVO_MATRIZ_550_PCDF_AGENTE_001_00.PDF",
+    "itens": "51-120",
+    "n": 70,
+    "lido_em": "2026-11-18"
+   }
+  ],
+  "classificacao": "item a item (E15, 18/11/2026); gabarito definitivo oficial lido do PDF; ano da prova: capa do caderno (Aplicação: 2021); ano do edital pelo nome da página PC_DF_20_AGENTE (não verificado no edital)"
+ },
+ {
+  "id": "PCSE21_AGT",
+  "banca": "Cebraspe",
+  "uf": "SE",
+  "ano": 2021,
+  "ano_prova": 2021,
+  "ano_edital": 2021,
+  "ano_edital_fonte": "caderno (Edital: 2021); aplicação em 19/09/2021 segundo imprensa (fonte_oficial = não)",
+  "formato": "ce",
+  "formato_fonte": "inferido das letras do gabarito",
+  "nome": "PC-SE – Agente de Polícia Judiciária (2021)",
+  "cargo": "Agente de Polícia Judiciária",
+  "grupo_cargo": "investigador_agente",
+  "n_questoes": 100,
+  "uso": "completa",
+  "peso_cargo": 1.0,
+  "peso_no_radar": {},
+  "gabarito_situacao": "definitivo",
+  "url_caderno": "https://cdn.cebraspe.org.br/concursos/PC_SE_21/arquivos/605_PCSE_CG1_01.PDF",
+  "url_gabarito": "https://cdn.cebraspe.org.br/concursos/PC_SE_21/arquivos/GAB_DEFINITIVO_605_PCSE_CG1_01.PDF",
+  "url_pagina": "https://www.cebraspe.org.br/concursos/PC_SE_21",
+  "fonte_oficial": true,
+  "radares_de_origem": [
+   "entrada_manual"
+  ],
+  "partes": [
+   {
+    "nome": "Conhecimentos gerais",
+    "caderno_url": "https://cdn.cebraspe.org.br/concursos/PC_SE_21/arquivos/605_PCSE_CG1_01.PDF",
+    "gabarito_url": "https://cdn.cebraspe.org.br/concursos/PC_SE_21/arquivos/GAB_DEFINITIVO_605_PCSE_CG1_01.PDF",
+    "itens": "1-30",
+    "n": 30,
+    "lido_em": "2026-11-18"
+   },
+   {
+    "nome": "Conhecimentos específicos",
+    "caderno_url": "https://cdn.cebraspe.org.br/concursos/PC_SE_21/arquivos/605_PCSE_001_01.PDF",
+    "gabarito_url": "https://cdn.cebraspe.org.br/concursos/PC_SE_21/arquivos/GAB_DEFINITIVO_605_PCSE_001_01.PDF",
+    "itens": "31-100",
+    "n": 70,
+    "lido_em": "2026-11-18"
+   }
+  ],
+  "classificacao": "item a item (E15, 18/11/2026); gabarito definitivo oficial lido do PDF; ano da prova: caderno (Edital: 2021); aplicação em 19/09/2021 segundo imprensa (fonte_oficial = não)"
+ },
+ {
+  "id": "PCSE21_ESC",
+  "banca": "Cebraspe",
+  "uf": "SE",
+  "ano": 2021,
+  "ano_prova": 2021,
+  "ano_edital": 2021,
+  "ano_edital_fonte": "caderno (Edital: 2021); aplicação em 19/09/2021 segundo imprensa (fonte_oficial = não)",
+  "formato": "ce",
+  "formato_fonte": "inferido das letras do gabarito",
+  "nome": "PC-SE – Escrivão de Polícia (2021)",
+  "cargo": "Escrivão de Polícia",
+  "grupo_cargo": "escrivao",
+  "n_questoes": 100,
+  "uso": "completa",
+  "peso_cargo": 1.0,
+  "peso_no_radar": {},
+  "gabarito_situacao": "definitivo",
+  "url_caderno": "https://cdn.cebraspe.org.br/concursos/PC_SE_21/arquivos/605_PCSE_CG1_01.PDF",
+  "url_gabarito": "https://cdn.cebraspe.org.br/concursos/PC_SE_21/arquivos/GAB_DEFINITIVO_605_PCSE_CG1_01.PDF",
+  "url_pagina": "https://www.cebraspe.org.br/concursos/PC_SE_21",
+  "fonte_oficial": true,
+  "radares_de_origem": [
+   "entrada_manual"
+  ],
+  "partes": [
+   {
+    "nome": "Conhecimentos gerais",
+    "caderno_url": "https://cdn.cebraspe.org.br/concursos/PC_SE_21/arquivos/605_PCSE_CG1_01.PDF",
+    "gabarito_url": "https://cdn.cebraspe.org.br/concursos/PC_SE_21/arquivos/GAB_DEFINITIVO_605_PCSE_CG1_01.PDF",
+    "itens": "1-30",
+    "n": 30,
+    "lido_em": "2026-11-18"
+   },
+   {
+    "nome": "Conhecimentos específicos",
+    "caderno_url": "https://cdn.cebraspe.org.br/concursos/PC_SE_21/arquivos/605_PCSE_002_01.PDF",
+    "gabarito_url": "https://cdn.cebraspe.org.br/concursos/PC_SE_21/arquivos/GAB_DEFINITIVO_605_PCSE_002_01.PDF",
+    "itens": "31-100",
+    "n": 70,
+    "lido_em": "2026-11-18"
+   }
+  ],
+  "classificacao": "item a item (E15, 18/11/2026); gabarito definitivo oficial lido do PDF; ano da prova: caderno (Edital: 2021); aplicação em 19/09/2021 segundo imprensa (fonte_oficial = não)"
+ },
+ {
+  "id": "PCRO22_ESC",
+  "banca": "Cebraspe",
+  "uf": "RO",
+  "ano": 2022,
+  "ano_prova": 2022,
+  "ano_edital": 2022,
+  "ano_edital_fonte": "gabarito definitivo (Aplicação: 9/10/2022)",
+  "formato": "mc5",
+  "formato_fonte": "inferido das letras do gabarito",
+  "nome": "PC-RO – Escrivão de Polícia (2022)",
+  "cargo": "Escrivão de Polícia",
+  "grupo_cargo": "escrivao",
+  "n_questoes": 100,
+  "uso": "completa",
+  "peso_cargo": 1.0,
+  "peso_no_radar": {},
+  "gabarito_situacao": "definitivo",
+  "url_caderno": "https://cdn.cebraspe.org.br/concursos/PC_RO_22/arquivos/733_PCROAGENTE_CG2_01.PDF",
+  "url_gabarito": "https://cdn.cebraspe.org.br/concursos/PC_RO_22/arquivos/GAB_DEFINITIVO_733_PCROAGENTE_CG2_01.PDF",
+  "url_pagina": "https://www.cebraspe.org.br/concursos/PC_RO_22",
+  "fonte_oficial": true,
+  "radares_de_origem": [
+   "entrada_manual"
+  ],
+  "partes": [
+   {
+    "nome": "Conhecimentos gerais",
+    "caderno_url": "https://cdn.cebraspe.org.br/concursos/PC_RO_22/arquivos/733_PCROAGENTE_CG2_01.PDF",
+    "gabarito_url": "https://cdn.cebraspe.org.br/concursos/PC_RO_22/arquivos/GAB_DEFINITIVO_733_PCROAGENTE_CG2_01.PDF",
+    "itens": "1-30",
+    "n": 30,
+    "lido_em": "2026-11-18"
+   },
+   {
+    "nome": "Conhecimentos específicos",
+    "caderno_url": "https://cdn.cebraspe.org.br/concursos/PC_RO_22/arquivos/733_PCROAGENTE_002_01.PDF",
+    "gabarito_url": "https://cdn.cebraspe.org.br/concursos/PC_RO_22/arquivos/GAB_DEFINITIVO_733_PCROAGENTE_002_01.PDF",
+    "itens": "31-100",
+    "n": 70,
+    "lido_em": "2026-11-18"
+   }
+  ],
+  "classificacao": "item a item (E15, 18/11/2026); gabarito definitivo oficial lido do PDF; ano da prova: gabarito definitivo (Aplicação: 9/10/2022)"
  }
 ]

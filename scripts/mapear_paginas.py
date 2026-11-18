@@ -7,7 +7,7 @@ da seguinte; vale a volta, que não cai na capa nem nas instruções; divergênc
 que estão na base (provas parciais não são contínuas) e recusa padrão que ponha mais itens numa página do que o
 teto do formato (grade de rascunho). Testa os padrões de
 config/biblioteca.json na ordem e fica com o primeiro que acha todos os itens da parte; se nenhum achar, a parte
-fica sem página (lacuna relatada). Nada do texto é guardado: só prova, número, parte, página e padrão usado.
+fica sem página (lacuna relatada). PDF sem camada de texto: páginas em config/biblioteca.json → mapeamento.paginas_manuais. Nada do texto é guardado: só prova, número, parte, página e padrão usado.
 
 Uso: py -3 -X utf8 -I scripts/mapear_paginas.py
 """
@@ -72,7 +72,8 @@ def main():
     for p in bib.provas_lista():
         teto = m["max_por_pagina"].get(p.get("formato") or "", m["max_por_pagina"]["padrao"])
         for parte in bib.partes(p):
-            cad = next(x for x in arqs if x["prova_id"] == p["id"] and x["parte"] == parte["nome"] and x["tipo"] == "caderno")
+            # o arquivo vem do link da parte (um caderno pode servir a duas partes, como no PC-DF 2019)
+            cad = next(x for x in arqs if x["prova_id"] == p["id"] and x["url"] == parte["caderno_url"])
             path = os.path.join(bib.RAIZ, cad["arquivo"])
             a, b = map(int, parte["itens"].split("-"))
             if not os.path.exists(path):
@@ -80,6 +81,13 @@ def main():
                 continue
             nums = sorted(n for n in base.get(p["id"], []) if len(bib.partes(p)) == 1 or a <= n <= b)
             L = linhas(path)
+            manual = m.get("paginas_manuais", {}).get(p["id"], {}).get(parte["nome"])
+            if manual and not any(t.strip() for _, t in L):  # PDF sem camada de texto: páginas lidas à mão nas imagens
+                for faixa, pg in manual.items():
+                    x, y = map(int, faixa.split("-"))
+                    saida += [{"prova_id": p["id"], "numero": k, "parte": parte["nome"], "pg": pg, "padrao": "manual",
+                               "conferencia": "conferida à mão (PDF sem texto)"} for k in nums if x <= k <= y]
+                continue
             for i, pad in enumerate(padroes):
                 ida, volta = sequencia(L, nums, pad), sequencia_inversa(L, nums, pad)
                 if len(ida) < len(nums) or len(volta) < len(nums):

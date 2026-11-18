@@ -4,7 +4,7 @@ Levantamento de 18/11/2026 na página de concursos do Cebraspe (encerrados e em 
 
 ## A. Já na base
 
-### Delegado (9 provas)
+### Delegado (9 provas; mais 3 em B, incluídas na E15)
 
 Cadernos em duas partes (conhecimentos gerais em PDF separado): PC-ES 2022, PC-PB 2022, PC-RO 2022 (o Delegado usa o `CG2`; o `CG1`, de 30 questões, é de outros cargos) e PC-AL 2023. Os PDFs de conhecimentos gerais foram localizados em 18/11/2026 no mesmo diretório oficial, pelo padrão de nome `_CG1_01`/`_CG2_01`, e lidos na etapa E8.
 
@@ -20,7 +20,7 @@ Cadernos em duas partes (conhecimentos gerais em PDF separado): PC-ES 2022, PC-P
 | PC-DF – Delegado de Polícia (itens certo/errado) (`PCDF26_DEL`) | [PC_DF_26_DELEGADO](https://www.cebraspe.org.br/concursos/PC_DF_26_DELEGADO) | [caderno](https://cdn.cebraspe.org.br/concursos/pc_df_26_delegado/arquivos/710BA7293977732DDD213CAE2E329E52507C348D3E446135F8978861CDA880F1.pdf) | [gabarito](https://cdn.cebraspe.org.br/concursos/pc_df_26_delegado/arquivos/793E15AB2B5B357F2DD614A0ACAEE093B9DFE97618931164855D005CDFF89841.pdf) |
 | PC-MA – Delegado de Polícia Civil (`PCMA26_DEL`) | [PC_MA_26_DELEGADO](https://www.cebraspe.org.br/concursos/PC_MA_26_DELEGADO) | [caderno](https://cdn.cebraspe.org.br/concursos/pc_ma_26_delegado/arquivos/656D00BAE831C932D2309E85E6891E3D78938C176E115A3AFEEF23B66F3D607E.pdf) | [gabarito](https://cdn.cebraspe.org.br/concursos/pc_ma_26_delegado/arquivos/9892AC4A388835CB0E67704806457AFA7174603677B44DF48E96E8DC06C9D10B.pdf) |
 
-### Agente, Investigador e Escrivão (11 provas)
+### Agente, Investigador e Escrivão (11 provas; mais 5 em B, incluídas na E15)
 
 | Prova | Concurso (Cebraspe) | Caderno | Gabarito |
 |---|---|---|---|
@@ -48,7 +48,9 @@ Cadernos em duas partes (conhecimentos gerais em PDF separado): PC-ES 2022, PC-P
 | `PCPB21_ESC` | [628_PCPB_CG1_01](https://cdn.cebraspe.org.br/concursos/pc_pb_21/arquivos/628_PCPB_CG1_01.PDF) (1–20) · específico (21–80) |
 | `PCRO22_AGT` | [733_PCROAGENTE_CG1_01](https://cdn.cebraspe.org.br/concursos/pc_ro_22/arquivos/733_PCROAGENTE_CG1_01.PDF) (1–30; o CG2 do mesmo diretório tem outro gabarito) · específico (31–100) |
 
-## B. Publicadas pelo Cebraspe e ainda fora da base
+## B. Incluídas na base na etapa E15 (18/11/2026)
+
+IDs na base: `PCSE18_DEL`, `PCMA17_DEL`, `PJCMT17_DEL`, `PCDF19_ESC`, `PCDF20_AGT`, `PCSE21_AGT`, `PCSE21_ESC`, `PCRO22_ESC`; partes, tamanhos e SHA-256 em `dados/provas/biblioteca.json`.
 
 | Prova | Página do concurso | Arquivos |
 |---|---|---|

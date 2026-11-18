@@ -3,7 +3,9 @@
  "_decisoes": [
   "18/11/2026: criada a partir dos 447 pares disciplina-subtema da base (scripts/rodadas/criar_taxonomia_e6_20261118.py).",
   "18/11/2026 (usuário): ARQ (Arquivologia) mantida como disciplina (histórico; sem presença nos editais Cebraspe de 2026).",
-  "18/11/2026 (usuário): PCPE16_DEL q16 de REG para LI, subtema 'Regime jurídico dos servidores estaduais' (regra de 17/11 estendida ao Delegado)."
+  "18/11/2026 (usuário): PCPE16_DEL q16 de REG para LI, subtema 'Regime jurídico dos servidores estaduais' (regra de 17/11 estendida ao Delegado).",
+  "18/11/2026 (usuário, E15): ING (Língua Inglesa) criada como disciplina ao incluir PC-DF 2019 e 2020; só histórico, sem presença nas provas Cebraspe de 2025–26 (fica fora do número do PC-TO).",
+  "18/11/2026 (usuário, E15): 4 subtemas regionais novos em REG (MT, SE e DF) e 2 em ING, para as 8 provas incluídas."
  ],
  "disciplinas": {
   "DP": {
@@ -1637,6 +1639,34 @@
      "origem": [
       "Cebraspe"
      ]
+    },
+    "Constituição do Estado de Mato Grosso": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "decisao": "E15 (18/11/2026): criado ao incluir PJC-MT 2017 (item 50)"
+    },
+    "História, geografia e economia de Mato Grosso": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "decisao": "E15 (18/11/2026): criado ao incluir PJC-MT 2017 (itens 21 a 30)"
+    },
+    "História, geografia e economia de Sergipe": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "decisao": "E15 (18/11/2026): criado ao incluir PC-SE 2018 e 2021"
+    },
+    "História, geografia e economia do Distrito Federal": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "decisao": "E15 (18/11/2026): criado ao incluir PC-DF 2019 e 2020"
     }
    }
   },
@@ -2480,6 +2510,24 @@
       "Cebraspe"
      ],
      "decisao": "E8 (18/11/2026): criado na classificação item a item do SDS/PE 2016"
+    }
+   }
+  },
+  "ING": {
+   "assuntos": {
+    "Compreensão de texto em inglês": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "decisao": "E15 (18/11/2026): criado ao incluir PC-DF 2019 e 2020: interpretação e referência em texto em inglês (PC-DF 2019 e 2020)"
+    },
+    "Vocabulário e expressões em inglês": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "decisao": "E15 (18/11/2026): criado ao incluir PC-DF 2019 e 2020: sentido de palavras e expressões em inglês (PC-DF 2019 e 2020)"
     }
    }
   }

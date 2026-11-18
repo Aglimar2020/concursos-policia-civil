@@ -786,7 +786,7 @@
    "tipo_itens": "disciplinas",
    "completo": true,
    "confianca": "baixa",
-   "resumo_confianca": "Prova aplicada: 80 questões classificadas, gabarito definitivo. Lida no site do Cebraspe em 17/11/2026.",
+   "resumo_confianca": "Prova aplicada: 80 questões classificadas, gabarito definitivo. Lida nos cadernos oficiais do Cebraspe (17 e 18/11/2026).",
    "itens": [
     {
      "codigo": "DP",
@@ -883,7 +883,7 @@
    "tipo_itens": "disciplinas",
    "completo": true,
    "confianca": "baixa",
-   "resumo_confianca": "Prova aplicada: 100 questões classificadas, gabarito definitivo. Lida no site do Cebraspe em 17/11/2026.",
+   "resumo_confianca": "Prova aplicada: 100 questões classificadas, gabarito definitivo. Lida nos cadernos oficiais do Cebraspe (17 e 18/11/2026).",
    "itens": [
     {
      "codigo": "LP",
@@ -1008,7 +1008,7 @@
    "tipo_itens": "disciplinas",
    "completo": true,
    "confianca": "baixa",
-   "resumo_confianca": "Prova aplicada: 120 questões classificadas, gabarito definitivo. Lida no site do Cebraspe em 17/11/2026.",
+   "resumo_confianca": "Prova aplicada: 120 questões classificadas, gabarito definitivo. Lida nos cadernos oficiais do Cebraspe (17 e 18/11/2026).",
    "itens": [
     {
      "codigo": "LP",
@@ -1105,7 +1105,7 @@
    "tipo_itens": "disciplinas",
    "completo": true,
    "confianca": "baixa",
-   "resumo_confianca": "Prova aplicada: 60 questões classificadas, gabarito definitivo. Lida no site do Cebraspe em 17/11/2026.",
+   "resumo_confianca": "Prova aplicada: 60 questões classificadas, gabarito definitivo. Lida nos cadernos oficiais do Cebraspe (17 e 18/11/2026).",
    "itens": [
     {
      "codigo": "LP",
@@ -1182,7 +1182,7 @@
    "tipo_itens": "disciplinas",
    "completo": true,
    "confianca": "baixa",
-   "resumo_confianca": "Prova aplicada: 70 questões classificadas, gabarito definitivo. Lida no site do Cebraspe em 17/11/2026.",
+   "resumo_confianca": "Prova aplicada: 70 questões classificadas, gabarito definitivo. Lida nos cadernos oficiais do Cebraspe (17 e 18/11/2026).",
    "itens": [
     {
      "codigo": "LPE",
@@ -1280,7 +1280,7 @@
    "tipo_itens": "disciplinas",
    "completo": true,
    "confianca": "baixa",
-   "resumo_confianca": "Prova aplicada: 80 questões classificadas, gabarito definitivo. Lida no site do Cebraspe em 17/11/2026.",
+   "resumo_confianca": "Prova aplicada: 80 questões classificadas, gabarito definitivo. Lida nos cadernos oficiais do Cebraspe (17 e 18/11/2026).",
    "itens": [
     {
      "codigo": "INF",
@@ -1377,7 +1377,7 @@
    "tipo_itens": "disciplinas",
    "completo": true,
    "confianca": "baixa",
-   "resumo_confianca": "Prova aplicada: 120 questões classificadas, gabarito definitivo. Lida no site do Cebraspe em 17/11/2026.",
+   "resumo_confianca": "Prova aplicada: 120 questões classificadas, gabarito definitivo. Lida nos cadernos oficiais do Cebraspe (17 e 18/11/2026).",
    "itens": [
     {
      "codigo": "LP",
@@ -1474,7 +1474,7 @@
    "tipo_itens": "disciplinas",
    "completo": true,
    "confianca": "baixa",
-   "resumo_confianca": "Prova aplicada: 60 questões classificadas, gabarito definitivo. Lida no site do Cebraspe em 17/11/2026.",
+   "resumo_confianca": "Prova aplicada: 60 questões classificadas, gabarito definitivo. Lida nos cadernos oficiais do Cebraspe (17 e 18/11/2026).",
    "itens": [
     {
      "codigo": "LP",
@@ -1544,7 +1544,7 @@
    "tipo_itens": "disciplinas",
    "completo": true,
    "confianca": "baixa",
-   "resumo_confianca": "Prova aplicada: 70 questões classificadas, gabarito definitivo. Lida no site do Cebraspe em 17/11/2026.",
+   "resumo_confianca": "Prova aplicada: 70 questões classificadas, gabarito definitivo. Lida nos cadernos oficiais do Cebraspe (17 e 18/11/2026).",
    "itens": [
     {
      "codigo": "LPE",
@@ -1634,154 +1634,772 @@
    ]
   },
   {
-   "id": "CEBRASPE_MEDIA_OI",
-   "nome": "Cebraspe, média ponderada das provas de agente, investigador e escrivão (11 provas)",
+   "id": "CEBRASPE_DF19_ESC",
+   "nome": "Cebraspe, PC-DF 2021 Escrivão (edital 2019) (prova aplicada)",
    "banca": "Cebraspe",
-   "tipo": "historico_provas",
-   "total": 100,
+   "tipo": "estrutura_oficial",
+   "total": 120,
    "tipo_itens": "disciplinas",
    "completo": true,
-   "confianca": "media",
-   "resumo_confianca": "Média do perfil por disciplina de 11 provas aplicadas: agente e investigador (PB 2022, RO 2022, AL 2021, PE 2016, GO 2016, MA 2018 Investigador) e escrivão (PB 2022, AL 2021, PE 2016, GO 2016, MA 2018), com peso só por recência. O escrivão tem o mesmo peso do agente, pois o Cebraspe cobra conteúdo muito parecido nos dois cargos.",
+   "confianca": "baixa",
+   "resumo_confianca": "Prova aplicada: 120 questões classificadas, gabarito definitivo. Lida nos cadernos oficiais do Cebraspe (17 e 18/11/2026).",
    "itens": [
     {
      "codigo": "LP",
      "nome": "Língua Portuguesa",
-     "esp": 13.33,
+     "esp": 22,
+     "esp100": 18.33,
+     "faixa": "A"
+    },
+    {
+     "codigo": "INF",
+     "nome": "Informática e Tecnologia",
+     "esp": 16,
      "esp100": 13.33,
      "faixa": "A"
     },
     {
      "codigo": "DP",
      "nome": "Direito Penal",
-     "esp": 11.41,
-     "esp100": 11.41,
+     "esp": 12,
+     "esp100": 10.0,
      "faixa": "A"
     },
     {
-     "codigo": "DPP",
-     "nome": "Direito Processual Penal",
-     "esp": 11.07,
-     "esp100": 11.07,
+     "codigo": "RLM",
+     "nome": "Raciocínio Lógico e Matemática",
+     "esp": 12,
+     "esp100": 10.0,
      "faixa": "A"
     },
     {
-     "codigo": "INF",
-     "nome": "Informática e Tecnologia",
-     "esp": 10.74,
-     "esp100": 10.74,
-     "faixa": "A"
-    },
-    {
-     "codigo": "LPE",
-     "nome": "Legislação Penal Especial",
-     "esp": 10.43,
-     "esp100": 10.43,
+     "codigo": "ING",
+     "nome": "Língua Inglesa",
+     "esp": 10,
+     "esp100": 8.33,
      "faixa": "A"
     },
     {
      "codigo": "DC",
      "nome": "Direito Constitucional",
-     "esp": 9.3,
-     "esp100": 9.3,
-     "faixa": "A"
-    },
-    {
-     "codigo": "DA",
-     "nome": "Direito Administrativo",
-     "esp": 8.62,
-     "esp100": 8.62,
+     "esp": 10,
+     "esp100": 8.33,
      "faixa": "A"
     },
     {
      "codigo": "LI",
      "nome": "Legislação Institucional",
-     "esp": 4.32,
-     "esp100": 4.32,
+     "esp": 9,
+     "esp100": 7.5,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 9,
+     "esp100": 7.5,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DH",
+     "nome": "Direitos Humanos",
+     "esp": 7,
+     "esp100": 5.83,
      "faixa": "B"
     },
     {
      "codigo": "REG",
      "nome": "Conhecimentos Regionais",
-     "esp": 3.19,
-     "esp100": 3.19,
+     "esp": 6,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DA",
+     "nome": "Direito Administrativo",
+     "esp": 4,
+     "esp100": 3.33,
      "faixa": "C"
+    },
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 3,
+     "esp100": 2.5,
+     "faixa": "C"
+    }
+   ],
+   "fontes": [
+    "https://cdn.cebraspe.org.br/concursos/PC_DF_19_ESCRIVAO/arquivos/MATRIZ_519_PCDF_001_00_BONECA_COMJUSTIFICATIVA.PDF"
+   ],
+   "ressalvas": [
+    "Classificação de disciplina e tema feita pelo modelo a partir do caderno.",
+    "Cargo de agente e escrivão: a mistura de disciplinas gerais (Língua Portuguesa, Informática, Estatística, Contabilidade, Administração) varia por concurso."
+   ]
+  },
+  {
+   "id": "CEBRASPE_DF20_AGT",
+   "nome": "Cebraspe, PC-DF 2021 Agente (edital 2020) (prova aplicada)",
+   "banca": "Cebraspe",
+   "tipo": "estrutura_oficial",
+   "total": 120,
+   "tipo_itens": "disciplinas",
+   "completo": true,
+   "confianca": "baixa",
+   "resumo_confianca": "Prova aplicada: 120 questões classificadas, gabarito definitivo. Lida nos cadernos oficiais do Cebraspe (17 e 18/11/2026).",
+   "itens": [
+    {
+     "codigo": "LP",
+     "nome": "Língua Portuguesa",
+     "esp": 20,
+     "esp100": 16.67,
+     "faixa": "A"
+    },
+    {
+     "codigo": "INF",
+     "nome": "Informática e Tecnologia",
+     "esp": 14,
+     "esp100": 11.67,
+     "faixa": "A"
+    },
+    {
+     "codigo": "EST",
+     "nome": "Estatística",
+     "esp": 12,
+     "esp100": 10.0,
+     "faixa": "A"
     },
     {
      "codigo": "CONT",
      "nome": "Contabilidade",
-     "esp": 2.99,
-     "esp100": 2.99,
+     "esp": 12,
+     "esp100": 10.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "ING",
+     "nome": "Língua Inglesa",
+     "esp": 9,
+     "esp100": 7.5,
+     "faixa": "A"
+    },
+    {
+     "codigo": "RLM",
+     "nome": "Raciocínio Lógico e Matemática",
+     "esp": 8,
+     "esp100": 6.67,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DA",
+     "nome": "Direito Administrativo",
+     "esp": 7,
+     "esp100": 5.83,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 7,
+     "esp100": 5.83,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 7,
+     "esp100": 5.83,
+     "faixa": "B"
+    },
+    {
+     "codigo": "LI",
+     "nome": "Legislação Institucional",
+     "esp": 6,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "REG",
+     "nome": "Conhecimentos Regionais",
+     "esp": 5,
+     "esp100": 4.17,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DC",
+     "nome": "Direito Constitucional",
+     "esp": 5,
+     "esp100": 4.17,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DH",
+     "nome": "Direitos Humanos",
+     "esp": 5,
+     "esp100": 4.17,
+     "faixa": "B"
+    },
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 3,
+     "esp100": 2.5,
+     "faixa": "C"
+    }
+   ],
+   "fontes": [
+    "https://cdn.cebraspe.org.br/concursos/PC_DF_20_AGENTE/arquivos/PCDF_AGENTE_001_COMJUSTIFICATIVA.PDF"
+   ],
+   "ressalvas": [
+    "Classificação de disciplina e tema feita pelo modelo a partir do caderno.",
+    "Cargo de agente e escrivão: a mistura de disciplinas gerais (Língua Portuguesa, Informática, Estatística, Contabilidade, Administração) varia por concurso."
+   ]
+  },
+  {
+   "id": "CEBRASPE_SE21_AGT",
+   "nome": "Cebraspe, PC-SE 2021 Agente de Polícia Judiciária (prova aplicada)",
+   "banca": "Cebraspe",
+   "tipo": "estrutura_oficial",
+   "total": 100,
+   "tipo_itens": "disciplinas",
+   "completo": true,
+   "confianca": "baixa",
+   "resumo_confianca": "Prova aplicada: 100 questões classificadas, gabarito definitivo. Lida nos cadernos oficiais do Cebraspe (17 e 18/11/2026).",
+   "itens": [
+    {
+     "codigo": "DC",
+     "nome": "Direito Constitucional",
+     "esp": 12,
+     "esp100": 12.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 11,
+     "esp100": 11.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LP",
+     "nome": "Língua Portuguesa",
+     "esp": 10,
+     "esp100": 10.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "REG",
+     "nome": "Conhecimentos Regionais",
+     "esp": 8,
+     "esp100": 8.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "EST",
+     "nome": "Estatística",
+     "esp": 8,
+     "esp100": 8.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "CONT",
+     "nome": "Contabilidade",
+     "esp": 8,
+     "esp100": 8.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "INF",
+     "nome": "Informática e Tecnologia",
+     "esp": 8,
+     "esp100": 8.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 7,
+     "esp100": 7.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "LI",
+     "nome": "Legislação Institucional",
+     "esp": 5,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DA",
+     "nome": "Direito Administrativo",
+     "esp": 5,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "ML",
+     "nome": "Medicina Legal e Ciências Forenses",
+     "esp": 5,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "ETI",
+     "nome": "Ética no Serviço Público",
+     "esp": 4,
+     "esp100": 4.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "RLM",
+     "nome": "Raciocínio Lógico e Matemática",
+     "esp": 4,
+     "esp100": 4.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DH",
+     "nome": "Direitos Humanos",
+     "esp": 3,
+     "esp100": 3.0,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 2,
+     "esp100": 2.0,
+     "faixa": "C"
+    }
+   ],
+   "fontes": [
+    "https://cdn.cebraspe.org.br/concursos/PC_SE_21/arquivos/605_PCSE_001_01.PDF"
+   ],
+   "ressalvas": [
+    "Classificação de disciplina e tema feita pelo modelo a partir do caderno.",
+    "Cargo de agente e escrivão: a mistura de disciplinas gerais (Língua Portuguesa, Informática, Estatística, Contabilidade, Administração) varia por concurso."
+   ]
+  },
+  {
+   "id": "CEBRASPE_SE21_ESC",
+   "nome": "Cebraspe, PC-SE 2021 Escrivão (prova aplicada)",
+   "banca": "Cebraspe",
+   "tipo": "estrutura_oficial",
+   "total": 100,
+   "tipo_itens": "disciplinas",
+   "completo": true,
+   "confianca": "baixa",
+   "resumo_confianca": "Prova aplicada: 100 questões classificadas, gabarito definitivo. Lida nos cadernos oficiais do Cebraspe (17 e 18/11/2026).",
+   "itens": [
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 11,
+     "esp100": 11.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LP",
+     "nome": "Língua Portuguesa",
+     "esp": 10,
+     "esp100": 10.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "ARQ",
+     "nome": "Arquivologia",
+     "esp": 10,
+     "esp100": 10.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DC",
+     "nome": "Direito Constitucional",
+     "esp": 9,
+     "esp100": 9.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "REG",
+     "nome": "Conhecimentos Regionais",
+     "esp": 8,
+     "esp100": 8.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "CONT",
+     "nome": "Contabilidade",
+     "esp": 8,
+     "esp100": 8.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 6,
+     "esp100": 6.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "EST",
+     "nome": "Estatística",
+     "esp": 6,
+     "esp100": 6.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "INF",
+     "nome": "Informática e Tecnologia",
+     "esp": 6,
+     "esp100": 6.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DA",
+     "nome": "Direito Administrativo",
+     "esp": 5,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "ML",
+     "nome": "Medicina Legal e Ciências Forenses",
+     "esp": 5,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "ETI",
+     "nome": "Ética no Serviço Público",
+     "esp": 4,
+     "esp100": 4.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "RLM",
+     "nome": "Raciocínio Lógico e Matemática",
+     "esp": 4,
+     "esp100": 4.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DH",
+     "nome": "Direitos Humanos",
+     "esp": 3,
+     "esp100": 3.0,
+     "faixa": "C"
+    },
+    {
+     "codigo": "LI",
+     "nome": "Legislação Institucional",
+     "esp": 3,
+     "esp100": 3.0,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 2,
+     "esp100": 2.0,
+     "faixa": "C"
+    }
+   ],
+   "fontes": [
+    "https://cdn.cebraspe.org.br/concursos/PC_SE_21/arquivos/605_PCSE_002_01.PDF"
+   ],
+   "ressalvas": [
+    "Classificação de disciplina e tema feita pelo modelo a partir do caderno.",
+    "Cargo de agente e escrivão: a mistura de disciplinas gerais (Língua Portuguesa, Informática, Estatística, Contabilidade, Administração) varia por concurso."
+   ]
+  },
+  {
+   "id": "CEBRASPE_RO22_ESC",
+   "nome": "Cebraspe, PC-RO 2022 Escrivão (prova aplicada)",
+   "banca": "Cebraspe",
+   "tipo": "estrutura_oficial",
+   "total": 100,
+   "tipo_itens": "disciplinas",
+   "completo": true,
+   "confianca": "baixa",
+   "resumo_confianca": "Prova aplicada: 100 questões classificadas, gabarito definitivo. Lida nos cadernos oficiais do Cebraspe (17 e 18/11/2026).",
+   "itens": [
+    {
+     "codigo": "LP",
+     "nome": "Língua Portuguesa",
+     "esp": 15,
+     "esp100": 15.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "REG",
+     "nome": "Conhecimentos Regionais",
+     "esp": 10,
+     "esp100": 10.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "INF",
+     "nome": "Informática e Tecnologia",
+     "esp": 10,
+     "esp100": 10.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "ADM",
+     "nome": "Noções de Administração",
+     "esp": 9,
+     "esp100": 9.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "CONT",
+     "nome": "Contabilidade",
+     "esp": 9,
+     "esp100": 9.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DA",
+     "nome": "Direito Administrativo",
+     "esp": 8,
+     "esp100": 8.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DC",
+     "nome": "Direito Constitucional",
+     "esp": 8,
+     "esp100": 8.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "RLM",
+     "nome": "Raciocínio Lógico e Matemática",
+     "esp": 5,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "EST",
+     "nome": "Estatística",
+     "esp": 5,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 5,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "ML",
+     "nome": "Medicina Legal e Ciências Forenses",
+     "esp": 5,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 4,
+     "esp100": 4.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "LI",
+     "nome": "Legislação Institucional",
+     "esp": 3,
+     "esp100": 3.0,
      "faixa": "C"
     },
     {
      "codigo": "DH",
      "nome": "Direitos Humanos",
-     "esp": 2.7,
-     "esp100": 2.7,
-     "faixa": "C"
-    },
-    {
-     "codigo": "ETI",
-     "nome": "Ética no Serviço Público",
-     "esp": 2.46,
-     "esp100": 2.46,
-     "faixa": "C"
-    },
-    {
-     "codigo": "RLM",
-     "nome": "Raciocínio Lógico e Matemática",
-     "esp": 2.39,
-     "esp100": 2.39,
-     "faixa": "C"
-    },
-    {
-     "codigo": "ARQ",
-     "nome": "Arquivologia",
-     "esp": 2.32,
-     "esp100": 2.32,
-     "faixa": "C"
-    },
-    {
-     "codigo": "EST",
-     "nome": "Estatística",
-     "esp": 1.56,
-     "esp100": 1.56,
-     "faixa": "C"
-    },
-    {
-     "codigo": "ADM",
-     "nome": "Noções de Administração",
-     "esp": 1.55,
-     "esp100": 1.55,
-     "faixa": "C"
-    },
-    {
-     "codigo": "ML",
-     "nome": "Medicina Legal e Ciências Forenses",
-     "esp": 0.62,
-     "esp100": 0.62,
-     "faixa": "C"
-    },
-    {
-     "codigo": "ATU",
-     "nome": "Atualidades",
-     "esp": 0.55,
-     "esp100": 0.55,
-     "faixa": "C"
-    },
-    {
-     "codigo": "DEL",
-     "nome": "Direito Eleitoral",
-     "esp": 0.33,
-     "esp100": 0.33,
+     "esp": 2,
+     "esp100": 2.0,
      "faixa": "C"
     },
     {
      "codigo": "DFT",
      "nome": "Direito Financeiro e Tributário",
-     "esp": 0.12,
-     "esp100": 0.12,
+     "esp": 1,
+     "esp100": 1.0,
+     "faixa": "C"
+    },
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 1,
+     "esp100": 1.0,
+     "faixa": "C"
+    }
+   ],
+   "fontes": [
+    "https://cdn.cebraspe.org.br/concursos/PC_RO_22/arquivos/733_PCROAGENTE_002_01.PDF"
+   ],
+   "ressalvas": [
+    "Classificação de disciplina e tema feita pelo modelo a partir do caderno.",
+    "Cargo de agente e escrivão: a mistura de disciplinas gerais (Língua Portuguesa, Informática, Estatística, Contabilidade, Administração) varia por concurso."
+   ]
+  },
+  {
+   "id": "CEBRASPE_MEDIA_OI",
+   "nome": "Cebraspe, média ponderada das provas de agente, investigador e escrivão (16 provas)",
+   "banca": "Cebraspe",
+   "tipo": "historico_provas",
+   "total": 100,
+   "tipo_itens": "disciplinas",
+   "completo": true,
+   "confianca": "media",
+   "resumo_confianca": "Média do perfil por disciplina de 16 provas aplicadas de agente, investigador e escrivão (PC-PB 2022 Agente de Investigação, PC-RO 2022 Agente de Polícia, PC-AL 2021 Agente de Polícia, SDS/PE 2016 Agente de Polícia, PC-GO 2016 Agente de Polícia Substituto, PC-PB 2022 Escrivão de Polícia, PC-AL 2021 Escrivão de Polícia, SDS/PE 2016 Escrivão de Polícia, PC-GO 2016 Escrivão de Polícia Substituto, PC-DF 2021 Escrivão (edital 2019), PC-DF 2021 Agente (edital 2020), PC-SE 2021 Agente de Polícia Judiciária, PC-SE 2021 Escrivão, PC-RO 2022 Escrivão, PC-MA 2018 Investigador, PC-MA 2018 Escrivão), com peso só por recência. O escrivão tem o mesmo peso do agente, pois o Cebraspe cobra conteúdo muito parecido nos dois cargos.",
+   "itens": [
+    {
+     "codigo": "LP",
+     "nome": "Língua Portuguesa",
+     "esp": 13.58,
+     "esp100": 13.58,
+     "faixa": "A"
+    },
+    {
+     "codigo": "INF",
+     "nome": "Informática e Tecnologia",
+     "esp": 10.4,
+     "esp100": 10.4,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 9.3,
+     "esp100": 9.3,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 8.96,
+     "esp100": 8.96,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DC",
+     "nome": "Direito Constitucional",
+     "esp": 8.93,
+     "esp100": 8.93,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 8.63,
+     "esp100": 8.63,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DA",
+     "nome": "Direito Administrativo",
+     "esp": 7.47,
+     "esp100": 7.47,
+     "faixa": "A"
+    },
+    {
+     "codigo": "REG",
+     "nome": "Conhecimentos Regionais",
+     "esp": 4.62,
+     "esp100": 4.62,
+     "faixa": "B"
+    },
+    {
+     "codigo": "CONT",
+     "nome": "Contabilidade",
+     "esp": 4.48,
+     "esp100": 4.48,
+     "faixa": "B"
+    },
+    {
+     "codigo": "LI",
+     "nome": "Legislação Institucional",
+     "esp": 4.45,
+     "esp100": 4.45,
+     "faixa": "B"
+    },
+    {
+     "codigo": "RLM",
+     "nome": "Raciocínio Lógico e Matemática",
+     "esp": 3.68,
+     "esp100": 3.68,
+     "faixa": "C"
+    },
+    {
+     "codigo": "EST",
+     "nome": "Estatística",
+     "esp": 3.11,
+     "esp100": 3.11,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DH",
+     "nome": "Direitos Humanos",
+     "esp": 3.02,
+     "esp100": 3.02,
+     "faixa": "C"
+    },
+    {
+     "codigo": "ARQ",
+     "nome": "Arquivologia",
+     "esp": 2.19,
+     "esp100": 2.19,
+     "faixa": "C"
+    },
+    {
+     "codigo": "ETI",
+     "nome": "Ética no Serviço Público",
+     "esp": 2.13,
+     "esp100": 2.13,
+     "faixa": "C"
+    },
+    {
+     "codigo": "ADM",
+     "nome": "Noções de Administração",
+     "esp": 1.69,
+     "esp100": 1.69,
+     "faixa": "C"
+    },
+    {
+     "codigo": "ML",
+     "nome": "Medicina Legal e Ciências Forenses",
+     "esp": 1.51,
+     "esp100": 1.51,
+     "faixa": "C"
+    },
+    {
+     "codigo": "ING",
+     "nome": "Língua Inglesa",
+     "esp": 1.14,
+     "esp100": 1.14,
+     "faixa": "C"
+    },
+    {
+     "codigo": "ATU",
+     "nome": "Atualidades",
+     "esp": 0.35,
+     "esp100": 0.35,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DEL",
+     "nome": "Direito Eleitoral",
+     "esp": 0.21,
+     "esp100": 0.21,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DFT",
+     "nome": "Direito Financeiro e Tributário",
+     "esp": 0.16,
+     "esp100": 0.16,
      "faixa": "C"
     }
    ],
@@ -1898,132 +2516,132 @@
    "tipo_itens": "disciplinas",
    "completo": true,
    "confianca": "media",
-   "resumo_confianca": "Previsão herdada: 50% da média dos editais/provas recentes (CEBRASPE_MA26_OI) + 50% da média ponderada por recência (CEBRASPE_MEDIA_OI); regra de presença 2025–2026 (só entram disciplinas cobradas pelo Cebraspe no cargo nessa janela). Selo 4.6: 5 provas Cebraspe do cargo desde 2021; limitado a 'media' enquanto o edital do PC-TO não sai.",
+   "resumo_confianca": "Previsão herdada: 50% da média dos editais/provas recentes (CEBRASPE_MA26_OI) + 50% da média ponderada por recência (CEBRASPE_MEDIA_OI); regra de presença 2025–2026 (só entram disciplinas cobradas pelo Cebraspe no cargo nessa janela). Selo 4.6: 10 provas Cebraspe do cargo desde 2021; limitado a 'media' enquanto o edital do PC-TO não sai.",
    "itens": [
     {
      "codigo": "LP",
      "nome": "Língua Portuguesa",
-     "esp": 9.46,
-     "esp100": 11.83,
+     "esp": 9.61,
+     "esp100": 12.01,
      "faixa": "A"
     },
     {
      "codigo": "INF",
      "nome": "Informática e Tecnologia",
-     "esp": 9.22,
-     "esp100": 11.53,
+     "esp": 9.13,
+     "esp100": 11.41,
      "faixa": "A"
     },
     {
      "codigo": "DP",
      "nome": "Direito Penal",
-     "esp": 8.68,
-     "esp100": 10.86,
+     "esp": 7.73,
+     "esp100": 9.66,
      "faixa": "A"
     },
     {
      "codigo": "DPP",
      "nome": "Direito Processual Penal",
-     "esp": 7.74,
-     "esp100": 9.67,
-     "faixa": "A"
-    },
-    {
-     "codigo": "LPE",
-     "nome": "Legislação Penal Especial",
-     "esp": 7.48,
-     "esp100": 9.34,
+     "esp": 7.05,
+     "esp100": 8.81,
      "faixa": "A"
     },
     {
      "codigo": "DC",
      "nome": "Direito Constitucional",
-     "esp": 7.02,
-     "esp100": 8.77,
+     "esp": 6.9,
+     "esp100": 8.62,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 6.78,
+     "esp100": 8.47,
      "faixa": "A"
     },
     {
      "codigo": "DA",
      "nome": "Direito Administrativo",
-     "esp": 6.74,
-     "esp100": 8.43,
+     "esp": 6.3,
+     "esp100": 7.88,
      "faixa": "A"
     },
     {
      "codigo": "CONT",
      "nome": "Contabilidade",
-     "esp": 3.65,
-     "esp100": 4.56,
+     "esp": 4.27,
+     "esp100": 5.34,
      "faixa": "B"
     },
     {
      "codigo": "RLM",
      "nome": "Raciocínio Lógico e Matemática",
-     "esp": 3.4,
-     "esp100": 4.25,
+     "esp": 3.94,
+     "esp100": 4.93,
      "faixa": "B"
     },
     {
      "codigo": "DH",
      "nome": "Direitos Humanos",
-     "esp": 3.12,
-     "esp100": 3.9,
-     "faixa": "C"
+     "esp": 3.27,
+     "esp100": 4.09,
+     "faixa": "B"
     },
     {
      "codigo": "REG",
      "nome": "Conhecimentos Regionais",
-     "esp": 2.51,
-     "esp100": 3.14,
-     "faixa": "C"
-    },
-    {
-     "codigo": "ML",
-     "nome": "Medicina Legal e Ciências Forenses",
-     "esp": 2.28,
-     "esp100": 2.85,
+     "esp": 3.11,
+     "esp100": 3.88,
      "faixa": "C"
     },
     {
      "codigo": "EST",
      "nome": "Estatística",
-     "esp": 2.26,
-     "esp100": 2.82,
+     "esp": 2.9,
+     "esp100": 3.62,
+     "faixa": "C"
+    },
+    {
+     "codigo": "ML",
+     "nome": "Medicina Legal e Ciências Forenses",
+     "esp": 2.65,
+     "esp100": 3.32,
      "faixa": "C"
     },
     {
      "codigo": "ADM",
      "nome": "Noções de Administração",
-     "esp": 2.25,
-     "esp100": 2.81,
+     "esp": 2.32,
+     "esp100": 2.9,
      "faixa": "C"
     },
     {
      "codigo": "LI",
      "nome": "Legislação Institucional",
-     "esp": 1.75,
-     "esp100": 2.19,
+     "esp": 1.81,
+     "esp100": 2.27,
      "faixa": "C"
     },
     {
      "codigo": "CRIM",
      "nome": "Criminologia",
      "esp": 1.22,
-     "esp100": 1.52,
+     "esp100": 1.53,
      "faixa": "C"
     },
     {
      "codigo": "ETI",
      "nome": "Ética no Serviço Público",
-     "esp": 1.0,
-     "esp100": 1.25,
+     "esp": 0.87,
+     "esp100": 1.09,
      "faixa": "C"
     },
     {
      "codigo": "ATU",
      "nome": "Atualidades",
-     "esp": 0.22,
-     "esp100": 0.28,
+     "esp": 0.14,
+     "esp100": 0.18,
      "faixa": "C"
     }
    ],
@@ -2036,6 +2654,7 @@
    "ressalvas": [
     "Hipótese, não é edital.",
     "Arquivologia: nenhum edital Cebraspe de 2026 a traz. Fica fora do número até o edital do PC-TO.",
+    "Língua Inglesa: sem presença Cebraspe do cargo em 2025–2026. Aguardando o edital do PC-TO.",
     "Direito Eleitoral: sem presença Cebraspe do cargo em 2025–2026. Aguardando o edital do PC-TO.",
     "Direito Financeiro e Tributário: sem presença Cebraspe do cargo em 2025–2026. Aguardando o edital do PC-TO.",
     "Legislação Institucional, se o edital cobrar: referência de conteúdo do TO = Lei 3.461/2019 (estatuto da PC-TO). Conferir no edital.",
@@ -2045,19 +2664,25 @@
     {
      "codigo": "ARQ",
      "nome": "Arquivologia",
-     "esp100_retirado": 1.16,
+     "esp100_retirado": 1.09,
      "ressalva": "Arquivologia: nenhum edital Cebraspe de 2026 a traz. Fica fora do número até o edital do PC-TO."
+    },
+    {
+     "codigo": "ING",
+     "nome": "Língua Inglesa",
+     "esp100_retirado": 0.57,
+     "ressalva": "Língua Inglesa: sem presença Cebraspe do cargo em 2025–2026. Aguardando o edital do PC-TO."
     },
     {
      "codigo": "DEL",
      "nome": "Direito Eleitoral",
-     "esp100_retirado": 0.17,
+     "esp100_retirado": 0.1,
      "ressalva": "Direito Eleitoral: sem presença Cebraspe do cargo em 2025–2026. Aguardando o edital do PC-TO."
     },
     {
      "codigo": "DFT",
      "nome": "Direito Financeiro e Tributário",
-     "esp100_retirado": 0.06,
+     "esp100_retirado": 0.08,
      "ressalva": "Direito Financeiro e Tributário: sem presença Cebraspe do cargo em 2025–2026. Aguardando o edital do PC-TO."
     }
    ]
@@ -2071,132 +2696,132 @@
    "tipo_itens": "disciplinas",
    "completo": true,
    "confianca": "media",
-   "resumo_confianca": "Cenário-hipótese do PC-TO (seção 5): 90% da previsão Cebraspe + 10% de FGV_GERAL_OI, com a regra de presença 2025–2026 e renormalização para 80 questões. Mistura adotada pelo usuário em 18/11/2026 após o backtest (docs/backtest.md). Selo 4.6: 'media' (5 provas Cebraspe do cargo desde 2021; edital do PC-TO não publicado).",
+   "resumo_confianca": "Cenário-hipótese do PC-TO (seção 5): 90% da previsão Cebraspe + 10% de FGV_GERAL_OI, com a regra de presença 2025–2026 e renormalização para 80 questões. Mistura adotada pelo usuário em 18/11/2026 após o backtest (docs/backtest.md). Selo 4.6: 'media' (10 provas Cebraspe do cargo desde 2021; edital do PC-TO não publicado).",
    "itens": [
     {
      "codigo": "LP",
      "nome": "Língua Portuguesa",
-     "esp": 9.92,
-     "esp100": 12.4,
+     "esp": 10.05,
+     "esp100": 12.56,
      "faixa": "A"
     },
     {
      "codigo": "INF",
      "nome": "Informática e Tecnologia",
-     "esp": 9.24,
-     "esp100": 11.55,
+     "esp": 9.16,
+     "esp100": 11.44,
      "faixa": "A"
     },
     {
      "codigo": "DP",
      "nome": "Direito Penal",
-     "esp": 8.46,
-     "esp100": 10.58,
-     "faixa": "A"
-    },
-    {
-     "codigo": "DPP",
-     "nome": "Direito Processual Penal",
-     "esp": 7.52,
-     "esp100": 9.4,
-     "faixa": "A"
-    },
-    {
-     "codigo": "LPE",
-     "nome": "Legislação Penal Especial",
-     "esp": 7.2,
-     "esp100": 9.0,
+     "esp": 7.6,
+     "esp100": 9.5,
      "faixa": "A"
     },
     {
      "codigo": "DC",
      "nome": "Direito Constitucional",
-     "esp": 7.09,
-     "esp100": 8.87,
+     "esp": 6.99,
+     "esp100": 8.74,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 6.9,
+     "esp100": 8.63,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 6.57,
+     "esp100": 8.21,
      "faixa": "A"
     },
     {
      "codigo": "DA",
      "nome": "Direito Administrativo",
-     "esp": 6.73,
-     "esp100": 8.41,
+     "esp": 6.34,
+     "esp100": 7.92,
      "faixa": "A"
     },
     {
      "codigo": "CONT",
      "nome": "Contabilidade",
-     "esp": 3.57,
-     "esp100": 4.46,
+     "esp": 4.13,
+     "esp100": 5.16,
      "faixa": "B"
     },
     {
      "codigo": "RLM",
      "nome": "Raciocínio Lógico e Matemática",
-     "esp": 3.5,
-     "esp100": 4.37,
+     "esp": 3.99,
+     "esp100": 4.98,
      "faixa": "B"
     },
     {
      "codigo": "DH",
      "nome": "Direitos Humanos",
-     "esp": 3.09,
-     "esp100": 3.86,
-     "faixa": "C"
+     "esp": 3.22,
+     "esp100": 4.02,
+     "faixa": "B"
     },
     {
      "codigo": "REG",
      "nome": "Conhecimentos Regionais",
-     "esp": 2.56,
-     "esp100": 3.2,
+     "esp": 3.1,
+     "esp100": 3.87,
      "faixa": "C"
     },
     {
      "codigo": "ML",
      "nome": "Medicina Legal e Ciências Forenses",
-     "esp": 2.4,
-     "esp100": 3.0,
-     "faixa": "C"
-    },
-    {
-     "codigo": "ADM",
-     "nome": "Noções de Administração",
-     "esp": 2.26,
-     "esp100": 2.83,
+     "esp": 2.74,
+     "esp100": 3.42,
      "faixa": "C"
     },
     {
      "codigo": "EST",
      "nome": "Estatística",
-     "esp": 2.14,
-     "esp100": 2.67,
+     "esp": 2.71,
+     "esp100": 3.39,
+     "faixa": "C"
+    },
+    {
+     "codigo": "ADM",
+     "nome": "Noções de Administração",
+     "esp": 2.32,
+     "esp100": 2.9,
      "faixa": "C"
     },
     {
      "codigo": "LI",
      "nome": "Legislação Institucional",
-     "esp": 1.95,
-     "esp100": 2.43,
+     "esp": 2.0,
+     "esp100": 2.5,
      "faixa": "C"
     },
     {
      "codigo": "CRIM",
      "nome": "Criminologia",
-     "esp": 1.27,
-     "esp100": 1.59,
+     "esp": 1.28,
+     "esp100": 1.6,
      "faixa": "C"
     },
     {
      "codigo": "ETI",
      "nome": "Ética no Serviço Público",
-     "esp": 0.9,
-     "esp100": 1.12,
+     "esp": 0.78,
+     "esp100": 0.98,
      "faixa": "C"
     },
     {
      "codigo": "ATU",
      "nome": "Atualidades",
-     "esp": 0.2,
-     "esp100": 0.25,
+     "esp": 0.13,
+     "esp100": 0.16,
      "faixa": "C"
     }
    ],
@@ -2210,6 +2835,7 @@
    "ressalvas": [
     "Hipótese, não é edital: disciplinas e pesos reais só com o edital do PC-TO.",
     "Arquivologia: nenhum edital Cebraspe de 2026 a traz. Fica fora do número até o edital do PC-TO.",
+    "Língua Inglesa: sem presença Cebraspe do cargo em 2025–2026. Aguardando o edital do PC-TO.",
     "Direito Eleitoral: sem presença Cebraspe do cargo em 2025–2026. Aguardando o edital do PC-TO.",
     "Direito Financeiro e Tributário: sem presença Cebraspe do cargo em 2025–2026. Aguardando o edital do PC-TO.",
     "Legislação Institucional, se o edital cobrar: referência de conteúdo do TO = Lei 3.461/2019 (estatuto da PC-TO). Conferir no edital.",
@@ -2220,19 +2846,25 @@
     {
      "codigo": "ARQ",
      "nome": "Arquivologia",
-     "esp100_retirado": 1.13,
+     "esp100_retirado": 1.07,
      "ressalva": "Arquivologia: nenhum edital Cebraspe de 2026 a traz. Fica fora do número até o edital do PC-TO."
+    },
+    {
+     "codigo": "ING",
+     "nome": "Língua Inglesa",
+     "esp100_retirado": 0.51,
+     "ressalva": "Língua Inglesa: sem presença Cebraspe do cargo em 2025–2026. Aguardando o edital do PC-TO."
     },
     {
      "codigo": "DEL",
      "nome": "Direito Eleitoral",
-     "esp100_retirado": 0.15,
+     "esp100_retirado": 0.09,
      "ressalva": "Direito Eleitoral: sem presença Cebraspe do cargo em 2025–2026. Aguardando o edital do PC-TO."
     },
     {
      "codigo": "DFT",
      "nome": "Direito Financeiro e Tributário",
-     "esp100_retirado": 0.05,
+     "esp100_retirado": 0.07,
      "ressalva": "Direito Financeiro e Tributário: sem presença Cebraspe do cargo em 2025–2026. Aguardando o edital do PC-TO."
     }
    ]
@@ -2410,7 +3042,7 @@
    "origem": "edital, prova não aplicada"
   },
   {
-   "uf": "PB",
+   "uf": "PE",
    "prova": "PC-PB 2022 Agente de Investigação (prova aplicada)",
    "banca": "Cebraspe",
    "total": 80,
@@ -2420,7 +3052,7 @@
    "origem": "prova aplicada (2022)"
   },
   {
-   "uf": "RO",
+   "uf": "PE",
    "prova": "PC-RO 2022 Agente de Polícia (prova aplicada)",
    "banca": "Cebraspe",
    "total": 100,
@@ -2430,7 +3062,7 @@
    "origem": "prova aplicada (2022)"
   },
   {
-   "uf": "AL",
+   "uf": "PE",
    "prova": "PC-AL 2021 Agente de Polícia (prova aplicada)",
    "banca": "Cebraspe",
    "total": 120,
@@ -2450,7 +3082,7 @@
    "origem": "prova aplicada (2016)"
   },
   {
-   "uf": "GO",
+   "uf": "PE",
    "prova": "PC-GO 2016 Agente de Polícia Substituto (prova aplicada)",
    "banca": "Cebraspe",
    "total": 70,
@@ -2460,7 +3092,7 @@
    "origem": "prova aplicada (2016)"
   },
   {
-   "uf": "PB",
+   "uf": "PE",
    "prova": "PC-PB 2022 Escrivão de Polícia (prova aplicada)",
    "banca": "Cebraspe",
    "total": 80,
@@ -2470,7 +3102,7 @@
    "origem": "prova aplicada (2022)"
   },
   {
-   "uf": "AL",
+   "uf": "PE",
    "prova": "PC-AL 2021 Escrivão de Polícia (prova aplicada)",
    "banca": "Cebraspe",
    "total": 120,
@@ -2490,7 +3122,7 @@
    "origem": "prova aplicada (2016)"
   },
   {
-   "uf": "GO",
+   "uf": "PE",
    "prova": "PC-GO 2016 Escrivão de Polícia Substituto (prova aplicada)",
    "banca": "Cebraspe",
    "total": 70,
@@ -2498,6 +3130,56 @@
    "reg": 6,
    "pct": 17.1,
    "origem": "prova aplicada (2016)"
+  },
+  {
+   "uf": "PE",
+   "prova": "PC-DF 2021 Escrivão (edital 2019) (prova aplicada)",
+   "banca": "Cebraspe",
+   "total": 120,
+   "li": 9,
+   "reg": 6,
+   "pct": 12.5,
+   "origem": "prova aplicada (2021)"
+  },
+  {
+   "uf": "PE",
+   "prova": "PC-DF 2021 Agente (edital 2020) (prova aplicada)",
+   "banca": "Cebraspe",
+   "total": 120,
+   "li": 6,
+   "reg": 5,
+   "pct": 9.2,
+   "origem": "prova aplicada (2021)"
+  },
+  {
+   "uf": "PE",
+   "prova": "PC-SE 2021 Agente de Polícia Judiciária (prova aplicada)",
+   "banca": "Cebraspe",
+   "total": 100,
+   "li": 5,
+   "reg": 8,
+   "pct": 13.0,
+   "origem": "prova aplicada (2021)"
+  },
+  {
+   "uf": "PE",
+   "prova": "PC-SE 2021 Escrivão (prova aplicada)",
+   "banca": "Cebraspe",
+   "total": 100,
+   "li": 3,
+   "reg": 8,
+   "pct": 11.0,
+   "origem": "prova aplicada (2021)"
+  },
+  {
+   "uf": "PE",
+   "prova": "PC-RO 2022 Escrivão (prova aplicada)",
+   "banca": "Cebraspe",
+   "total": 100,
+   "li": 3,
+   "reg": 10,
+   "pct": 13.0,
+   "origem": "prova aplicada (2022)"
   }
  ],
  "situacao_uf": [

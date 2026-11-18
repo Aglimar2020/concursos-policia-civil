@@ -24,9 +24,12 @@ O que **não** se sabe ou não foi feito. Lacuna é registrada, nunca preenchida
 | Gabarito definitivo do PC-MA Delegado 2026 pendente | a base usa o preliminar | reprocessar quando sair |
 | PC-AL 2021 (agente e escrivão): caderno do Cebraspe com fonte ilegível na capa; classificação feita com cópia do QConcursos, conferida só por amostra | itens podem estar fora do lugar | conferir item a item |
 | Cadernos PC-PE 2023/24 (só gabaritos) e PC-GO 2016 Delegado (nada publicado) | provas fora da base | incluir se aparecerem |
-| 8 provas Cebraspe publicadas e fora da base (Delegado: SE 2018, MA 2017, MT 2017; linha OI: DF 2019, DF 2020, SE 2021 agente e escrivão, RO 2022 escrivão) | Delegado iria a 12 provas e a linha OI a 16 | etapa própria: baixar, classificar item a item, recalcular |
+| PC-SE 2021: a data de aplicação (19/09/2021) vem de imprensa, não do caderno; ano do edital do PC-DF 2020 pelo nome da página (não verificado no edital) | o peso de recência usa o ano da prova (2021); o ano do edital é só informativo | conferir na página do Cebraspe ou no edital |
+| PC-DF 2020, itens 1 a 50, em PDF sem camada de texto (classificados pelas imagens; páginas gravadas à mão) | "p. N" desses itens depende da leitura manual | substituir se o Cebraspe publicar caderno com texto |
+| Disciplina ING (Língua Inglesa) criada para o PC-DF 2019 e 2020; sem presença em 2025–26 | fica fora do número do PC-TO, com ressalva | se o edital do PC-TO trouxer inglês, passa a entrar |
+| Backtest da linha OI com 10 provas-alvo: 70/30 (29,44) erra 0,4 ponto menos que 90/10 (29,82) | a mistura adotada deixou de ser a melhor do teste | decisão do usuário (mudar para 70/30 ou manter) |
 | Provas "aguardando" (PC-MA 2026 OI, PC-AL 2026, PC-PE 2026) | a linha OI não tem prova Cebraspe depois de 2022 | incluir o caderno quando forem aplicadas |
-| Linha OI no Cebraspe: as 880 questões foram conferidas item a item contra os cadernos oficiais em 18/11/2026 (33 correções). Não se conferiu, nessa passada, a resposta certa de cada questão, só a matéria | resíduo de erro de julgamento em itens que misturam matérias (ex.: GO 2016 q62) | revisão por amostra quando o edital sair |
+| Linha OI no Cebraspe (11 provas anteriores à E15): as 880 questões foram conferidas item a item contra os cadernos oficiais em 18/11/2026 (33 correções). Não se conferiu, nessa passada, a resposta certa de cada questão, só a matéria | resíduo de erro de julgamento em itens que misturam matérias (ex.: GO 2016 q62) | revisão por amostra quando o edital sair |
 | Cadernos de tipos diferentes (FGV) | mapeia-se só o tipo 1 / único; as páginas de outros tipos diferem | avisar na tabela (já avisado na biblioteca) |
 
 ## Sobre o modelo
