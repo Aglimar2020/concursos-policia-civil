@@ -214,6 +214,8 @@ def gerar(chave):
         "params": {"faixa_a": par["faixas"]["A"], "faixa_b": par["faixas"]["B"], "estrelas": par["estrelas"],
                    "recorrente_min": par["recorrente_min_provas"], "calor": cfg.carregar("tema")["mapa_calor"]},
         "gerado_em": date.today().strftime("%d/%m/%Y"),
+        "filtros": {k2: v for k2, v in cfg.carregar("filtros").items() if not k2.startswith("_")},
+        "outro_radar": {"delegado": ["radar_pcto_oi.html", "Oficial Investigador"], "oi": ["radar_pcto_delegado.html", "Delegado"]}[chave],
         "biblio": {"drive_raiz": bib.conf()["pasta_drive"].rsplit("/provas", 1)[0], "com_pg": sum(1 for b in base if b[8]),
                    "verif": max((r.get("ultima_verificacao", "") for r in reg.values()), default="")},
     }
@@ -228,7 +230,33 @@ def gerar(chave):
     return saida
 
 
+def gerar_hub():
+    """Página inicial paineis/index.html (seção 10.4): lê os dados embutidos nos dois radares já gerados."""
+    import re
+    cargos = []
+    for chave, k in CARGOS.items():
+        arq = os.path.join(RAIZ, "paineis", k["saida"])
+        if not os.path.exists(arq):
+            continue
+        with open(arq, encoding="utf-8") as f:
+            X = json.loads(re.search(r'<script type="application/json" id="dados">(.*?)</script>', f.read(), re.S).group(1).replace("<\\/", "</"))
+        discs = sorted({b[2] for b in X["base"]}, key=lambda c: X["nomes"].get(c, c))
+        cargos.append({"id": chave, "titulo": X["titulo"], "arquivo": k["saida"], "padrao": X["padrao"],
+                       "vistas": [{"id": v["id"], "rotulo": v["rotulo"], "cor": v["cor"]} for v in X["vistas"]],
+                       "discs": [[c, X["nomes"].get(c, c)] for c in discs], "n_lidas": X["n_lidas"], "total": X["total"],
+                       "subtitulo": X["subtitulo"]})
+    carga = json.dumps({"cargos": cargos, "gerado_em": date.today().strftime("%d/%m/%Y")}, ensure_ascii=False,
+                       separators=(",", ":")).replace("</", "<\\/")
+    with open(os.path.join(AQUI, "hub_modelo.html"), encoding="utf-8") as f:
+        html = f.read().replace("__DADOS__", carga)
+    saida = os.path.join(RAIZ, "paineis", "index.html")
+    with open(saida, "w", encoding="utf-8", newline="\n") as f:
+        f.write(html)
+    print(f"{saida} {os.path.getsize(saida)} bytes | cargos: {', '.join(c['id'] for c in cargos)}")
+
+
 if __name__ == "__main__":
     alvo = sys.argv[1] if len(sys.argv) > 1 else "todos"
     for c in (CARGOS if alvo == "todos" else [alvo]):
         gerar(c)
+    gerar_hub()

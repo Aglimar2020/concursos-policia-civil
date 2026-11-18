@@ -93,18 +93,54 @@ details .rec{margin:6px 0 2px;padding-left:18px;display:grid;gap:2px;font-size:1
 a{color:var(--accent)}
 footer{font-size:12px;color:var(--muted);display:grid;gap:6px}
 .dif.up{color:var(--ceb)} .dif.down{color:var(--fgv)}
+/* Barra global de filtros (seção 10.4): fixa no topo, recolhível no celular */
+.gbar{position:sticky;top:0;z-index:20;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 12px;box-shadow:0 2px 8px rgba(0,0,0,.08);display:grid;gap:8px}
+.gbar[open]{padding-bottom:10px}
+.gbar summary{cursor:pointer;list-style-position:inside;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.gbar .gsel{margin-top:6px;gap:8px 10px}
+.gbar .gsel select{max-width:200px}
+.gbar .gsel label.gq{flex:1 1 180px}
+.gfoot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center}
+.gbtn{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip button.x{font:inherit;border:0;background:none;color:var(--muted);cursor:pointer;padding:0 0 0 4px;line-height:1}
+.chip button.x:hover{color:var(--warn)}
+button.f.mini{font-size:11px;padding:1px 8px;vertical-align:middle}
+[hidden]{display:none !important}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
   <div>
-    <div class="eyebrow" id="eyebrow"></div>
+    <div class="eyebrow"><a href="index.html">Início</a> · <span id="eyebrow"></span> · <a id="outro" href="#"></a></div>
     <h1 id="titulo"></h1>
     <div class="muted" id="sub"></div>
   </div>
   <div class="count"><div class="big num" id="k-q">–</div><div class="eyebrow">questões lidas e classificadas</div></div>
 </header>
+
+<details class="gbar" id="gbar" open>
+  <summary><span class="eyebrow">Filtros</span> <span id="g-resumo" class="note"></span></summary>
+  <div class="sim gsel">
+    <label for="g-cen">Cenário<select id="g-cen"></select></label>
+    <label for="g-banca">Banca dos assuntos<select id="g-banca"><option value="Cebraspe">Cebraspe</option><option value="FGV">FGV</option><option value="Comparar">Comparar (ambas)</option></select></label>
+    <label for="g-disc">Disciplina<select id="g-disc"></select></label>
+    <label for="g-faixa">Faixa<select id="g-faixa"><option value="">Todas</option><option value="A">A</option><option value="B">B</option><option value="C">C</option></select></label>
+    <label for="g-nuc">Núcleo<select id="g-nuc"><option value="">Todos</option><option value="1">Núcleo 1</option><option value="2">Núcleo 2</option><option value="3">Núcleo 3</option><option value="4">Cauda</option></select></label>
+    <label for="g-prio">Prioridade<select id="g-prio"><option value="">Todas</option><option>★★★</option><option>★★</option><option>★</option></select></label>
+    <label for="g-prova">Prova<select id="g-prova"></select></label>
+    <label for="g-busca" class="gq">Buscar assunto<input id="g-busca" type="search" placeholder="ex.: flagrante, licitações"></label>
+  </div>
+  <div class="gfoot">
+    <div class="chips" id="g-chips"></div>
+    <div class="gbtn">
+      <span class="note num" id="g-cont" aria-live="polite"></span>
+      <button class="f" id="g-vinc" aria-pressed="true" title="Ligado: os filtros valem em todas as abas (config/filtros.json)">Vincular filtros</button>
+      <button class="f" id="g-limpar">Limpar filtros</button>
+    </div>
+  </div>
+  <div class="alert" id="g-aviso" hidden></div>
+</details>
 
 <section class="panel" id="ficha-concurso" aria-label="Ficha do concurso"></section>
 
@@ -129,10 +165,10 @@ footer{font-size:12px;color:var(--muted);display:grid;gap:6px}
 </section>
 
 <section class="two">
-  <div class="panel">
+  <div class="panel" id="ranking">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center">
       <h2>Ranking de disciplinas</h2>
-      <div class="filters" role="group" aria-label="Filtrar faixa">
+      <div class="filters" role="group" aria-label="Filtrar faixa (atalho da barra de filtros)">
         <button class="f" data-f="" aria-pressed="true">Todas</button>
         <button class="f" data-f="A" aria-pressed="false">Faixa A</button>
         <button class="f" data-f="B" aria-pressed="false">Faixa B</button>
@@ -149,25 +185,25 @@ footer{font-size:12px;color:var(--muted);display:grid;gap:6px}
 <section class="panel" id="assuntos">
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center">
     <h2>Ranking de assuntos recorrentes</h2>
-    <div class="filters" role="group" aria-label="Banca dos assuntos" id="banca-sel">
+    <div class="filters" role="group" aria-label="Banca dos assuntos (atalho da barra de filtros)" id="banca-sel">
       <button class="f" data-b="FGV" aria-pressed="false">FGV</button>
       <button class="f" data-b="Cebraspe" aria-pressed="true">Cebraspe</button>
       <button class="f" data-b="Comparar" aria-pressed="false">Comparar</button>
     </div>
   </div>
-  <div class="note">Índice = soma dos pesos de cada questão do assunto (recência × cargo). Só questões efetivamente lidas. ★★★ = caiu em <span id="e3p"></span>+ provas ou índice ≥ <span id="e3i"></span> · ★★ = <span id="e2p"></span>+ provas ou índice ≥ <span id="e2i"></span>. “Recorrente” = em <span id="recmin"></span>+ provas da banca; “pontual” = 1 prova. Assuntos e recortes não misturam as bancas. Conteúdo regional de outro estado fica fora do ranking.</div>
-  <div class="sim">
-    <label for="a-disc">Disciplina<select id="a-disc"></select></label>
-    <label for="a-prio">Prioridade<select id="a-prio"><option value="">Todas</option><option>★★★</option><option>★★</option><option>★</option></select></label>
-    <label for="a-nuc">Núcleo de Pareto<select id="a-nuc"><option value="">Todos</option><option value="1">Núcleo 1</option><option value="2">Núcleo 2</option><option value="3">Núcleo 3</option><option value="4">Cauda</option></select></label>
-    <label for="a-q">Buscar<input id="a-q" type="search" placeholder="ex.: flagrante, licitações"></label>
-  </div>
+  <div class="note">Índice = soma dos pesos de cada questão do assunto (recência × cargo). Só questões efetivamente lidas. ★★★ = caiu em <span id="e3p"></span>+ provas ou índice ≥ <span id="e3i"></span> · ★★ = <span id="e2p"></span>+ provas ou índice ≥ <span id="e2i"></span>. “Recorrente” = em <span id="recmin"></span>+ provas da banca; “pontual” = 1 prova. Assuntos e recortes não misturam as bancas. Conteúdo regional de outro estado fica fora do ranking. Use “questões” numa linha para abrir a base filtrada pelo assunto.</div>
   <div class="note" id="a-n" aria-live="polite"></div>
   <div class="scroll tall"><table id="asstab"></table></div>
 </section>
 
 <section class="panel" id="pareto">
-  <h2>Regra de Pareto: núcleos de estudo</h2>
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center">
+    <h2>Regra de Pareto: núcleos de estudo</h2>
+    <div class="filters" role="group" aria-label="Modo do Pareto" id="p-modo">
+      <button class="f" data-m="global" aria-pressed="true">Núcleos globais</button>
+      <button class="f" data-m="interno" aria-pressed="false">Pareto interno da disciplina</button>
+    </div>
+  </div>
   <div class="note" id="p-note"></div>
   <div class="stats" id="p-kpis"></div>
   <svg class="pareto-svg" id="p-svg" viewBox="0 0 680 280" role="img" aria-label="Curva de Pareto do peso acumulado dos assuntos"></svg>
@@ -177,9 +213,10 @@ footer{font-size:12px;color:var(--muted);display:grid;gap:6px}
 
 <section class="panel" id="mapa">
   <h2>Mapa de calor: disciplina × prova</h2>
-  <div class="note">Número de questões de cada disciplina em cada caderno lido (peso do caderno no modelo entre parênteses). Clique numa célula para ver as questões na base. Colunas: <span class="pill ceb">Cebraspe</span> <span class="pill fgv">FGV</span> <span class="pill to">Aroeira 2014</span>.</div>
+  <div class="note" id="heat-note">Número de questões de cada disciplina em cada caderno lido (peso do caderno no modelo entre parênteses). Clique numa célula para ver as questões na base. Mostra as provas da banca escolhida nos filtros (“Comparar” mostra todas). Colunas: <span class="pill ceb">Cebraspe</span> <span class="pill fgv">FGV</span> <span class="pill to">Aroeira 2014</span>.</div>
   <div class="leg" aria-label="Legenda: menos questões em amarelo claro, mais questões em vinho"><span>Menos questões</span><i style="background:#FFF2B8"></i><i style="background:#FFD84D"></i><i style="background:#FFAE1F"></i><i style="background:#FF7417"></i><i style="background:#D9381E"></i><i style="background:#9E0F45"></i><span>Mais questões</span></div>
   <div class="scroll"><table id="heat"></table></div>
+  <div id="heat-det"></div>
 </section>
 
 <section class="panel" id="comparativo">
@@ -195,7 +232,7 @@ footer{font-size:12px;color:var(--muted);display:grid;gap:6px}
 </section>
 
 <section class="two">
-  <div class="panel">
+  <div class="panel" id="plano">
     <h2>Plano de horas</h2>
     <div class="sim"><label for="h-total">Horas por semana<input id="h-total" type="number" min="1" max="80" value="20"></label></div>
     <div class="note" id="plan-note">Horas divididas na proporção das questões esperadas no cenário escolhido.</div>
@@ -209,7 +246,7 @@ footer{font-size:12px;color:var(--muted);display:grid;gap:6px}
 
 <section class="panel" id="biblioteca">
   <h2>Biblioteca de provas</h2>
-  <div class="note">Links oficiais das bancas (cadernos e gabaritos; caderno tipo 1 ou único). Peso no cálculo = recência × cargo. “p. N” = página da questão no PDF oficial (o link abre na página; no celular, que ignora o número da página, use o “p. N”). Cópia de reserva na pasta do Google Drive do usuário (privada; passe o mouse para ver a pasta). Situação dos links conferida por <code>scripts/verificar_links.py</code>.</div>
+  <div class="note">Links oficiais das bancas (cadernos e gabaritos; caderno tipo 1 ou único). Peso no cálculo = recência × cargo. “p. N” = página da questão no PDF oficial (o link abre na página; no celular, que ignora o número da página, use o “p. N”). Cópia de reserva na pasta do Google Drive do usuário (privada; passe o mouse para ver a pasta). Situação dos links conferida por <code>scripts/verificar_links.py</code>. A banca e a prova escolhidas nos filtros ficam destacadas.</div>
   <div class="scroll"><table id="bib"></table></div>
 </section>
 
@@ -221,22 +258,22 @@ footer{font-size:12px;color:var(--muted);display:grid;gap:6px}
     <label for="f-prova">Prova<select id="f-prova"></select></label>
     <label class="chk" for="f-gab"><input id="f-gab" type="checkbox">Mostrar gabarito</label>
   </div>
-  <input id="busca" type="search" placeholder="Buscar assunto (ex.: flagrante, Maria da Penha, crase)" aria-label="Buscar na base">
   <div class="note" id="busca-n" aria-live="polite"></div>
   <div class="scroll tall"><table id="bco"><thead><tr><th>Disciplina / assunto</th><th>Prova</th><th>Q</th><th>Recorte cobrado</th><th>Gab.</th><th>Situação</th><th>Caderno</th></tr></thead><tbody></tbody></table></div>
 </section>
 
 <footer>
   <div id="metodo"></div>
-  <div><b>Serviço independente de preparação, sem vínculo com a FGV, o Cebraspe, a Fundação Aroeira, a SES-TO ou a Polícia Civil. Estimativa probabilística, nunca garantia.</b> Nenhum enunciado de questão é reproduzido: a base traz só disciplina, assunto, recorte e gabarito; o texto está no caderno oficial. Emblema e identidade visual próprios, sem brasão nem símbolo oficial. Gerado em <span id="gerado"></span>.</div>
+  <div><b>Serviço independente de preparação, sem vínculo com a FGV, o Cebraspe, a Fundação Aroeira, a SES-TO ou a Polícia Civil. Estimativa probabilística, nunca garantia.</b> Nenhum enunciado de questão é reproduzido: a base traz só disciplina, assunto, recorte e gabarito; o texto está no caderno oficial. Emblema e identidade visual próprios, sem brasão nem símbolo oficial. O estado dos filtros vai no endereço da página (#…), sem dados pessoais. Gerado em <span id="gerado"></span>.</div>
 </footer>
 </div>
 
 <script type="application/json" id="dados">__DADOS__</script>
 <script>
 const X = JSON.parse(document.getElementById('dados').textContent);
-const NOME = X.nomes, PV = X.provas, Q = X.base, P = X.params;
+const NOME = X.nomes, PV = X.provas, Q = X.base, P = X.params, F = X.filtros;
 const C = Object.fromEntries(X.cenarios.map(c => [c.id, c]));
+const PIDX = Object.fromEntries(PV.map((p,i) => [p.id, i]));
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const f1 = v => (+v).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1});
 const f2 = v => (+v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -245,14 +282,96 @@ const nomeD = c => NOME[c] || c;
 const CONF = {alta:'alta',media:'média',baixa:'baixa',muito_baixa:'muito baixa',historica:'referência histórica'};
 const TIPO = {historico_provas:'média de provas aplicadas',estrutura_oficial:'estrutura de prova aplicada',estrutura_de_edital:'estrutura de edital',hipotese:'hipótese do modelo, não é edital',historico_outra_banca:'outra banca, fora do cálculo'};
 const CORB = {FGV:'fgv',Cebraspe:'ceb','Fundação Aroeira':'to'};
-const S = {cen:X.padrao, faixa:'', disc:'', banca:'Cebraspe', prio:'', nuc:'', q:'', fdisc:'', fsub:'', fprova:'', gab:false, busca:''};
-const ASS = X.assuntos;  // {FGV:[...], Cebraspe:[...]}
+const ASS = X.assuntos;  // {FGV:[...], Cebraspe:[...]}; núcleo, estrela e índice vêm prontos e nunca mudam com filtro
+const ASSK = {FGV:{}, Cebraspe:{}}; ['FGV','Cebraspe'].forEach(b => ASS[b].forEach(a => ASSK[b][a.disc+'|'+a.sub] = a));
+const BANCAS = ['Cebraspe','FGV','Comparar'];
 
+// ---------- estado único (seção 10.4) ----------
+const EI = F.estado_inicial || {};
+function estadoInicial(){
+  return {cen: (EI.cenario && C[EI.cenario]) ? EI.cenario : X.padrao, banca: BANCAS.includes(EI.banca) ? EI.banca : 'Cebraspe',
+          faixa: EI.faixa || '', disc: EI.disciplina || '', prio: EI.prioridade || '', nuc: EI.nucleo || '',
+          prova: (EI.prova && EI.prova in PIDX) ? String(PIDX[EI.prova]) : '', sub: EI.assunto || '', busca: EI.busca || '',
+          vinc: F.vinculo.global !== false, pmodo: 'global'};
+}
+const S = Object.assign(estadoInicial(), {gab:false});
+let AVISO = '';
+
+// Matriz de vínculo: 'F' filtra, 'D' destaca, '' não se aplica. Sem vínculo, só cenário/banca valem fora de assuntos e base.
+const VK = {assuntos_recorrentes:'ranking_assuntos'};
+function modo(aba, filtro){
+  const m = (F.matriz[aba] || {})[filtro];
+  if (m === undefined || m === '-' || m === false) return '';
+  const painel = F.vinculo[VK[aba] || aba];
+  const proprio = aba === 'assuntos_recorrentes' || aba === 'base_questoes';
+  if (filtro !== 'cenario_banca' && ((!S.vinc && !proprio) || painel === false)) return '';
+  return (m === 'D' || painel === 'destacar') ? 'D' : 'F';
+}
+const cen = () => C[S.cen];
+const vista = () => X.vistas.find(v => v.id === S.cen);
+const faixaDe = c => ((cen().itens.find(i => i.codigo === c)) || {}).faixa || '';
+// disciplina passa pelos filtros de disciplina e faixa da aba? (só os que filtram; destaque é tratado em cada painel)
+function discPassa(aba, c){
+  if (S.disc && modo(aba,'disciplina') === 'F' && c !== S.disc) return false;
+  if (S.faixa && modo(aba,'faixa') === 'F' && faixaDe(c) !== S.faixa) return false;
+  return true;
+}
+const bancaPassa = (aba, p) => S.banca === 'Comparar' || modo(aba,'cenario_banca') !== 'F' || p.banca === S.banca;
+const provaPassa = (aba, i) => S.prova === '' || modo(aba,'prova') !== 'F' || i === +S.prova;
+function assPassa(aba, a){
+  if (!discPassa(aba, a.disc)) return false;
+  if (S.nuc && modo(aba,'nucleo') === 'F' && a.nucleo !== +S.nuc) return false;
+  if (S.prio && modo(aba,'prioridade') === 'F' && a.prio !== S.prio) return false;
+  if (S.prova !== '' && modo(aba,'prova') === 'F' && !a.por_prova.some(x => x[0] === +S.prova)) return false;
+  if (S.sub && modo(aba,'assunto') === 'F' && a.sub !== S.sub) return false;
+  const q = S.busca.trim().toLowerCase();
+  if (q && !(a.sub + ' ' + nomeD(a.disc)).toLowerCase().includes(q)) return false;
+  return true;
+}
+const assDaQuestao = r => (ASSK[PV[r[0]].banca] || {})[r[2]+'|'+r[3]];
+
+// ---------- hash (#cenario=...&faixa=A): restaura o mesmo estado, sem dados pessoais ----------
+const HK = [['cen','cenario'],['banca','banca'],['faixa','faixa'],['disc','disciplina'],['nuc','nucleo'],['prio','prioridade'],['prova','prova'],['sub','assunto'],['busca','busca'],['pmodo','pareto']];
+function hashDe(){
+  const ini = estadoInicial(), u = new URLSearchParams();
+  HK.forEach(([k,h]) => { let v = S[k]; if (k === 'prova' && v !== '') v = PV[+v].id; if (String(v) !== String(k === 'prova' && ini.prova !== '' ? PV[+ini.prova].id : ini[k])) u.set(h, v); });
+  if (!S.vinc) u.set('vinculo', '0');
+  const s = u.toString(); return s ? '#' + s : '';
+}
+function lerHash(h){
+  const u = new URLSearchParams((h || '').replace(/^#/, '')), n = estadoInicial();
+  HK.forEach(([k,hk]) => { if (u.has(hk)) n[k] = u.get(hk); });
+  if (!C[n.cen]) n.cen = estadoInicial().cen;
+  if (!BANCAS.includes(n.banca)) n.banca = 'Cebraspe';
+  if (!['','A','B','C'].includes(n.faixa)) n.faixa = '';
+  if (!['','1','2','3','4'].includes(String(n.nuc))) n.nuc = '';
+  if (!['','★★★','★★','★'].includes(n.prio)) n.prio = '';
+  if (n.prova !== '' && u.has('prova')) n.prova = n.prova in PIDX ? String(PIDX[n.prova]) : '';
+  if (n.disc && !Q.some(r => r[2] === n.disc)) n.disc = '';
+  if (n.sub && !Q.some(r => r[3] === n.sub)) n.sub = '';
+  if (!['global','interno'].includes(n.pmodo)) n.pmodo = 'global';
+  n.vinc = u.get('vinculo') !== '0';
+  Object.assign(S, n);
+}
+let ULTIMO_HASH = null;
+function gravarHash(){
+  const h = hashDe(); ULTIMO_HASH = h;
+  try { history.replaceState(null, '', h || location.pathname + location.search); } catch(e) { /* file:// em alguns navegadores */ }
+}
+
+// ---------- utilidades ----------
 function corCalor(v){ if(!v) return ''; const k = v<2?0:v<4?1:v<7?2:v<11?3:v<16?4:5; return 'background:'+P.calor[k]+';color:'+(k>=3?'#fff':'#141b2b'); }
 function cadernoUrl(pi, q){ const p = PV[pi]; const pt = (p.partes||[]).find(x => q >= x.ini && q <= x.fim); return pt ? pt.caderno : p.caderno; }
 function pgUrl(pi, q, pg){ const u = cadernoUrl(pi, q); return u ? u + (pg ? '#page='+pg : '') : ''; }
 function refQ(i){ const r = Q[i], p = PV[r[0]], u = pgUrl(r[0], r[1], r[8]);
   return '<span class="tag">'+esc(p.label)+'</span> '+(u ? '<a href="'+esc(u)+'" target="_blank" rel="noopener">Q'+r[1]+(r[8]?' · p. '+r[8]:'')+'</a>' : 'Q'+r[1])+' '+esc(r[4]); }
+const nucTxt = n => n === 4 ? 'Cauda' : 'Núcleo ' + n;
+const irPara = id => { const el = document.getElementById(id); if (el) el.scrollIntoView({behavior:'smooth', block:'start'}); };
+function mudar(novo, destino){
+  Object.assign(S, novo);
+  aplicar();
+  if (destino) irPara(destino);
+}
 
 // ---------- ficha do concurso (seção 3) ----------
 function renderConcurso(){
@@ -279,17 +398,56 @@ function renderConcurso(){
   document.getElementById('ficha-concurso').innerHTML = h;
 }
 
+// ---------- barra global ----------
+const discs = [...new Set(Q.map(r => r[2]))].sort((a,b) => nomeD(a).localeCompare(nomeD(b),'pt-BR'));
+function montarBarra(){
+  document.getElementById('g-cen').innerHTML = X.vistas.map(v => '<option value="'+esc(v.id)+'">'+esc(v.rotulo)+'</option>').join('');
+  const opt = '<option value="">Todas</option>' + discs.map(d => '<option value="'+d+'">'+esc(nomeD(d))+'</option>').join('');
+  document.getElementById('g-disc').innerHTML = opt; document.getElementById('f-disc').innerHTML = opt;
+  const optp = '<option value="">Todas as provas</option>' + PV.map((p,i) => '<option value="'+i+'">'+esc(p.banca+' · '+p.label+' · '+p.cargo)+'</option>').join('');
+  document.getElementById('g-prova').innerHTML = optp; document.getElementById('f-prova').innerHTML = optp;
+}
+function sincControles(){
+  const set = (id, v) => { const el = document.getElementById(id); if (el && el.value !== String(v)) el.value = v; };
+  set('g-cen', S.cen); set('g-banca', S.banca); set('g-disc', S.disc); set('g-faixa', S.faixa); set('g-nuc', S.nuc); set('g-prio', S.prio);
+  set('g-prova', S.prova); set('f-disc', S.disc); set('f-prova', S.prova);
+  if (document.getElementById('g-busca').value !== S.busca) document.getElementById('g-busca').value = S.busca;
+  popularSub(); set('f-sub', S.sub);
+  document.querySelectorAll('#ranking button.f[data-f]').forEach(x => x.setAttribute('aria-pressed', x.dataset.f === S.faixa));
+  document.querySelectorAll('#banca-sel button').forEach(x => x.setAttribute('aria-pressed', x.dataset.b === S.banca));
+  document.querySelectorAll('#p-modo button').forEach(x => x.setAttribute('aria-pressed', x.dataset.m === S.pmodo));
+  document.getElementById('g-vinc').setAttribute('aria-pressed', S.vinc);
+  document.getElementById('g-vinc').textContent = S.vinc ? 'Vincular filtros: ligado' : 'Vincular filtros: desligado';
+}
+function renderChips(){
+  const ch = [];
+  const add = (rot, campo, valor) => ch.push('<span class="chip">'+esc(rot)+' <button class="x" data-k="'+campo+'" data-v="'+esc(valor)+'" aria-label="Remover filtro '+esc(rot)+'">×</button></span>');
+  if (S.disc) add('Disciplina: '+nomeD(S.disc), 'disc', '');
+  if (S.faixa) add('Faixa '+S.faixa, 'faixa', '');
+  if (S.nuc) add(nucTxt(+S.nuc), 'nuc', '');
+  if (S.prio) add('Prioridade '+S.prio, 'prio', '');
+  if (S.prova !== '') add('Prova: '+PV[+S.prova].label, 'prova', '');
+  if (S.sub) add('Assunto: '+S.sub, 'sub', '');
+  if (S.busca) add('Busca: “'+S.busca+'”', 'busca', '');
+  document.getElementById('g-chips').innerHTML = ch.join('') || '<span class="note">Sem filtros além do cenário e da banca.</span>';
+  document.querySelectorAll('#g-chips button.x').forEach(b => b.addEventListener('click', () => mudar({[b.dataset.k]: b.dataset.v})));
+  document.getElementById('g-resumo').textContent = (vista() ? vista().rotulo : '') + ' · ' + S.banca + (ch.length ? ' · ' + ch.length + ' filtro(s)' : '') + (S.vinc ? '' : ' · vínculo desligado');
+  const av = document.getElementById('g-aviso'); av.hidden = !AVISO; av.textContent = AVISO;
+}
+
 // ---------- cenários ----------
 function renderViews(){
   document.getElementById('views').innerHTML = X.vistas.map(v => '<button class="v '+v.cor+'" data-v="'+v.id+'" aria-pressed="'+(v.id===S.cen)+'">'+esc(v.rotulo)+'</button>').join('');
-  document.querySelectorAll('#views button').forEach(b => b.addEventListener('click', () => { S.cen = b.dataset.v; renderTudo(); }));
+  document.querySelectorAll('#views button').forEach(b => b.addEventListener('click', () => trocarCenario(b.dataset.v)));
 }
-const cen = () => C[S.cen];
-const vista = () => X.vistas.find(v => v.id === S.cen);
+function trocarCenario(id){
+  const c = C[id]; let aviso = '';
+  if (S.disc && !c.itens.some(i => i.codigo === S.disc)) { aviso = 'A disciplina “'+nomeD(S.disc)+'” não existe no cenário “'+c.nome+'”: filtro de disciplina limpo.'; S.disc = ''; S.sub = ''; }
+  S.cen = id; aplicar(); AVISO = aviso; renderChips();
+}
 function renderCard(){
   const c = cen(), v = vista();
   document.body.classList.toggle('v-to', v.cor === 'to');
-  const selo = c.id === X.hipotese ? X.selo_hip : (C[c.id].selo || null);
   let h = '<div style="display:grid;gap:8px"><div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"><h3>'+esc(c.nome)+'</h3>'
     + '<span class="pill '+v.cor.replace('hip','ceb')+'">'+esc(c.banca)+'</span><span class="tag">'+esc(TIPO[c.tipo]||c.tipo)+'</span>'
     + '<span class="tag">confiança '+esc(CONF[c.confianca]||c.confianca)+'</span></div><div class="note">'+esc(c.resumo_confianca||'')+'</div>';
@@ -318,15 +476,15 @@ function renderKpis(){
   document.getElementById('k-confn').textContent = s ? s.texto : (TIPO[c.tipo] || '');
 }
 
+// ---------- ranking de disciplinas ----------
 function renderRank(){
   const c = cen(), max = Math.max(...c.itens.map(esp), 1), comInt = ehPCTO(c);
-  document.getElementById('rank-note').textContent = 'Questões esperadas em ' + c.total + (c.total !== 100 ? ' (prova real do cenário)' : '') + '; faixas em % da prova (A ≥ ' + f1(P.faixa_a) + '%, B ≥ ' + f1(P.faixa_b) + '%).' + (comInt ? ' Entre parênteses: faixa de variação entre as provas e editais Cebraspe do cargo, no mesmo total (seção 4.5).' : '') + ' Clique numa disciplina para ver a ficha.';
-  const lista = c.itens.filter(i => !S.faixa || i.faixa === S.faixa).sort((a,b) => b.esp-a.esp);
-  if(!S.disc || !c.itens.some(i => i.codigo === S.disc)) S.disc = '';
-  const sel = S.disc || (lista[0]||{}).codigo;
+  document.getElementById('rank-note').textContent = 'Questões esperadas em ' + c.total + (c.total !== 100 ? ' (prova real do cenário)' : '') + '; faixas em % da prova (A ≥ ' + f1(P.faixa_a) + '%, B ≥ ' + f1(P.faixa_b) + '%).' + (comInt ? ' Entre parênteses: faixa de variação entre as provas e editais Cebraspe do cargo, no mesmo total (seção 4.5).' : '') + ' Clique numa disciplina para filtrar todas as abas e ver a ficha.';
+  const mf = modo('ranking_disciplinas','faixa');
+  const lista = c.itens.filter(i => !S.faixa || mf !== 'F' || i.faixa === S.faixa).sort((a,b) => b.esp-a.esp);
   document.getElementById('rank').innerHTML = lista.map((i,k) => { const iv = comInt && X.intervalos[i.codigo];
-    return '<button class="row'+(i.codigo===sel?' on':'')+'" data-c="'+esc(i.codigo)+'"><span class="num muted">'+(k+1)+'</span><span class="t" title="'+esc(i.nome)+'">'+esc(i.nome)+'</span><span class="bar"><i class="f'+i.faixa+'" style="width:'+(i.esp/max*100)+'%"></i></span><span class="v num">'+f1(i.esp)+(iv ? '<small>('+f1(iv[0])+'–'+f1(iv[1])+')</small>' : '<small>'+pct(i.esp100)+'</small>')+'</span></button>'; }).join('') || '<div class="note">Nenhuma disciplina nessa faixa.</div>';
-  document.querySelectorAll('#rank .row').forEach(b => b.addEventListener('click', () => { S.disc = S.disc === b.dataset.c ? '' : b.dataset.c; document.getElementById('a-disc').value = S.disc; renderRank(); renderFicha(); renderAss(); renderPareto(); renderPlano(); }));
+    return '<button class="row'+(i.codigo===S.disc?' on':'')+'" data-c="'+esc(i.codigo)+'" aria-pressed="'+(i.codigo===S.disc)+'"><span class="num muted">'+(k+1)+'</span><span class="t" title="'+esc(i.nome)+'">'+esc(i.nome)+'</span><span class="bar"><i class="f'+i.faixa+'" style="width:'+(i.esp/max*100)+'%"></i></span><span class="v num">'+f1(i.esp)+(iv ? '<small>('+f1(iv[0])+'–'+f1(iv[1])+')</small>' : '<small>'+pct(i.esp100)+'</small>')+'</span></button>'; }).join('') || '<div class="note">Nenhuma disciplina nessa faixa.</div>';
+  document.querySelectorAll('#rank .row').forEach(b => b.addEventListener('click', () => mudar({disc: S.disc === b.dataset.c ? '' : b.dataset.c, sub: ''})));
   const fora = c.fora_do_numero || [];
   document.getElementById('fora').innerHTML = fora.length ? '<div class="alert"><b>Fora do número, com ressalva (aguardando o edital do PC-TO):</b><ul class="l">' + fora.map(f => '<li><b>'+esc(f.nome)+'</b> ('+f1(f.esp100_retirado)+' em 100 antes da regra): '+esc(f.ressalva)+'</li>').join('') + '</ul></div>' : '';
 }
@@ -334,82 +492,108 @@ function renderRank(){
 function renderFicha(){
   const c = cen(), cod = S.disc || ((c.itens.slice().sort((a,b) => b.esp-a.esp)[0])||{}).codigo, it = c.itens.find(i => i.codigo === cod);
   const el = document.getElementById('ficha');
-  if(!it){ el.innerHTML = '<div class="note">Escolha uma disciplina no ranking.</div>'; return; }
+  if(!it){ el.innerHTML = '<h2>'+esc(nomeD(cod))+'</h2><div class="note">Disciplina sem número neste cenário (fora do parâmetro ou não cobrada). Os assuntos lidos continuam no ranking de assuntos.</div>'; return; }
   let h = '<h2>'+esc(it.nome)+'</h2><div><span class="pill '+it.faixa+'">Faixa '+it.faixa+'</span> <span class="num">'+f1(it.esp)+' de '+c.total+' ('+pct(it.esp100)+')</span></div>';
   const linhas = PV.map((p,i) => ({p, n:Q.filter(r => r[0] === i && r[2] === cod).length})).filter(x => x.n);
   h += linhas.length ? '<div class="note">Questões da disciplina em cada caderno lido:</div><div class="scroll"><table><tbody>' + linhas.map(x => '<tr><td><span class="pill '+CORB[x.p.banca]+'">'+esc(x.p.banca)+'</span> '+esc(x.p.label)+'</td><td class="num">'+x.n+' de '+x.p.n+'</td></tr>').join('') + '</tbody></table></div>' : '<div class="note">Nenhum caderno lido traz esta disciplina.</div>';
   ['Cebraspe','FGV'].forEach(b => { const top = ASS[b].filter(a => a.disc === cod).slice(0,5);
     if(top.length) h += '<div class="note"><b>Assuntos mais cobrados ('+b+'):</b></div><ul class="l">' + top.map(a => '<li>'+esc(a.sub)+' <span class="star">'+a.prio+'</span> <span class="nuc n'+a.nucleo+'">'+(a.nucleo===4?'Cauda':'N'+a.nucleo)+'</span> <span class="muted">'+a.n+' q em '+a.provas+' provas</span></li>').join('') + '</ul>'; });
   if(X.notas_disc[cod]) h += '<div class="alert">'+esc(X.notas_disc[cod])+'</div>';
+  const nA = ['FGV','Cebraspe'].reduce((s,b) => s + ASS[b].filter(a => a.disc === cod).length, 0);
+  h += '<div><button class="f" id="ficha-ir">Ver os assuntos de '+esc(it.nome)+' ('+nA+') ↓</button></div>';
   el.innerHTML = h;
+  document.getElementById('ficha-ir').addEventListener('click', () => mudar({disc: cod}, 'assuntos'));
 }
 
 // ---------- assuntos (seção 6) ----------
-const discFaixa = () => { const c = cen(); return S.faixa ? new Set(c.itens.filter(i => i.faixa === S.faixa).map(i => i.codigo)) : null; };
-function filtraAss(lista){
-  const fx = discFaixa(), q = S.q.trim().toLowerCase();
-  return lista.filter(a => (!fx || fx.has(a.disc)) && (!S.disc || a.disc === S.disc) && (!S.prio || a.prio === S.prio) && (!S.nuc || a.nucleo === +S.nuc) && (!q || (a.sub + ' ' + nomeD(a.disc)).toLowerCase().includes(q)));
-}
 function detalhe(a){
   const por = a.por_prova.map(x => esc(PV[x[0]].label)+': '+x[1]+' de '+x[2]).join(' · ');
   return '<details><summary>'+a.recortes.length+' recortes · '+por+'</summary><ol class="rec">'+a.recortes.map(i => '<li>'+refQ(i)+'</li>').join('')+'</ol></details>';
 }
-const nucTxt = n => n === 4 ? 'Cauda' : 'Núcleo ' + n;
+const btnQ = (d, s) => '<button class="f mini" data-qd="'+esc(d)+'" data-qs="'+esc(s)+'" title="Abrir a base de questões filtrada por este assunto">questões ›</button>';
+let CONT_ASS = [0, 0];
 function renderAss(){
-  const t = document.getElementById('asstab');
+  const t = document.getElementById('asstab'), A = 'assuntos_recorrentes';
+  const nucD = S.nuc && modo(A,'nucleo') === 'D';
   if(S.banca !== 'Comparar'){
-    const todos = ASS[S.banca], lista = filtraAss(todos);
-    document.getElementById('a-n').textContent = lista.length + ' de ' + todos.length + ' assuntos ' + S.banca + (S.faixa ? ' · faixa ' + S.faixa : '') + (S.disc ? ' · ' + nomeD(S.disc) : '');
+    const todos = ASS[S.banca], lista = todos.filter(a => assPassa(A, a));
+    CONT_ASS = [lista.length, todos.length];
+    document.getElementById('a-n').textContent = lista.length + ' de ' + todos.length + ' assuntos ' + S.banca;
     t.innerHTML = '<thead><tr><th>#</th><th>Assunto e recortes</th><th>Disciplina</th><th>Prior.</th><th>Núcleo</th><th class="h">Questões</th><th class="h">Provas</th><th class="h">Índice</th><th class="h">Última</th></tr></thead><tbody>'
-      + lista.map(a => '<tr><td class="num">'+a.rank+'</td><td><b>'+esc(a.sub)+'</b> '+(a.marca ? '<span class="tag">'+a.marca+'</span>' : '')+detalhe(a)+'</td><td class="note">'+esc(nomeD(a.disc))+'</td><td class="star">'+a.prio+'</td><td><span class="nuc n'+a.nucleo+'">'+nucTxt(a.nucleo)+'</span></td><td class="h">'+a.n+'</td><td class="h">'+a.provas+'</td><td class="h">'+f2(a.indice)+'</td><td class="h">'+a.ultima+'</td></tr>').join('') + '</tbody>';
-    return;
+      + lista.map(a => '<tr data-rank="'+a.rank+'"'+(nucD && a.nucleo === +S.nuc ? ' class="dest"' : '')+'><td class="num">'+a.rank+'</td><td><b>'+esc(a.sub)+'</b> '+(a.marca ? '<span class="tag">'+a.marca+'</span>' : '')+' '+btnQ(a.disc, a.sub)+detalhe(a)+'</td><td class="note">'+esc(nomeD(a.disc))+'</td><td class="star">'+a.prio+'</td><td><span class="nuc n'+a.nucleo+'">'+nucTxt(a.nucleo)+'</span></td><td class="h">'+a.n+'</td><td class="h">'+a.provas+'</td><td class="h">'+f2(a.indice)+'</td><td class="h">'+a.ultima+'</td></tr>').join('') + '</tbody>';
+  } else {
+    const m = new Map();
+    ['FGV','Cebraspe'].forEach(b => ASS[b].filter(a => assPassa(A, a)).forEach(a => { const k = a.disc+'|'+a.sub; if(!m.has(k)) m.set(k, {disc:a.disc, sub:a.sub}); m.get(k)[b] = a; }));
+    const rows = [...m.values()].sort((x,y) => ((y.Cebraspe||{}).indice||0)+((y.FGV||{}).indice||0) - ((x.Cebraspe||{}).indice||0)-((x.FGV||{}).indice||0));
+    const tot = new Set(['FGV','Cebraspe'].flatMap(b => ASS[b].map(a => a.disc+'|'+a.sub))).size;
+    CONT_ASS = [rows.length, tot];
+    const marca = r => r.FGV && r.Cebraspe ? '<span class="tag conf">em ambas</span>' : r.FGV ? '<span class="pill fgv">só FGV</span>' : '<span class="pill ceb">só Cebraspe</span>';
+    const lado = a => a ? '<span class="star">'+a.prio+'</span> <span class="nuc n'+a.nucleo+'">'+nucTxt(a.nucleo)+'</span><div class="note num">'+a.n+' q · '+a.provas+' provas · '+f2(a.indice)+'</div>'+detalhe(a) : '<span class="muted">–</span>';
+    document.getElementById('a-n').textContent = rows.length + ' de ' + tot + ' assuntos (' + rows.filter(r => r.FGV && r.Cebraspe).length + ' em ambas as bancas)';
+    t.innerHTML = '<thead><tr><th>Assunto</th><th>Disciplina</th><th>Bancas</th><th>Cebraspe</th><th>FGV</th></tr></thead><tbody>'
+      + rows.map(r => '<tr><td><b>'+esc(r.sub)+'</b> '+btnQ(r.disc, r.sub)+'</td><td class="note">'+esc(nomeD(r.disc))+'</td><td>'+marca(r)+'</td><td>'+lado(r.Cebraspe)+'</td><td>'+lado(r.FGV)+'</td></tr>').join('') + '</tbody>';
   }
-  const m = new Map();
-  ['FGV','Cebraspe'].forEach(b => filtraAss(ASS[b]).forEach(a => { const k = a.disc+'|'+a.sub; if(!m.has(k)) m.set(k, {disc:a.disc, sub:a.sub}); m.get(k)[b] = a; }));
-  const rows = [...m.values()].sort((x,y) => ((y.Cebraspe||{}).indice||0)+((y.FGV||{}).indice||0) - ((x.Cebraspe||{}).indice||0)-((x.FGV||{}).indice||0));
-  const marca = r => r.FGV && r.Cebraspe ? '<span class="tag conf">em ambas</span>' : r.FGV ? '<span class="pill fgv">só FGV</span>' : '<span class="pill ceb">só Cebraspe</span>';
-  const lado = a => a ? '<span class="star">'+a.prio+'</span> <span class="nuc n'+a.nucleo+'">'+nucTxt(a.nucleo)+'</span><div class="note num">'+a.n+' q · '+a.provas+' provas · '+f2(a.indice)+'</div>'+detalhe(a) : '<span class="muted">–</span>';
-  document.getElementById('a-n').textContent = rows.length + ' assuntos (' + rows.filter(r => r.FGV && r.Cebraspe).length + ' em ambas as bancas)';
-  t.innerHTML = '<thead><tr><th>Assunto</th><th>Disciplina</th><th>Bancas</th><th>Cebraspe</th><th>FGV</th></tr></thead><tbody>'
-    + rows.map(r => '<tr><td><b>'+esc(r.sub)+'</b></td><td class="note">'+esc(nomeD(r.disc))+'</td><td>'+marca(r)+'</td><td>'+lado(r.Cebraspe)+'</td><td>'+lado(r.FGV)+'</td></tr>').join('') + '</tbody>';
+  t.querySelectorAll('button[data-qd]').forEach(b => b.addEventListener('click', () => mudar({disc: b.dataset.qd, sub: b.dataset.qs}, 'base')));
 }
 
-// ---------- Pareto ----------
+// ---------- Pareto (núcleos globais; opção de Pareto interno da disciplina) ----------
 function renderPareto(){
-  const b = S.banca === 'FGV' ? 'FGV' : 'Cebraspe', L = ASS[b], n = L.length;
-  const cont = [1,2,3,4].map(k => L.filter(a => a.nucleo === k));
-  const tot = L.reduce((s,a) => s + a.indice, 0) || 1;
-  document.getElementById('p-note').innerHTML = 'Banca: <b>'+b+'</b>'+(S.banca === 'Comparar' ? ' (no modo Comparar, a curva mostra o Cebraspe)' : '')+'. '+n+' assuntos ordenados pelo índice e acumulados. <b>'+cont[0].length+' assuntos ('+pct(cont[0].length/n*100)+') concentram 50% do peso.</b>';
-  document.getElementById('p-kpis').innerHTML = cont.map((g,k) => '<div class="stat"><span class="eyebrow">'+nucTxt(k+1)+'</span><b class="num">'+g.length+'</b><span class="note">'+pct(g.reduce((s,a) => s + a.indice, 0)/tot*100)+' do peso</span></div>').join('');
-  const W = 680, H = 280, l = 40, r = 10, tp = 10, bt = 30, x = i => l + (W-l-r) * i / Math.max(n,1), y = v => tp + (H-tp-bt) * (1 - v);
+  const A = 'pareto', b = S.banca === 'FGV' ? 'FGV' : 'Cebraspe', L = ASS[b], tot = L.reduce((s,a) => s + a.indice, 0) || 1;
+  const vis = L.filter(a => discPassa(A, a.disc));
+  const filtrado = vis.length < L.length, interno = S.pmodo === 'interno' && S.disc && modo(A,'disciplina') === 'F';
+  const totV = vis.reduce((s,a) => s + a.indice, 0) || 1;
+  let ac = 0; const yv = vis.map(a => interno ? (ac += a.indice) / totV : a.acum);
+  const nucD = S.nuc && modo(A,'nucleo') === 'D' ? +S.nuc : 0;
+  const cont = [1,2,3,4].map(k => vis.filter(a => a.nucleo === k));
+  document.getElementById('p-modo').hidden = !S.disc;
+  document.getElementById('p-note').innerHTML = 'Banca: <b>'+b+'</b>'+(S.banca === 'Comparar' ? ' (no modo Comparar, a curva mostra o Cebraspe)' : '')+'. '
+    + (filtrado ? vis.length+' de '+L.length+' assuntos visíveis com o filtro, na ordem e com o núcleo globais. ' : L.length+' assuntos ordenados pelo índice e acumulados. ')
+    + (interno ? '<b>Pareto interno da disciplina:</b> curva e linhas de 50/66,7/80% recalculadas só com os assuntos de '+esc(nomeD(S.disc))+'; as etiquetas de núcleo continuam as globais.' : (filtrado ? 'A curva mostra o acumulado global de cada assunto visível.' : '<b>'+cont[0].length+' assuntos ('+pct(cont[0].length/Math.max(L.length,1)*100)+') concentram 50% do peso.</b>'));
+  document.getElementById('p-kpis').innerHTML = cont.map((g,k) => '<div class="stat"'+(nucD && nucD !== k+1 ? ' style="opacity:.45"' : '')+'><span class="eyebrow">'+nucTxt(k+1)+'</span><b class="num">'+g.length+'</b><span class="note">'+pct(g.reduce((s,a) => s + a.indice, 0)/tot*100)+' do peso total</span></div>').join('');
+  const n = vis.length, W = 680, H = 280, l = 40, r = 10, tp = 10, bt = 30, x = i => l + (W-l-r) * i / Math.max(n,1), y = v => tp + (H-tp-bt) * (1 - v);
+  const maxV = Math.max(...vis.map(a => a.indice), 0) || 1;
+  const escala = filtrado ? (H-tp-bt) * .9 / maxV : (H-tp-bt) * 4 / tot;  // sem filtro: escala original; com filtro: pelo maior índice visível
   let s = '';
   [[.5,'50%'],[.6667,'66,7%'],[.8,'80%']].forEach(([v,t]) => { s += '<line x1="'+l+'" x2="'+(W-r)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="4 4"/><text x="'+(l-4)+'" y="'+(y(v)+4)+'" font-size="10" text-anchor="end" fill="currentColor" opacity=".7">'+t+'</text>'; });
-  const fx = discFaixa();
-  L.forEach((a,i) => { const on = (!S.disc || a.disc === S.disc) && (!fx || fx.has(a.disc)); const h = (H-tp-bt) * a.indice / tot * 4;
-    s += '<rect x="'+x(i)+'" y="'+(y(0)-Math.min(h, H-tp-bt))+'" width="'+Math.max((W-l-r)/n-1,1)+'" height="'+Math.min(h, H-tp-bt)+'" class="fA" fill="var(--'+(a.nucleo===1?'a':a.nucleo===2?'b':'c')+')" opacity="'+(on?1:.18)+'"><title>'+esc(a.rank+'. '+a.sub+' ('+a.disc+'): '+f2(a.indice))+'</title></rect>'; });
-  s += '<polyline fill="none" stroke="var(--accent)" stroke-width="2" points="'+L.map((a,i) => x(i+1)+','+y(a.acum)).join(' ')+'"/>';
-  s += '<line x1="'+l+'" x2="'+(W-r)+'" y1="'+y(0)+'" y2="'+y(0)+'" stroke="currentColor" stroke-opacity=".4"/><text x="'+l+'" y="'+(H-8)+'" font-size="10" fill="currentColor" opacity=".7">1</text><text x="'+(W-r)+'" y="'+(H-8)+'" font-size="10" text-anchor="end" fill="currentColor" opacity=".7">'+n+' assuntos</text>';
+  vis.forEach((a,i) => { const h = Math.min(a.indice * escala, H-tp-bt);
+    s += '<rect x="'+x(i)+'" y="'+(y(0)-h)+'" width="'+Math.max((W-l-r)/Math.max(n,1)-1,1)+'" height="'+h+'" fill="var(--'+(a.nucleo===1?'a':a.nucleo===2?'b':'c')+')" opacity="'+(!nucD || a.nucleo === nucD ? 1 : .18)+'"><title>'+esc(a.rank+'. '+a.sub+' ('+a.disc+', '+nucTxt(a.nucleo)+'): '+f2(a.indice))+'</title></rect>'; });
+  if (n) s += '<polyline fill="none" stroke="var(--accent)" stroke-width="2" points="'+vis.map((a,i) => x(i+1)+','+y(yv[i])).join(' ')+'"/>';
+  s += '<line x1="'+l+'" x2="'+(W-r)+'" y1="'+y(0)+'" y2="'+y(0)+'" stroke="currentColor" stroke-opacity=".4"/><text x="'+l+'" y="'+(H-8)+'" font-size="10" fill="currentColor" opacity=".7">1</text><text x="'+(W-r)+'" y="'+(H-8)+'" font-size="10" text-anchor="end" fill="currentColor" opacity=".7">'+n+' assuntos'+(interno ? ' (acumulado interno)' : filtrado ? ' (acumulado global)' : '')+'</text>';
   document.getElementById('p-svg').innerHTML = s;
-  const sel = L.filter(a => (!S.disc || a.disc === S.disc) && (!fx || fx.has(a.disc)));
-  document.getElementById('p-disc').innerHTML = (S.disc || fx) ? '<div class="note">Assuntos visíveis com o filtro ('+sel.length+'), com a numeração e o núcleo globais:</div><div class="chips">'+sel.slice(0,60).map(a => '<span class="chip">'+a.rank+'. '+esc(a.sub)+' <span class="nuc n'+a.nucleo+'">'+nucTxt(a.nucleo)+'</span></span>').join('')+(sel.length>60?'<span class="note">…e mais '+(sel.length-60)+'</span>':'')+'</div>' : '';
+  document.getElementById('p-disc').innerHTML = filtrado ? '<div class="note">Assuntos visíveis ('+n+'), com a numeração e o núcleo globais:</div><div class="chips">'+vis.slice(0,60).map(a => '<span class="chip"'+(nucD && a.nucleo !== nucD ? ' style="opacity:.45"' : '')+'>'+a.rank+'. '+esc(a.sub)+' <span class="nuc n'+a.nucleo+'">'+nucTxt(a.nucleo)+'</span></span>').join('')+(n>60?'<span class="note">…e mais '+(n-60)+'</span>':'')+'</div>' : '';
 }
 
 // ---------- mapa de calor ----------
 function renderHeat(){
+  const A = 'mapa_calor';
+  const cols = PV.map((p,i) => i).filter(i => bancaPassa(A, PV[i]) && provaPassa(A, i));
   const cods = [...new Set(Q.map(r => r[2]))];
   const cont = {}; Q.forEach(r => { const k = r[2]+'|'+r[0]; cont[k] = (cont[k]||0) + 1; });
   const tot = c => PV.reduce((s,p,i) => s + (p.peso > 0 ? (cont[c+'|'+i]||0) : 0), 0);
   cods.sort((a,b) => tot(b)-tot(a));
-  const fx = discFaixa();
-  const vis = cods.filter(c => (!S.disc || c === S.disc) && (!fx || fx.has(c)));
-  document.getElementById('heat').innerHTML = '<thead><tr><th class="st">Disciplina</th>' + PV.map((p,i) => '<th class="h '+CORB[p.banca]+'" title="'+esc(p.nome)+'">'+esc(p.label)+'<small>('+(p.peso>0?f2(p.peso):'fora')+')</small></th>').join('') + '</tr></thead><tbody>'
-    + vis.map(c => '<tr><td class="st">'+esc(nomeD(c))+(X.fora_ranking.includes(c)?' <span class="tag">outro estado fora do ranking</span>':'')+'</td>' + PV.map((p,i) => { const n = cont[c+'|'+i]||0; return '<td class="h'+(n?' click':'')+'" data-c="'+c+'" data-p="'+i+'" style="'+corCalor(n)+'">'+(n||'')+'</td>'; }).join('') + '</tr>').join('') + '</tbody>';
-  document.querySelectorAll('#heat td.click').forEach(td => td.addEventListener('click', () => { S.fdisc = td.dataset.c; S.fprova = td.dataset.p; S.fsub = ''; sincBase(); renderBase(); document.getElementById('base').scrollIntoView({behavior:'smooth'}); }));
+  const vis = cods.filter(c => discPassa(A, c));
+  const discD = S.disc && modo(A,'disciplina') === 'D';
+  document.getElementById('heat').innerHTML = '<thead><tr><th class="st">Disciplina</th>' + cols.map(i => { const p = PV[i]; return '<th class="h '+CORB[p.banca]+'" title="'+esc(p.nome)+'">'+esc(p.label)+'<small>('+(p.peso>0?f2(p.peso):'fora')+')</small></th>'; }).join('') + '</tr></thead><tbody>'
+    + vis.map(c => '<tr'+(discD && c === S.disc ? ' class="dest"' : '')+'><td class="st">'+esc(nomeD(c))+(X.fora_ranking.includes(c)?' <span class="tag">outro estado fora do ranking</span>':'')+'</td>' + cols.map(i => { const n = cont[c+'|'+i]||0; return '<td class="h'+(n?' click':'')+'" data-c="'+c+'" data-p="'+i+'" style="'+corCalor(n)+'">'+(n||'')+'</td>'; }).join('') + '</tr>').join('')
+    + (vis.length ? '' : '<tr><td class="note" colspan="'+(cols.length+1)+'">Nenhuma disciplina com esse filtro.</td></tr>') + '</tbody>';
+  document.querySelectorAll('#heat td.click').forEach(td => td.addEventListener('click', () => mudar({disc: td.dataset.c, prova: td.dataset.p, sub: ''}, 'base')));
+  // detalhe assunto × prova quando uma disciplina está filtrada
+  const det = document.getElementById('heat-det');
+  if (!(S.disc && modo(A,'disciplina') === 'F')) { det.innerHTML = ''; return; }
+  const cs = {}; Q.forEach(r => { if (r[2] === S.disc) { const k = r[3]+'|'+r[0]; cs[k] = (cs[k]||0) + 1; } });
+  const subs = [...new Set(Q.filter(r => r[2] === S.disc && cols.includes(r[0])).map(r => r[3]))];
+  const ts = s => cols.reduce((a,i) => a + (cs[s+'|'+i]||0), 0); subs.sort((a,b) => ts(b)-ts(a) || a.localeCompare(b,'pt-BR'));
+  const colsD = cols.filter(i => subs.some(s => cs[s+'|'+i]));
+  det.innerHTML = '<h3>Detalhe: assunto × prova em '+esc(nomeD(S.disc))+'</h3><div class="note">Questões de cada assunto em cada caderno (mesma legenda). Clique numa célula para abrir a base filtrada por assunto e prova.</div><div class="scroll"><table><thead><tr><th class="st">Assunto</th>'
+    + colsD.map(i => '<th class="h '+CORB[PV[i].banca]+'">'+esc(PV[i].label)+'</th>').join('') + '<th class="h">Total</th></tr></thead><tbody>'
+    + subs.map(s => '<tr'+(s === S.sub ? ' class="dest"' : '')+'><td class="st">'+esc(s)+'</td>' + colsD.map(i => { const n = cs[s+'|'+i]||0; return '<td class="h'+(n?' click':'')+'" data-s="'+esc(s)+'" data-p="'+i+'" style="'+corCalor(n)+'">'+(n||'')+'</td>'; }).join('') + '<td class="h num">'+ts(s)+'</td></tr>').join('')
+    + '</tbody></table></div>';
+  det.querySelectorAll('td.click').forEach(td => td.addEventListener('click', () => mudar({sub: td.dataset.s, prova: td.dataset.p}, 'base')));
 }
 
 // ---------- comparativo (seção 8) ----------
 function renderCmp(){
-  const k = X.comparativo, sf = k.selo.FGV, sc = k.selo.Cebraspe;
+  const A = 'comparativo', k = X.comparativo, sf = k.selo.FGV, sc = k.selo.Cebraspe;
   document.getElementById('cmp-note').textContent = 'Sempre em % da prova, sobre a mesma taxonomia. Perfis: ' + X.cmp_fontes + '. Assuntos: rankings de cada banca (seção 6). A semelhança de assuntos depende do vocabulário: provas Cebraspe classificadas com subtemas largos aparecem como “só Cebraspe”.';
   document.getElementById('cmp-kpis').innerHTML = [
     ['Spearman (disciplinas)', k.spearman === null ? '–' : f2(k.spearman), k.n_disc+' disciplinas'],
@@ -419,13 +603,15 @@ function renderCmp(){
     ['Selo FGV', CONF[sf.nivel], sf.n_provas+' provas desde '+sf.ano_minimo],
     ['Selo Cebraspe', CONF[sc.nivel], sc.n_provas+' provas desde '+sc.ano_minimo]
   ].map(s => '<div class="stat"><span class="eyebrow">'+esc(s[0])+'</span><b class="num">'+esc(s[1])+'</b><span class="note">'+esc(s[2])+'</span></div>').join('');
-  const fx = discFaixa(), ok = c => (!S.disc || c === S.disc) && (!fx || fx.has(c));
+  const ok = c => discPassa(A, c);
   document.getElementById('cmp-disc').innerHTML = '<thead><tr><th>Disciplina</th><th class="h fgv">FGV</th><th class="h ceb">Cebraspe</th><th class="h">Dif. (p.p.)</th></tr></thead><tbody>'
     + k.disc.filter(d => ok(d.c)).map(d => '<tr><td>'+esc(nomeD(d.c))+'</td><td class="h">'+f1(d.fgv)+'</td><td class="h">'+f1(d.ceb)+'</td><td class="h dif '+(d.dif>0?'up':d.dif<0?'down':'')+'">'+(d.dif>0?'+':'')+f1(d.dif)+'</td></tr>').join('')
-    + '<tr><td class="muted">Total</td><td class="h muted">'+f1(k.soma.fgv)+'</td><td class="h muted">'+f1(k.soma.ceb)+'</td><td></td></tr></tbody>';
+    + '<tr><td class="muted">Total (todas as disciplinas)</td><td class="h muted">'+f1(k.soma.fgv)+'</td><td class="h muted">'+f1(k.soma.ceb)+'</td><td></td></tr></tbody>';
   document.getElementById('cmp-jac').innerHTML = '<thead><tr><th>Disciplina</th><th class="h">Em ambas</th><th class="h fgv">Só FGV</th><th class="h ceb">Só Ceb.</th><th class="h">Jaccard</th></tr></thead><tbody>'
     + k.jaccard.filter(j => ok(j.c)).map(j => '<tr><td>'+esc(nomeD(j.c))+'</td><td class="h">'+j.comum+'</td><td class="h">'+j.so_fgv+'</td><td class="h">'+j.so_ceb+'</td><td class="h">'+(j.jaccard===null?'–':f2(j.jaccard))+'</td></tr>').join('') + '</tbody>';
-  document.getElementById('cmp-ouro').innerHTML = k.ouro.filter(o => ok(o[0])).map(o => '<li><b>'+esc(o[1])+'</b> <span class="muted">'+esc(nomeD(o[0]))+'</span></li>').join('') || '<li class="note">Nenhum assunto no Núcleo 1 das duas bancas com esse filtro.</li>';
+  const nucOk = !S.nuc || modo(A,'nucleo') !== 'F' || +S.nuc === 1;
+  const prioOk = o => !S.prio || modo(A,'prioridade') !== 'F' || ['FGV','Cebraspe'].some(b => (ASSK[b][o[0]+'|'+o[1]]||{}).prio === S.prio);
+  document.getElementById('cmp-ouro').innerHTML = (nucOk ? k.ouro.filter(o => ok(o[0]) && prioOk(o)) : []).map(o => '<li><b>'+esc(o[1])+'</b> <span class="muted">'+esc(nomeD(o[0]))+'</span></li>').join('') || '<li class="note">Nenhum assunto no Núcleo 1 das duas bancas com esse filtro.</li>';
   const e = k.estilo, fm = f => Object.entries(f).map(([a,b]) => ({mc5:'5 alternativas',mc4:'4 alternativas',ce:'certo/errado'}[a]||a)+': '+b).join(' · ');
   document.getElementById('cmp-estilo').innerHTML = '<thead><tr><th>Aspecto</th><th class="fgv">FGV</th><th class="ceb">Cebraspe</th></tr></thead><tbody>'
     + '<tr><td>Provas lidas do cargo</td><td>'+e.FGV.provas+' ('+e.FGV.questoes+' q)</td><td>'+e.Cebraspe.provas+' ('+e.Cebraspe.questoes+' q)</td></tr>'
@@ -435,13 +621,13 @@ function renderCmp(){
     + '<tr><td>Leitura qualitativa</td><td>'+esc(X.estilo_txt.FGV)+'</td><td>'+esc(X.estilo_txt.Cebraspe)+'</td></tr></tbody>';
 }
 
-// ---------- plano, local, biblioteca, base ----------
+// ---------- plano, biblioteca, base ----------
 function renderPlano(){
-  const c = cen(), h = +document.getElementById('h-total').value || 0, fx = discFaixa();
+  const A = 'plano_horas', c = cen(), h = +document.getElementById('h-total').value || 0;
   const tot = c.itens.reduce((s,i) => s + i.esp, 0) || 1;
-  const vis = c.itens.filter(i => (!S.disc || i.codigo === S.disc) && (!fx || fx.has(i.codigo))).sort((a,b) => b.esp-a.esp);
-  document.getElementById('plan-note').textContent = 'Horas divididas na proporção das questões esperadas no cenário escolhido. ' + (vis.length < c.itens.length ? 'Filtro ativo: mostra ' + vis.length + ' de ' + c.itens.length + ' disciplinas, sem renormalizar as horas.' : '') + ' Reserve tempo à parte para a ' + X.discursiva + '.';
-  document.querySelector('#plan tbody').innerHTML = vis.map(i => '<tr><td>'+esc(i.nome)+'</td><td><span class="pill '+i.faixa+'">'+i.faixa+'</span></td><td class="num">'+f1(i.esp)+'</td><td class="num">'+f1(h*i.esp/tot)+'</td></tr>').join('');
+  const vis = c.itens.filter(i => discPassa(A, i.codigo)).sort((a,b) => b.esp-a.esp);
+  document.getElementById('plan-note').textContent = 'Horas divididas na proporção das questões esperadas no cenário escolhido. ' + (vis.length < c.itens.length ? 'Filtro ativo: mostra ' + vis.length + ' de ' + c.itens.length + ' disciplinas, sem renormalizar as horas (' + f1(h*vis.reduce((s,i) => s + i.esp, 0)/tot) + ' de ' + h + ' h visíveis).' : '') + ' Reserve tempo à parte para a ' + X.discursiva + '.';
+  document.querySelector('#plan tbody').innerHTML = vis.map(i => '<tr><td>'+esc(i.nome)+'</td><td><span class="pill '+i.faixa+'">'+i.faixa+'</span></td><td class="num">'+f1(i.esp)+'</td><td class="num">'+f1(h*i.esp/tot)+'</td></tr>').join('') || '<tr><td colspan="4" class="note">Nenhuma disciplina do cenário com esse filtro.</td></tr>';
 }
 function bibDrive(p){
   if (!p.partes || !p.partes.length) return 'sem arquivo';
@@ -457,52 +643,78 @@ function bibSit(p){
   return s.length === 1 && s[0] === 'ok' ? '<span style="color:var(--good)">ok</span> em '+dt : '<span style="color:var(--warn)">'+esc(s.join(', '))+'</span>'+(dt?' em '+dt:'');
 }
 function renderBib(){
-  const sit = {definitivo:'definitivo',preliminar:'preliminar',oficial:'oficial'};
+  const A = 'biblioteca', sit = {definitivo:'definitivo',preliminar:'preliminar',oficial:'oficial'};
+  const mb = modo(A,'cenario_banca'), mp = modo(A,'prova');
+  const vis = PV.map((p,i) => i).filter(i => (S.banca === 'Comparar' || mb !== 'F' || PV[i].banca === S.banca) && (S.prova === '' || mp !== 'F' || i === +S.prova));
+  const dest = i => (mb === 'D' && S.banca !== 'Comparar' && PV[i].banca === S.banca && S.prova === '') || (mp === 'D' && S.prova !== '' && i === +S.prova);
   document.getElementById('bib').innerHTML = '<thead><tr><th>Banca</th><th>Prova</th><th class="h">Edital / prova</th><th>Formato</th><th>Uso</th><th class="h">Peso</th><th class="h">Lidas</th><th>Gabarito</th><th>Arquivos oficiais</th><th>Cópia no Drive</th><th>Link verificado</th></tr></thead><tbody>'
-    + PV.map(p => '<tr><td><span class="pill '+CORB[p.banca]+'">'+esc(p.banca)+'</span></td><td>'+esc(p.nome)+'</td><td class="h">'+(p.ano_edital||'?')+' / '+p.ano_prova+'</td><td>'+esc({mc5:'5 alt.',mc4:'4 alt.',ce:'C/E'}[p.formato]||p.formato||'–')+(p.formato==='ce'?' <span class="tag">formato diferente</span>':'')+'</td><td>'+esc(p.uso)+'</td><td class="h">'+(p.peso>0?f2(p.peso):'fora')+'</td><td class="h">'+p.lidas+'/'+p.n+'</td><td>'+esc(sit[p.gabsit]||p.gabsit)+'</td><td class="note">'
+    + vis.map(i => { const p = PV[i]; return '<tr'+(dest(i)?' class="dest"':'')+'><td><span class="pill '+CORB[p.banca]+'">'+esc(p.banca)+'</span></td><td>'+esc(p.nome)+'</td><td class="h">'+(p.ano_edital||'?')+' / '+p.ano_prova+'</td><td>'+esc({mc5:'5 alt.',mc4:'4 alt.',ce:'C/E'}[p.formato]||p.formato||'–')+(p.formato==='ce'?' <span class="tag">formato diferente</span>':'')+'</td><td>'+esc(p.uso)+'</td><td class="h">'+(p.peso>0?f2(p.peso):'fora')+'</td><td class="h">'+p.lidas+'/'+p.n+'</td><td>'+esc(sit[p.gabsit]||p.gabsit)+'</td><td class="note">'
       + ((p.partes && p.partes.length) ? p.partes.map(x => '<a href="'+esc(x.caderno)+'" target="_blank" rel="noopener">'+esc(x.nome)+' ('+x.ini+'–'+x.fim+')</a>'+(x.gabarito?' · <a href="'+esc(x.gabarito)+'" target="_blank" rel="noopener">gab.</a>':'')).join('<br>') : (p.pagina ? '<a href="'+esc(p.pagina)+'" target="_blank" rel="noopener">página do concurso</a> (sem caderno na base)' : '–'))
       + (p.gabobs ? '<br><span style="color:var(--warn)">'+esc(p.gabobs)+'</span>' : '')
-      + '</td><td class="note">' + bibDrive(p) + '</td><td class="note">' + bibSit(p) + '</td></tr>').join('') + '</tbody>';
-}
-function sincBase(){
-  document.getElementById('f-disc').value = S.fdisc; popularSub(); document.getElementById('f-sub').value = S.fsub; document.getElementById('f-prova').value = S.fprova;
+      + '</td><td class="note">' + bibDrive(p) + '</td><td class="note">' + bibSit(p) + '</td></tr>'; }).join('') + '</tbody>';
 }
 function popularSub(){
-  const subs = [...new Set(Q.filter(r => !S.fdisc || r[2] === S.fdisc).map(r => r[3]))].sort((a,b) => a.localeCompare(b,'pt-BR'));
-  document.getElementById('f-sub').innerHTML = '<option value="">Todos</option>' + subs.map(s => '<option>'+esc(s)+'</option>').join('');
+  const subs = [...new Set(Q.filter(r => !S.disc || r[2] === S.disc).map(r => r[3]))].sort((a,b) => a.localeCompare(b,'pt-BR'));
+  const el = document.getElementById('f-sub'), html = '<option value="">Todos</option>' + subs.map(s => '<option>'+esc(s)+'</option>').join('');
+  if (el.dataset.d !== S.disc) { el.innerHTML = html; el.dataset.d = S.disc; }
+}
+let CONT_BASE = [0, 0, 0];
+function filtraBase(){
+  const A = 'base_questoes', t = S.busca.trim().toLowerCase();
+  return Q.map((x,i) => [x,i]).filter(([x]) => {
+    if (!bancaPassa(A, PV[x[0]]) || !provaPassa(A, x[0]) || !discPassa(A, x[2])) return false;
+    if (S.sub && modo(A,'assunto') === 'F' && x[3] !== S.sub) return false;
+    if ((S.nuc && modo(A,'nucleo') === 'F') || (S.prio && modo(A,'prioridade') === 'F')) {
+      const a = assDaQuestao(x);
+      if (!a || (S.nuc && modo(A,'nucleo') === 'F' && a.nucleo !== +S.nuc) || (S.prio && modo(A,'prioridade') === 'F' && a.prio !== S.prio)) return false;
+    }
+    return !t || (x[3]+' '+x[4]+' '+nomeD(x[2])).toLowerCase().includes(t);
+  });
 }
 function renderBase(){
-  const t = S.busca.trim().toLowerCase();
-  const r = Q.map((x,i) => [x,i]).filter(([x]) => (!S.fdisc || x[2] === S.fdisc) && (!S.fsub || x[3] === S.fsub) && (S.fprova === '' || x[0] === +S.fprova) && (!t || (x[3]+' '+x[4]+' '+nomeD(x[2])).toLowerCase().includes(t)));
-  document.getElementById('busca-n').textContent = r.length + ' de ' + Q.length + ' questões' + (r.length > 500 ? ' (mostrando 500; use os filtros)' : '');
-  document.querySelector('#bco tbody').innerHTML = r.slice(0,500).map(([x]) => { const p = PV[x[0]], u = pgUrl(x[0], x[1], x[8]);
+  const r = filtraBase(), lim = 500;
+  CONT_BASE = [Math.min(r.length, lim), r.length, Q.length];
+  document.getElementById('busca-n').textContent = r.length + ' de ' + Q.length + ' questões' + (S.banca !== 'Comparar' && modo('base_questoes','cenario_banca') === 'F' ? ' (banca ' + S.banca + '; escolha “Comparar” para ver todas)' : '') + (r.length > lim ? ' · mostrando ' + lim + '; use os filtros' : '');
+  document.querySelector('#bco tbody').innerHTML = r.slice(0,lim).map(([x]) => { const p = PV[x[0]], u = pgUrl(x[0], x[1], x[8]);
     return '<tr><td class="note"><b>'+esc(nomeD(x[2]))+'</b><br>'+esc(x[3])+'</td><td><span class="pill '+CORB[p.banca]+'">'+esc(p.label)+'</span></td><td class="num">'+x[1]+'</td><td>'+esc(x[4])+'</td><td class="num" style="font-weight:600;text-align:center">'+(S.gab?esc(x[5]||'–'):'•')+'</td><td class="note"'+(x[6]!=='normal'||p.gabsit==='preliminar'?' style="color:var(--warn)"':'')+'>'+esc(x[6]==='anulada'?'anulada':'gabarito '+p.gabsit)+(x[7]?' · '+esc(x[7]):'')+'</td><td class="note">'+(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">caderno</a>':'–')+' <span class="tag">'+(x[8]?'p. '+x[8]:'p. –')+'</span></td></tr>'; }).join('') || '<tr><td colspan="7" class="note">Nenhuma questão com esse filtro.</td></tr>';
 }
 
-function renderTudo(){
-  renderViews(); renderCard(); renderKpis(); renderRank(); renderFicha(); renderAss(); renderPareto(); renderHeat(); renderCmp(); renderPlano();
+// ---------- aplicar: um único caminho para todas as abas ----------
+function aplicar(){
+  if (S.disc && S.sub && !Q.some(r => r[2] === S.disc && r[3] === S.sub)) S.sub = '';
+  AVISO = '';
+  sincControles(); renderViews(); renderCard(); renderKpis(); renderRank(); renderFicha(); renderAss(); renderPareto(); renderHeat(); renderCmp(); renderPlano(); renderBib(); renderBase();
+  document.getElementById('g-cont').textContent = CONT_ASS[0] + ' de ' + CONT_ASS[1] + ' assuntos · ' + CONT_BASE[1] + ' questões';
+  renderChips(); gravarHash();
 }
 
-// ---------- eventos e partida ----------
-document.querySelectorAll('button.f[data-f]').forEach(b => b.addEventListener('click', () => { S.faixa = b.dataset.f; document.querySelectorAll('button.f[data-f]').forEach(x => x.setAttribute('aria-pressed', x===b)); renderRank(); renderAss(); renderPareto(); renderHeat(); renderCmp(); renderPlano(); }));
-document.querySelectorAll('#banca-sel button').forEach(b => b.addEventListener('click', () => { S.banca = b.dataset.b; document.querySelectorAll('#banca-sel button').forEach(x => x.setAttribute('aria-pressed', x===b)); renderAss(); renderPareto(); renderKpis(); renderFicha(); }));
-const discs = [...new Set(Q.map(r => r[2]))].sort((a,b) => nomeD(a).localeCompare(nomeD(b),'pt-BR'));
-const opt = '<option value="">Todas</option>' + discs.map(d => '<option value="'+d+'">'+esc(nomeD(d))+'</option>').join('');
-document.getElementById('a-disc').innerHTML = opt; document.getElementById('f-disc').innerHTML = opt;
-document.getElementById('f-prova').innerHTML = '<option value="">Todas as provas</option>' + PV.map((p,i) => '<option value="'+i+'">'+esc(p.banca+' · '+p.label+' · '+p.cargo)+'</option>').join('');
-document.getElementById('a-disc').addEventListener('change', e => { S.disc = e.target.value; renderRank(); renderFicha(); renderAss(); renderPareto(); renderHeat(); renderCmp(); renderPlano(); });
-document.getElementById('a-prio').addEventListener('change', e => { S.prio = e.target.value; renderAss(); });
-document.getElementById('a-nuc').addEventListener('change', e => { S.nuc = e.target.value; renderAss(); });
-document.getElementById('a-q').addEventListener('input', e => { S.q = e.target.value; renderAss(); });
-document.getElementById('h-total').addEventListener('input', renderPlano);
-document.getElementById('f-disc').addEventListener('change', e => { S.fdisc = e.target.value; S.fsub = ''; popularSub(); renderBase(); });
-document.getElementById('f-sub').addEventListener('change', e => { S.fsub = e.target.value; renderBase(); });
-document.getElementById('f-prova').addEventListener('change', e => { S.fprova = e.target.value; renderBase(); });
-document.getElementById('f-gab').addEventListener('change', e => { S.gab = e.target.checked; renderBase(); });
-document.getElementById('busca').addEventListener('input', e => { S.busca = e.target.value; renderBase(); });
+// ---------- eventos (os filtros locais são atalhos da barra) ----------
+const on = (id, ev, fn) => document.getElementById(id).addEventListener(ev, fn);
+on('g-cen', 'change', e => trocarCenario(e.target.value));
+on('g-banca', 'change', e => mudar({banca: e.target.value}));
+on('g-disc', 'change', e => mudar({disc: e.target.value, sub: ''}));
+on('g-faixa', 'change', e => mudar({faixa: e.target.value}));
+on('g-nuc', 'change', e => mudar({nuc: e.target.value}));
+on('g-prio', 'change', e => mudar({prio: e.target.value}));
+on('g-prova', 'change', e => mudar({prova: e.target.value}));
+on('g-busca', 'input', e => mudar({busca: e.target.value}));
+on('g-vinc', 'click', () => mudar({vinc: !S.vinc}));
+on('g-limpar', 'click', () => { const i = estadoInicial(); mudar({banca: i.banca, faixa: '', disc: '', prio: '', nuc: '', prova: '', sub: '', busca: '', pmodo: 'global'}); });
+document.querySelectorAll('#ranking button.f[data-f]').forEach(b => b.addEventListener('click', () => mudar({faixa: b.dataset.f})));
+document.querySelectorAll('#banca-sel button').forEach(b => b.addEventListener('click', () => mudar({banca: b.dataset.b})));
+document.querySelectorAll('#p-modo button').forEach(b => b.addEventListener('click', () => mudar({pmodo: b.dataset.m})));
+on('h-total', 'input', renderPlano);
+on('f-disc', 'change', e => mudar({disc: e.target.value, sub: ''}));
+on('f-sub', 'change', e => mudar({sub: e.target.value}));
+on('f-prova', 'change', e => mudar({prova: e.target.value}));
+on('f-gab', 'change', e => { S.gab = e.target.checked; renderBase(); });
+window.addEventListener('hashchange', () => { if ((location.hash || '') !== (ULTIMO_HASH || '')) { lerHash(location.hash); aplicar(); } });
 
+// ---------- partida ----------
 document.getElementById('eyebrow').textContent = X.eyebrow;
 document.getElementById('titulo').textContent = X.titulo;
+document.getElementById('outro').textContent = 'Radar ' + X.outro_radar[1];
+document.getElementById('outro').href = X.outro_radar[0];
 document.getElementById('k-q').textContent = X.n_lidas.toLocaleString('pt-BR');
 document.getElementById('sub').textContent = X.subtitulo;
 document.getElementById('e3p').textContent = P.estrelas.tres.provas_min; document.getElementById('e3i').textContent = P.estrelas.tres.indice_min;
@@ -512,7 +724,9 @@ document.getElementById('obs-tab').innerHTML = '<thead><tr><th>Aspecto</th><th c
 document.getElementById('local').innerHTML = X.local.map(t => '<p style="margin:0 0 8px">'+esc(t)+'</p>').join('');
 document.getElementById('metodo').textContent = X.metodo;
 document.getElementById('gerado').textContent = X.gerado_em;
-renderConcurso(); renderBib(); popularSub(); renderBase(); renderTudo();
+try { if (window.matchMedia('(max-width:640px)').matches) document.getElementById('gbar').open = false; } catch(e) {}
+montarBarra(); renderConcurso(); lerHash(location.hash); aplicar();
+window.RADAR = {S, aplicar, mudar, lerHash, hashDe, estadoInicial, contagens: () => ({assuntos: CONT_ASS.slice(), base: CONT_BASE.slice()}), modo};
 </script>
 </body>
 </html>

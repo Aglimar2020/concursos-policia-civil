@@ -1,5 +1,5 @@
 {
- "_doc": "Filtros vinculados entre abas (seção 10.4). true = filtra; \"destacar\" = mostra tudo e realça; false = não aplica. Ainda não usado pelos painéis (etapa E11).",
+ "_doc": "Filtros vinculados entre abas (seção 10.4), usados pelos radares desde a E11 (18/11/2026). vinculo: por painel, true = filtra, \"destacar\" = mostra tudo e realça, false = não aplica. Com o vínculo global desligado (botão \"Vincular filtros\"), cenário e banca continuam valendo em todas as abas e os demais filtros só valem no ranking de assuntos e na base de questões. Núcleos, faixas, índices e estrelas nunca mudam com filtro.",
  "vinculo": {
   "global": true,
   "ranking_assuntos": true,
@@ -11,25 +11,99 @@
   "biblioteca": "destacar"
  },
  "estado_inicial": {
-  "cenario": "CEBRASPE",
+  "_doc": "cenario null = cenário-hipótese do PC-TO (padrão desde a E7); prova = id da prova",
+  "cenario": null,
   "banca": "Cebraspe",
-  "faixa": "todas",
-  "disciplina": null,
-  "prioridade": null,
-  "nucleo": null,
-  "prova": null,
+  "faixa": "",
+  "disciplina": "",
+  "prioridade": "",
+  "nucleo": "",
+  "prova": "",
+  "assunto": "",
   "busca": ""
  },
  "matriz": {
-  "_doc": "Por aba: o que cada filtro faz. true = filtra; \"D\" = destaca; \"-\" = não se aplica.",
-  "ranking_disciplinas": {"cenario_banca": true, "disciplina": "D", "faixa": true, "nucleo": "-", "prova": "-"},
-  "assuntos_recorrentes": {"cenario_banca": true, "disciplina": true, "faixa": true, "nucleo": true, "prova": true},
-  "pareto": {"cenario_banca": true, "disciplina": true, "faixa": true, "nucleo": "D", "prova": "-"},
-  "mapa_calor": {"cenario_banca": true, "disciplina": true, "faixa": true, "nucleo": "-", "prova": true},
-  "plano_horas": {"cenario_banca": true, "disciplina": true, "faixa": true, "nucleo": "-", "prova": "-"},
-  "base_questoes": {"cenario_banca": true, "disciplina": true, "faixa": true, "nucleo": true, "prova": true},
-  "comparativo": {"cenario_banca": true, "disciplina": true, "faixa": true, "nucleo": true, "prova": "-"},
-  "biblioteca": {"cenario_banca": "D", "disciplina": "-", "faixa": "-", "nucleo": "-", "prova": true},
-  "planejador": {"cenario_banca": true, "disciplina": true, "faixa": true, "nucleo": true, "prova": "-"}
+  "_doc": "Por aba: o que cada filtro faz. true = filtra; \"D\" = destaca; \"-\" = não se aplica. prioridade segue a coluna núcleo (E11); assunto (clique numa linha de assunto ou no detalhe do mapa) filtra a base e o ranking de assuntos.",
+  "ranking_disciplinas": {
+   "cenario_banca": true,
+   "disciplina": "D",
+   "faixa": true,
+   "nucleo": "-",
+   "prova": "-",
+   "prioridade": "-",
+   "assunto": "-"
+  },
+  "assuntos_recorrentes": {
+   "cenario_banca": true,
+   "disciplina": true,
+   "faixa": true,
+   "nucleo": true,
+   "prova": true,
+   "prioridade": true,
+   "assunto": true
+  },
+  "pareto": {
+   "cenario_banca": true,
+   "disciplina": true,
+   "faixa": true,
+   "nucleo": "D",
+   "prova": "-",
+   "prioridade": "D",
+   "assunto": "-"
+  },
+  "mapa_calor": {
+   "cenario_banca": true,
+   "disciplina": true,
+   "faixa": true,
+   "nucleo": "-",
+   "prova": true,
+   "prioridade": "-",
+   "assunto": "-"
+  },
+  "plano_horas": {
+   "cenario_banca": true,
+   "disciplina": true,
+   "faixa": true,
+   "nucleo": "-",
+   "prova": "-",
+   "prioridade": "-",
+   "assunto": "-"
+  },
+  "base_questoes": {
+   "cenario_banca": true,
+   "disciplina": true,
+   "faixa": true,
+   "nucleo": true,
+   "prova": true,
+   "prioridade": true,
+   "assunto": true
+  },
+  "comparativo": {
+   "cenario_banca": true,
+   "disciplina": true,
+   "faixa": true,
+   "nucleo": true,
+   "prova": "-",
+   "prioridade": true,
+   "assunto": "-"
+  },
+  "biblioteca": {
+   "cenario_banca": "D",
+   "disciplina": "-",
+   "faixa": "-",
+   "nucleo": "-",
+   "prova": true,
+   "prioridade": "-",
+   "assunto": "-"
+  },
+  "planejador": {
+   "cenario_banca": true,
+   "disciplina": true,
+   "faixa": true,
+   "nucleo": true,
+   "prova": "-",
+   "prioridade": true,
+   "assunto": "-"
+  }
  }
 }

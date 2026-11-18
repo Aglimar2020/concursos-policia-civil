@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Radares PC-TO 2026</title>
+<style>
+/* Página inicial (seção 10.4). Mesmos tokens dos radares (seção 10.0); fontes na pilha de reserva, sem CDN. */
+:root{
+  --bg:#f4f5f7;--panel:#ffffff;--ink:#141b2b;--muted:#566070;--line:#dde1e7;
+  --a:#1d3a6e;--accent:#a8541a;--warn:#b5541c;--chip:#eaeef5;--fgv:#6b3fa0;--ceb:#a3245e;--to:#1f7a52;
+  --f-display:"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;
+  --f-body:"Source Sans 3","Segoe UI",Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f171b;--panel:#162228;--ink:#e4ecef;--muted:#93a4ac;--line:#26353c;
+  --a:#6f9be8;--accent:#f0a066;--warn:#f08a4b;--chip:#1d2d34;--fgv:#b48ce6;--ceb:#ec7aab;--to:#5cc489;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f171b;--panel:#162228;--ink:#e4ecef;--muted:#93a4ac;--line:#26353c;
+  --a:#6f9be8;--accent:#f0a066;--warn:#f08a4b;--chip:#1d2d34;--fgv:#b48ce6;--ceb:#ec7aab;--to:#5cc489;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 48px;display:grid;gap:20px}
+h1,h2{font-family:var(--f-display);margin:0;text-wrap:balance} h1{font-size:clamp(24px,4vw,34px)} h2{font-size:18px;font-weight:600}
+.eyebrow{font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.note{font-size:13px;color:var(--muted)}
+header{border-bottom:2px solid var(--ink);padding-bottom:12px;display:grid;gap:4px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;display:grid;gap:12px}
+.cargos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.cargo{font:inherit;text-align:left;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:14px;cursor:pointer;display:grid;gap:4px}
+.cargo[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 -3px 0 var(--accent)}
+.cargo b{font-family:var(--f-display);font-size:20px}
+.campos{display:flex;flex-wrap:wrap;gap:12px}
+.campos label{display:grid;gap:4px;font-size:13px;color:var(--muted);min-width:0;max-width:100%}
+select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--ink);max-width:100%}
+a.ir{display:inline-block;font-family:var(--f-display);font-size:18px;font-weight:600;background:var(--ink);color:var(--panel);text-decoration:none;border-radius:6px;padding:10px 18px}
+code{font-family:var(--f-mono);font-size:12px;word-break:break-all;color:var(--muted)}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+a{color:var(--accent)}
+footer{font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">PC-TO 2026 · Cebraspe (contrato noticiado; edital não publicado)</div>
+  <h1>Radares PC-TO 2026</h1>
+  <div class="note">Escolha o cargo e, se quiser, o cenário e os filtros. O radar abre com a seleção já aplicada e a barra de filtros no topo para trocar depois.</div>
+</header>
+
+<section class="panel">
+  <h2>1. Cargo</h2>
+  <div class="cargos" id="cargos" role="group" aria-label="Cargo"></div>
+</section>
+
+<section class="panel">
+  <h2>2. Cenário e banca</h2>
+  <div class="campos">
+    <label for="cen">Cenário<select id="cen"></select></label>
+    <label for="banca">Banca dos assuntos<select id="banca"><option value="Cebraspe">Cebraspe</option><option value="FGV">FGV</option><option value="Comparar">Comparar (ambas)</option></select></label>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>3. Filtros (opcionais)</h2>
+  <div class="campos">
+    <label for="disc">Disciplina<select id="disc"></select></label>
+    <label for="faixa">Faixa<select id="faixa"><option value="">Todas</option><option value="A">A</option><option value="B">B</option><option value="C">C</option></select></label>
+    <label for="nuc">Núcleo de Pareto<select id="nuc"><option value="">Todos</option><option value="1">Núcleo 1</option><option value="2">Núcleo 2</option><option value="3">Núcleo 3</option><option value="4">Cauda</option></select></label>
+  </div>
+</section>
+
+<section class="panel">
+  <div><a class="ir" id="ir" href="#">Abrir o radar</a></div>
+  <div class="note">Endereço: <code id="url"></code></div>
+</section>
+
+<footer>
+  <b>Serviço independente de preparação, sem vínculo com a FGV, o Cebraspe, a Fundação Aroeira, a SES-TO ou a Polícia Civil. Estimativa probabilística, nunca garantia.</b>
+  Planejador de estudos: etapa E12 (ainda não feita). Gerado em <span id="gerado"></span>.
+</footer>
+</div>
+<script type="application/json" id="dados">{"cargos":[{"id":"delegado","titulo":"Radar PC-TO Delegado 2026","arquivo":"radar_pcto_delegado.html","padrao":"PCTO_HIPOTESE","vistas":[{"id":"PCTO_HIPOTESE","rotulo":"PC-TO 2026: hipótese (Cebraspe 75% + FGV 25%)","cor":"hip"},{"id":"CEBRASPE","rotulo":"Previsão Cebraspe","cor":"ceb"},{"id":"CEBRASPE_RECENTE","rotulo":"Cebraspe 2025–26","cor":"ceb"},{"id":"CEBRASPE_MEDIA","rotulo":"Cebraspe: média ponderada","cor":"ceb"},{"id":"CEBRASPE_PE26","rotulo":"PC-PE 2026 (edital Cebraspe)","cor":"ceb"},{"id":"CEBRASPE_MA26","rotulo":"PC-MA 2026 (prova Cebraspe)","cor":"ceb"},{"id":"FGV_GERAL","rotulo":"FGV geral","cor":"fgv"},{"id":"FGV_PR26","rotulo":"PC-PR 2026 (FGV, estrutura real)","cor":"fgv"},{"id":"AROEIRA_TO14","rotulo":"TO 2014 (Aroeira, outra banca)","cor":"to"}],"discs":[["REG","Conhecimentos Regionais"],["CRIM","Criminologia"],["DA","Direito Administrativo"],["DAGR","Direito Agrário"],["DAMB","Direito Ambiental"],["DCIV","Direito Civil e do Consumidor"],["DC","Direito Constitucional"],["DDIG","Direito Digital"],["DEL","Direito Eleitoral"],["DEMP","Direito Empresarial"],["DFT","Direito Financeiro e Tributário"],["DP","Direito Penal"],["DPC","Direito Processual Civil"],["DPP","Direito Processual Penal"],["DH","Direitos Humanos"],["INF","Informática e Tecnologia"],["LI","Legislação Institucional"],["LPE","Legislação Penal Especial"],["LP","Língua Portuguesa"],["ML","Medicina Legal e Ciências Forenses"]],"n_lidas":1360,"total":100,"subtitulo":"Base: 9 provas Cebraspe e 5 provas FGV do cargo, 1360 questões lidas e classificadas; edital Aroeira 2014 só como referência de conteúdo local."},{"id":"oi","titulo":"Radar PC-TO Oficial Investigador 2026","arquivo":"radar_pcto_oi.html","padrao":"PCTO_HIPOTESE_OI","vistas":[{"id":"PCTO_HIPOTESE_OI","rotulo":"PC-TO 2026: hipótese (Cebraspe 85% + FGV 15%)","cor":"hip"},{"id":"CEBRASPE_OI","rotulo":"Previsão Cebraspe","cor":"ceb"},{"id":"CEBRASPE_MEDIA_OI","rotulo":"Cebraspe: média ponderada","cor":"ceb"},{"id":"CEBRASPE_MA26_OI","rotulo":"PC-MA 2026 OI (edital Cebraspe)","cor":"ceb"},{"id":"FGV_GERAL_OI","rotulo":"FGV geral","cor":"fgv"},{"id":"FGV_PR26_OI","rotulo":"PC-PR 2026 Agente (FGV)","cor":"fgv"},{"id":"AROEIRA_TO14_AGT","rotulo":"TO 2014 Agente (Aroeira, outra banca)","cor":"to"}],"discs":[["ARQ","Arquivologia"],["ATU","Atualidades"],["REG","Conhecimentos Regionais"],["CONT","Contabilidade"],["CRIM","Criminologia"],["DA","Direito Administrativo"],["DC","Direito Constitucional"],["DEL","Direito Eleitoral"],["DFT","Direito Financeiro e Tributário"],["DP","Direito Penal"],["DPP","Direito Processual Penal"],["DH","Direitos Humanos"],["EST","Estatística"],["INF","Informática e Tecnologia"],["LI","Legislação Institucional"],["LPE","Legislação Penal Especial"],["LP","Língua Portuguesa"],["ML","Medicina Legal e Ciências Forenses"],["ADM","Noções de Administração"],["RLM","Raciocínio Lógico e Matemática"],["ETI","Ética no Serviço Público"]],"n_lidas":1766,"total":80,"subtitulo":"Base: 11 provas Cebraspe e 13 provas FGV do cargo, 1766 questões lidas e classificadas; edital Aroeira 2014 só como referência de conteúdo local."}],"gerado_em":"18/11/2026"}</script>
+<script>
+const H = JSON.parse(document.getElementById('dados').textContent);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cargo = H.cargos[0];
+function montar(){
+  document.getElementById('cargos').innerHTML = H.cargos.map(c => '<button class="cargo" data-id="'+c.id+'" aria-pressed="'+(c.id===cargo.id)+'"><b>'+esc(c.titulo.replace(' 2026',''))+'</b><span class="note">'+c.total+' questões na prova (TR) · '+c.n_lidas.toLocaleString('pt-BR')+' questões lidas</span><span class="note">'+esc(c.subtitulo)+'</span></button>').join('');
+  document.querySelectorAll('.cargo').forEach(b => b.addEventListener('click', () => { cargo = H.cargos.find(c => c.id === b.dataset.id); montar(); }));
+  document.getElementById('cen').innerHTML = cargo.vistas.map(v => '<option value="'+esc(v.id)+'"'+(v.id===cargo.padrao?' selected':'')+'>'+esc(v.rotulo)+'</option>').join('');
+  document.getElementById('disc').innerHTML = '<option value="">Todas</option>' + cargo.discs.map(d => '<option value="'+esc(d[0])+'">'+esc(d[1])+'</option>').join('');
+  link();
+}
+function link(){
+  const u = new URLSearchParams(), v = id => document.getElementById(id).value;
+  if (v('cen') !== cargo.padrao) u.set('cenario', v('cen'));
+  if (v('banca') !== 'Cebraspe') u.set('banca', v('banca'));
+  if (v('disc')) u.set('disciplina', v('disc'));
+  if (v('faixa')) u.set('faixa', v('faixa'));
+  if (v('nuc')) u.set('nucleo', v('nuc'));
+  const href = cargo.arquivo + (u.toString() ? '#' + u.toString() : '');
+  document.getElementById('ir').href = href; document.getElementById('ir').textContent = 'Abrir o ' + cargo.titulo.replace(' 2026','');
+  document.getElementById('url').textContent = href;
+}
+['cen','banca','disc','faixa','nuc'].forEach(id => document.getElementById(id).addEventListener('change', link));
+document.getElementById('gerado').textContent = H.gerado_em;
+montar();
+</script>
+</body>
+</html>

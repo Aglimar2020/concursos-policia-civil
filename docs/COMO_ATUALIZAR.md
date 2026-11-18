@@ -79,6 +79,12 @@ py -3 -X utf8 -I scripts/testes.py
 - `verificar_links.py` acusando `mudou_tamanho`: apague o PDF local, rode `baixar_provas.py`, `mapear_paginas.py` e os geradores (a paginação pode ter mudado).
 - A pasta do Drive é privada; nunca compartilhe (cadernos são material da banca). O Drive para computador precisa estar aberto.
 
+## 5b. Radares, página inicial e filtros (E11)
+
+- `py -3 -X utf8 -I scripts/gerar_radar.py` gera os dois radares e a página inicial `paineis/index.html` (abra por ela).
+- Link direto com filtros: `radar_pcto_delegado.html#disciplina=DP&faixa=A&nucleo=1` (chaves: cenario, banca, faixa, disciplina, nucleo, prioridade, prova, assunto, busca, pareto, vinculo).
+- `scripts/testes.py` roda os testes dos filtros no Chrome sem janela; com Chrome em outro lugar, defina a variável `CHROME` com o caminho.
+
 ## 6. Parâmetros do modelo (config/)
 
 Nenhum número do modelo fica no código. Para mudar um critério (sempre com autorização registrada na seção 16 do CLAUDE.md), edite:
@@ -90,7 +96,7 @@ Nenhum número do modelo fica no código. Para mudar um critério (sempre com au
 | `config/faixas.json` | faixas A/B, suavização, mistura de edital, cortes de Pareto, estrelas, selo de confiança |
 | `config/cenarios_delegado.json`, `config/cenarios_oi.json` | provas do Cebraspe de cada cenário, regra da previsão, hipótese do PC-TO |
 | `config/taxonomia.json` | vocabulário único de subtemas por disciplina, sinônimos e exceções de estrutura; `adicionar_caderno.py` avisa subtema fora dela |
-| `config/filtros.json` | filtros vinculados (etapa E11, ainda não usado) |
+| `config/filtros.json` | filtros vinculados (seção 10.4): vínculo por painel, matriz aba × filtro, estado inicial |
 | `config/biblioteca.json` | domínios oficiais aceitos, pasta local e do Drive, padrões e teto do mapeamento de páginas |
 | `config/tema.json` | identidade visual: cores (escala do mapa de calor usada pelo radar do PC-TO); fontes na pilha de reserva |
 

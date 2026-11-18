@@ -408,7 +408,56 @@ for _arq, _grupos, _tot in (("radar_pcto_delegado.html", {"delegado"}, 100),
                 + (["Spearman ausente"] if _k["spearman"] is None else [])
                 + ([f"Jaccard: {sorted({j['c'] for j in _k['jaccard']} ^ _cods)}"] if {j["c"] for j in _k["jaccard"]} != _cods else []))
     ok_ou_falha(G, f"{_arq}: intervalos com mín ≤ máx", [c for c, v in X["intervalos"].items() if v[0] > v[1]])
-reg(G, "filtros: linhas = contador; hash restaura estado", "PENDENTE", "filtros vinculados não existem (E11)")
+
+# Filtros vinculados (seção 10.4): roda scripts/testes_filtros.js numa cópia de cada radar no Chrome sem janela.
+def _chrome():
+    import shutil
+    for c in (os.environ.get("CHROME", ""), r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+              r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe", shutil.which("chrome") or "",
+              shutil.which("google-chrome") or "", shutil.which("chromium") or ""):
+        if c and os.path.exists(c):
+            return c
+    return None
+
+
+G = "Filtros (10.4)"
+_cr = _chrome()
+_hub = os.path.join(RAIZ, "paineis", "index.html")
+ok_ou_falha(G, "página inicial paineis/index.html existe e aponta para os dois radares",
+            [] if os.path.exists(_hub) and all(a in open(_hub, encoding="utf-8").read() for a in ("radar_pcto_delegado.html", "radar_pcto_oi.html")) else ["rode scripts/gerar_radar.py"])
+_fc = ler_json(os.path.join(RAIZ, "config", "filtros.json"))
+ok_ou_falha(G, "config/filtros.json: matriz com as 9 abas e os 7 filtros",
+            [k for k in ("ranking_disciplinas", "assuntos_recorrentes", "pareto", "mapa_calor", "plano_horas", "base_questoes", "comparativo", "biblioteca", "planejador")
+             if set(_fc["matriz"].get(k, {})) != {"cenario_banca", "disciplina", "faixa", "nucleo", "prova", "prioridade", "assunto"}])
+if not _cr:
+    reg(G, "filtros: linhas = contador; hash restaura estado", "PENDENTE", "Chrome não encontrado (defina CHROME=<caminho>)")
+else:
+    import subprocess
+    import tempfile
+    _js = open(os.path.join(RAIZ, "scripts", "testes_filtros.js"), encoding="utf-8").read()
+    with tempfile.TemporaryDirectory() as _tmp:
+        for _arq in ("radar_pcto_delegado.html", "radar_pcto_oi.html"):
+            _t = open(os.path.join(RAIZ, "paineis", _arq), encoding="utf-8").read()
+            _t = _t.replace("<head>", "<head><script>window.__err=[];addEventListener('error',e=>__err.push(String(e.message)));</script>", 1)
+            _t = _t.replace("</body>", "<script>" + _js + "</script></body>", 1)
+            _c = os.path.join(_tmp, _arq)
+            open(_c, "w", encoding="utf-8").write(_t)
+            try:
+                _out = subprocess.run([_cr, "--headless=new", "--disable-gpu", "--dump-dom", "--virtual-time-budget=8000",
+                                       "--user-data-dir=" + os.path.join(_tmp, "perfil"), "file:///" + _c.replace("\\", "/")],
+                                      capture_output=True, timeout=180).stdout.decode("utf-8", "replace")
+            except Exception as _e:  # noqa: BLE001
+                reg(G, f"{_arq}: execução no Chrome", "FALHA", str(_e)[:100])
+                continue
+            _m = _re2.search(r'<pre id="teste-filtros">(.*?)</pre>', _out, _re2.S)
+            if not _m:
+                reg(G, f"{_arq}: execução no Chrome", "FALHA", "o teste não produziu resultado")
+                continue
+            import html as _html
+            _r = json.loads(_html.unescape(_m.group(1)))
+            ok_ou_falha(G, f"{_arq}: sem erro de JavaScript", _r["erros"])
+            for _nome, _ok, _det in _r["res"]:
+                reg(G, f"{_arq}: {_nome}", "OK" if _ok else "FALHA", "" if _ok else _det)
 
 # ---------------------------------------------------------------- relatório
 largura = max(len(n) for _, n, _, _ in resultados)
