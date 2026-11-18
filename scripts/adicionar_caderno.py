@@ -7,17 +7,18 @@ Guarde só a classificação e o gabarito. Não cole enunciados.
 
 O script:
   1. valida o CSV (números únicos, disciplinas conhecidas, gabarito preenchido);
-  2. troca as linhas dessa prova em dados/provas/questoes.csv (pode rodar de novo);
-  3. cria/atualiza a prova em dados/provas/provas.json;
+  2. troca as linhas dessa prova em dados/provas/questoes.csv, no mesmo lugar do arquivo (pode rodar de novo);
+  3. cria/atualiza a prova em dados/provas/provas.json, preservando os campos que já existiam
+     (observacao, peso_no_radar, uso, links não informados) e com peso de cargo por banca;
   4. refaz a contagem por disciplina em dados/provas/estrutura.csv;
   5. se --edital-id for dado, marca o caderno como disponivel_confirmado em editais.json;
   6. regera paineis/painel_editais.html.
 
 Exemplo (PC-MA Delegado, depois de 01/11/2026):
-  py -3 -X utf8 -I scripts/adicionar_caderno.py entrada/pcma26_delegado.csv \\
-      --prova-id PCMA26_DEL --banca Cebraspe --uf MA --ano 2026 \\
-      --cargo Delegado --grupo-cargo delegado --nome "PC-MA – Delegado de Polícia Civil" \\
-      --url-caderno https://... --url-gabarito https://... \\
+  py -3 -X utf8 -I scripts/adicionar_caderno.py entrada/pcma26_delegado.csv `
+      --prova-id PCMA26_DEL --banca Cebraspe --uf MA --ano 2026 `
+      --cargo Delegado --grupo-cargo delegado --nome "PC-MA – Delegado de Polícia Civil" `
+      --url-caderno https://... --url-gabarito https://... `
       --gabarito-situacao "Gabarito preliminar" --edital-id PCMA26_DEL
 """
 import argparse
@@ -33,6 +34,23 @@ P = os.path.join(D, "provas")
 CAMPOS_Q = ["prova_id", "banca", "uf", "ano", "grupo_cargo", "numero", "disciplina", "subtema", "assunto", "gabarito", "gabarito_situacao"]
 CAMPOS_E = ["prova_id", "banca", "grupo_cargo", "disciplina", "n_questoes", "fonte_oficial"]
 PESO_CARGO = {"delegado": 1.0, "investigador_agente": 1.0, "escrivao": 0.7, "papiloscopista": 0.6, "policia_judicial": 0.5}
+# Exceções por banca (decisão do usuário, 17/11/2026): escrivães do Cebraspe entram no OI com peso de cargo 1,0.
+# Vai para config/pesos_cargo.json na etapa E4.
+PESO_CARGO_BANCA = {("Cebraspe", "escrivao"): 1.0}
+
+
+def peso_cargo(banca, grupo):
+    return PESO_CARGO_BANCA.get((banca, grupo), PESO_CARGO[grupo])
+
+
+def substituir_no_lugar(linhas, chave, valor, novas):
+    """Troca as linhas com linhas[i][chave] == valor por `novas`, na posição da primeira delas
+    (ou no fim, se a prova é nova). Mantém a ordem do arquivo para o diff mostrar só o que mudou."""
+    pos = next((i for i, r in enumerate(linhas) if r[chave] == valor), None)
+    resto = [r for r in linhas if r[chave] != valor]
+    if pos is None:
+        return resto + novas
+    return resto[:pos] + novas + resto[pos:]
 
 
 def ler_csv(caminho):
@@ -102,7 +120,7 @@ def main():
 
     # questões: substitui as da mesma prova
     q_path = os.path.join(P, "questoes.csv")
-    existentes = [r for r in ler_csv(q_path) if r["prova_id"] != a.prova_id]
+    existentes = ler_csv(q_path)
     novas = []
     for l in sorted(linhas, key=lambda x: int(x["numero"])):
         novas.append({"prova_id": a.prova_id, "banca": a.banca, "uf": a.uf, "ano": a.ano, "grupo_cargo": a.grupo_cargo,
@@ -112,30 +130,45 @@ def main():
     with open(q_path, "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=CAMPOS_Q)
         w.writeheader()
-        w.writerows(existentes + novas)
+        w.writerows(substituir_no_lugar(existentes, "prova_id", a.prova_id, novas))
 
-    # provas.json
+    # provas.json: se a prova já existe, parte do registro atual e só atualiza o que veio nos argumentos,
+    # preservando observacao, peso_no_radar, uso, radares_de_origem, url_pagina e os links não informados.
     pj = os.path.join(P, "provas.json")
     with open(pj, encoding="utf-8") as f:
         provas = json.load(f)
-    reg = {"id": a.prova_id, "banca": a.banca, "uf": a.uf, "ano": a.ano, "nome": a.nome, "cargo": a.cargo,
-           "grupo_cargo": a.grupo_cargo, "n_questoes": len(novas), "uso": "completa", "peso_cargo": PESO_CARGO[a.grupo_cargo],
-           "peso_no_radar": {}, "gabarito_situacao": a.gabarito_situacao, "url_caderno": a.url_caderno,
-           "url_gabarito": a.url_gabarito, "url_pagina": "", "fonte_oficial": a.fonte_oficial == "sim",
-           "radares_de_origem": ["entrada_manual"]}
-    provas = [p for p in provas if p["id"] != a.prova_id] + [reg]
-    with open(pj, "w", encoding="utf-8") as f:
+    antigo = next((p for p in provas if p["id"] == a.prova_id), None)
+    if antigo is None:
+        reg = {"id": a.prova_id, "banca": a.banca, "uf": a.uf, "ano": a.ano, "nome": a.nome, "cargo": a.cargo,
+               "grupo_cargo": a.grupo_cargo, "n_questoes": len(novas), "uso": "completa",
+               "peso_cargo": peso_cargo(a.banca, a.grupo_cargo), "peso_no_radar": {}, "gabarito_situacao": a.gabarito_situacao,
+               "url_caderno": a.url_caderno, "url_gabarito": a.url_gabarito, "url_pagina": "",
+               "fonte_oficial": a.fonte_oficial == "sim", "radares_de_origem": ["entrada_manual"]}
+        provas.append(reg)
+    else:
+        reg = dict(antigo)
+        reg.update({"banca": a.banca, "uf": a.uf, "ano": a.ano, "nome": a.nome, "cargo": a.cargo, "grupo_cargo": a.grupo_cargo,
+                    "n_questoes": len(novas), "peso_cargo": peso_cargo(a.banca, a.grupo_cargo),
+                    "gabarito_situacao": a.gabarito_situacao, "fonte_oficial": a.fonte_oficial == "sim"})
+        if a.url_caderno:
+            reg["url_caderno"] = a.url_caderno
+        if a.url_gabarito:
+            reg["url_gabarito"] = a.url_gabarito
+        mudou = [k for k in reg if reg[k] != antigo.get(k)]
+        if mudou:
+            print("provas.json:", a.prova_id, "campos alterados:", ", ".join(mudou))
+        provas[provas.index(antigo)] = reg
+    with open(pj, "w", encoding="utf-8", newline="\n") as f:
         json.dump(provas, f, ensure_ascii=False, indent=1)
 
     # estrutura por disciplina
     e_path = os.path.join(P, "estrutura.csv")
-    est = [r for r in ler_csv(e_path) if r["prova_id"] != a.prova_id]
     cont = {}
     for q in novas:
         cont[q["disciplina"]] = cont.get(q["disciplina"], 0) + 1
-    for dc, nq in cont.items():
-        est.append({"prova_id": a.prova_id, "banca": a.banca, "grupo_cargo": a.grupo_cargo, "disciplina": dc,
-                    "n_questoes": nq, "fonte_oficial": "True" if a.fonte_oficial == "sim" else "False"})
+    novas_e = [{"prova_id": a.prova_id, "banca": a.banca, "grupo_cargo": a.grupo_cargo, "disciplina": dc,
+                "n_questoes": nq, "fonte_oficial": "True" if a.fonte_oficial == "sim" else "False"} for dc, nq in cont.items()]
+    est = substituir_no_lugar(ler_csv(e_path), "prova_id", a.prova_id, novas_e)
     with open(e_path, "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=CAMPOS_E)
         w.writeheader()
@@ -156,7 +189,7 @@ def main():
                     e["status"] = "prova_realizada"
         if not achou:
             print("AVISO: edital-id não encontrado em editais.json:", a.edital_id)
-        with open(ej, "w", encoding="utf-8") as f:
+        with open(ej, "w", encoding="utf-8", newline="\n") as f:
             json.dump(ed, f, ensure_ascii=False, indent=1)
 
     print(f"OK: {a.prova_id}: {len(novas)} questões, {len(cont)} disciplinas")

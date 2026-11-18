@@ -10,10 +10,16 @@ Saída (em dados/):
   provas/estrutura.csv        nº de questões por disciplina em cada prova
   provas/assuntos_<radar>.json ranking de assuntos por radar (campos nomeados)
 Uso: py -3 -X utf8 -I scripts/normalizar.py
+
+ATENÇÃO: este script recria a base só com as provas dos brutos (FGV e Aroeira).
+Se a base já tiver provas de outra origem (ex.: Cebraspe, incluídas por
+adicionar_caderno.py), ele se recusa a rodar, porque apagaria essas provas.
+Só use --forcar se quiser mesmo reconstruir a base do zero.
 """
 import csv
 import json
 import os
+import sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BRUTOS = os.path.join(RAIZ, "dados", "brutos")
@@ -49,9 +55,30 @@ def grupo_do_codigo(k):
     return GRUPOS.get(sufixo, (sufixo, "outros"))
 
 
+def provas_fora_dos_brutos(dados):
+    """Ids de provas já na base (questoes.csv ou provas.json) que não vêm dos brutos."""
+    dos_brutos = {p["k"] for d in dados.values() for p in d["provas"] + d["outras"]}
+    na_base = set()
+    q_path = os.path.join(PROVAS, "questoes.csv")
+    if os.path.exists(q_path):
+        with open(q_path, encoding="utf-8", newline="") as f:
+            na_base |= {r["prova_id"] for r in csv.DictReader(f)}
+    p_path = os.path.join(PROVAS, "provas.json")
+    if os.path.exists(p_path):
+        with open(p_path, encoding="utf-8") as f:
+            na_base |= {p["id"] for p in json.load(f)}
+    return sorted(na_base - dos_brutos)
+
+
 def main():
-    os.makedirs(PROVAS, exist_ok=True)
     dados = {r: carregar(a) for r, a in RADARES.items()}
+    extras = provas_fora_dos_brutos(dados)
+    if extras and "--forcar" not in sys.argv[1:]:
+        print("RECUSADO: a base tem", len(extras), "prova(s) que não vêm dos brutos e seriam apagadas:")
+        print("  " + ", ".join(extras))
+        print("Nada foi gravado. Para incluir ou atualizar uma prova, use scripts/adicionar_caderno.py.")
+        sys.exit(2)
+    os.makedirs(PROVAS, exist_ok=True)
 
     # ---- disciplinas (união; nomes do radar de Delegado têm prioridade)
     disc = {}
@@ -65,13 +92,13 @@ def main():
     # disciplinas que só aparecem em provas de outras bancas (ex.: Cebraspe PC-MA 2026)
     for c, nome in (("DDIG", "Direito Digital"), ("DPC", "Direito Processual Civil"), ("DAGR", "Direito Agrário"), ("DEMP", "Direito Empresarial"), ("DEL", "Direito Eleitoral"), ("ATU", "Atualidades"), ("ETI", "Ética no Serviço Público")):
         disc.setdefault(c, {"codigo": c, "nome": nome, "bloco": "Jurídicas", "nomes_alternativos": []})
-    with open(os.path.join(SAIDA, "disciplinas.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(SAIDA, "disciplinas.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(list(disc.values()), f, ensure_ascii=False, indent=1)
 
     # ---- parâmetros do modelo (idênticos nos dois radares; confere)
     p1, p2 = dados["delegado"]["params"], dados["policia_civil"]["params"]
     assert p1 == p2, "parâmetros divergem entre os radares"
-    with open(os.path.join(SAIDA, "modelo_params.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(SAIDA, "modelo_params.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(p1, f, ensure_ascii=False, indent=1)
 
     # ---- provas (sem duplicar a mesma prova que aparece nos dois radares)
@@ -107,7 +134,7 @@ def main():
                         provas[k][campo] = reg[campo]
             else:
                 provas[k] = reg
-    with open(os.path.join(PROVAS, "provas.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(PROVAS, "provas.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(list(provas.values()), f, ensure_ascii=False, indent=1)
 
     # ---- questões classificadas (dedupe por prova+nº; guarda só classificação e gabarito)
@@ -156,7 +183,7 @@ def main():
                 "provas": a[4], "indice": a[5], "ultima_ano": a[6], "recorte_cobrado": a[7],
                 "referencias": a[8], "ranking": a[9], "acumulado": a[10], "nucleo": a[11],
             })
-        with open(os.path.join(PROVAS, f"assuntos_{r}.json"), "w", encoding="utf-8") as f:
+        with open(os.path.join(PROVAS, f"assuntos_{r}.json"), "w", encoding="utf-8", newline="\n") as f:
             json.dump(itens, f, ensure_ascii=False, indent=1)
 
     print("disciplinas:", len(disc))

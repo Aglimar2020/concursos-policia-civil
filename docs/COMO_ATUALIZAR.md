@@ -49,3 +49,11 @@ Ao editar à mão, mantenha os campos `edital_oficial.confirmado`, `caderno.stat
 - Prova marcada como "gabarito preliminar" deve ser reprocessada quando sair o definitivo.
 - Questão anulada: gabarito `X`, situação "Anulada".
 - Nada de enunciados nem textos de prova na base.
+
+## 5. Travas de segurança (18/11/2026)
+
+- `entrada/<prova>.csv` é sempre igual ao que está em `dados/provas/questoes.csv`. Ao reclassificar uma prova direto na base (ex.: `reclassificar_oi_cebraspe.py`), regenere o CSV de entrada correspondente; senão, rodar `adicionar_caderno.py` com o CSV antigo desfaz a reclassificação.
+- `adicionar_caderno.py` troca as linhas da prova no mesmo lugar do arquivo e preserva os campos que já existiam em `provas.json` (observação, `peso_no_radar`, `uso`, links não informados). Peso de cargo por banca: escrivão do Cebraspe = 1,0.
+- `normalizar.py` recusa rodar se a base tiver provas que não vêm de `dados/brutos/` (as do Cebraspe), porque as apagaria.
+- `scripts/rodadas/`: scripts históricos de verificação de editais. Recusam rodar sem `--forcar`, porque regravariam `editais.json` com os dados daquele dia.
+- Todos os scripts gravam JSON e HTML com fim de linha LF, também no Windows.

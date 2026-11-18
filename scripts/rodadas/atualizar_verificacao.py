@@ -14,10 +14,14 @@ status do caderno:
 
 Uso: py -3 -X utf8 -I scripts/atualizar_verificacao.py
 """
+import sys as _sys
+if "--forcar" not in _sys.argv[1:]:
+    _sys.exit("Script histórico da rodada de 31/10/2026: regrava dados/editais.json com o que foi lido naquele dia "
+              "e pode desfazer atualizações posteriores. Não reexecute. Use --forcar só se tiver certeza.")
 import json
 import os
 
-RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # scripts/rodadas/ -> raiz
 ARQ = os.path.join(RAIZ, "dados", "editais.json")
 HOJE = "2026-10-31"
 
@@ -176,7 +180,7 @@ def main():
         "Datas e vagas de blogs podem mudar por retificação. Conferir sempre no edital da banca antes de decidir.",
         "Estrutura por disciplina de editais ainda sem prova aplicada é a prevista, não a que cairá.",
     ]
-    with open(ARQ, "w", encoding="utf-8") as f:
+    with open(ARQ, "w", encoding="utf-8", newline="\n") as f:
         json.dump(dados, f, ensure_ascii=False, indent=1)
     n_ed = sum(1 for e in dados["editais"] if e["edital_oficial"]["confirmado"])
     cad = {}

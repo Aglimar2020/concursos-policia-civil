@@ -78,5 +78,5 @@ dados["gerado"] = "17/11/2026"
 html = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "pcto_cebraspe_modelo.html"), encoding="utf-8").read()
 html = html.replace("__GERADO__", dados["gerado"]).replace("__DADOS__", json.dumps(dados, ensure_ascii=False).replace("</", "<\\/"))
 out = os.path.join(RAIZ, "paineis", "pcto26_cebraspe.html")
-open(out, "w", encoding="utf-8").write(html)
+open(out, "w", encoding="utf-8", newline="\n").write(html)
 print(out, len(html), "bytes;", dados["delegado"]["nq"], "q Delegado;", dados["oi"]["nq"], "q OI")

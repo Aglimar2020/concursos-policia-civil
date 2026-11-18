@@ -94,5 +94,5 @@ DADOS = {
   "oi": dict(T=80, rows=Orows, peq=Opeq, comp=compO, temas=tO, provas=provasO, n=len(hist_o), nrec=3),
 }
 html = open(R + "scripts/previsao_pcto_modelo.html", encoding="utf-8").read().replace("__DADOS__", json.dumps(DADOS, ensure_ascii=False))
-open(OUT, "w", encoding="utf-8").write(html)
+open(OUT, "w", encoding="utf-8", newline="\n").write(html)
 print("ok", OUT, len(html))

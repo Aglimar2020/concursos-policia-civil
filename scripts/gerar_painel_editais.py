@@ -226,7 +226,7 @@ def main():
     carga = json.dumps(dados, ensure_ascii=False).replace("</", "<\\/")
     html = MODELO.replace("__DADOS__", carga)
     os.makedirs(os.path.dirname(SAIDA), exist_ok=True)
-    with open(SAIDA, "w", encoding="utf-8") as f:
+    with open(SAIDA, "w", encoding="utf-8", newline="\n") as f:
         f.write(html)
     print(SAIDA, len(html), "bytes,", len(dados["editais"]), "concursos")
 

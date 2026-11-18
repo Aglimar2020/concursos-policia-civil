@@ -142,7 +142,7 @@ def gravar(nome_arquivo, cen, locais, situ, params, gerado):
     saida = {"_meta": {"gerado_em": gerado, "params": params,
                        "aviso": "Estimativa, não garantia. Cenários com confiança baixa ou muito baixa servem para orientar, não para prever."},
              "cenarios": cen, "locais": locais, "situacao_uf": situ}
-    with open(os.path.join(D, nome_arquivo), "w", encoding="utf-8") as f:
+    with open(os.path.join(D, nome_arquivo), "w", encoding="utf-8", newline="\n") as f:
         json.dump(saida, f, ensure_ascii=False, indent=1)
     print(nome_arquivo)
     for c in cen:

@@ -46,7 +46,7 @@ def main() -> None:
     with open(entrada, encoding="utf-8") as f:
         texto = f.read()
     dados = json.loads(extrair_literal(texto))
-    with open(saida, "w", encoding="utf-8") as f:
+    with open(saida, "w", encoding="utf-8", newline="\n") as f:
         json.dump(dados, f, ensure_ascii=False, indent=1)
     print(saida, "chaves:", list(dados.keys()))
 

@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """Leitura do edital PC-BA (SAEB 02/2026): Tabela 7.1 e Anexo I. Só estrutura, sem enunciados."""
+import sys as _sys
+if "--forcar" not in _sys.argv[1:]:
+    _sys.exit("Script histórico da rodada de 12/11/2026: regrava dados/editais.json com o que foi lido naquele dia "
+              "e pode desfazer atualizações posteriores. Não reexecute. Use --forcar só se tiver certeza.")
 import json, os
-raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+raiz = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # scripts/rodadas/ -> raiz
 p = os.path.join(raiz, "dados", "editais.json")
 d = json.load(open(p, encoding="utf-8"))
 lista = d["editais"] if isinstance(d, dict) and "editais" in d else d
@@ -18,4 +22,4 @@ e["prova"]["desempate"] = "1º específicos; 2º Igualdade Racial e de Gênero; 
 e["ressalvas"][0] = ("Edital lido em 12/11/2026 (Tabela 7.1): 100 questões, 40 conhecimentos gerais + 60 específicos, 1 ponto cada, "
                      "mínimo 70. O edital NÃO divide as questões por disciplina; só lista as disciplinas no Anexo I. "
                      "Medicina Legal e Legislação Geral (leis estaduais da Bahia) são conhecimentos gerais, comuns a todos os cargos.")
-json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+json.dump(d, open(p, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)

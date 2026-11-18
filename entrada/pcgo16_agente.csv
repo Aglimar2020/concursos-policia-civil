@@ -1,71 +1,71 @@
 numero,disciplina,subtema,assunto,gabarito,gabarito_situacao
-1,LP,Interpretação e gramática do texto,Prova aplicada,A,Gabarito definitivo
-2,LP,Interpretação e gramática do texto,Prova aplicada,C,Gabarito definitivo
-3,LP,Interpretação e gramática do texto,Prova aplicada,B,Gabarito definitivo
-4,LP,Interpretação e gramática do texto,Prova aplicada,B,Gabarito definitivo
-5,LP,Interpretação e gramática do texto,Prova aplicada,D,Gabarito definitivo
-6,LP,Interpretação e gramática do texto,Prova aplicada,B,Gabarito definitivo
-7,LP,Interpretação e gramática do texto,Prova aplicada,E,Gabarito definitivo
-8,LP,Interpretação e gramática do texto,Prova aplicada,E,Gabarito definitivo
-9,REG,"História, geografia e economia de Goiás",Prova aplicada,D,Gabarito definitivo
-10,REG,"História, geografia e economia de Goiás",Prova aplicada,D,Gabarito definitivo
-11,REG,"História, geografia e economia de Goiás",Prova aplicada,C,Gabarito definitivo
-12,REG,"História, geografia e economia de Goiás",Prova aplicada,A,Gabarito definitivo
-13,REG,"História, geografia e economia de Goiás",Prova aplicada,A,Gabarito definitivo
-14,REG,"História, geografia e economia de Goiás",Prova aplicada,B,Gabarito definitivo
-15,INF,"Informática, segurança e becape",Prova aplicada,C,Gabarito definitivo
-16,INF,"Informática, segurança e becape",Prova aplicada,A,Gabarito definitivo
-17,INF,"Informática, segurança e becape",Prova aplicada,A,Gabarito definitivo
-18,INF,"Informática, segurança e becape",Prova aplicada,B,Gabarito definitivo
-19,INF,"Informática, segurança e becape",Prova aplicada,X,Gabarito definitivo
-20,INF,"Informática, segurança e becape",Prova aplicada,A,Gabarito definitivo
-21,DPP,Processo penal e investigação,Prova aplicada,C,Gabarito definitivo
-22,LPE,"Legislação penal especial, ECA, idoso e execução penal",Prova aplicada,C,Gabarito definitivo
-23,LPE,"Legislação penal especial, ECA, idoso e execução penal",Prova aplicada,B,Gabarito definitivo
-24,LPE,"Legislação penal especial, ECA, idoso e execução penal",Prova aplicada,B,Gabarito definitivo
-25,DPP,Processo penal e investigação,Prova aplicada,A,Gabarito definitivo
-26,DPP,Processo penal e investigação,Prova aplicada,E,Gabarito definitivo
-27,DEL,Direito Eleitoral e crimes eleitorais,Prova aplicada,D,Gabarito definitivo
-28,LPE,"Legislação penal especial, ECA, idoso e execução penal",Prova aplicada,A,Gabarito definitivo
-29,LPE,"Legislação penal especial, ECA, idoso e execução penal",Prova aplicada,B,Gabarito definitivo
-30,LPE,"Legislação penal especial, ECA, idoso e execução penal",Prova aplicada,D,Gabarito definitivo
-31,DEL,Direito Eleitoral e crimes eleitorais,Prova aplicada,C,Gabarito definitivo
-32,LPE,"Legislação penal especial, ECA, idoso e execução penal",Prova aplicada,B,Gabarito definitivo
-33,DH,Declaração Universal dos Direitos Humanos,Prova aplicada,B,Gabarito definitivo
-34,LPE,"Legislação penal especial, ECA, idoso e execução penal",Prova aplicada,C,Gabarito definitivo
-35,LPE,"Legislação penal especial, ECA, idoso e execução penal",Prova aplicada,E,Gabarito definitivo
-36,LPE,"Legislação penal especial, ECA, idoso e execução penal",Prova aplicada,X,Gabarito definitivo
-37,LPE,"Legislação penal especial, ECA, idoso e execução penal",Prova aplicada,C,Gabarito definitivo
-38,DPP,Processo penal e investigação,Prova aplicada,D,Gabarito definitivo
-39,LPE,"Legislação penal especial, ECA, idoso e execução penal",Prova aplicada,E,Gabarito definitivo
-40,LPE,"Legislação penal especial, ECA, idoso e execução penal",Prova aplicada,C,Gabarito definitivo
-41,LPE,"Legislação penal especial, ECA, idoso e execução penal",Prova aplicada,B,Gabarito definitivo
-42,LPE,"Legislação penal especial, ECA, idoso e execução penal",Prova aplicada,D,Gabarito definitivo
-43,LPE,"Legislação penal especial, ECA, idoso e execução penal",Prova aplicada,E,Gabarito definitivo
-44,LPE,"Legislação penal especial, ECA, idoso e execução penal",Prova aplicada,B,Gabarito definitivo
-45,LI,Lei Orgânica da Polícia Civil de Goiás,Prova aplicada,A,Gabarito definitivo
-46,LI,Lei Orgânica da Polícia Civil de Goiás,Prova aplicada,E,Gabarito definitivo
-47,LI,Lei Orgânica da Polícia Civil de Goiás,Prova aplicada,C,Gabarito definitivo
-48,REG,Regime jurídico dos servidores de Goiás,Prova aplicada,C,Gabarito definitivo
-49,REG,Regime jurídico dos servidores de Goiás,Prova aplicada,D,Gabarito definitivo
-50,REG,Regime jurídico dos servidores de Goiás,Prova aplicada,B,Gabarito definitivo
-51,DA,Direito Administrativo,Prova aplicada,C,Gabarito definitivo
-52,DA,Direito Administrativo,Prova aplicada,B,Gabarito definitivo
-53,DC,Direito Constitucional,Prova aplicada,B,Gabarito definitivo
-54,DC,Direito Constitucional,Prova aplicada,D,Gabarito definitivo
-55,DC,Direito Constitucional,Prova aplicada,B,Gabarito definitivo
-56,DA,Direito Administrativo,Prova aplicada,E,Gabarito definitivo
-57,DA,Direito Administrativo,Prova aplicada,E,Gabarito definitivo
-58,DA,Direito Administrativo,Prova aplicada,A,Gabarito definitivo
-59,DA,Direito Administrativo,Prova aplicada,E,Gabarito definitivo
-60,DA,Direito Administrativo,Prova aplicada,A,Gabarito definitivo
-61,DP,Direito Penal,Prova aplicada,C,Gabarito definitivo
-62,DP,Direito Penal,Prova aplicada,C,Gabarito definitivo
-63,DP,Direito Penal,Prova aplicada,D,Gabarito definitivo
-64,LPE,Tortura e Maria da Penha,Prova aplicada,B,Gabarito definitivo
-65,LPE,Tortura e Maria da Penha,Prova aplicada,E,Gabarito definitivo
-66,DPP,Inquérito policial e provas,Prova aplicada,C,Gabarito definitivo
-67,DPP,Inquérito policial e provas,Prova aplicada,C,Gabarito definitivo
-68,DPP,Inquérito policial e provas,Prova aplicada,C,Gabarito definitivo
-69,DP,Direito Penal,Prova aplicada,C,Gabarito definitivo
-70,DP,Direito Penal,Prova aplicada,E,Gabarito definitivo
+1,LP,Interpretação e gramática,Interpretação de texto e gramática,A,Gabarito definitivo
+2,LP,Interpretação e gramática,Interpretação de texto e gramática,C,Gabarito definitivo
+3,LP,Interpretação e gramática,Interpretação de texto e gramática,B,Gabarito definitivo
+4,LP,Interpretação e gramática,Interpretação de texto e gramática,B,Gabarito definitivo
+5,LP,Interpretação e gramática,Interpretação de texto e gramática,D,Gabarito definitivo
+6,LP,Interpretação e gramática,Interpretação de texto e gramática,B,Gabarito definitivo
+7,LP,Interpretação e gramática,Interpretação de texto e gramática,E,Gabarito definitivo
+8,LP,Interpretação e gramática,Interpretação de texto e gramática,E,Gabarito definitivo
+9,REG,"História, geografia e economia de Goiás","História, geografia e economia de Goiás",D,Gabarito definitivo
+10,REG,"História, geografia e economia de Goiás","História, geografia e economia de Goiás",D,Gabarito definitivo
+11,REG,"História, geografia e economia de Goiás","História, geografia e economia de Goiás",C,Gabarito definitivo
+12,REG,"História, geografia e economia de Goiás","História, geografia e economia de Goiás",A,Gabarito definitivo
+13,REG,"História, geografia e economia de Goiás","História, geografia e economia de Goiás",A,Gabarito definitivo
+14,REG,"História, geografia e economia de Goiás","História, geografia e economia de Goiás",B,Gabarito definitivo
+15,INF,Windows e Linux,Informática: sistema operacional,C,Gabarito definitivo
+16,INF,Segurança da informação,Segurança da informação,A,Gabarito definitivo
+17,INF,Segurança da informação,Backup,A,Gabarito definitivo
+18,INF,"Internet, navegadores e e-mail",Internet e correio eletrônico,B,Gabarito definitivo
+19,INF,Editores de texto e planilhas,Editores e planilhas,X,Gabarito definitivo
+20,INF,Redes e nuvem,Redes e nuvem,A,Gabarito definitivo
+21,LPE,Outras leis especiais,Retenção de documento,C,Gabarito definitivo
+22,LPE,ECA,ECA: infrações penais,C,Gabarito definitivo
+23,LPE,ECA,ECA: infrações penais,B,Gabarito definitivo
+24,LPE,Estatuto do Idoso,Estatuto do Idoso,B,Gabarito definitivo
+25,LPE,Interceptação telefônica,Lei 9.296/1996,A,Gabarito definitivo
+26,DPP,Prisões e medidas cautelares,Fiança,E,Gabarito definitivo
+27,DEL,Crimes eleitorais,Crimes eleitorais,D,Gabarito definitivo
+28,LPE,Estatuto do Idoso,Estatuto do Idoso,A,Gabarito definitivo
+29,LPE,Crimes contra o sistema financeiro,Lei 7.492/1986,B,Gabarito definitivo
+30,LPE,Crimes contra o sistema financeiro,Lei 7.492/1986,D,Gabarito definitivo
+31,DEL,Crimes eleitorais,Crimes eleitorais,C,Gabarito definitivo
+32,LPE,ECA,ECA: infrações penais,B,Gabarito definitivo
+33,DH,Sistema global (ONU) e tratados,Declaração Universal dos Direitos Humanos,B,Gabarito definitivo
+34,LPE,Execução Penal (LEP),Lei de Execução Penal,C,Gabarito definitivo
+35,LPE,Execução Penal (LEP),Lei de Execução Penal,E,Gabarito definitivo
+36,LPE,Execução Penal (LEP),Lei de Execução Penal,X,Gabarito definitivo
+37,LPE,Execução Penal (LEP),Lei de Execução Penal,C,Gabarito definitivo
+38,LPE,Juizados Especiais,Lei 9.099/1995,D,Gabarito definitivo
+39,LPE,Juizados Especiais,Lei 9.099/1995,E,Gabarito definitivo
+40,LPE,Juizados Especiais,Lei 9.099/1995,C,Gabarito definitivo
+41,LPE,Juizados Especiais,Lei 9.099/1995,B,Gabarito definitivo
+42,LPE,Execução Penal (LEP),Lei de Execução Penal,D,Gabarito definitivo
+43,LPE,Outras leis especiais,Crimes contra a economia popular,E,Gabarito definitivo
+44,LPE,Outras leis especiais,Crimes contra as relações de consumo (CDC),B,Gabarito definitivo
+45,LI,Estatuto e organização da Polícia Civil,Lei Orgânica da Polícia Civil de Goiás,A,Gabarito definitivo
+46,LI,Estatuto e organização da Polícia Civil,Lei Orgânica da Polícia Civil de Goiás,E,Gabarito definitivo
+47,LI,Estatuto e organização da Polícia Civil,Lei Orgânica da Polícia Civil de Goiás,C,Gabarito definitivo
+48,LI,Regime jurídico dos servidores estaduais,Regime jurídico dos servidores de Goiás,C,Gabarito definitivo
+49,LI,Regime jurídico dos servidores estaduais,Regime jurídico dos servidores de Goiás,D,Gabarito definitivo
+50,LI,Regime jurídico dos servidores estaduais,Regime jurídico dos servidores de Goiás,B,Gabarito definitivo
+51,DC,Direitos e garantias individuais,Inviolabilidade de domicílio,C,Gabarito definitivo
+52,DC,Administração pública e servidores,Perda do cargo do servidor estável,B,Gabarito definitivo
+53,DC,Organização do Estado,Competência privativa da União,B,Gabarito definitivo
+54,DC,Poderes e processo legislativo,Súmula vinculante,D,Gabarito definitivo
+55,DC,Poderes e processo legislativo,Medidas provisórias,B,Gabarito definitivo
+56,DA,Atos administrativos,Ato de aposentadoria (classificação),E,Gabarito definitivo
+57,DA,Organização administrativa,"Estado, governo e administração pública",E,Gabarito definitivo
+58,DA,Organização administrativa,Administração direta da União,A,Gabarito definitivo
+59,DA,Poderes administrativos e abuso de poder,Poderes administrativos e abuso de poder,E,Gabarito definitivo
+60,DA,Controle da administração,Controle da administração,A,Gabarito definitivo
+61,DP,Crimes contra a dignidade sexual,Estupro de vulnerável e cárcere (caso),C,Gabarito definitivo
+62,DP,Aplicação da lei penal,Legalidade e exclusão da culpabilidade,C,Gabarito definitivo
+63,DP,Crimes contra a dignidade sexual,Violação sexual de ex-cônjuge (caso),D,Gabarito definitivo
+64,LPE,Lei de Tortura,Lei 9.455/1997,B,Gabarito definitivo
+65,LPE,Lei Maria da Penha,Lei 11.340/2006,E,Gabarito definitivo
+66,DPP,Inquérito policial,Inquérito policial: arquivamento,C,Gabarito definitivo
+67,DPP,Provas,Provas no processo penal,C,Gabarito definitivo
+68,DPP,Provas,Inquérito e instrução: livre convencimento,C,Gabarito definitivo
+69,DPP,Prisões e medidas cautelares,Roubo: flagrante e nota de culpa (caso),C,Gabarito definitivo
+70,DPP,Prisões e medidas cautelares,"Extorsão: preventiva, temporária e cautelares",E,Gabarito definitivo

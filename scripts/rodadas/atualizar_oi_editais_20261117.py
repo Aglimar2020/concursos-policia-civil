@@ -2,9 +2,13 @@
 """Rodada de 17/11/2026 (noite): confere nos sites do Cebraspe os editais de 2026 que servem de referência
 para Oficial Investigador (PC-MA OI, PC-AL Agente/Escrivão, PC-PE Agente/Escrivão) e atualiza dados/editais.json.
 Idempotente: pode rodar de novo."""
+import sys as _sys
+if "--forcar" not in _sys.argv[1:]:
+    _sys.exit("Script histórico da rodada de 17/11/2026: regrava dados/editais.json com o que foi lido naquele dia "
+              "e pode desfazer atualizações posteriores. Não reexecute. Use --forcar só se tiver certeza.")
 import json
 import pathlib
-R = pathlib.Path(__file__).resolve().parent.parent.as_posix() + "/"  # raiz do projeto (funciona com \ e /)
+R = pathlib.Path(__file__).resolve().parents[2].as_posix() + "/"  # raiz do projeto (funciona com \ e /)
 p = R + "dados/editais.json"
 d = json.load(open(p, encoding="utf-8"))
 E = {e["id"]: e for e in d["editais"]}
@@ -53,5 +57,5 @@ if "oficial_investigador" not in pe["cargos_painel"]:
     pe["cargos_painel"].append("oficial_investigador")
 pe["ultima_verificacao"] = HOJE
 
-json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+json.dump(d, open(p, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
 print("editais.json atualizado")

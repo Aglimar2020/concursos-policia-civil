@@ -517,7 +517,7 @@ def gerar(chave):
     html = (MODELO.replace("__TITULO__", cfg["titulo"] + " · PC-TO").replace("__NOTA_LOCAL__", cfg["nota_local"]).replace("__DADOS__", carga))
     saida = os.path.join(RAIZ, "paineis", cfg["saida"])
     os.makedirs(os.path.dirname(saida), exist_ok=True)
-    with open(saida, "w", encoding="utf-8") as f:
+    with open(saida, "w", encoding="utf-8", newline="\n") as f:
         f.write(html)
     print(saida, os.path.getsize(saida), "bytes |", len(questoes), "questões classificadas |", len(provas), "provas")
 

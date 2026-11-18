@@ -1,59 +1,59 @@
 numero,disciplina,subtema,assunto,gabarito,gabarito_situacao
-1,LP,Reescrita e correção de frases,Correção gramatical e substituição,B,Gabarito definitivo
-2,LP,Pontuação,Pontuação do texto,B,Gabarito definitivo
-3,LP,Reescrita e correção de frases,Reescrita de período,A,Gabarito definitivo
-4,LP,Sintaxe e orações,Função sintática de trecho,B,Gabarito definitivo
-5,LP,Reescrita e correção de frases,Correção e sentido de trecho,D,Gabarito definitivo
-6,ETI,Ética no serviço público,Conduta do servidor na requisição de materiais,D,Gabarito definitivo
+1,LP,Reescrita de frases e trechos,Correção gramatical e substituição,B,Gabarito definitivo
+2,LP,Pontuação e ortografia,Pontuação do texto,B,Gabarito definitivo
+3,LP,Reescrita de frases e trechos,Reescrita de período,A,Gabarito definitivo
+4,LP,Morfossintaxe,Função sintática de trecho,B,Gabarito definitivo
+5,LP,Reescrita de frases e trechos,Correção e sentido de trecho,D,Gabarito definitivo
+6,LP,Redação oficial,Tipo de correspondência oficial (conduta na requisição de materiais),D,Gabarito definitivo
 7,ATU,Atualidades,Trabalho análogo ao escravo,D,Gabarito definitivo
 8,ATU,Atualidades,Rebeliões em presídios em 2017,B,Gabarito definitivo
 9,ADM,Funções e teoria da administração,Funções da administração e objetivos organizacionais,B,Gabarito definitivo
-10,ADM,"Comportamento, motivação e liderança",Liderança e motivação em delegacia,E,Gabarito definitivo
+10,ADM,Gestão de pessoas e cultura organizacional,Liderança e motivação em delegacia,E,Gabarito definitivo
 11,ETI,Ética no serviço público,Atitudes do servidor público,C,Gabarito definitivo
-12,ARQ,Gestão documental e ciclo vital,Classificação de documentos de arquivo,E,Gabarito definitivo
-13,INF,Windows e sistema operacional,Windows 8: uso do mouse e ícones,A,Gabarito definitivo
-14,INF,Editores de texto (Word/Writer),Word 2016: formatação sucessiva,C,Gabarito definitivo
+12,ARQ,Arquivologia e acesso à informação,Classificação de documentos de arquivo,E,Gabarito definitivo
+13,INF,Windows e Linux,Windows 8: uso do mouse e ícones,A,Gabarito definitivo
+14,INF,Editores de texto e planilhas,Word 2016: formatação sucessiva,C,Gabarito definitivo
 15,INF,"Internet, navegadores e e-mail",Chrome: menu de guia,A,Gabarito definitivo
-16,INF,Arquivos e extensões,Compactação de arquivos no Windows 8,C,Gabarito definitivo
+16,INF,Windows e Linux,Compactação de arquivos no Windows 8,C,Gabarito definitivo
 17,INF,Segurança da informação,Vírus de macro,C,Gabarito definitivo
 18,RLM,Lógica proposicional e argumentação,Tabela-verdade,B,Gabarito definitivo
 19,RLM,Lógica proposicional e argumentação,Negação de proposição,A,Gabarito definitivo
 20,RLM,Lógica proposicional e argumentação,Equivalência de proposição,A,Gabarito definitivo
-21,DA,Atos e processo administrativo,Forma de nomeação para cargo de confiança,A,Gabarito definitivo
-22,DA,Princípios e serviços públicos,Princípio da eficiência,A,Gabarito definitivo
+21,DA,Servidores públicos (regime jurídico),Forma de nomeação para cargo de confiança,A,Gabarito definitivo
+22,DA,Fontes e princípios,Princípio da eficiência,A,Gabarito definitivo
 23,DA,Poderes administrativos e abuso de poder,Poderes da administração,A,Gabarito definitivo
 24,DA,Improbidade administrativa,Lesão ao patrimônio público (Lei 8.429/1992),B,Gabarito definitivo
 25,LI,Regime disciplinar,Demissão no RJU do MA (Lei 6.107/1994),E,Gabarito definitivo
 26,LI,Regime disciplinar,Policial civil: infração em período de férias,X,Anulada
-27,LI,"Carreira, provimento e promoção",Estágio probatório de escrivão,D,Gabarito definitivo
-28,DA,Agentes públicos e regime disciplinar,Revisão de decisão sancionatória a servidor,C,Gabarito definitivo
-29,DA,Princípios e serviços públicos,Natureza do serviço de segurança pública,A,Gabarito definitivo
-30,DA,Agentes públicos e regime disciplinar,Concurso público e isonomia,E,Gabarito definitivo
-31,DC,Direitos e garantias fundamentais e remédios,"Liberdade de profissão (art. 5º, XIII)",A,Gabarito definitivo
-32,DC,Direitos e garantias fundamentais e remédios,Intranscendência da pena e herança,A,Gabarito definitivo
-33,DC,Segurança pública (art. 144) e defesa do Estado,Rol de órgãos de segurança pública,D,Gabarito definitivo
-34,DC,Segurança pública (art. 144) e defesa do Estado,Subordinação das polícias civis,C,Gabarito definitivo
-35,DC,"Poderes, processo legislativo e controle",Ministério Público: funções,E,Gabarito definitivo
-36,DC,Administração pública (arts. 37 a 41),Funções de confiança,E,Gabarito definitivo
-37,DC,Direitos e garantias fundamentais e remédios,Habeas corpus: legitimidade e cabimento,D,Gabarito definitivo
+27,LI,Estatuto e organização da Polícia Civil,Estágio probatório de escrivão,D,Gabarito definitivo
+28,DA,Servidores públicos (regime jurídico),Revisão de decisão sancionatória a servidor,C,Gabarito definitivo
+29,DA,Serviços públicos,Natureza do serviço de segurança pública,A,Gabarito definitivo
+30,DA,Servidores públicos (regime jurídico),Concurso público e isonomia,E,Gabarito definitivo
+31,DC,Direitos e garantias individuais,"Liberdade de profissão (art. 5º, XIII)",A,Gabarito definitivo
+32,DC,Direitos e garantias individuais,Intranscendência da pena e herança,A,Gabarito definitivo
+33,DC,Segurança pública (art. 144),Rol de órgãos de segurança pública,D,Gabarito definitivo
+34,DC,Segurança pública (art. 144),Subordinação das polícias civis,C,Gabarito definitivo
+35,DC,Funções essenciais à Justiça,Ministério Público: funções,E,Gabarito definitivo
+36,DC,Administração pública e servidores,Funções de confiança,E,Gabarito definitivo
+37,DC,Remédios constitucionais,Habeas corpus: legitimidade e cabimento,D,Gabarito definitivo
 38,DP,Crimes contra a pessoa,Homicídio qualificado,A,Gabarito definitivo
-39,DP,Lei penal no tempo e no espaço,Retroatividade benéfica da lei penal,A,Gabarito definitivo
+39,DP,Aplicação da lei penal,Retroatividade benéfica da lei penal,A,Gabarito definitivo
 40,DP,Crimes contra a dignidade sexual,Estupro e vítima vulnerável,C,Gabarito definitivo
-41,DP,Crimes contra a Administração Pública e a Justiça,Exploração de prestígio junto a delegado,C,Gabarito definitivo
-42,DP,Culpabilidade e imputabilidade,Imputabilidade,A,Gabarito definitivo
-43,DP,Concurso de pessoas,Convite para subtração e participação,A,Gabarito definitivo
+41,DP,Crimes contra a administração pública,Exploração de prestígio junto a delegado,C,Gabarito definitivo
+42,DP,Ilicitude e culpabilidade,Imputabilidade,A,Gabarito definitivo
+43,DP,Concurso de crimes e de pessoas,Convite para subtração e participação,A,Gabarito definitivo
 44,DP,Crimes contra o patrimônio,Furto e favorecimento por familiar,B,Gabarito definitivo
-45,DP,"Iter criminis, tentativa e desistência",Crimes que admitem tentativa,D,Gabarito definitivo
-46,DP,Ilicitude e excludentes,Uso de força por policial em prisão,A,Gabarito definitivo
-47,DPP,Lei processual no tempo,Aplicação da lei processual penal,A,Gabarito definitivo
-48,DPP,Inquérito policial e investigação,Prazo do inquérito (caso hipotético),D,Gabarito definitivo
-49,DPP,Inquérito policial e investigação,Diligências (caso hipotético),C,Gabarito definitivo
-50,DPP,Prisão em flagrante,Prisão de Maria (caso hipotético),A,Gabarito definitivo
-51,DPP,"Prisão preventiva, cautelares e liberdade provisória",Pedido de liberdade após preventiva (caso hipotético),C,Gabarito definitivo
+45,DP,Teoria do crime,Crimes que admitem tentativa,D,Gabarito definitivo
+46,DP,Ilicitude e culpabilidade,Uso de força por policial em prisão,A,Gabarito definitivo
+47,DPP,Lei processual e princípios,Aplicação da lei processual penal,A,Gabarito definitivo
+48,DPP,Inquérito policial,Prazo do inquérito (caso hipotético),D,Gabarito definitivo
+49,DPP,Inquérito policial,Diligências (caso hipotético),C,Gabarito definitivo
+50,DPP,Prisões e medidas cautelares,Prisão de Maria (caso hipotético),A,Gabarito definitivo
+51,DPP,Prisões e medidas cautelares,Pedido de liberdade após preventiva (caso hipotético),C,Gabarito definitivo
 52,DPP,Ação penal,Representação como condição de procedibilidade,E,Gabarito definitivo
 53,DPP,Competência,Regras de fixação de competência,D,Gabarito definitivo
-54,DPP,"Prisão preventiva, cautelares e liberdade provisória",Hipóteses de prisão preventiva,B,Gabarito definitivo
-55,DPP,Provas e busca e apreensão,Direito ao silêncio e não autoincriminação,A,Gabarito definitivo
+54,DPP,Prisões e medidas cautelares,Hipóteses de prisão preventiva,B,Gabarito definitivo
+55,DPP,Provas,Direito ao silêncio e não autoincriminação,A,Gabarito definitivo
 56,LPE,Lei Maria da Penha,Violência doméstica e familiar,C,Gabarito definitivo
 57,LPE,Crimes Hediondos,Rol de crimes hediondos,B,Gabarito definitivo
 58,LPE,Crimes de trânsito (CTB),Infração de trânsito grave,X,Anulada

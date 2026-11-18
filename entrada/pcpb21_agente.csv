@@ -1,81 +1,81 @@
 numero,disciplina,subtema,assunto,gabarito,gabarito_situacao
-1,LP,"Interpretação, gramática e redação oficial",Prova aplicada,D,Gabarito definitivo
-2,LP,"Interpretação, gramática e redação oficial",Prova aplicada,B,Gabarito definitivo
-3,LP,"Interpretação, gramática e redação oficial",Prova aplicada,D,Gabarito definitivo
-4,LP,"Interpretação, gramática e redação oficial",Prova aplicada,C,Gabarito definitivo
-5,LP,"Interpretação, gramática e redação oficial",Prova aplicada,A,Gabarito definitivo
-6,LP,"Interpretação, gramática e redação oficial",Prova aplicada,D,Gabarito definitivo
-7,LP,"Interpretação, gramática e redação oficial",Prova aplicada,E,Gabarito definitivo
-8,LP,"Interpretação, gramática e redação oficial",Prova aplicada,D,Gabarito definitivo
-9,EST,Estatística,Prova aplicada,E,Gabarito definitivo
-10,EST,Estatística,Prova aplicada,D,Gabarito definitivo
-11,EST,Estatística,Prova aplicada,C,Gabarito definitivo
-12,EST,Estatística,Prova aplicada,C,Gabarito definitivo
-13,EST,Estatística,Prova aplicada,A,Gabarito definitivo
-14,EST,Estatística,Prova aplicada,E,Gabarito definitivo
-15,DC,Direito Constitucional,Prova aplicada,C,Gabarito definitivo
-16,DC,Direito Constitucional,Prova aplicada,C,Gabarito definitivo
-17,DC,Direito Constitucional,Prova aplicada,A,Gabarito definitivo
-18,DA,Direito Administrativo,Prova aplicada,D,Gabarito definitivo
-19,DA,Direito Administrativo,Prova aplicada,X,Gabarito definitivo
-20,DC,Direitos fundamentais,Prova aplicada,X,Gabarito definitivo
-21,DP,Direito Penal,Prova aplicada,C,Gabarito definitivo
-22,DP,Direito Penal,Prova aplicada,E,Gabarito definitivo
-23,DP,Direito Penal,Prova aplicada,B,Gabarito definitivo
-24,DP,Direito Penal,Prova aplicada,A,Gabarito definitivo
-25,DP,Direito Penal,Prova aplicada,E,Gabarito definitivo
-26,DP,Direito Penal,Prova aplicada,B,Gabarito definitivo
-27,DP,Direito Penal,Prova aplicada,B,Gabarito definitivo
-28,DP,Direito Penal,Prova aplicada,D,Gabarito definitivo
-29,DP,Direito Penal,Prova aplicada,X,Gabarito definitivo
-30,DP,Direito Penal,Prova aplicada,C,Gabarito definitivo
-31,DP,Direito Penal,Prova aplicada,X,Gabarito definitivo
-32,DP,Direito Penal,Prova aplicada,D,Gabarito definitivo
-33,DPP,Processo penal e inquérito,Prova aplicada,A,Gabarito definitivo
-34,DPP,Processo penal e inquérito,Prova aplicada,D,Gabarito definitivo
-35,DPP,Processo penal e inquérito,Prova aplicada,E,Gabarito definitivo
-36,DPP,Processo penal e inquérito,Prova aplicada,D,Gabarito definitivo
-37,DPP,Processo penal e inquérito,Prova aplicada,X,Gabarito definitivo
-38,DPP,Processo penal e inquérito,Prova aplicada,B,Gabarito definitivo
-39,DPP,Processo penal e inquérito,Prova aplicada,C,Gabarito definitivo
-40,DPP,Processo penal e inquérito,Prova aplicada,D,Gabarito definitivo
-41,DPP,Processo penal e inquérito,Prova aplicada,C,Gabarito definitivo
-42,DPP,Processo penal e inquérito,Prova aplicada,A,Gabarito definitivo
-43,DPP,Processo penal e inquérito,Prova aplicada,B,Gabarito definitivo
-44,DPP,Processo penal e inquérito,Prova aplicada,B,Gabarito definitivo
-45,LPE,Legislação penal especial,Prova aplicada,X,Gabarito definitivo
-46,LPE,Legislação penal especial,Prova aplicada,D,Gabarito definitivo
-47,LPE,Legislação penal especial,Prova aplicada,E,Gabarito definitivo
-48,LPE,Legislação penal especial,Prova aplicada,D,Gabarito definitivo
-49,LPE,Legislação penal especial,Prova aplicada,B,Gabarito definitivo
-50,LPE,Legislação penal especial,Prova aplicada,B,Gabarito definitivo
-51,LPE,Legislação penal especial,Prova aplicada,C,Gabarito definitivo
-52,LPE,Legislação penal especial,Prova aplicada,E,Gabarito definitivo
-53,LPE,Legislação penal especial,Prova aplicada,C,Gabarito definitivo
-54,LPE,Legislação penal especial,Prova aplicada,D,Gabarito definitivo
-55,LPE,Legislação penal especial,Prova aplicada,X,Gabarito definitivo
-56,LPE,Legislação penal especial,Prova aplicada,A,Gabarito definitivo
-57,INF,Informática e tecnologia,Prova aplicada,D,Gabarito definitivo
-58,INF,Informática e tecnologia,Prova aplicada,A,Gabarito definitivo
-59,INF,Informática e tecnologia,Prova aplicada,E,Gabarito definitivo
-60,INF,Informática e tecnologia,Prova aplicada,C,Gabarito definitivo
-61,INF,Informática e tecnologia,Prova aplicada,D,Gabarito definitivo
-62,INF,Informática e tecnologia,Prova aplicada,D,Gabarito definitivo
-63,INF,Informática e tecnologia,Prova aplicada,A,Gabarito definitivo
-64,INF,Informática e tecnologia,Prova aplicada,E,Gabarito definitivo
-65,INF,Informática e tecnologia,Prova aplicada,C,Gabarito definitivo
-66,INF,Informática e tecnologia,Prova aplicada,D,Gabarito definitivo
-67,INF,Informática e tecnologia,Prova aplicada,D,Gabarito definitivo
-68,INF,Informática e tecnologia,Prova aplicada,X,Gabarito definitivo
-69,CONT,Contabilidade,Prova aplicada,E,Gabarito definitivo
-70,CONT,Contabilidade,Prova aplicada,E,Gabarito definitivo
-71,CONT,Contabilidade,Prova aplicada,X,Gabarito definitivo
-72,CONT,Contabilidade,Prova aplicada,X,Gabarito definitivo
-73,CONT,Contabilidade,Prova aplicada,D,Gabarito definitivo
-74,CONT,Contabilidade,Prova aplicada,C,Gabarito definitivo
-75,CONT,Contabilidade,Prova aplicada,X,Gabarito definitivo
-76,CONT,Contabilidade,Prova aplicada,A,Gabarito definitivo
-77,CONT,Contabilidade,Prova aplicada,A,Gabarito definitivo
-78,CONT,Contabilidade,Prova aplicada,B,Gabarito definitivo
-79,CONT,Contabilidade,Prova aplicada,B,Gabarito definitivo
-80,CONT,Contabilidade,Prova aplicada,C,Gabarito definitivo
+1,LP,Interpretação e gramática,Interpretação de texto e gramática (polícia comunitária),D,Gabarito definitivo
+2,LP,Interpretação e gramática,Interpretação de texto e gramática (polícia comunitária),B,Gabarito definitivo
+3,LP,Interpretação e gramática,Interpretação de texto e gramática (polícia comunitária),D,Gabarito definitivo
+4,LP,Interpretação e gramática,Interpretação de texto e gramática (polícia comunitária),C,Gabarito definitivo
+5,LP,Interpretação e gramática,Interpretação de texto e gramática (polícia comunitária),A,Gabarito definitivo
+6,LP,Interpretação e gramática,Interpretação de texto e gramática (polícia comunitária),D,Gabarito definitivo
+7,LP,Redação oficial,Manual de Redação da Presidência: correspondência oficial,E,Gabarito definitivo
+8,LP,Redação oficial,Manual de Redação da Presidência: correspondência oficial,D,Gabarito definitivo
+9,RLM,Raciocínio lógico-matemático,Probabilidade em grupo de suspeitos,E,Gabarito definitivo
+10,RLM,Raciocínio lógico-matemático,Probabilidade em tabela de dupla entrada,D,Gabarito definitivo
+11,RLM,Lógica proposicional e argumentação,Tabela-verdade,C,Gabarito definitivo
+12,EST,Inferência estatística,Amostra aleatória simples,C,Gabarito definitivo
+13,EST,Regressão e correlação,Correlação linear de Pearson,A,Gabarito definitivo
+14,EST,Inferência estatística,Estimação da média e intervalo,E,Gabarito definitivo
+15,DC,Princípios fundamentais e teoria da Constituição,"Sistemas de governo, formas de governo e de Estado",C,Gabarito definitivo
+16,DC,Segurança pública (art. 144),Polícia civil e Constituições estaduais,C,Gabarito definitivo
+17,DC,Direitos e garantias individuais,Direitos humanos e direitos fundamentais na CF,A,Gabarito definitivo
+18,LI,Regime disciplinar,Regime disciplinar do policial civil (PB): abandono de cargo,D,Gabarito definitivo
+19,DA,Atos administrativos,Classificação de atos (parecer e embargo de obra),A,Gabarito definitivo
+20,DC,Direitos sociais,Direitos dos trabalhadores aplicáveis aos servidores,D,Gabarito definitivo
+21,DP,Teoria do crime,Crime preterdoloso,C,Gabarito definitivo
+22,DP,Crimes contra a administração pública,Corrupção ativa e passiva,E,Gabarito definitivo
+23,DP,Crimes contra a administração pública,Peculato,B,Gabarito definitivo
+24,DP,Crimes contra o patrimônio,Furto: perdão judicial e privilégio,A,Gabarito definitivo
+25,DP,Crimes contra a pessoa,Induzimento ao suicídio de adolescente,E,Gabarito definitivo
+26,DP,Ilicitude e culpabilidade,Causas de exclusão da imputabilidade,B,Gabarito definitivo
+27,DP,Crimes contra o patrimônio,Furto/roubo em casa do pai (imunidade),B,Gabarito definitivo
+28,DP,Crimes contra a dignidade sexual,Violação sexual mediante fraude (médico),D,Gabarito definitivo
+29,DP,Crimes contra a dignidade sexual,Consentimento do ofendido no estupro,X,Gabarito definitivo
+30,DP,Crimes contra a pessoa,Crimes contra a honra,C,Gabarito definitivo
+31,DP,Crimes contra a fé pública,Uso de documento falso (atestado),X,Gabarito definitivo
+32,DP,Teoria do crime,Crime omissivo próprio,D,Gabarito definitivo
+33,DPP,Inquérito policial,Finalidade do inquérito policial,A,Gabarito definitivo
+34,DPP,Provas,Acareação,D,Gabarito definitivo
+35,DPP,Prisões e medidas cautelares,Prisão preventiva,E,Gabarito definitivo
+36,DPP,Inquérito policial,Notícia anônima e instauração do inquérito,D,Gabarito definitivo
+37,DPP,Inquérito policial,Arquivamento e desarquivamento do inquérito,X,Gabarito definitivo
+38,DPP,Provas,Busca e apreensão em órgão público,B,Gabarito definitivo
+39,DPP,Inquérito policial,Valor probatório do inquérito,C,Gabarito definitivo
+40,DPP,Prisões e medidas cautelares,Prisão em flagrante (perseguição),D,Gabarito definitivo
+41,DPP,Prisões e medidas cautelares,Prisão cautelar de estrangeiro,C,Gabarito definitivo
+42,DPP,Inquérito policial,Inquérito policial (itens),A,Gabarito definitivo
+43,DPP,Provas,Provas no processo penal (itens),B,Gabarito definitivo
+44,DPP,Prisões e medidas cautelares,Prisão cautelar (itens),B,Gabarito definitivo
+45,LPE,Lei de Drogas,Tráfico de drogas e jurisprudência,X,Gabarito definitivo
+46,LPE,Crimes de preconceito (Lei 7.716),Crimes de racismo,D,Gabarito definitivo
+47,LPE,Organizações Criminosas,Organização criminosa e infrações correlatas,E,Gabarito definitivo
+48,LPE,Organizações Criminosas,Organização criminosa e infrações correlatas,D,Gabarito definitivo
+49,LPE,Crimes Hediondos,Hediondos e equiparados,B,Gabarito definitivo
+50,LPE,Crimes contra a ordem tributária,Lei 8.137 e jurisprudência do STJ,B,Gabarito definitivo
+51,LPE,Estatuto do Desarmamento,Lei 10.826 e jurisprudência,C,Gabarito definitivo
+52,LPE,Identificação criminal,Identificação criminal,E,Gabarito definitivo
+53,LPE,Abuso de Autoridade,Lei 13.869/2019,C,Gabarito definitivo
+54,LPE,Interceptação telefônica,Lei 9.296 e medidas correlatas,D,Gabarito definitivo
+55,LPE,ECA,Crimes contra criança e adolescente e investigação,X,Gabarito definitivo
+56,LPE,Lei de Drogas,Procedimento especial da Lei 11.343,A,Gabarito definitivo
+57,INF,"Banco de dados, big data e programação",Big data: dados intermediários,D,Gabarito definitivo
+58,INF,Sistemas de informação e teoria da informação,Levantamento de dados para sistemas de informação,A,Gabarito definitivo
+59,INF,Modelos OSI/TCP-IP,Camada do modelo OSI,E,Gabarito definitivo
+60,INF,"Banco de dados, big data e programação",Interface de programação (API),C,Gabarito definitivo
+61,INF,Modelos OSI/TCP-IP,Camadas comuns a OSI e TCP/IP,D,Gabarito definitivo
+62,INF,"Banco de dados, big data e programação",Compilador de Python,D,Gabarito definitivo
+63,INF,"Banco de dados, big data e programação",Banco relacional: chave estrangeira,A,Gabarito definitivo
+64,INF,Redes e nuvem,Tipos de rede de computadores,E,Gabarito definitivo
+65,INF,"Banco de dados, big data e programação",Mineração de dados: árvore de decisão,C,Gabarito definitivo
+66,INF,Sistemas de informação e teoria da informação,Teoria da informação,D,Gabarito definitivo
+67,INF,Redes e nuvem,Computação em nuvem,D,Gabarito definitivo
+68,INF,Editores de texto e planilhas,Excel: erro de referência,X,Gabarito definitivo
+69,CONT,Contabilidade geral,Teoria contábil e natureza da contabilidade,E,Gabarito definitivo
+70,CONT,Contabilidade geral,Objeto da contabilidade,E,Gabarito definitivo
+71,CONT,Contabilidade geral,Balancete e equação patrimonial,X,Gabarito definitivo
+72,CONT,Contabilidade geral,Variação cambial em compra no exterior,X,Gabarito definitivo
+73,CONT,Contabilidade geral,Juros moratórios,D,Gabarito definitivo
+74,CONT,Contabilidade geral,Tributos sobre mercadorias (lucro presumido),C,Gabarito definitivo
+75,CONT,Contabilidade geral,Fatos contábeis modificativos,X,Gabarito definitivo
+76,CONT,Contabilidade geral,Razão: movimento e saldos,A,Gabarito definitivo
+77,CONT,Contabilidade geral,Balanço patrimonial,A,Gabarito definitivo
+78,CONT,Contabilidade geral,DRE: ganho na venda de equipamento,B,Gabarito definitivo
+79,CONT,Contabilidade geral,Fluxo de caixa,B,Gabarito definitivo
+80,CONT,Contabilidade geral,Perícia contábil (Resolução CFC 1.328),C,Gabarito definitivo

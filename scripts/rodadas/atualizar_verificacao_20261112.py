@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
 """Rodada de verificação de 12/11/2026: PE, AP, BA, DF e PR (sites oficiais das bancas).
 Aplica as mudanças em dados/editais.json. Rode depois gerar_painel_editais.py."""
+import sys as _sys
+if "--forcar" not in _sys.argv[1:]:
+    _sys.exit("Script histórico da rodada de 12/11/2026: regrava dados/editais.json com o que foi lido naquele dia "
+              "e pode desfazer atualizações posteriores. Não reexecute. Use --forcar só se tiver certeza.")
 import json
 import os
 
-RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # scripts/rodadas/ -> raiz
 F = os.path.join(RAIZ, "dados", "editais.json")
 DATA = "2026-11-12"
 CDN_PE = "https://cdn.cebraspe.org.br/concursos/PC_PE_26/arquivos/"
@@ -115,5 +119,5 @@ c["ressalvas"] = ["Gabarito definitivo aplicado para o tipo 1 da prova; o PDF do
                   "Edital cria cadastro de reserva (sem número de vagas na página)."]
 c["ultima_verificacao"] = DATA
 e["_meta"]["verificacao_rodada"] = DATA
-json.dump(e, open(F, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+json.dump(e, open(F, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
 print("ok")
