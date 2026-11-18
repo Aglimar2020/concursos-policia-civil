@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Gera a página da previsão do edital do PC-TO 2026 (Cebraspe) para Delegado e Oficial Investigador.
 Não grava em paineis/: o destino é passado como argumento (publicado como artefato separado).
-Uso: python3 scripts/gerar_previsao_pcto.py SAIDA.html
+Uso: py -3 -X utf8 -I scripts/gerar_previsao_pcto.py SAIDA.html
 Depende de: dados/cenarios_banca.json, dados/cenarios_banca_oi.json, dados/provas/questoes.csv, dados/disciplinas.json
 """
-import json, csv, sys, collections
-R = __file__.rsplit("scripts/", 1)[0]
+import json, csv, sys, collections, pathlib
+R = pathlib.Path(__file__).resolve().parent.parent.as_posix() + "/"  # raiz do projeto (funciona com \ e /)
 OUT = sys.argv[1]
 disc = {d["codigo"]: d["nome"] for d in json.load(open(R + "dados/disciplinas.json", encoding="utf-8"))}
 

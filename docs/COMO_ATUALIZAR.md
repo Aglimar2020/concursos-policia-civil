@@ -8,22 +8,24 @@
 4. Se preferir fazer à mão: copie `entrada/modelo_questoes.csv`, preencha uma linha por questão e rode:
 
 ```
-python3 -I scripts/adicionar_caderno.py entrada/pcma26_delegado.csv ^
-  --prova-id PCMA26_DEL --banca Cebraspe --uf MA --ano 2026 ^
-  --cargo Delegado --grupo-cargo delegado --nome "PC-MA – Delegado de Polícia Civil" ^
-  --total 100 --url-caderno <link> --url-gabarito <link> ^
+py -3 -X utf8 -I scripts/adicionar_caderno.py entrada/pcma26_delegado.csv `
+  --prova-id PCMA26_DEL --banca Cebraspe --uf MA --ano 2026 `
+  --cargo Delegado --grupo-cargo delegado --nome "PC-MA – Delegado de Polícia Civil" `
+  --total 100 --url-caderno <link> --url-gabarito <link> `
   --gabarito-situacao "Gabarito preliminar" --edital-id PCMA26_DEL
 ```
 
-(No Windows, use `^` no fim da linha; no Linux/macOS, use `\`.)
+(No PowerShell, a continuação de linha é a crase `` ` ``; no cmd, `^`; no Git Bash, Linux ou macOS, `\`.)
+
+**Comando Python no Windows:** use `py -3 -X utf8 -I` (ou `python -X utf8 -I`). Evite `python3`: neste computador ele aponta para o atalho da Microsoft Store. O `-X utf8` evita erro de acentuação ao redirecionar a saída; o `-I` isola o script de variáveis e pacotes do ambiente. Rode sempre da raiz do projeto.
 
 O script valida o arquivo, troca as linhas daquela prova (pode rodar de novo quando sair o gabarito definitivo), refaz a estrutura por disciplina, marca o caderno como "confirmado" no painel e regera o painel de editais.
 
 Para o **Radar Delegado** refletir a nova prova, rode depois:
 
 ```
-python3 -I scripts/construir_cenarios.py
-python3 -I scripts/gerar_radar.py
+py -3 -X utf8 -I scripts/construir_cenarios.py
+py -3 -X utf8 -I scripts/gerar_radar.py
 ```
 
 `gerar_radar.py` gera os dois radares (Delegado e Oficial Investigador). Para um só: `gerar_radar.py delegado` ou `gerar_radar.py oficial_investigador`.
@@ -32,7 +34,7 @@ python3 -I scripts/gerar_radar.py
 
 ## 2. Quando um edital sair ou mudar
 
-Peça: **"atualize o painel de editais"**. O Claude confere o site da banca e as notícias, ajusta `dados/editais.json` e roda `python3 -I scripts/gerar_painel_editais.py`.
+Peça: **"atualize o painel de editais"**. O Claude confere o site da banca e as notícias, ajusta `dados/editais.json` e roda `py -3 -X utf8 -I scripts/gerar_painel_editais.py`.
 Ao editar à mão, mantenha os campos `edital_oficial.confirmado`, `caderno.status` e `ressalvas`.
 
 ## 3. Significado dos selos

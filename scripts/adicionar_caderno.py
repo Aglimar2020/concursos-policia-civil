@@ -14,7 +14,7 @@ O script:
   6. regera paineis/painel_editais.html.
 
 Exemplo (PC-MA Delegado, depois de 01/11/2026):
-  python3 -I scripts/adicionar_caderno.py entrada/pcma26_delegado.csv \\
+  py -3 -X utf8 -I scripts/adicionar_caderno.py entrada/pcma26_delegado.csv \\
       --prova-id PCMA26_DEL --banca Cebraspe --uf MA --ano 2026 \\
       --cargo Delegado --grupo-cargo delegado --nome "PC-MA – Delegado de Polícia Civil" \\
       --url-caderno https://... --url-gabarito https://... \\

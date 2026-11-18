@@ -3,7 +3,8 @@
 para Oficial Investigador (PC-MA OI, PC-AL Agente/Escrivão, PC-PE Agente/Escrivão) e atualiza dados/editais.json.
 Idempotente: pode rodar de novo."""
 import json
-R = __file__.rsplit("scripts/", 1)[0]
+import pathlib
+R = pathlib.Path(__file__).resolve().parent.parent.as_posix() + "/"  # raiz do projeto (funciona com \ e /)
 p = R + "dados/editais.json"
 d = json.load(open(p, encoding="utf-8"))
 E = {e["id"]: e for e in d["editais"]}

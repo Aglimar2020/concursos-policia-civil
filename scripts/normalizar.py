@@ -9,7 +9,7 @@ Saída (em dados/):
   provas/questoes.csv         questões classificadas + gabarito (sem enunciado)
   provas/estrutura.csv        nº de questões por disciplina em cada prova
   provas/assuntos_<radar>.json ranking de assuntos por radar (campos nomeados)
-Uso: python3 -I scripts/normalizar.py
+Uso: py -3 -X utf8 -I scripts/normalizar.py
 """
 import csv
 import json

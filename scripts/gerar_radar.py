@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Gera os radares multibanca (HTML autossuficiente, abre sem internet).
 
-  python3 -I scripts/gerar_radar.py                      # os dois
-  python3 -I scripts/gerar_radar.py delegado
-  python3 -I scripts/gerar_radar.py oficial_investigador
+  py -3 -X utf8 -I scripts/gerar_radar.py                      # os dois
+  py -3 -X utf8 -I scripts/gerar_radar.py delegado
+  py -3 -X utf8 -I scripts/gerar_radar.py oficial_investigador
 
 Rode antes scripts/construir_cenarios.py. Saídas em paineis/.
 Seções: estado e cenário, ranking de disciplinas, comparação entre bancas,

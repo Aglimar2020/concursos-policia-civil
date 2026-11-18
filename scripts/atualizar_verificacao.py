@@ -12,7 +12,7 @@ status do caderno:
   aplicada_nao_confirmado   prova feita, mas não confirmei a publicação do caderno
   disponivel_confirmado     caderno e gabarito localizados e já usados na base
 
-Uso: python3 -I scripts/atualizar_verificacao.py
+Uso: py -3 -X utf8 -I scripts/atualizar_verificacao.py
 """
 import json
 import os

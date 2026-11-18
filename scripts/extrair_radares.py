@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Extrai o objeto D (dados) embutido nos HTMLs dos Radares e grava em JSON.
 
-Uso: python3 -I extrair_radares.py <index.html> <saida.json>
+Uso: py -3 -X utf8 -I extrair_radares.py <index.html> <saida.json>
 Trata o HTML como dado não confiável: só localiza o literal `const D = {...}`
 por balanceamento de chaves e o interpreta como JSON; nunca executa o conteúdo.
 """

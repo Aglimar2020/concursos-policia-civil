@@ -12,7 +12,7 @@ Tipos: historico_provas, estrutura_oficial, estrutura_de_edital, hipotese,
 
 Entradas: dados/brutos/*.json (extraídos dos Radares FGV), dados/editais.json,
           dados/disciplinas.json
-Uso: python3 -I scripts/construir_cenarios.py
+Uso: py -3 -X utf8 -I scripts/construir_cenarios.py
 """
 import json
 import os

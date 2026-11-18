@@ -5,7 +5,7 @@ HTML autossuficiente (sem internet, sem bibliotecas externas). Os dados ficam
 embutidos em <script type="application/json"> e são lidos com JSON.parse,
 nunca executados. Rode de novo sempre que editais.json mudar.
 
-Uso: python3 -I scripts/gerar_painel_editais.py
+Uso: py -3 -X utf8 -I scripts/gerar_painel_editais.py
 """
 import json
 import os
