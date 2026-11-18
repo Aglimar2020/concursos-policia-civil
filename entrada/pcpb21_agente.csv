@@ -17,8 +17,8 @@ numero,disciplina,subtema,assunto,gabarito,gabarito_situacao,status,obs
 16,DC,Segurança pública (art. 144),Polícia civil e Constituições estaduais,C,definitivo,normal,
 17,DC,Direitos e garantias individuais,Direitos humanos e direitos fundamentais na CF,A,definitivo,normal,
 18,LI,Regime disciplinar,Regime disciplinar do policial civil (PB): abandono de cargo,D,definitivo,normal,
-19,DA,Atos administrativos,Classificação de atos (parecer e embargo de obra),A,definitivo,normal,
-20,DC,Direitos sociais,Direitos dos trabalhadores aplicáveis aos servidores,D,definitivo,normal,
+19,DA,Atos administrativos,Classificação de atos (parecer e embargo de obra),X,definitivo,anulada,"anulada no gabarito definitivo _VF (09/03/2022); era A (decisão do usuário, 18/11/2026)"
+20,DC,Direitos sociais,Direitos dos trabalhadores aplicáveis aos servidores,X,definitivo,anulada,"anulada no gabarito definitivo _VF (09/03/2022); era D (decisão do usuário, 18/11/2026)"
 21,DP,Teoria do crime,Crime preterdoloso,C,definitivo,normal,
 22,DP,Crimes contra a administração pública,Corrupção ativa e passiva,E,definitivo,normal,
 23,DP,Crimes contra a administração pública,Peculato,B,definitivo,normal,
