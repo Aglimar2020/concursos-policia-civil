@@ -151,9 +151,9 @@ button.f.mini{font-size:11px;padding:1px 8px;vertical-align:middle}
 </section>
 
 <section class="panel" id="obs">
-  <h2>Observações: FGV × Cebraspe × Fundação Aroeira (TO 2014)</h2>
+  <h2>Observações: FGV × Cebraspe</h2>
   <div class="scroll"><table id="obs-tab"></table></div>
-  <div class="note">A Aroeira 2014 é outra banca: fica em verde, fora de qualquer cálculo; serve só como referência do conteúdo local que o Tocantins já cobrou.</div>
+  <div class="note">Conhecimentos Regionais (história e geografia do Tocantins): o edital da Fundação Aroeira de 2014 serve só como referência do tema; não entra em nenhum cálculo nem aparece como cenário. Conferir no edital do PC-TO.</div>
 </section>
 
 <section class="kpis" aria-label="Resumo">
@@ -402,7 +402,8 @@ function renderConcurso(){
 // ---------- barra global ----------
 const discs = [...new Set(Q.map(r => r[2]))].sort((a,b) => nomeD(a).localeCompare(nomeD(b),'pt-BR'));
 function montarBarra(){
-  document.getElementById('g-cen').innerHTML = X.vistas.map(v => '<option value="'+esc(v.id)+'">'+esc(v.rotulo)+'</option>').join('');
+  const optv = v => '<option value="'+esc(v.id)+'">'+esc(v.rotulo)+'</option>';
+  document.getElementById('g-cen').innerHTML = X.vistas.filter(v => !v.ref).map(optv).join('') + '<optgroup label="Outras referências (não entram no cálculo)">' + X.vistas.filter(v => v.ref).map(optv).join('') + '</optgroup>';
   const opt = '<option value="">Todas</option>' + discs.map(d => '<option value="'+d+'">'+esc(nomeD(d))+'</option>').join('');
   document.getElementById('g-disc').innerHTML = opt; document.getElementById('f-disc').innerHTML = opt;
   const optp = '<option value="">Todas as provas</option>' + PV.map((p,i) => '<option value="'+i+'">'+esc(p.banca+' · '+p.label+' · '+p.cargo)+'</option>').join('');
@@ -438,7 +439,9 @@ function renderChips(){
 
 // ---------- cenários ----------
 function renderViews(){
-  document.getElementById('views').innerHTML = X.vistas.map(v => '<button class="v '+v.cor+'" data-v="'+v.id+'" aria-pressed="'+(v.id===S.cen)+'">'+esc(v.rotulo)+'</button>').join('');
+  const bt = v => '<button class="v '+v.cor+'" data-v="'+v.id+'" aria-pressed="'+(v.id===S.cen)+'">'+esc(v.rotulo)+'</button>';
+  const refs = X.vistas.filter(v => v.ref), aberta = refs.some(v => v.id === S.cen);
+  document.getElementById('views').innerHTML = X.vistas.filter(v => !v.ref).map(bt).join('') + (refs.length ? '<details class="refs"'+(aberta?' open':'')+'><summary>Outras referências ('+refs.length+'): editais e provas de outros estados, não entram no cálculo</summary><div class="views">'+refs.map(bt).join('')+'</div></details>' : '');
   document.querySelectorAll('#views button').forEach(b => b.addEventListener('click', () => trocarCenario(b.dataset.v)));
 }
 function trocarCenario(id){
@@ -452,7 +455,7 @@ function renderCard(){
   let h = '<div style="display:grid;gap:8px"><div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"><h3>'+esc(c.nome)+'</h3>'
     + '<span class="pill '+v.cor.replace('hip','ceb')+'">'+esc(c.banca)+'</span><span class="tag">'+esc(TIPO[c.tipo]||c.tipo)+'</span>'
     + '<span class="tag">confiança '+esc(CONF[c.confianca]||c.confianca)+'</span></div><div class="note">'+esc(c.resumo_confianca||'')+'</div>';
-  if(v.cor === 'to') h += '<div class="alert to">Outra banca (Fundação Aroeira, 2014): só referência de conteúdo local do Tocantins. Não entra em nenhum cálculo.</div>';
+  if(v.ref) h += '<div class="alert to">Referência de outro estado: mostra a estrutura de um edital ou prova de fora do Tocantins. Não entra em nenhum cálculo do PC-TO.</div>';
   if(c.ressalvas && c.ressalvas.length) h += '<details><summary>Ressalvas ('+c.ressalvas.length+')</summary><ul class="l">'+c.ressalvas.map(r => '<li>'+esc(r)+'</li>').join('')+'</ul></details>';
   document.getElementById('cen-card').innerHTML = h + '</div>';
 }
@@ -722,7 +725,7 @@ document.getElementById('sub').textContent = X.subtitulo;
 document.getElementById('e3p').textContent = P.estrelas.tres.provas_min; document.getElementById('e3i').textContent = P.estrelas.tres.indice_min;
 document.getElementById('e2p').textContent = P.estrelas.duas.provas_min; document.getElementById('e2i').textContent = f1(P.estrelas.duas.indice_min);
 document.getElementById('recmin').textContent = P.recorrente_min;
-document.getElementById('obs-tab').innerHTML = '<thead><tr><th>Aspecto</th><th class="fgv">FGV ('+esc(X.cargo_txt)+')</th><th class="ceb">Cebraspe ('+esc(X.cargo_txt)+')</th><th class="to-col" style="color:var(--to)">Aroeira – PC-TO 2014</th></tr></thead><tbody>' + X.observacoes.map(r => '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td><td style="border-left:2px solid var(--to)">'+esc(r[3])+'</td></tr>').join('') + '</tbody>';
+document.getElementById('obs-tab').innerHTML = '<thead><tr><th>Aspecto</th><th class="fgv">FGV ('+esc(X.cargo_txt)+')</th><th class="ceb">Cebraspe ('+esc(X.cargo_txt)+')</th></tr></thead><tbody>' + X.observacoes.map(r => '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td></tr>').join('') + '</tbody>';
 document.getElementById('local').innerHTML = X.local.map(t => '<p style="margin:0 0 8px">'+esc(t)+'</p>').join('');
 document.getElementById('metodo').textContent = X.metodo;
 document.getElementById('gerado').textContent = X.gerado_em;

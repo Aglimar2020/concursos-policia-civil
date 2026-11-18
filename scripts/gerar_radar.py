@@ -45,9 +45,9 @@ CARGOS = {
         "hip": "PCTO_HIPOTESE", "perfil_fgv": "FGV_GERAL", "perfil_ceb": "CEBRASPE_MEDIA", "aroeira": "AROEIRA_TO14",
         "vistas": [("PCTO_HIPOTESE", "PC-TO 2026: hipótese (" + _mix("delegado") + ")", "hip"),
                    ("CEBRASPE", "Previsão Cebraspe", "ceb"), ("CEBRASPE_RECENTE", "Cebraspe 2025–26", "ceb"),
-                   ("CEBRASPE_MEDIA", "Cebraspe: média ponderada", "ceb"), ("CEBRASPE_PE26", "PC-PE 2026 (edital Cebraspe)", "ceb"),
-                   ("CEBRASPE_MA26", "PC-MA 2026 (prova Cebraspe)", "ceb"), ("FGV_GERAL", "FGV geral", "fgv"),
-                   ("FGV_PR26", "PC-PR 2026 (FGV, estrutura real)", "fgv"), ("AROEIRA_TO14", "TO 2014 (Aroeira, outra banca)", "to")],
+                   ("CEBRASPE_MEDIA", "Cebraspe: média ponderada", "ceb"), ("FGV_GERAL", "FGV geral", "fgv"),
+                   ("CEBRASPE_PE26", "PC-PE 2026 (edital Cebraspe)", "ceb"), ("CEBRASPE_MA26", "PC-MA 2026 (prova Cebraspe)", "ceb"),
+                   ("FGV_PR26", "PC-PR 2026 (FGV, estrutura real)", "fgv")],
         "aroeira_txt": {"formato": "4 alternativas; 60 questões objetivas + prova discursiva de 20 pontos",
                         "estilo": "Letra de lei (prazos, percentuais, listas do CP, CPP e Estatuto); jurisprudência do STF em Direitos Humanos, Constitucional e leis especiais",
                         "lp": "8 questões (Prova 1)", "local": "Estatuto dos Policiais Civis do TO (Lei 1.654/2006, na época) com 6 e Regionais do TO com 6"},
@@ -62,8 +62,8 @@ CARGOS = {
         "hip": "PCTO_HIPOTESE_OI", "perfil_fgv": "FGV_GERAL_OI", "perfil_ceb": "CEBRASPE_MEDIA_OI", "aroeira": "AROEIRA_TO14_AGT",
         "vistas": [("PCTO_HIPOTESE_OI", "PC-TO 2026: hipótese (" + _mix("oi") + ")", "hip"),
                    ("CEBRASPE_OI", "Previsão Cebraspe", "ceb"), ("CEBRASPE_MEDIA_OI", "Cebraspe: média ponderada", "ceb"),
-                   ("CEBRASPE_MA26_OI", "PC-MA 2026 OI (edital Cebraspe)", "ceb"), ("FGV_GERAL_OI", "FGV geral", "fgv"),
-                   ("FGV_PR26_OI", "PC-PR 2026 Agente (FGV)", "fgv"), ("AROEIRA_TO14_AGT", "TO 2014 Agente (Aroeira, outra banca)", "to")],
+                   ("FGV_GERAL_OI", "FGV geral", "fgv"),
+                   ("CEBRASPE_MA26_OI", "PC-MA 2026 OI (edital Cebraspe)", "ceb"), ("FGV_PR26_OI", "PC-PR 2026 Agente (FGV)", "fgv")],
         "aroeira_txt": {"formato": "4 alternativas; 80 questões (40 básicas + 40 específicas)",
                         "estilo": "Letra de lei: prazos, percentuais e listas do CP, CPP e Estatuto; quase sem jurisprudência",
                         "lp": "10 questões: interpretação, gêneros e ortografia", "local": "Estatuto com 10 e História e Geografia do TO com 10"},
@@ -172,7 +172,8 @@ def gerar(chave):
     selo_hip = {"nivel": nivel, "texto": f"{sc['n_provas']} provas Cebraspe do cargo desde {sc['ano_minimo']}"
                 + ("" if edital_oficial else "; limitado a “média” enquanto o edital do PC-TO não sai")}
 
-    vistas = [{"id": i, "rotulo": r, "cor": c} for i, r, c in k["vistas"] if i in C]
+    REFERENCIAS = {"CEBRASPE_PE26", "CEBRASPE_MA26", "FGV_PR26", "CEBRASPE_MA26_OI", "FGV_PR26_OI"}  # editais/provas de outros estados: só referência (18/11/2026)
+    vistas = [{"id": i, "rotulo": r, "cor": c, "ref": i in REFERENCIAS} for i, r, c in k["vistas"] if i in C]
     cens = []
     for v in vistas:
         c = C[v["id"]]
@@ -191,12 +192,11 @@ def gerar(chave):
         return "; ".join(out) or "nenhuma prova lida"
     fm = lambda b: "; ".join(f"{n} {'prova' if n == 1 else 'provas'} {({'mc5': 'com 5 alternativas', 'mc4': 'com 4 alternativas', 'ce': 'em certo/errado'}).get(f, f)}" for f, n in sorted(Counter(p.get("formato") for p in provas_b(b)).items(), key=lambda kv: -kv[1]))
     tam = lambda b: f"{min(p['n_questoes'] for p in provas_b(b))} a {max(p['n_questoes'] for p in provas_b(b))} questões"
-    ar = C[k["aroeira"]]
-    obs = [["Formato", f"{fm('FGV')}; {tam('FGV')}", f"{fm('Cebraspe')}; {tam('Cebraspe')}. TR do PC-TO: {total} questões, 5 alternativas", k["aroeira_txt"]["formato"]],
-           ["Peso das disciplinas (maiores)", top5(C[k["perfil_fgv"]]["itens"], 100), top5(C[k["perfil_ceb"]]["itens"], 100), top5(ar["itens"], ar["total"])],
-           ["Estilo de cobrança", k["estilo_txt"]["FGV"], k["estilo_txt"]["Cebraspe"], k["aroeira_txt"]["estilo"]],
-           ["Língua Portuguesa (questões por prova)", conta("FGV", {"LP"}), conta("Cebraspe", {"LP"}), k["aroeira_txt"]["lp"]],
-           ["Conteúdo local (LI + REG por prova)", conta("FGV", {"LI", "REG"}), conta("Cebraspe", {"LI", "REG"}), k["aroeira_txt"]["local"]]]
+    obs = [["Formato", f"{fm('FGV')}; {tam('FGV')}", f"{fm('Cebraspe')}; {tam('Cebraspe')}. TR do PC-TO: {total} questões, 5 alternativas"],
+           ["Peso das disciplinas (maiores)", top5(C[k["perfil_fgv"]]["itens"], 100), top5(C[k["perfil_ceb"]]["itens"], 100)],
+           ["Estilo de cobrança", k["estilo_txt"]["FGV"], k["estilo_txt"]["Cebraspe"]],
+           ["Língua Portuguesa (questões por prova)", conta("FGV", {"LP"}), conta("Cebraspe", {"LP"})],
+           ["Conteúdo local (LI + REG por prova)", conta("FGV", {"LI", "REG"}), conta("Cebraspe", {"LI", "REG"})]]
 
     h = cargo_cfg["hipotese_pcto"]
     notas = dict(h.get("ressalvas_disciplinas", {}))
@@ -212,7 +212,7 @@ def gerar(chave):
     dados = {
         "titulo": k["titulo"], "eyebrow": k["eyebrow"], "cargo_txt": k["cargo_txt"],
         "subtitulo": (f"Base: {len(provas_b('Cebraspe'))} provas Cebraspe e {len(provas_b('FGV'))} provas FGV do cargo, "
-                      f"{n_lidas} questões lidas e classificadas; edital Aroeira 2014 só como referência de conteúdo local."),
+                      f"{n_lidas} questões lidas e classificadas; edital Aroeira 2014 só como referência do tema regional (história e geografia do TO)."),
         "n_lidas": n_lidas, "total": total, "padrao": k["hip"], "hipotese": k["hip"], "vistas": vistas, "cenarios": cens,
         "intervalos": interv, "selo_hip": selo_hip, "nomes": nomes, "provas": provas, "base": base, "assuntos": assuntos,
         "comparativo": cmp_, "cmp_fontes": f"FGV = {C[k['perfil_fgv']]['nome']}; Cebraspe = {C[k['perfil_ceb']]['nome']}",
