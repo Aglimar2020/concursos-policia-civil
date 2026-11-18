@@ -406,7 +406,9 @@ function renderConcurso(){
     + f.divergencias.map(d => '<li><b>'+esc(d.tema)+':</b> '+esc(d.versoes.join(' × '))+' → '+esc(d.prevalece)+'</li>').join('')
     + f.lacunas.map(l => '<li><b>Lacuna:</b> '+esc(l)+'</li>').join('')
     + '</ul></details><div class="note">Consulta em '+esc(f.data_consulta)+'. '+esc(f.aviso)+'</div>';
-  document.getElementById('ficha-concurso').innerHTML = h;
+  let cel = false; try { cel = window.matchMedia('(max-width:640px)').matches; } catch(e) {}
+  // no celular a ficha vem recolhida, para os rankings aparecerem logo (conteúdo igual)
+  document.getElementById('ficha-concurso').innerHTML = cel ? '<details><summary><b>Ficha do concurso PC-TO 2026</b> <span class="note">vagas, prova, fases (toque para abrir)</span></summary>'+h+'</details>' : h;
 }
 
 // ---------- barra global ----------
