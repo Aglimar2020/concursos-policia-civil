@@ -1,0 +1,900 @@
+{
+ "_meta": {
+  "descricao": "Base do painel de monitoramento de editais e bancas (Polícia Civil: Delegado e Oficial Investigador).",
+  "data_consulta": "2026-10-31",
+  "aviso": "fonte_oficial=false significa dado de blog/preparatório ou de resumo; conferir no edital da banca antes de decidir.",
+  "campos_status": [
+   "previsto",
+   "autorizado",
+   "banca_definida",
+   "edital_publicado",
+   "inscricoes_abertas",
+   "inscricoes_encerradas",
+   "prova_marcada",
+   "prova_realizada",
+   "homologado",
+   "cancelado"
+  ],
+  "verificacao_rodada": "2026-11-12",
+  "legenda_caderno": {
+   "nao_aplicada": "prova ainda não aconteceu; incluir o caderno depois",
+   "aplicada_nao_confirmado": "prova feita, mas a publicação do caderno e do gabarito não foi confirmada",
+   "disponivel_confirmado": "caderno e gabarito localizados e já classificados na base"
+  },
+  "ressalvas_gerais": [
+   "Nenhum edital foi aberto diretamente no site da banca nesta rodada, salvo o do PC-DF (Cebraspe). Os demais vêm de notícias de preparatórios e foram marcados como não confirmados.",
+   "Datas e vagas de blogs podem mudar por retificação. Conferir sempre no edital da banca antes de decidir.",
+   "Estrutura por disciplina de editais ainda sem prova aplicada é a prevista, não a que cairá."
+  ]
+ },
+ "editais": [
+  {
+   "id": "PCMA26_DEL",
+   "uf": "MA",
+   "orgao": "PC-MA",
+   "cargo": "Delegado de Polícia Civil",
+   "grupo_cargo": "delegado",
+   "ano": 2026,
+   "banca": "Cebraspe",
+   "status": "prova_realizada",
+   "vagas": {
+    "total": 232,
+    "imediatas": 58,
+    "cadastro_reserva": 174,
+    "ampla": 161,
+    "negros": 47,
+    "pcd": 24
+   },
+   "salario_inicial": 22820.23,
+   "taxa": 250.0,
+   "datas": {
+    "inscricao_inicio": "2026-07-20",
+    "inscricao_fim": "2026-08-13",
+    "prova_objetiva": "2026-11-01",
+    "prova_discursiva": "2026-12-13"
+   },
+   "prova": {
+    "objetiva_questoes": 100,
+    "alternativas": 5,
+    "nota_minima_objetiva": 50,
+    "grupos": [
+     {
+      "nome": "Grupo I",
+      "questoes": 20,
+      "disciplinas": [
+       "Direito Digital",
+       "Civil",
+       "Processual Civil",
+       "Agrário e Ambiental"
+      ]
+     },
+     {
+      "nome": "Grupo II",
+      "questoes": 32,
+      "disciplinas": [
+       "Administrativo",
+       "Constitucional",
+       "Medicina Legal",
+       "Direitos Humanos"
+      ]
+     },
+     {
+      "nome": "Grupo III",
+      "questoes": 48,
+      "disciplinas": [
+       "Penal",
+       "Processual Penal",
+       "Legislação Penal e Processual Penal",
+       "Criminologia"
+      ]
+     }
+    ],
+    "discursiva": "4 questões de 5 pontos + 1 peça prático-profissional de 20 pontos (total 40)"
+   },
+   "fonte_oficial": false,
+   "fontes": [
+    "https://www.estrategiaconcursos.com.br/blog/concurso-pc-ma-2026-edital-publicado/",
+    "https://www.acheconcursos.com.br/noticias/concurso-policia-civil-pc-ma-2026-edital-delegado-e-investigador-91688"
+   ],
+   "pagina_banca": "http://www.cebraspe.org.br/concursos/pc_ma_26_delegado",
+   "observacao": "Prova objetiva em 01/11/2026. O levantamento anterior dizia apenas 'Cebraspe já contratado'; edital já saiu. Números por grupo vêm de preparatório; a distribuição por disciplina dentro dos grupos não foi publicada nas fontes lidas. Conferir no edital.",
+   "ultima_verificacao": "2026-11-12",
+   "cargos_painel": [
+    "delegado"
+   ],
+   "edital_oficial": {
+    "confirmado": true,
+    "url": "https://cdn.cebraspe.org.br/concursos/PC_MA_26_DELEGADO/arquivos/EFDB82F2BC4D85E2890C408FAC97465CE87CEF1B7F0808613C328BCE48FE8782.pdf",
+    "nota": "Edital nº 1 (13/07/2026) aberto no site do Cebraspe: 58 vagas imediatas (40 ampla, 6 PcD, 12 pretos e pardos) e 174 de cadastro de reserva."
+   },
+   "caderno": {
+    "status": "disponivel_confirmado",
+    "url": "https://cdn.cebraspe.org.br/concursos/pc_ma_26_delegado/arquivos/656D00BAE831C932D2309E85E6891E3D78938C176E115A3AFEEF23B66F3D607E.pdf",
+    "nota": "Prova aplicada em 01/11/2026. Caderno e gabarito preliminar baixados do site do Cebraspe e classificados na base (100 questões). Gabarito definitivo ainda não localizado na página em 12/11/2026.",
+    "url_gabarito": "https://cdn.cebraspe.org.br/concursos/pc_ma_26_delegado/arquivos/9892AC4A388835CB0E67704806457AFA7174603677B44DF48E96E8DC06C9D10B.pdf"
+   },
+   "ressalvas": [
+    "Número de questões por disciplina não foi publicado nas fontes lidas, só por grupo (20, 32 e 48).",
+    "O levantamento anterior estava desatualizado (dizia só 'Cebraspe já contratado').",
+    "Edital nº 2 (informações sobre a prova) e comunicado sobre a interdição da Ponte Marcelino Machado publicados na página do concurso."
+   ]
+  },
+  {
+   "id": "PCMA26_OI",
+   "uf": "MA",
+   "orgao": "PC-MA",
+   "cargo": "Oficial Investigador de Polícia",
+   "grupo_cargo": "investigador_agente",
+   "ano": 2026,
+   "banca": "Cebraspe",
+   "status": "prova_marcada",
+   "vagas": {
+    "total": 1071,
+    "imediatas": 357,
+    "cadastro_reserva": 714
+   },
+   "salario_inicial": 6514.3,
+   "taxa": 180.0,
+   "datas": {
+    "inscricao_inicio": "2026-07-24",
+    "inscricao_fim": "2026-08-24",
+    "prova_objetiva": "2026-12-06",
+    "prova_discursiva": "2026-12-06"
+   },
+   "prova": {
+    "objetiva_questoes": 100,
+    "alternativas": 5,
+    "por_disciplina": {
+     "LP": 10,
+     "INF": 12,
+     "RLM": 6,
+     "CONT": 6,
+     "EST": 4,
+     "ADM": 4,
+     "REG_LEG": 3,
+     "DP": 10,
+     "DPP": 8,
+     "DA": 8,
+     "DC": 8,
+     "LPE": 8,
+     "DH": 5,
+     "ML": 5,
+     "CRIM": 3
+    },
+    "grupos": {
+     "Grupo I": 45,
+     "Grupo II": 55
+    },
+    "discursiva": "Redação de até 30 linhas, 20 pontos"
+   },
+   "fonte_oficial": true,
+   "fontes": [
+    "https://cdn.cebraspe.org.br/concursos/pc_ma_26_investigador/arquivos/9EE70E72CE79EB274C5319BEEB5B9B7D8519FF48DA21986A0830B5DB02C4F8B0.pdf",
+    "http://www.cebraspe.org.br/concursos/pc_ma_26_investigador"
+   ],
+   "pagina_banca": "http://www.cebraspe.org.br/concursos/pc_ma_26_investigador",
+   "observacao": "Quadro por disciplina conferido no edital oficial em 17/11/2026 (bate com o levantamento de preparatório). Requisitos: nível superior em qualquer área e CNH tipo B. 100 questões de múltipla escolha com 5 opções (100 pontos), 5 horas; discursiva: redação de até 30 linhas sobre tema da atualidade (20 pontos). Vagas conferem: 357 imediatas e 714 de cadastro de reserva. A legislação estadual está dentro de Direito Administrativo (Lei 8.508/2006, Estatuto da PC-MA, e Lei 6.107/1994, regime jurídico único).",
+   "ultima_verificacao": "2026-11-17",
+   "cargos_painel": [
+    "oficial_investigador"
+   ],
+   "edital_oficial": {
+    "confirmado": true,
+    "url": "https://cdn.cebraspe.org.br/concursos/pc_ma_26_investigador/arquivos/9EE70E72CE79EB274C5319BEEB5B9B7D8519FF48DA21986A0830B5DB02C4F8B0.pdf",
+    "nota": "Edital nº 1 – PCMA – Investigador (13/07/2026), aberto e lido no site do Cebraspe em 17/11/2026."
+   },
+   "caderno": {
+    "status": "nao_aplicada",
+    "url": "",
+    "nota": "Prova em 06/12/2026."
+   },
+   "ressalvas": [
+    "Datas e conteúdo podem mudar por retificação; conferir o edital atualizado."
+   ]
+  },
+  {
+   "id": "PCTO26",
+   "uf": "TO",
+   "orgao": "PC-TO",
+   "cargo": "Delegado, Oficial Investigador e Perito",
+   "grupo_cargo": "delegado",
+   "ano": 2026,
+   "banca": null,
+   "status": "autorizado",
+   "vagas": {
+    "total": 452,
+    "delegado": 69,
+    "delegado_imediatas": 60,
+    "delegado_cadastro_reserva": 9
+   },
+   "datas": {},
+   "fonte_oficial": false,
+   "fontes": [
+    "Radar PC-TO Delegado (informação de 21/08/2026)",
+    "Levantamento exceto FGV (22/10/2026)"
+   ],
+   "observacao": "Comissão formada, banca e edital ainda não definidos. Último edital: Fundação Aroeira, 2014. Radares usam cenários de banca.",
+   "ultima_verificacao": "2026-10-22",
+   "cargos_painel": [
+    "delegado",
+    "oficial_investigador"
+   ],
+   "edital_oficial": {
+    "confirmado": false,
+    "url": "",
+    "nota": "Edital ainda não publicado."
+   },
+   "caderno": {
+    "status": "nao_aplicada",
+    "url": "",
+    "nota": "Sem prova marcada."
+   },
+   "ressalvas": [
+    "Banca não definida: os radares trabalham com cenários de banca, não com previsão única."
+   ]
+  },
+  {
+   "id": "PCPE26",
+   "uf": "PE",
+   "orgao": "PC-PE",
+   "cargo": "Delegado, Agente e Escrivão",
+   "grupo_cargo": "delegado",
+   "ano": 2026,
+   "banca": "Cebraspe",
+   "status": "inscricoes_abertas",
+   "vagas": {
+    "delegado": 45,
+    "delegado_ac": 29,
+    "delegado_pcd": 3,
+    "delegado_pretos_pardos": 11,
+    "delegado_indigena": 1,
+    "delegado_quilombola": 1,
+    "agente": 1200,
+    "escrivao": 70,
+    "total": 1315
+   },
+   "prova": {
+    "objetiva_questoes": 100,
+    "alternativas": 5,
+    "duracao_horas": 5,
+    "nota_minima": 50,
+    "por_disciplina": {
+     "DC": 12,
+     "DA": 12,
+     "DP": 15,
+     "DPP": 15,
+     "LPE": 10,
+     "LI": 5,
+     "ML": 5,
+     "CRIM": 5,
+     "DCIV": 6,
+     "DH": 5,
+     "DFT": 5,
+     "DAMB": 5
+    },
+    "discursiva": "2 questões discursivas e 1 peça prático-profissional (Penal, Processo Penal, Constitucional e Legislação Penal Extravagante)",
+    "nota_estrutura": "Quadro do item 7.1.2 do edital. 'Legislação Penal e Processual Penal Extravagante' = LPE; 'Legislação Estadual' = LI; 'Direito Civil e Empresarial' = DCIV."
+   },
+   "fonte_oficial": true,
+   "fontes": [
+    "https://www.cebraspe.org.br/concursos/PC_PE_26",
+    "https://cdn.cebraspe.org.br/concursos/PC_PE_26/arquivos/19E649EFD47D414D072E0EBB585FDBE3E315F1A3D8F6C94626FB29E70ECB66FB.pdf"
+   ],
+   "observacao": "Verificado no edital oficial em 12/11/2026.",
+   "ultima_verificacao": "2026-11-17",
+   "cargos_painel": [
+    "delegado",
+    "oficial_investigador"
+   ],
+   "salario_inicial": 13560.0,
+   "taxa": 350.0,
+   "datas": {
+    "inscricao_inicio": "2026-10-15",
+    "inscricao_fim": "2026-12-16",
+    "pagamento_ate": "2026-12-18",
+    "isencao_pedido": "2026-10-15/2026-11-12",
+    "inscricoes_deferidas_provisorio": "2027-01-18",
+    "prova_objetiva": "2027-03-14",
+    "prova_discursiva": "2027-03-14",
+    "prova_agente_escrivao": "2027-03-07",
+    "gabarito_preliminar_previsto": "2027-03-16/2027-03-18"
+   },
+   "edital_oficial": {
+    "confirmado": true,
+    "url": "https://cdn.cebraspe.org.br/concursos/PC_PE_26/arquivos/19E649EFD47D414D072E0EBB585FDBE3E315F1A3D8F6C94626FB29E70ECB66FB.pdf",
+    "nota": "Edital nº 1 (02/10/2026), versão atualizada até o Edital nº 3 (09/11/2026, publicado em 11/11), aberto no site do Cebraspe em 12/11/2026."
+   },
+   "caderno": {
+    "status": "nao_aplicada",
+    "url": "",
+    "nota": "Prova objetiva de Delegado em 14/03/2027 (manhã) e discursiva à tarde. Agente e Escrivão em 07/03/2027."
+   },
+   "ressalvas": [
+    "Edital nº 2 (21/10/2026) retificou conteúdos de Noções de Direito Penal; Edital nº 3 (11/11/2026) retificou outros itens. Conferir o texto atualizado.",
+    "Datas do cronograma do edital são 'previstas' e podem mudar.",
+    "Taxa de R$ 350,00 e salário de R$ 13.560,00 vêm do levantamento anterior; conferir no edital."
+   ],
+   "prova_agente_escrivao": {
+    "objetiva_questoes": 60,
+    "alternativas": 5,
+    "pontos": 60,
+    "blocos": {
+     "P1 Noções de Direito": 20,
+     "P2 Conhecimentos Específicos": 40
+    },
+    "p1": [
+     "Legislação Estadual (CE-PE arts. 101 a 105-B, Lei 6.425/1972, Lei 6.123/1968, LC 137/2008, LC 317/2015)",
+     "Noções de Direito Constitucional",
+     "Noções de Direito Administrativo",
+     "Noções de Direito Penal (inclui leis penais especiais)",
+     "Noções de Direito Processual Penal"
+    ],
+    "p2": [
+     "Língua Portuguesa",
+     "Informática",
+     "Raciocínio Lógico",
+     "Contabilidade Geral",
+     "Estatística"
+    ],
+    "discursiva": "Redação, 1 questão, 30 linhas, 30 pontos; Atualidades só na discursiva",
+    "nota_estrutura": "Edital não publica o número de questões por disciplina nos específicos. Item 7.1.1 e 22.2.3 do edital nº 1/2026 (retificado), lidos em 17/11/2026."
+   }
+  },
+  {
+   "id": "PCAP26_DEL",
+   "uf": "AP",
+   "orgao": "PC-AP",
+   "cargo": "Delegado de Polícia",
+   "grupo_cargo": "delegado",
+   "ano": 2026,
+   "banca": "Cesgranrio",
+   "status": "inscricoes_encerradas",
+   "vagas": {
+    "total": 102,
+    "ampla": 97,
+    "pcd": 5,
+    "cadastro_reserva": 102
+   },
+   "salario_inicial": 31439.06,
+   "datas": {
+    "inscricao_inicio": "2026-09-22",
+    "inscricao_fim": "2026-10-23",
+    "prova_objetiva": "2026-12-06",
+    "pagamento_ate": "2026-11-03",
+    "resultado_preliminar_objetiva": "2027-01-19",
+    "gabarito_preliminar_previsto": "2026-12-07",
+    "recursos_gabarito": "2026-12-07/2026-12-09",
+    "resultado_definitivo_objetiva": "2027-01-29",
+    "prova_dissertativa": "2026-12-06"
+   },
+   "prova": {
+    "objetiva_questoes": 80,
+    "alternativas": 5,
+    "duracao": "5h30",
+    "nota_minima_percentual": 60,
+    "por_disciplina": {
+     "DA": 10,
+     "DC": 10,
+     "DP": 17,
+     "DPP": 17,
+     "DCIV": 4,
+     "DFT": 4,
+     "DAMB": 4,
+     "ML": 4,
+     "CRIM": 4,
+     "REG": 6
+    },
+    "nota_estrutura": "Quadro do item 7.1.2. DCIV = Direito Civil/Empresarial; REG = História do Amapá, Geografia do Amapá e Legislação Institucional (6 questões somadas). Não há Legislação Penal Especial nem Direitos Humanos como disciplinas separadas.",
+    "discursiva": "Prova dissertativa (1 questão) de Penal, Processo Penal, Criminologia e Medicina Legal"
+   },
+   "fonte_oficial": true,
+   "fontes": [
+    "https://concursos.cesgranrio.org.br/portal/avaliacoes/26",
+    "https://concursos.cesgranrio.org.br/media/gpoweb-prd-hibrido3/eventos/26/conteudos/3c95b94c-6b1a-452a-8738-ec58574ff8f2.pdf"
+   ],
+   "ultima_verificacao": "2026-11-12",
+   "cargos_painel": [
+    "delegado"
+   ],
+   "taxa": 200.0,
+   "edital_oficial": {
+    "confirmado": true,
+    "url": "https://concursos.cesgranrio.org.br/portal/avaliacoes/26",
+    "nota": "Edital nº 001/2026 e retificações 002, 003 e 004 abertos no portal da Fundação Cesgranrio em 12/11/2026 (o endereço antigo /avaliacoes/29 redireciona para /avaliacoes/26)."
+   },
+   "caderno": {
+    "status": "nao_aplicada",
+    "url": "",
+    "nota": "Prova objetiva em 06/12/2026; gabarito preliminar e questões em 07/12/2026."
+   },
+   "ressalvas": [
+    "A estrutura anterior (por levantamento de preparatórios) tinha Civil 5, Tributário 3 e História/Geografia/Legislação em 2+2+2; o edital oficial traz Civil/Empresarial 4, Tributário 4 e 6 de História, Geografia e Legislação Institucional.",
+    "Zero em qualquer disciplina elimina o candidato; mínimo de 60% do total.",
+    "Fim das inscrições confirmado: 23/10/2026 (a divergência com 19/10 estava no levantamento anterior)."
+   ]
+  },
+  {
+   "id": "PCAP26_OI",
+   "uf": "AP",
+   "orgao": "PC-AP",
+   "cargo": "Oficial Investigador",
+   "grupo_cargo": "investigador_agente",
+   "ano": 2026,
+   "banca": "Cesgranrio",
+   "status": "inscricoes_encerradas",
+   "vagas": {
+    "total": 294,
+    "ampla": 279,
+    "pcd": 15,
+    "cadastro_reserva": 294
+   },
+   "salario_inicial": 7327.04,
+   "datas": {
+    "prova_objetiva": "2026-12-06",
+    "inscricao_inicio": "2026-09-22",
+    "inscricao_fim": "2026-10-23",
+    "pagamento_ate": "2026-11-03",
+    "gabarito_preliminar_previsto": "2026-12-07",
+    "recursos_gabarito": "2026-12-07/2026-12-09",
+    "resultado_preliminar_objetiva": "2027-01-19",
+    "resultado_definitivo_objetiva": "2027-01-29",
+    "redacao": "2026-12-06"
+   },
+   "fonte_oficial": true,
+   "fontes": [
+    "https://concursos.cesgranrio.org.br/portal/avaliacoes/26",
+    "https://concursos.cesgranrio.org.br/media/gpoweb-prd-hibrido3/eventos/26/conteudos/3c95b94c-6b1a-452a-8738-ec58574ff8f2.pdf"
+   ],
+   "observacao": "Mesmo edital do Delegado.",
+   "ultima_verificacao": "2026-11-12",
+   "cargos_painel": [
+    "oficial_investigador"
+   ],
+   "taxa": 150.0,
+   "edital_oficial": {
+    "confirmado": true,
+    "url": "https://concursos.cesgranrio.org.br/portal/avaliacoes/26",
+    "nota": "Edital nº 001/2026 e retificações 002, 003 e 004 abertos no portal da Fundação Cesgranrio em 12/11/2026 (o endereço antigo /avaliacoes/29 redireciona para /avaliacoes/26)."
+   },
+   "caderno": {
+    "status": "nao_aplicada",
+    "url": "",
+    "nota": "Prova objetiva em 06/12/2026; gabarito preliminar e questões em 07/12/2026."
+   },
+   "ressalvas": [
+    "Zero em qualquer disciplina elimina o candidato; mínimo de 60% do total.",
+    "Não é exigida formação jurídica (qualquer curso superior e CNH B)."
+   ],
+   "prova": {
+    "objetiva_questoes": 80,
+    "alternativas": 5,
+    "duracao": "5h30",
+    "nota_minima_percentual": 60,
+    "objetiva_oficial": true,
+    "por_disciplina": {
+     "LP": 8,
+     "RLM": 8,
+     "EST": 8,
+     "CONT": 8,
+     "INF": 12,
+     "DP": 8,
+     "DPP": 8,
+     "DC": 5,
+     "DA": 5,
+     "DH": 4,
+     "REG": 6
+    },
+    "nota_estrutura": "Quadro do item 7.2.3. DP inclui Legislação Penal Especial; DPP inclui Legislação Processual Penal Especial; REG = História, Geografia do Amapá e Legislação Institucional.",
+    "discursiva": "Redação (1)"
+   }
+  },
+  {
+   "id": "PCBA26",
+   "uf": "BA",
+   "orgao": "PC-BA",
+   "cargo": "Delegado, Investigador e Escrivão",
+   "grupo_cargo": "delegado",
+   "ano": 2026,
+   "banca": "Instituto AOCP",
+   "status": "prova_marcada",
+   "vagas": {
+    "total": 750,
+    "investigador": 500,
+    "escrivao": 150,
+    "delegado": 100
+   },
+   "datas": {
+    "inscricao_inicio": "2026-08-07",
+    "inscricao_fim": "2026-09-08",
+    "prova_objetiva": "2026-12-06",
+    "convocacao_provas": "2026-11-24",
+    "prova_discursiva": "2026-12-06",
+    "gabarito_preliminar_previsto": "2026-12-07",
+    "cartao_informacao": "2026-11-30",
+    "resultado_preliminar_objetiva": "2027-01-13",
+    "resultado_definitivo_objetiva": "2027-02-23"
+   },
+   "prova": {
+    "delegado_objetiva_questoes": 100,
+    "alternativas": 5,
+    "nota_minima": 70,
+    "discursiva": "2 estudos de caso (20 pontos cada) e 1 peça cautelar ou de inquérito (60 pontos), 100 pontos no total; mínimo 70",
+    "tabela_7_1": {
+     "gerais": 40,
+     "especificos": 60,
+     "pontos_por_questao": 1.0,
+     "minimo": 70
+    },
+    "disciplinas_delegado": {
+     "gerais_40q": [
+      "Língua Portuguesa",
+      "Raciocínio Lógico",
+      "Atualidades",
+      "Informática",
+      "Promoção da Igualdade Racial e de Gênero",
+      "Medicina Legal",
+      "Legislação Geral (Estatuto do Servidor BA, licitações BA, processo administrativo BA, Lei Orgânica da PC-BA, Estatuto da Advocacia)"
+     ],
+     "especificos_60q": [
+      "Direito Administrativo",
+      "Direito Civil e Empresarial",
+      "Direito Constitucional",
+      "Direito Penal",
+      "Direito Processual Penal",
+      "Direito Processual Civil",
+      "Direito Tributário",
+      "Direito Ambiental",
+      "Legislação Penal e Processual Penal Extravagante",
+      "Criminologia"
+     ]
+    },
+    "desempate": "1º específicos; 2º Igualdade Racial e de Gênero; 3º Língua Portuguesa; 4º discursiva"
+   },
+   "fonte_oficial": true,
+   "fontes": [
+    "https://www.institutoaocp.org.br/concursos/706",
+    "https://arquivos-site.institutoaocp.org.br/publicacoes/b4ede8b8-2d46-453f-bd62-8db933257439.pdf"
+   ],
+   "ultima_verificacao": "2026-11-12",
+   "cargos_painel": [
+    "delegado",
+    "oficial_investigador"
+   ],
+   "inscritos_delegado": 10049,
+   "edital_oficial": {
+    "confirmado": true,
+    "url": "https://arquivos-site.institutoaocp.org.br/publicacoes/b4ede8b8-2d46-453f-bd62-8db933257439.pdf",
+    "nota": "Edital SAEB nº 02/2026 (29/07/2026, retificado em 16/09/2026) aberto no site do Instituto AOCP em 12/11/2026. Página: https://www.institutoaocp.org.br/concursos/706"
+   },
+   "caderno": {
+    "status": "nao_aplicada",
+    "url": "",
+    "nota": "Prova objetiva em 06/12/2026; caderno e gabarito preliminar previstos para 07/12/2026."
+   },
+   "ressalvas": [
+    "Edital lido em 12/11/2026 (Tabela 7.1): 100 questões, 40 conhecimentos gerais + 60 específicos, 1 ponto cada, mínimo 70. O edital NÃO divide as questões por disciplina; só lista as disciplinas no Anexo I. Medicina Legal e Legislação Geral (leis estaduais da Bahia) são conhecimentos gerais, comuns a todos os cargos.",
+    "Prova discursiva corrigida só para os mais bem classificados (260 candidatos de ampla concorrência para Delegado).",
+    "Inscritos para Delegado: 10.049 deferidos para 100 vagas, segundo o Estratégia (fonte não oficial)."
+   ]
+  },
+  {
+   "id": "PCAL26_AGT",
+   "uf": "AL",
+   "orgao": "PC-AL",
+   "cargo": "Agente e Escrivão",
+   "grupo_cargo": "investigador_agente",
+   "ano": 2026,
+   "banca": "Cebraspe",
+   "status": "prova_marcada",
+   "vagas": {
+    "total": 300,
+    "imediatas": 150,
+    "cadastro_reserva": 150,
+    "agente_imediatas": 65,
+    "escrivao_imediatas": 85
+   },
+   "datas": {
+    "inscricao_inicio": "2026-08-03",
+    "inscricao_fim": "2026-09-11",
+    "prova_objetiva": "2026-12-06"
+   },
+   "fonte_oficial": true,
+   "fontes": [
+    "https://cdn.cebraspe.org.br/concursos/PC_AL_26/arquivos/5D5AD5B60F3E7BDD8865B1E3FB9965D652ADB351313D202E409B68BE1CEEFCC5.pdf",
+    "https://www.cebraspe.org.br/concursos/PC_AL_26"
+   ],
+   "ultima_verificacao": "2026-11-17",
+   "cargos_painel": [
+    "oficial_investigador"
+   ],
+   "edital_oficial": {
+    "confirmado": true,
+    "url": "https://cdn.cebraspe.org.br/concursos/PC_AL_26/arquivos/5D5AD5B60F3E7BDD8865B1E3FB9965D652ADB351313D202E409B68BE1CEEFCC5.pdf",
+    "nota": "Edital nº 1 – PC/AL (02/07/2026), aberto e lido no site do Cebraspe em 17/11/2026."
+   },
+   "caderno": {
+    "status": "nao_aplicada",
+    "url": "",
+    "nota": "Prova em 06/12/2026."
+   },
+   "ressalvas": [
+    "Agente e Escrivão são cargos próximos do Oficial Investigador: entram como referência de estrutura e de presença das disciplinas, não no cálculo numérico por disciplina."
+   ],
+   "prova": {
+    "objetiva_itens": 120,
+    "formato": "certo/errado",
+    "duracao": "4h30 (objetivas e discursiva no mesmo turno)",
+    "blocos": {
+     "P1 conhecimentos básicos": 50,
+     "P2 conhecimentos específicos": 70
+    },
+    "p1": [
+     "Língua Portuguesa",
+     "Tecnologia da Informação e Segurança Cibernética",
+     "Raciocínio Lógico-Matemático",
+     "Noções de Direitos Humanos",
+     "Atualidades e Ética no Serviço Público"
+    ],
+    "p2": [
+     "Noções de Direito Penal",
+     "Noções de Direito Processual Penal",
+     "Noções de Direito Constitucional",
+     "Noções de Direito Administrativo",
+     "Legislação Institucional do Estado de Alagoas",
+     "Legislação Penal Especial",
+     "Noções de Contabilidade, Análise Financeira e Crimes contra a Ordem Tributária",
+     "Estatística e Análise de Dados",
+     "Crimes Cibernéticos e Segurança Digital"
+    ],
+    "discursiva": "Atualidades (1)",
+    "nota_estrutura": "Edital não publica o número de itens por disciplina, só por bloco (50 + 70). Não há Medicina Legal, Criminologia nem Administração. Legislação Institucional de AL traz Constituição estadual, Estatuto da PC (Lei 3.437/1975), RJU (Lei 5.247/1991) e Lei Orgânica Nacional das Polícias Civis."
+   },
+   "requisitos": "Nível superior em qualquer área e CNH categoria B ou superior.",
+   "observacao": "Estrutura conferida no edital oficial em 17/11/2026. Prova objetiva em 06/12/2026 (levantamento de 22/10; recursos do gabarito previstos para 8 a 15/12/2026 no cronograma do edital)."
+  },
+  {
+   "id": "PCDF26_DEL",
+   "uf": "DF",
+   "orgao": "PC-DF",
+   "cargo": "Delegado de Polícia",
+   "grupo_cargo": "delegado",
+   "ano": 2026,
+   "banca": "Cebraspe",
+   "status": "prova_realizada",
+   "vagas": {
+    "total": 150
+   },
+   "salario_inicial": null,
+   "datas": {
+    "inscricao_inicio": "2026-05-07",
+    "inscricao_fim": "2026-05-25",
+    "prova_objetiva": "2026-07-05",
+    "prova_oral": "2026-10-08/2026-10-11",
+    "prova_discursiva": "2026-07-05",
+    "gabarito_preliminar_previsto": "2026-07-07",
+    "recursos": "2026-07-08/2026-07-14",
+    "resultado_final_objetiva": "2026-09-02",
+    "resultado_final_discursiva": "2026-09-30",
+    "resultado_provisorio_prova_oral": "2026-10-26"
+   },
+   "prova": {
+    "objetiva_itens": 120,
+    "formato": "certo ou errado",
+    "pontos": 120,
+    "disciplinas_n": 14
+   },
+   "fonte_oficial": true,
+   "fontes": [
+    "https://cdn.cebraspe.org.br/concursos/pc_df_26_delegado/arquivos/AD7E2F4CE08CDF71156479BBBCF986508ECB955DFD0F9E252B4DA78101D40793.pdf"
+   ],
+   "observacao": "Em andamento: prova oral (resultado provisório em 26/10/2026). A página do Cebraspe mostra 50 vagas.",
+   "ultima_verificacao": "2026-11-12",
+   "cargos_painel": [
+    "delegado"
+   ],
+   "edital_oficial": {
+    "confirmado": true,
+    "url": "https://cdn.cebraspe.org.br/concursos/pc_df_26_delegado/arquivos/AD7E2F4CE08CDF71156479BBBCF986508ECB955DFD0F9E252B4DA78101D40793.pdf",
+    "nota": "Edital nº 4 (09/04/2026), do site do Cebraspe, lido nesta sessão; os PDFs lidos trazem só edital e cronograma."
+   },
+   "caderno": {
+    "status": "disponivel_confirmado",
+    "url": "https://cdn.cebraspe.org.br/concursos/pc_df_26_delegado/arquivos/710BA7293977732DDD213CAE2E329E52507C348D3E446135F8978861CDA880F1.pdf",
+    "url_gabarito": "https://cdn.cebraspe.org.br/concursos/pc_df_26_delegado/arquivos/793E15AB2B5B357F2DD614A0ACAEE093B9DFE97618931164855D005CDFF89841.pdf",
+    "nota": "Caderno com gabarito preliminar e justificativas, e gabarito definitivo, no site do Cebraspe. Incluído na base: 120 itens certo/errado, 9 anulados."
+   },
+   "ressalvas": [
+    "Prova de 120 itens certo/errado em 05/07/2026 (diferente do padrão de múltipla escolha de PE e MA).",
+    "A coluna de vagas do painel registra 150 (total do levantamento); a página do Cebraspe mostra 50. Conferir no edital."
+   ]
+  },
+  {
+   "id": "PCPR26_DEL",
+   "uf": "PR",
+   "orgao": "PC-PR",
+   "cargo": "Delegado de Polícia",
+   "grupo_cargo": "delegado",
+   "ano": 2026,
+   "banca": "FGV",
+   "status": "prova_realizada",
+   "prova": {
+    "objetiva_questoes": 100
+   },
+   "fonte_oficial": true,
+   "fontes": [
+    "https://conhecimento.fgv.br/sites/default/files/concursos/cns101-delegado-de-policia-cns101-tipo-1.pdf"
+   ],
+   "observacao": "Gabarito definitivo aplicado na base em 12/11/2026. Resultado preliminar da prova objetiva publicado em 11/11/2026.",
+   "ultima_verificacao": "2026-11-12",
+   "cargos_painel": [
+    "delegado"
+   ],
+   "edital_oficial": {
+    "confirmado": true,
+    "url": "https://conhecimento.fgv.br/sites/default/files/concursos/cns101-delegado-de-policia-cns101-tipo-1.pdf",
+    "nota": "Endereço do caderno registrado no Radar PC-TO Delegado."
+   },
+   "caderno": {
+    "status": "disponivel_confirmado",
+    "url": "https://conhecimento.fgv.br/sites/default/files/concursos/cns101-delegado-de-policia-cns101-tipo-1.pdf",
+    "url_gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/gabaritodefinitivo-1.pdf",
+    "nota": "Prova de 11/10/2026. Gabarito oficial definitivo publicado em 11/11/2026 e já aplicado na base (tipo 1: 2 anuladas; 3 respostas alteradas)."
+   },
+   "ressalvas": [
+    "Gabarito definitivo aplicado para o tipo 1 da prova; o PDF do FGV ainda traz o cabeçalho 'Gabaritos preliminares'.",
+    "Edital cria cadastro de reserva (sem número de vagas na página)."
+   ],
+   "datas": {
+    "prova_objetiva": "2026-10-11",
+    "gabarito_preliminar": "2026-10-13",
+    "gabarito_definitivo": "2026-11-11",
+    "resultado_preliminar_objetiva": "2026-11-11"
+   }
+  },
+  {
+   "id": "PCAC26",
+   "uf": "AC",
+   "orgao": "PC-AC",
+   "cargo": "Delegado e Oficial Investigador",
+   "grupo_cargo": "delegado",
+   "ano": 2026,
+   "banca": "Idecan",
+   "status": "banca_definida",
+   "vagas": {
+    "total": 139,
+    "oficial_investigador": 74
+   },
+   "salario_inicial_oi": 6342.07,
+   "datas": {
+    "banca_definida_em": "2026-10-22"
+   },
+   "fonte_oficial": false,
+   "fontes": [
+    "https://blog.grancursosonline.com.br/concurso-pc-ac-banca-definida-2026/"
+   ],
+   "observacao": "Último concurso em 2017 (Ibade).",
+   "ultima_verificacao": "2026-10-22",
+   "cargos_painel": [
+    "delegado",
+    "oficial_investigador"
+   ],
+   "edital_oficial": {
+    "confirmado": false,
+    "url": "",
+    "nota": "Só banca definida (Idecan); edital não publicado."
+   },
+   "caderno": {
+    "status": "nao_aplicada",
+    "url": "",
+    "nota": "Sem prova marcada."
+   },
+   "ressalvas": [
+    "Última checagem em 22/10/2026."
+   ]
+  },
+  {
+   "id": "PCRJ26",
+   "uf": "RJ",
+   "orgao": "PC-RJ",
+   "cargo": "Delegado",
+   "grupo_cargo": "delegado",
+   "ano": 2026,
+   "banca": "Cesgranrio",
+   "status": "autorizado",
+   "vagas": {
+    "delegado": 85
+   },
+   "fonte_oficial": false,
+   "fontes": [
+    "Levantamento exceto FGV (22/10/2026)"
+   ],
+   "observacao": "Edital esperado.",
+   "ultima_verificacao": "2026-10-22",
+   "cargos_painel": [
+    "delegado"
+   ],
+   "edital_oficial": {
+    "confirmado": false,
+    "url": "",
+    "nota": "Edital esperado."
+   },
+   "caderno": {
+    "status": "nao_aplicada",
+    "url": "",
+    "nota": "Sem prova marcada."
+   },
+   "ressalvas": [
+    "Última checagem em 22/10/2026; não reverificado nesta rodada."
+   ]
+  },
+  {
+   "id": "PCMT26",
+   "uf": "MT",
+   "orgao": "PJC-MT",
+   "cargo": "Delegado, Investigador e Escrivão",
+   "grupo_cargo": "delegado",
+   "ano": 2026,
+   "banca": null,
+   "status": "autorizado",
+   "fonte_oficial": false,
+   "fontes": [
+    "Levantamento exceto FGV (22/10/2026)"
+   ],
+   "observacao": "Comissão formada, banca em contratação.",
+   "ultima_verificacao": "2026-10-22",
+   "cargos_painel": [
+    "delegado",
+    "oficial_investigador"
+   ],
+   "edital_oficial": {
+    "confirmado": false,
+    "url": "",
+    "nota": "Banca em contratação; edital não publicado."
+   },
+   "caderno": {
+    "status": "nao_aplicada",
+    "url": "",
+    "nota": "Sem prova marcada."
+   },
+   "ressalvas": [
+    "Última checagem em 22/10/2026; não reverificado nesta rodada."
+   ]
+  },
+  {
+   "id": "PCES25_OI",
+   "uf": "ES",
+   "orgao": "PC-ES",
+   "cargo": "Oficial Investigador",
+   "grupo_cargo": "investigador_agente",
+   "ano": 2025,
+   "banca": "Ibade",
+   "status": "inscricoes_encerradas",
+   "vagas": {
+    "total": 1052
+   },
+   "salario_inicial": 8539.34,
+   "fonte_oficial": false,
+   "fontes": [
+    "https://pc.es.gov.br/Noticia/policia-civil-do-espirito-santo-abre-1-052-vagas-para-oficial-investigador-de-policia"
+   ],
+   "observacao": "Cargo unifica Investigador, Escrivão e Agente.",
+   "ultima_verificacao": "2026-10-22",
+   "cargos_painel": [
+    "oficial_investigador"
+   ],
+   "edital_oficial": {
+    "confirmado": false,
+    "url": "https://pc.es.gov.br/Noticia/policia-civil-do-espirito-santo-abre-1-052-vagas-para-oficial-investigador-de-policia",
+    "nota": "Notícia do órgão (pc.es.gov.br); edital da Ibade não aberto nesta sessão."
+   },
+   "caderno": {
+    "status": "aplicada_nao_confirmado",
+    "url": "",
+    "nota": "Data da prova e publicação do caderno não verificadas."
+   },
+   "ressalvas": [
+    "Inscrições encerraram em 16/11/2025; andamento posterior não verificado nesta rodada."
+   ]
+  }
+ ]
+}

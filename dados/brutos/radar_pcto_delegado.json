@@ -1,0 +1,6999 @@
+{
+ "disc": [
+  {
+   "c": "DP",
+   "nome": "Direito Penal",
+   "bloco": "Jurídicas",
+   "esp": 14.57,
+   "faixa": "A",
+   "pres": 1.0,
+   "n": 71
+  },
+  {
+   "c": "LPE",
+   "nome": "Legislação Penal Especial",
+   "bloco": "Jurídicas",
+   "esp": 14.31,
+   "faixa": "A",
+   "pres": 1.0,
+   "n": 70
+  },
+  {
+   "c": "DPP",
+   "nome": "Direito Processual Penal",
+   "bloco": "Jurídicas",
+   "esp": 13.79,
+   "faixa": "A",
+   "pres": 1.0,
+   "n": 71
+  },
+  {
+   "c": "DC",
+   "nome": "Direito Constitucional",
+   "bloco": "Jurídicas",
+   "esp": 12.23,
+   "faixa": "A",
+   "pres": 1.0,
+   "n": 60
+  },
+  {
+   "c": "DA",
+   "nome": "Direito Administrativo",
+   "bloco": "Jurídicas",
+   "esp": 10.6,
+   "faixa": "A",
+   "pres": 1.0,
+   "n": 49
+  },
+  {
+   "c": "DH",
+   "nome": "Direitos Humanos",
+   "bloco": "Jurídicas",
+   "esp": 7.81,
+   "faixa": "A",
+   "pres": 0.878,
+   "n": 29
+  },
+  {
+   "c": "ML",
+   "nome": "Medicina Legal e Ciências Forenses",
+   "bloco": "Técnicas",
+   "esp": 6.81,
+   "faixa": "B",
+   "pres": 1.0,
+   "n": 29
+  },
+  {
+   "c": "LI",
+   "nome": "Legislação Institucional",
+   "bloco": "Institucionais",
+   "esp": 6.06,
+   "faixa": "B",
+   "pres": 0.732,
+   "n": 21
+  },
+  {
+   "c": "CRIM",
+   "nome": "Criminologia",
+   "bloco": "Técnicas",
+   "esp": 4.52,
+   "faixa": "B",
+   "pres": 0.756,
+   "n": 20
+  },
+  {
+   "c": "DCIV",
+   "nome": "Direito Civil e do Consumidor",
+   "bloco": "Jurídicas",
+   "esp": 3.61,
+   "faixa": "C",
+   "pres": 0.488,
+   "n": 11
+  },
+  {
+   "c": "REG",
+   "nome": "Conhecimentos Regionais",
+   "bloco": "Institucionais",
+   "esp": 2.45,
+   "faixa": "C",
+   "pres": 0.244,
+   "n": 8
+  },
+  {
+   "c": "DAMB",
+   "nome": "Direito Ambiental",
+   "bloco": "Jurídicas",
+   "esp": 1.68,
+   "faixa": "C",
+   "pres": 0.268,
+   "n": 11
+  },
+  {
+   "c": "DFT",
+   "nome": "Direito Financeiro e Tributário",
+   "bloco": "Jurídicas",
+   "esp": 1.56,
+   "faixa": "C",
+   "pres": 0.268,
+   "n": 10
+  },
+  {
+   "c": "LP",
+   "nome": "Língua Portuguesa",
+   "bloco": "Gerais",
+   "esp": 0,
+   "faixa": "C",
+   "pres": 0,
+   "n": 0
+  }
+ ],
+ "views": {
+  "geral": {
+   "nome": "Radar geral Delegado FGV (100 questões)",
+   "nota": "Participação ponderada por recência (PR 2026 = 1; PI 2025 = 1; MG 2025 = 1; AM 2022 = 0,6; RN 2021 = 0,5), com suavização de 15% pela presença. Conhecimentos Regionais vem só do PC-PI 2025 (conteúdo do Piauí). Cinco provas FGV de Delegado lidas por inteiro (PR 2026 pela estrutura oficial do edital, as demais pelas questões classificadas).",
+   "total": 100,
+   "cor": "fgv",
+   "esp": {
+    "DP": 14.57,
+    "DPP": 13.79,
+    "LPE": 14.31,
+    "DC": 12.23,
+    "DA": 10.6,
+    "DH": 7.81,
+    "DCIV": 3.61,
+    "DAMB": 1.68,
+    "DFT": 1.56,
+    "LI": 6.06,
+    "REG": 2.45,
+    "ML": 6.81,
+    "CRIM": 4.52
+   }
+  },
+  "to26": {
+   "nome": "PC-TO 2026 – hipótese FGV nas disciplinas de 2014",
+   "nota": "Hipótese, não edital: o PC-TO 2026 ainda não tem banca nem edital. Aplica o modelo (75% histórico FGV de Delegado + 25% ênfase igual) às 9 disciplinas do edital de 2014. Língua Portuguesa não tem histórico FGV de Delegado na base e entra pelo piso do modelo (metade do menor peso observado).",
+   "total": 100,
+   "cor": "fgv",
+   "esp": {
+    "LP": 3.89,
+    "REG": 4.99,
+    "LI": 8.25,
+    "DP": 15.93,
+    "DPP": 15.23,
+    "DC": 13.83,
+    "DA": 12.35,
+    "DH": 9.84,
+    "LPE": 15.7
+   }
+  },
+  "pcpr26": {
+   "nome": "PC-PR 2026 – Delegado (prova aplicada)",
+   "nota": "Estrutura oficial do edital 01/2026 da FGV, prova com 100 questões. Gabarito preliminar. Referência recente de como a FGV monta a prova de Delegado.",
+   "total": 100,
+   "cor": "fgv",
+   "esp": {
+    "DP": 20.0,
+    "DPP": 20.0,
+    "LPE": 20.0,
+    "DC": 10.0,
+    "DA": 10.0,
+    "LI": 10.0,
+    "DH": 5.0,
+    "ML": 5.0
+   }
+  },
+  "pcto14": {
+   "nome": "PC-TO – Delegado (edital 2014, Aroeira)",
+   "nota": "Edital 2014 da Fundação Aroeira: Prova 1 com 20 questões (Português 8, Regionais do TO 6, Estatuto dos Policiais Civis do TO 6), Prova 2 com 40 questões jurídicas (Penal 10, Processo Penal 10, Constitucional 5, Administrativo 5, Direitos Humanos 5, Legislação Especial 5) e Prova 3 discursiva (20 pontos). 4 alternativas. Outra banca: não entra no cálculo FGV.",
+   "total": 60,
+   "cor": "to",
+   "esp": {
+    "LP": 8.0,
+    "REG": 6.0,
+    "LI": 6.0,
+    "DP": 10.0,
+    "DPP": 10.0,
+    "DC": 5.0,
+    "DA": 5.0,
+    "DH": 5.0,
+    "LPE": 5.0
+   }
+  }
+ },
+ "provas": [
+  {
+   "k": "PCPR26_DEL",
+   "nome": "PC-PR – Delegado de Polícia",
+   "uf": "PR",
+   "ano": 2026,
+   "tipo": 1.0,
+   "peso": 1.0,
+   "n": 100,
+   "tot": 100,
+   "uso": "completa",
+   "gabsit": "preliminar",
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/cns101-delegado-de-policia-cns101-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/pcpr2026-gabaritos-para-publicacao.pdf",
+   "pagina": ""
+  },
+  {
+   "k": "PCMG25_DEL",
+   "nome": "PC-MG – Delegado de Polícia Substituto",
+   "uf": "MG",
+   "ano": 2025,
+   "tipo": 1.0,
+   "peso": 1.0,
+   "n": 80,
+   "tot": 80,
+   "uso": "completa",
+   "gabsit": "definitivo",
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/delegado-de-policia-substitutocns101-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/gabaritodefinitivo_pcgmpdelegado.pdf",
+   "pagina": ""
+  },
+  {
+   "k": "PCPI25_DEL",
+   "nome": "PC-PI – Delegado de Polícia",
+   "uf": "PI",
+   "ano": 2025,
+   "tipo": 1.0,
+   "peso": 1.0,
+   "n": 80,
+   "tot": 80,
+   "uso": "completa",
+   "gabsit": "definitivo",
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/delegado-de-policia-cns100-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/pcpi-delegado-gabarito-definitivo.pdf",
+   "pagina": ""
+  },
+  {
+   "k": "PCAM22_DEL",
+   "nome": "PC-AM – Delegado de Polícia",
+   "uf": "AM",
+   "ano": 2022,
+   "tipo": 1.0,
+   "peso": 0.6,
+   "n": 100,
+   "tot": 100,
+   "uso": "completa",
+   "gabsit": "definitivo",
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/ns001_-_delegado_de_policia_-_4a_classe_prova_objetivans001_tipo_1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/pcam2021e01_gabarito_definitivo.pdf",
+   "pagina": ""
+  },
+  {
+   "k": "PCRN21_DEL",
+   "nome": "PC-RN – Delegado de Polícia",
+   "uf": "RN",
+   "ano": 2021,
+   "tipo": 1.0,
+   "peso": 0.5,
+   "n": 100,
+   "tot": 100,
+   "uso": "completa",
+   "gabsit": "definitivo",
+   "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/pcrn-delegado-de-policia-civil-substituto-deleg-01-tipo-1.pdf",
+   "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/pcrn_gabarito_definitivo.pdf",
+   "pagina": ""
+  }
+ ],
+ "heat": {
+  "PCPR26_DEL": {
+   "DP": 20,
+   "DPP": 20,
+   "LPE": 20,
+   "DC": 10,
+   "DA": 10,
+   "LI": 10,
+   "DH": 5,
+   "ML": 5
+  },
+  "PCMG25_DEL": {
+   "DA": 8,
+   "LI": 7,
+   "DC": 10,
+   "DCIV": 5,
+   "DP": 11,
+   "LPE": 11,
+   "DPP": 8,
+   "DH": 10,
+   "ML": 5,
+   "CRIM": 5
+  },
+  "PCPI25_DEL": {
+   "LI": 4,
+   "REG": 8,
+   "DC": 10,
+   "DA": 10,
+   "DP": 10,
+   "LPE": 9,
+   "DPP": 8,
+   "DCIV": 6,
+   "DH": 8,
+   "CRIM": 3,
+   "ML": 4
+  },
+  "PCAM22_DEL": {
+   "DC": 15,
+   "DP": 15,
+   "DPP": 15,
+   "LPE": 15,
+   "DA": 6,
+   "DAMB": 6,
+   "DFT": 5,
+   "ML": 11,
+   "CRIM": 6,
+   "DH": 6
+  },
+  "PCRN21_DEL": {
+   "DC": 15,
+   "DP": 15,
+   "DPP": 20,
+   "LPE": 15,
+   "DA": 15,
+   "DFT": 5,
+   "DAMB": 5,
+   "ML": 5,
+   "CRIM": 5
+  },
+  "PCTO14_DEL": {
+   "LP": 8,
+   "REG": 6,
+   "LI": 6,
+   "DP": 10,
+   "DPP": 10,
+   "DC": 5,
+   "DA": 5,
+   "DH": 5,
+   "LPE": 5
+  }
+ },
+ "outras": [
+  {
+   "k": "PCTO14_DEL",
+   "nome": "PC-TO – Delegado de Polícia (Aroeira)",
+   "uf": "TO",
+   "ano": 2014,
+   "tipo": 1.0,
+   "peso": 0,
+   "n": 60,
+   "tot": 60,
+   "uso": "outra banca",
+   "banca": "Fundação Aroeira",
+   "caderno": "",
+   "gabarito": "",
+   "pagina": ""
+  }
+ ],
+ "out_ass": {
+  "DP": [
+   "Aplicação da pena",
+   "Crimes contra a Administração Pública e a Justiça",
+   "Crimes contra a dignidade sexual",
+   "Crimes contra a família",
+   "Crimes contra a fé e a saúde pública",
+   "Crimes contra o patrimônio",
+   "Extinção da punibilidade e prescrição"
+  ],
+  "DPP": [
+   "Ação penal",
+   "Competência",
+   "Inquérito policial e investigação",
+   "Outros temas",
+   "Prisão preventiva, cautelares e liberdade provisória",
+   "Prisão: regras gerais (algemas, BNMP)",
+   "Provas e busca e apreensão"
+  ],
+  "LPE": [
+   "Estatuto do Desarmamento",
+   "Interceptação telefônica",
+   "Juizados Especiais Criminais",
+   "Lei de Drogas",
+   "Prisão temporária"
+  ],
+  "DC": [
+   "Direitos e garantias fundamentais e remédios",
+   "Direitos políticos e partidos",
+   "Organização do Estado e competências",
+   "Poderes, processo legislativo e controle"
+  ],
+  "DA": [
+   "Atos e processo administrativo",
+   "Controle da Administração",
+   "Organização administrativa",
+   "Princípios e serviços públicos",
+   "Responsabilidade civil do Estado"
+  ],
+  "DH": [
+   "Sistema global (ONU) e tratados",
+   "Sistema interamericano",
+   "Teoria geral e incorporação de tratados"
+  ],
+  "DCIV": [],
+  "DAMB": [],
+  "DFT": [],
+  "LI": [
+   "Carreira, provimento e promoção",
+   "Direitos, vantagens e afastamentos",
+   "Organização e atribuições",
+   "Regime disciplinar"
+  ],
+  "REG": [
+   "Geografia, economia e realidade social",
+   "História do estado"
+  ],
+  "ML": [],
+  "CRIM": [],
+  "LP": [
+   "Argumentação",
+   "Coesão, coerência e conectores",
+   "Interpretação e compreensão de texto",
+   "Morfologia e ortografia",
+   "Tipologia e gêneros textuais"
+  ]
+ },
+ "ass": [
+  [
+   "DC",
+   "Poderes, processo legislativo e controle",
+   "★★★",
+   23,
+   5,
+   17.1,
+   2026,
+   "Limites à reforma constitucional e proposta já rejeitada; Efeitos de ADPF contra lei municipal; Instrumento para submeter tese controversa ao STF; Alterações legais sobre servidor efetivo e garantias funcion",
+   "AM22 Q4, AM22 Q5, AM22 Q6, AM22 Q7, AM22 Q13, AM22 Q14, MG25 Q21, MG25 Q23",
+   1,
+   0.0472,
+   1
+  ],
+  [
+   "DPP",
+   "Provas e busca e apreensão",
+   "★★★",
+   19,
+   5,
+   13.7,
+   2026,
+   "Condução coercitiva de colaboradora ouvida como testemunha; Validade do reconhecimento fotográfico segundo o STJ; Restituição de coisas apreendidas: decisão e procedimento; Acareação entre acusado e testemunha",
+   "AM22 Q40, AM22 Q42, MG25 Q49, MG25 Q54, PI25 Q76, PR26 Q24, PR26 Q26, PR26 Q28",
+   2,
+   0.0851,
+   1
+  ],
+  [
+   "DC",
+   "Direitos e garantias fundamentais e remédios",
+   "★★★",
+   15,
+   5,
+   11.4,
+   2026,
+   "Cabimento de ação contra omissão legislativa regulamentadora; Efeitos de mandado de injunção coletivo sobre individual; Acesso a informações públicas por não cidadão; Licença e controle prévio sobre imprensa escrita",
+   "AM22 Q2, AM22 Q9, AM22 Q10, AM22 Q15, MG25 Q18, MG25 Q20, MG25 Q25, PI25 Q13",
+   3,
+   0.1166,
+   1
+  ],
+  [
+   "DH",
+   "Sistema global (ONU) e tratados",
+   "★★★",
+   12,
+   4,
+   11.2,
+   2026,
+   "Declaração Universal dos Direitos Humanos; Convenção contra a Tortura; Convenção contra discriminação da mulher: trabalho; Quem pode receber condição de refugiado",
+   "AM22 Q95, AM22 Q96, MG25 Q62, MG25 Q65, MG25 Q66, MG25 Q70, PI25 Q63, PI25 Q64",
+   4,
+   0.1475,
+   1
+  ],
+  [
+   "DP",
+   "Crimes contra a Administração Pública e a Justiça",
+   "★★★",
+   13,
+   5,
+   10.4,
+   2026,
+   "Consumação do descaminho e papel do pagamento do tributo; Denunciação caluniosa com investigação de fatos diversos; Indicações políticas sem vantagem ilícita comprovada; Exigência reiterada de vantagem por ocupante de cargo, servi",
+   "AM22 Q22, AM22 Q23, AM22 Q24, AM22 Q28, MG25 Q33, MG25 Q41, PI25 Q37, PI25 Q41",
+   5,
+   0.1762,
+   1
+  ],
+  [
+   "DA",
+   "Agentes públicos e regime disciplinar",
+   "★★★",
+   14,
+   4,
+   9.9,
+   2025,
+   "Perda da função de policial por violação de sigilo funcional; Vinculação remuneratória de delegados a ministros do STF; Revisão de PAD conforme estatuto policial amazonense; Constitucionalidade de paridade e integralidade para policia",
+   "AM22 Q61, AM22 Q62, AM22 Q65, AM22 Q66, MG25 Q6, MG25 Q7, MG25 Q9, PI25 Q24",
+   6,
+   0.2036,
+   1
+  ],
+  [
+   "DP",
+   "Crimes contra o patrimônio",
+   "★★★",
+   12,
+   5,
+   9.3,
+   2026,
+   "Posse de objetos provenientes de crime anterior; Compatibilidade da insignificância com modalidades de furto; Apropriação indébita de pequeno valor por réu primário; Dano qualificado, ação penal e concurso de crimes",
+   "AM22 Q19, AM22 Q20, AM22 Q27, MG25 Q32, PI25 Q42, PI25 Q44, PI25 Q72, PR26 Q2",
+   7,
+   0.2293,
+   1
+  ],
+  [
+   "DC",
+   "Organização do Estado e competências",
+   "★★★",
+   12,
+   5,
+   9.2,
+   2026,
+   "Competência estadual para regular atividade de despachantes; Requisitos constitucionais para cargos em comissão; Limites do poder constituinte decorrente reformador; Participação municipal no saneamento e estrutura territorial",
+   "AM22 Q11, AM22 Q12, MG25 Q16, MG25 Q17, PI25 Q17, PI25 Q19, PR26 Q67, PR26 Q69",
+   8,
+   0.2547,
+   1
+  ],
+  [
+   "DA",
+   "Atos e processo administrativo",
+   "★★★",
+   9,
+   4,
+   7.5,
+   2026,
+   "Prazos, decadência, revogação, controle judicial e provas il; Licitação de bens comuns: modalidade e critério de julgament; Requisição administrativa de veículo em perseguição policial; Matriz de riscos em contratos administrativos (Lei 14.133)",
+   "MG25 Q2, PI25 Q23, PI25 Q25, PI25 Q28, PI25 Q30, PR26 Q71, RN21 Q61, RN21 Q66",
+   9,
+   0.2754,
+   1
+  ],
+  [
+   "DPP",
+   "Inquérito policial e investigação",
+   "★★★",
+   9,
+   4,
+   7.5,
+   2026,
+   "Atos do inquérito e destino dos autos; Avocação, indiciamento e tratamento protocolar do delegado (; furto famélico e destino do inquérito; defesa, denúncia anônima, indiciamento, ANPP no inquérito",
+   "MG25 Q46, PI25 Q53, PR26 Q23, PR26 Q25, PR26 Q31, PR26 Q37, RN21 Q32, RN21 Q33",
+   10,
+   0.2961,
+   1
+  ],
+  [
+   "LI",
+   "Organização e atribuições",
+   "★★★",
+   7,
+   3,
+   7.0,
+   2026,
+   "Órgãos de administração da PCMG na Lei Orgânica; LC 129/2013: autonomia, subordinações, conceito de investiga; Avocação de inquérito para correição e órgão competente; Cooperação entre Polícia Civil e Ministério Público; persona",
+   "MG25 Q3, MG25 Q13, MG25 Q14, PI25 Q1, PI25 Q2, PR26 Q81, PR26 Q89",
+   11,
+   0.3155,
+   1
+  ],
+  [
+   "CRIM",
+   "Escolas criminológicas",
+   "★★★",
+   9,
+   4,
+   6.8,
+   2025,
+   "teorias ecológicas e consensuais norte-americanas; labelling approach e desvio; iluminismo penal e Beccaria; discursos criminológicos e seus autores",
+   "AM22 Q89, AM22 Q91, AM22 Q92, MG25 Q76, MG25 Q78, PI25 Q71, PI25 Q74, RN21 Q96",
+   12,
+   0.3343,
+   1
+  ],
+  [
+   "DPP",
+   "Atos processuais, recursos e exceções",
+   "★★★",
+   8,
+   5,
+   6.7,
+   2026,
+   "Meio cabível para efeito suspensivo ao recurso em sentido es; Titulares da prerrogativa de contagem de prazos em dobro; Recurso do MP contra relaxamento de flagrante; Citação por edital de réu que se oculta",
+   "AM22 Q35, AM22 Q37, MG25 Q52, PI25 Q50, PI25 Q55, PR26 Q34, PR26 Q38, RN21 Q42",
+   13,
+   0.3528,
+   1
+  ],
+  [
+   "LPE",
+   "Lei de Drogas",
+   "★★★",
+   8,
+   5,
+   6.6,
+   2026,
+   "Pedido defensivo de perícia de dependência química em tráfic; Afirmativa incorreta sobre a Lei de Drogas; Apreensão e uso de veículos e bens em crimes de drogas; Circunstâncias judiciais e multa na Lei de Drogas",
+   "AM22 Q54, MG25 Q42, MG25 Q60, PI25 Q38, PR26 Q42, PR26 Q43, RN21 Q48, RN21 Q60",
+   14,
+   0.371,
+   1
+  ],
+  [
+   "DP",
+   "Aplicação da pena",
+   "★★★",
+   7,
+   3,
+   6.5,
+   2025,
+   "Multa, regime inicial e menoridade relativa em roubo tentado; Furtos em residências vizinhas: continuidade delitiva ou con; Limite de cumprimento e unificação de penas; Medida de segurança: prazo, perícia, desinternação condicion",
+   "MG25 Q31, MG25 Q35, MG25 Q37, MG25 Q38, MG25 Q40, PI25 Q33, RN21 Q16",
+   15,
+   0.389,
+   1
+  ],
+  [
+   "LPE",
+   "Organizações Criminosas",
+   "★★★",
+   8,
+   4,
+   6.4,
+   2026,
+   "Acesso do delatado aos elementos de colaboração premiada; Conexão entre organização criminosa e infrações em seu conte; Direito ao silêncio de colaboradora intimada como testemunha; Acesso do delatado a acordos e Súmula Vinculante 14",
+   "AM22 Q49, AM22 Q50, AM22 Q57, AM22 Q59, MG25 Q56, PI25 Q54, PR26 Q48, PR26 Q59",
+   16,
+   0.4066,
+   1
+  ],
+  [
+   "DPP",
+   "Prisão preventiva, cautelares e liberdade provisória",
+   "★★★",
+   8,
+   4,
+   6.3,
+   2026,
+   "Contemporaneidade como requisito da prisão preventiva; Novos requisitos da prisão temporária após decisão do STF; Preventiva, conversão do flagrante e presunção de não culpab; Fiança pela autoridade policial e obrigações do afiançado",
+   "AM22 Q31, AM22 Q32, AM22 Q34, MG25 Q48, MG25 Q50, PR26 Q22, PR26 Q39, RN21 Q37",
+   17,
+   0.424,
+   1
+  ],
+  [
+   "LI",
+   "Carreira, provimento e promoção",
+   "★★★",
+   6,
+   3,
+   6.0,
+   2026,
+   "Remoção por conveniência da disciplina: procedimento, revisã; Promoção, exoneração e progressão na carreira de delegado; demissão anulada e reintegração; lotação de cônjuges na mesma unidade",
+   "MG25 Q15, PI25 Q3, PR26 Q82, PR26 Q83, PR26 Q84, PR26 Q88",
+   18,
+   0.4406,
+   1
+  ],
+  [
+   "LPE",
+   "Lei Maria da Penha",
+   "★★★",
+   6,
+   4,
+   5.6,
+   2026,
+   "Agressões verbais entre ex-cônjuges e incidência da lei; Formas de violência: dano emocional e retenção de documentos; Providências policiais no atendimento a vítima de violência ; Diretrizes de políticas contra violência doméstica",
+   "AM22 Q58, MG25 Q43, MG25 Q58, PI25 Q39, PI25 Q73, PR26 Q49",
+   19,
+   0.4561,
+   1
+  ],
+  [
+   "DH",
+   "Sistema interamericano",
+   "★★★",
+   6,
+   4,
+   5.6,
+   2026,
+   "efeitos de sentença da Corte IDH; Composição e eleição da Comissão Interamericana; Composição da Corte Interamericana; Caso da Corte Interamericana não relacionado ao Brasil",
+   "AM22 Q100, MG25 Q61, MG25 Q63, MG25 Q64, PI25 Q66, PR26 Q94",
+   20,
+   0.4715,
+   1
+  ],
+  [
+   "DP",
+   "Crimes contra a pessoa",
+   "★★★",
+   7,
+   4,
+   5.5,
+   2026,
+   "Lesão corporal contra delegado: qualificadoras e aumentos; Qualificadora de homicídio por função pública da vítima; infanticídio, concurso de pessoas, comunicabilidade de condi; induzimento ao suicídio de menor por grupo virtual",
+   "MG25 Q34, PI25 Q34, PR26 Q1, PR26 Q18, RN21 Q17, RN21 Q22, RN21 Q25",
+   21,
+   0.4867,
+   1
+  ],
+  [
+   "DA",
+   "Organização administrativa",
+   "★★★",
+   7,
+   3,
+   5.0,
+   2026,
+   "Atribuições de delegados segundo lei complementar estadual; Desconcentração e descentralização em órgão de polícia cient; desconcentração e descentralização; Atribuições do Colegiado de Delegados de Polícia Civil",
+   "PI25 Q26, PI25 Q31, PR26 Q75, RN21 Q72, RN21 Q73, RN21 Q74, RN21 Q75",
+   22,
+   0.5006,
+   1
+  ],
+  [
+   "LI",
+   "Regime disciplinar",
+   "★★★",
+   5,
+   3,
+   5.0,
+   2026,
+   "Lei 5.406/1969: competências e transgressões; PAD contra delegado: defesa, defensoria e instauração; Vedações funcionais de policiais civis: críticas, sigilo, re; Formalidades e órgãos do processo disciplinar de policial ci",
+   "MG25 Q10, MG25 Q11, MG25 Q12, PI25 Q4, PR26 Q85",
+   23,
+   0.5144,
+   2
+  ],
+  [
+   "DH",
+   "Teoria geral e incorporação de tratados",
+   "★★★",
+   5,
+   2,
+   5.0,
+   2025,
+   "Eixos do Programa Nacional de Direitos Humanos; Mecanismos constitucionais de proteção de direitos humanos; Tratados com status de emenda constitucional; controle de convencionalidade e lei posterior",
+   "MG25 Q67, MG25 Q68, MG25 Q69, PI25 Q69, PI25 Q70",
+   24,
+   0.5282,
+   2
+  ],
+  [
+   "DPP",
+   "Competência",
+   "★★",
+   5,
+   4,
+   4.5,
+   2026,
+   "Foro por prerrogativa de delegado, juiz estadual e promotor ; Desaforamento do júri e providências do juiz-presidente; Competência por continência; prefeito e médico, aborto com morte",
+   "MG25 Q51, PI25 Q46, PI25 Q47, PR26 Q29, RN21 Q39",
+   25,
+   0.5406,
+   2
+  ],
+  [
+   "DP",
+   "Lei penal no tempo e no espaço",
+   "★★",
+   5,
+   3,
+   4.5,
+   2026,
+   "Lei penal em crime cometido em aeronave sobre o oceano; sucessão de leis com alteração de pena; tráfico permanente e lei nova mais gravosa; extraterritorialidade, estelionato contra estrangeiro no ext",
+   "PI25 Q43, PR26 Q8, PR26 Q9, PR26 Q10, RN21 Q30",
+   26,
+   0.553,
+   2
+  ],
+  [
+   "LPE",
+   "Outras leis especiais",
+   "★★",
+   8,
+   1,
+   4.0,
+   2021,
+   "Retratação da representação em ameaça e momento limite; Lei Maria da Penha: lesão e ameaça contra ex-companheira; Crimes de trânsito: empréstimo de veículo a não habilitado; Lei de Execução Penal: faca em cela, falta grave no semiaber",
+   "RN21 Q46, RN21 Q49, RN21 Q51, RN21 Q52, RN21 Q54, RN21 Q55, RN21 Q57, RN21 Q59",
+   27,
+   0.5641,
+   2
+  ],
+  [
+   "DPP",
+   "Outros temas",
+   "★★",
+   5,
+   3,
+   4.0,
+   2026,
+   "Acordo de não persecução penal: homologação e direitos da ví; sistema acusatório e poderes probatórios do juiz; depoimento especial de crianças e adolescentes; Acordo de não persecução penal e papel do delegado",
+   "MG25 Q55, PR26 Q30, PR26 Q36, RN21 Q34, RN21 Q38",
+   28,
+   0.5751,
+   2
+  ],
+  [
+   "ML",
+   "Sexologia forense",
+   "★★",
+   4,
+   4,
+   3.6,
+   2026,
+   "Lesões himenais e seu significado forense; Exames laboratoriais em crimes sexuais; estupro; estupro e exame de corpo de delito; estupro de vulnerável, gestação e DNA",
+   "AM22 Q82, MG25 Q75, PI25 Q78, PR26 Q97",
+   29,
+   0.5851,
+   2
+  ],
+  [
+   "DA",
+   "Princípios e serviços públicos",
+   "★★",
+   4,
+   3,
+   3.5,
+   2025,
+   "Concurso, isonomia, não autoincriminação, eficiência e símbo; Poder de polícia: prescrição de multas, taxas, discricionari; Classificação e regime de imóvel público ocupado por academi; Cultivo de plantas psicotrópicas e expropriação de imóvel",
+   "MG25 Q5, MG25 Q8, PI25 Q27, RN21 Q65",
+   30,
+   0.5948,
+   2
+  ],
+  [
+   "DA",
+   "Responsabilidade civil do Estado",
+   "★★",
+   4,
+   4,
+   3.5,
+   2026,
+   "Morte em operação policial; Teorias de responsabilidade civil do Estado no STF; responsabilidade objetiva e ação regressiva; Morte de preso em estabelecimento prisional: responsabilidad",
+   "MG25 Q1, PI25 Q29, PR26 Q76, RN21 Q67",
+   31,
+   0.6044,
+   2
+  ],
+  [
+   "DPP",
+   "Ação penal",
+   "★★",
+   5,
+   3,
+   3.3,
+   2025,
+   "Admissibilidade da denúncia e possibilidade de emenda da ini; Efeitos do recebimento de aditamento da denúncia sobre a pre; Coisa julgada e nova ação por roubo após condenação por rece; Perempção em ação penal privada",
+   "AM22 Q33, AM22 Q38, AM22 Q41, PI25 Q45, RN21 Q44",
+   32,
+   0.6135,
+   2
+  ],
+  [
+   "LPE",
+   "Lavagem de dinheiro",
+   "★★",
+   4,
+   2,
+   3.2,
+   2026,
+   "Arresto, sequestro e hipoteca legal na Lei 9.613; Standard probatório para medidas assecuratórias da Lei 9.613; medidas assecuratórias e perdimento extraordinário, Lei 15.3; poderes do delegado em cautelares na lavagem",
+   "AM22 Q47, AM22 Q48, PR26 Q44, PR26 Q45",
+   33,
+   0.6224,
+   2
+  ],
+  [
+   "DP",
+   "Crimes contra a dignidade sexual",
+   "★★",
+   4,
+   4,
+   3.1,
+   2025,
+   "Concurso entre estupro e atentado violento ao pudor após Lei; Exploração de prostituição de adolescente de 16 anos; Assédio sexual por superior contra estagiária menor; Conjunção carnal com adolescente de 13 anos consentida pelos",
+   "AM22 Q26, MG25 Q36, PI25 Q35, RN21 Q28",
+   34,
+   0.6309,
+   2
+  ],
+  [
+   "DPP",
+   "Prisão: regras gerais (algemas, BNMP)",
+   "★★",
+   4,
+   3,
+   3.0,
+   2026,
+   "Prisão especial para condenado diplomado em Direito; presunção de inocência e uso de algemas; Flagrante esperado ou preparado na prisão de receptadores; Ausência de audiência de custódia e efeitos sobre a prisão",
+   "PI25 Q48, PR26 Q21, RN21 Q40, RN21 Q43",
+   35,
+   0.6392,
+   2
+  ],
+  [
+   "DP",
+   "Concurso de crimes",
+   "★★",
+   3,
+   1,
+   3.0,
+   2026,
+   "dano e furto qualificados, rompimento de obstáculo; tentativa de homicídio e perigo a terceiros; múltiplas condutas de tráfico no mesmo contexto",
+   "PR26 Q5, PR26 Q6, PR26 Q7",
+   36,
+   0.6475,
+   2
+  ],
+  [
+   "LPE",
+   "Execução Penal (LEP)",
+   "★★",
+   3,
+   2,
+   3.0,
+   2026,
+   "Percentual de progressão de regime em roubo com arma restrit; exame criminológico na progressão, gravidade abstrata; destruição de tornozeleira eletrônica e flagrante",
+   "MG25 Q57, PR26 Q51, PR26 Q60",
+   37,
+   0.6558,
+   2
+  ],
+  [
+   "DAMB",
+   "Crimes ambientais",
+   "★★",
+   5,
+   2,
+   2.8,
+   2022,
+   "Destino de animais silvestres maltratados apreendidos pela p; Poluição hídrica com dano à saúde e interrupção do abastecim; Fiel depositário de caminhão apreendido por transporte ilega; transformação de madeira de lei em carvão",
+   "AM22 Q67, AM22 Q68, AM22 Q72, RN21 Q82, RN21 Q84",
+   38,
+   0.6635,
+   2
+  ],
+  [
+   "LPE",
+   "Crimes contra a ordem tributária",
+   "★★",
+   4,
+   3,
+   2.7,
+   2026,
+   "Competência para crime tributário após transferência de recu; Insignificância e reiteração em sonegação de ICMS; pagamento integral do tributo durante inquérito; Sonegação por declaração falsa: natureza do crime e prescriç",
+   "AM22 Q51, AM22 Q55, PR26 Q57, RN21 Q53",
+   39,
+   0.671,
+   2
+  ],
+  [
+   "CRIM",
+   "Criminologias críticas e contemporâneas",
+   "★★",
+   4,
+   3,
+   2.7,
+   2025,
+   "racismo e seletividade penal; criminologia crítica e crítica do sistema penal; tendência contemporânea da criminologia; seletividade penal e população carcerária",
+   "AM22 Q90, AM22 Q94, MG25 Q79, RN21 Q98",
+   40,
+   0.6785,
+   3
+  ],
+  [
+   "DP",
+   "Crimes contra a fé e a saúde pública",
+   "★★",
+   3,
+   3,
+   2.6,
+   2025,
+   "Falsidade ideológica: elementos do tipo e modalidades de exe; Falsidades ideológica e documental, público e particular, do; Introdução em circulação de moeda falsa fabricada por tercei",
+   "AM22 Q29, MG25 Q39, PI25 Q36",
+   41,
+   0.6856,
+   3
+  ],
+  [
+   "LPE",
+   "Crimes de trânsito (CTB)",
+   "★★",
+   3,
+   3,
+   2.6,
+   2026,
+   "Alteração de norma administrativa de velocidade e efeitos so; Agravantes dos crimes de trânsito; racha com morte, dolo eventual ou culpa",
+   "AM22 Q46, MG25 Q44, PR26 Q52",
+   42,
+   0.6928,
+   3
+  ],
+  [
+   "LPE",
+   "Interceptação telefônica",
+   "★★",
+   3,
+   3,
+   2.6,
+   2026,
+   "Fundamentação per relationem em interceptação segundo o STJ; Captação ambiental de sinais eletromagnéticos: requisitos e ; encontro fortuito e uso em outro inquérito",
+   "AM22 Q60, PI25 Q51, PR26 Q47",
+   43,
+   0.7,
+   3
+  ],
+  [
+   "DC",
+   "Teoria da Constituição",
+   "★★",
+   3,
+   2,
+   2.6,
+   2025,
+   "Classificação de Constituição quanto a origem, conteúdo e es; Eficácia limitada versus lei anterior de eficácia plena; Interpretação constitucional e realismo jurídico",
+   "AM22 Q1, MG25 Q19, MG25 Q22",
+   44,
+   0.7072,
+   3
+  ],
+  [
+   "LPE",
+   "Prisão temporária",
+   "★★",
+   3,
+   3,
+   2.5,
+   2025,
+   "Crimes em que não cabe prisão temporária; Crime investigado e conteúdo do mandado de prisão temporária; Prisão temporária em roubo majorado e requisitos",
+   "MG25 Q47, PI25 Q56, RN21 Q58",
+   45,
+   0.7141,
+   3
+  ],
+  [
+   "DFT",
+   "Direito tributário",
+   "★",
+   4,
+   2,
+   2.3,
+   2022,
+   "Divulgação de dados de contribuintes sem quebra de sigilo fi; Tributos sobre aquisição e propriedade de sede sindical; Modalidade de lançamento cabível em caso de sonegação de ICM; representação fiscal e crimes contra a ordem tributária",
+   "AM22 Q73, AM22 Q75, AM22 Q77, RN21 Q80",
+   46,
+   0.7204,
+   3
+  ],
+  [
+   "DA",
+   "Controle da Administração",
+   "★★",
+   3,
+   3,
+   2.1,
+   2025,
+   "Prazo de análise pelo Tribunal de Contas de aposentadoria in; Mandado de segurança: cabimento, recursos, desistência, juro; Competências do Tribunal de Contas estadual sobre pessoal",
+   "AM22 Q63, MG25 Q4, RN21 Q68",
+   47,
+   0.7262,
+   3
+  ],
+  [
+   "ML",
+   "Traumatologia forense",
+   "★★",
+   3,
+   3,
+   2.1,
+   2026,
+   "Classificação das feridas e suas características; relato de tortura e exame pericial; balística de projéteis de fuzil",
+   "AM22 Q80, PR26 Q96, RN21 Q87",
+   48,
+   0.732,
+   3
+  ],
+  [
+   "ML",
+   "Antropologia e identificação",
+   "★",
+   2,
+   2,
+   2.0,
+   2026,
+   "métodos de identificação humana; odontograma e identificação de cadáver",
+   "PI25 Q77, PR26 Q100",
+   49,
+   0.7376,
+   3
+  ],
+  [
+   "LPE",
+   "Crimes ambientais",
+   "★",
+   2,
+   1,
+   2.0,
+   2025,
+   "Penas restritivas aplicáveis a pessoa jurídica em crime ambi; Destinação de produtos, animais e instrumentos apreendidos e",
+   "MG25 Q45, MG25 Q59",
+   50,
+   0.7431,
+   3
+  ],
+  [
+   "LPE",
+   "Crimes hediondos",
+   "★",
+   2,
+   2,
+   2.0,
+   2026,
+   "Identificar crimes hediondos entre as condutas imputadas; furto qualificado com explosivo e hediondez",
+   "PI25 Q40, PR26 Q55",
+   51,
+   0.7486,
+   3
+  ],
+  [
+   "DA",
+   "LINDB e decisão administrativa",
+   "★",
+   2,
+   1,
+   2.0,
+   2026,
+   "motivação e consequências práticas na invalidação; obstáculos reais do gestor no controle",
+   "PR26 Q72, PR26 Q78",
+   52,
+   0.7541,
+   3
+  ],
+  [
+   "DA",
+   "Licitações (Lei 14.133/2021)",
+   "★",
+   2,
+   1,
+   2.0,
+   2026,
+   "responsabilidade solidária em contratação direta indevida; fase preparatória e planejamento da contratação",
+   "PR26 Q73, PR26 Q79",
+   53,
+   0.7597,
+   3
+  ],
+  [
+   "DC",
+   "Ordem social",
+   "★",
+   2,
+   1,
+   2.0,
+   2026,
+   "manifestação cultural e proteção animal; gratuidade do ensino público e cursos de especialização",
+   "PR26 Q65, PR26 Q66",
+   54,
+   0.7652,
+   3
+  ],
+  [
+   "DCIV",
+   "Parte geral e pessoas",
+   "★",
+   2,
+   1,
+   2.0,
+   2025,
+   "Início e extinção da personalidade de pessoas naturais e jur; Desconsideração da personalidade jurídica em grupo econômico",
+   "PI25 Q57, PI25 Q58",
+   55,
+   0.7707,
+   3
+  ],
+  [
+   "LPE",
+   "Provas digitais",
+   "★",
+   2,
+   1,
+   2.0,
+   2026,
+   "acesso a celular apreendido, espelhamento WhatsApp Web; quebra da cadeia de custódia e efeitos no laudo",
+   "PR26 Q41, PR26 Q56",
+   56,
+   0.7762,
+   3
+  ],
+  [
+   "DP",
+   "Relação de causalidade",
+   "★",
+   2,
+   1,
+   2.0,
+   2026,
+   "morte por infarto em imobilização policial, nexo causal; incêndio hospitalar após ferimento, causa superveniente",
+   "PR26 Q11, PR26 Q12",
+   57,
+   0.7818,
+   3
+  ],
+  [
+   "DCIV",
+   "Responsabilidade civil",
+   "★",
+   2,
+   2,
+   2.0,
+   2025,
+   "Dano moral por exposição de pai em vídeo viral; Efeitos da absolvição criminal sobre ação indenizatória",
+   "MG25 Q27, PI25 Q59",
+   58,
+   0.7873,
+   3
+  ],
+  [
+   "DPP",
+   "Execução penal e progressão",
+   "★",
+   3,
+   1,
+   1.8,
+   2022,
+   "Requisitos objetivos e subjetivos para concessão de benefíci; Falta grave e regressão de regime (art. 118 LEP); Pressupostos da prisão domiciliar (art. 117 LEP)",
+   "AM22 Q43, AM22 Q44, AM22 Q45",
+   59,
+   0.7923,
+   3
+  ],
+  [
+   "LPE",
+   "Estatuto do Desarmamento",
+   "★",
+   3,
+   2,
+   1.7,
+   2022,
+   "Coautoria ou participação no transporte ilegal de munições; Enquadramento de posse ou porte de arma na residência; Disparos e posse de arma sem registro: concurso e consunção",
+   "AM22 Q53, AM22 Q56, RN21 Q50",
+   60,
+   0.797,
+   3
+  ],
+  [
+   "ML",
+   "Asfixias e causa jurídica da morte",
+   "★",
+   3,
+   2,
+   1.6,
+   2022,
+   "Enforcamento com ferida torácica: dinâmica e causa jurídica ; lesões e diagnóstico diferencial de asfixia mecânica; incêndio e gases tóxicos",
+   "AM22 Q83, RN21 Q86, RN21 Q89",
+   61,
+   0.8014,
+   3
+  ],
+  [
+   "LPE",
+   "ECA – crimes",
+   "★",
+   2,
+   2,
+   1.6,
+   2025,
+   "Concurso entre posse e compartilhamento de pornografia infan; Apreensão de adolescente em coautoria com adulto",
+   "AM22 Q52, PI25 Q49",
+   62,
+   0.8058,
+   4
+  ],
+  [
+   "DH",
+   "Estatuto da Pessoa com Deficiência",
+   "★",
+   2,
+   2,
+   1.6,
+   2026,
+   "conscientização e deveres do Estado; oitiva de vítima com deficiência intelectual",
+   "AM22 Q99, PR26 Q91",
+   63,
+   0.8102,
+   4
+  ],
+  [
+   "ML",
+   "Perícias, laudos e cadeia de custódia",
+   "★",
+   2,
+   2,
+   1.6,
+   2026,
+   "vestígio, indício e infração transeunte; provas digitais em sextorsão",
+   "AM22 Q88, PR26 Q99",
+   64,
+   0.8146,
+   4
+  ],
+  [
+   "CRIM",
+   "Prevenção do delito e teorias da pena",
+   "★",
+   2,
+   2,
+   1.6,
+   2025,
+   "sistema prisional e estado de coisas inconstitucional; teoria das janelas quebradas",
+   "AM22 Q93, PI25 Q75",
+   65,
+   0.8191,
+   4
+  ],
+  [
+   "ML",
+   "Tanatologia",
+   "★",
+   2,
+   2,
+   1.6,
+   2025,
+   "Fenômenos cadavéricos e ordem de surgimento; cronotanatognose",
+   "AM22 Q81, PI25 Q79",
+   66,
+   0.8235,
+   4
+  ],
+  [
+   "DH",
+   "Uso da força policial",
+   "★",
+   2,
+   2,
+   1.6,
+   2026,
+   "armas menos letais no sistema prisional; uso da força em prisão de investigado armado",
+   "AM22 Q97, PR26 Q95",
+   67,
+   0.8279,
+   4
+  ],
+  [
+   "ML",
+   "Antropologia forense",
+   "★",
+   2,
+   2,
+   1.5,
+   2025,
+   "Associação de elementos a finalidades periciais; identificação de adolescente sem documento",
+   "MG25 Q71, RN21 Q90",
+   68,
+   0.832,
+   4
+  ],
+  [
+   "CRIM",
+   "Conceito, objeto e métodos",
+   "★",
+   2,
+   2,
+   1.5,
+   2025,
+   "criminologia clínica; instâncias de controle social formal",
+   "MG25 Q80, RN21 Q100",
+   69,
+   0.8362,
+   4
+  ],
+  [
+   "LPE",
+   "Juizados Especiais Criminais",
+   "★",
+   2,
+   2,
+   1.5,
+   2025,
+   "Termo circunstanciado e atos da autoridade policial; Infrações de menor potencial ofensivo e institutos despenali",
+   "MG25 Q53, RN21 Q56",
+   70,
+   0.8403,
+   4
+  ],
+  [
+   "LPE",
+   "Lei de Tortura",
+   "★",
+   2,
+   2,
+   1.5,
+   2026,
+   "perda do cargo como efeito da condenação; Tortura: tentativa, graça, anistia e omissão",
+   "PR26 Q46, RN21 Q47",
+   71,
+   0.8445,
+   4
+  ],
+  [
+   "ML",
+   "Toxicologia forense",
+   "★",
+   2,
+   2,
+   1.5,
+   2025,
+   "Síndromes de transporte de drogas no corpo; classificação de substâncias psicoativas",
+   "MG25 Q72, RN21 Q88",
+   72,
+   0.8486,
+   4
+  ],
+  [
+   "CRIM",
+   "Vitimologia",
+   "★",
+   2,
+   2,
+   1.5,
+   2025,
+   "conceitos e síndromes em vitimologia; vitimização secundária no atendimento policial",
+   "MG25 Q77, RN21 Q97",
+   73,
+   0.8528,
+   4
+  ],
+  [
+   "DFT",
+   "Direito financeiro",
+   "★",
+   2,
+   1,
+   1.2,
+   2022,
+   "Restrições da LRF ao Executivo com excesso de despesa de pes; Normas constitucionais sobre orçamento, iniciativa de leis e",
+   "AM22 Q74, AM22 Q76",
+   74,
+   0.8561,
+   4
+  ],
+  [
+   "ML",
+   "Local de crime e cadeia de custódia",
+   "★",
+   2,
+   1,
+   1.2,
+   2022,
+   "Etapas de preservação de provas após o pacote anticrime; Primeira providência da autoridade ao chegar a local de fato",
+   "AM22 Q84, AM22 Q85",
+   75,
+   0.8594,
+   4
+  ],
+  [
+   "DPP",
+   "Medidas assecuratórias",
+   "★",
+   2,
+   1,
+   1.2,
+   2022,
+   "Requisitos probatórios do sequestro criminal (art. 126 CPP); Requisitos do sequestro especial de bens",
+   "AM22 Q36, AM22 Q39",
+   76,
+   0.8627,
+   4
+  ],
+  [
+   "ML",
+   "Perícia e laudo",
+   "★",
+   2,
+   1,
+   1.2,
+   2022,
+   "Prazo e requisitos do laudo pericial; Conceito de corpo de delito e exame de corpo de delito",
+   "AM22 Q86, AM22 Q87",
+   77,
+   0.866,
+   4
+  ],
+  [
+   "DP",
+   "Princípios penais",
+   "★",
+   2,
+   1,
+   1.2,
+   2022,
+   "Princípios do garantismo penal e suas implicações; Crime em que a insignificância é admitida",
+   "AM22 Q16, AM22 Q21",
+   78,
+   0.8693,
+   4
+  ],
+  [
+   "DP",
+   "Extinção da punibilidade e prescrição",
+   "★",
+   2,
+   2,
+   1.1,
+   2022,
+   "Efeitos do acórdão condenatório sobre a prescrição; Prescrição em crime permanente e desclassificação pelo júri",
+   "AM22 Q25, RN21 Q27",
+   79,
+   0.8724,
+   4
+  ],
+  [
+   "DAMB",
+   "Princípios do direito ambiental",
+   "★",
+   2,
+   2,
+   1.1,
+   2022,
+   "Proteção ambiental para presentes e futuras gerações; competência material ambiental comum",
+   "AM22 Q70, RN21 Q81",
+   80,
+   0.8754,
+   4
+  ],
+  [
+   "DAMB",
+   "Responsabilidade ambiental",
+   "★",
+   2,
+   2,
+   1.1,
+   2022,
+   "Dano ambiental de empresa licenciada segundo o STJ; princípio do poluidor-pagador",
+   "AM22 Q71, RN21 Q83",
+   81,
+   0.8785,
+   4
+  ],
+  [
+   "LPE",
+   "ANPP e acordos penais",
+   "★",
+   1,
+   1,
+   1.0,
+   2026,
+   "recusa ministerial e forma de controle",
+   "PR26 Q50",
+   82,
+   0.8812,
+   4
+  ],
+  [
+   "DA",
+   "Abuso de autoridade",
+   "★",
+   1,
+   1,
+   1.0,
+   2026,
+   "divergência interpretativa e finalidade específica",
+   "PR26 Q77",
+   83,
+   0.884,
+   4
+  ],
+  [
+   "DC",
+   "Administração pública (arts. 37 a 41)",
+   "★",
+   1,
+   1,
+   1.0,
+   2026,
+   "teto remuneratório na Constituição estadual",
+   "PR26 Q70",
+   84,
+   0.8867,
+   4
+  ],
+  [
+   "DP",
+   "Ação penal",
+   "★",
+   1,
+   1,
+   1.0,
+   2026,
+   "ação privada, indivisibilidade, omissão quanto a coautor",
+   "PR26 Q13",
+   85,
+   0.8895,
+   4
+  ],
+  [
+   "DCIV",
+   "Bens",
+   "★",
+   1,
+   1,
+   1.0,
+   2025,
+   "Bens que não são móveis pelo Código Civil, em crimes patrimo",
+   "MG25 Q29",
+   86,
+   0.8923,
+   4
+  ],
+  [
+   "CRIM",
+   "Cifras da criminalidade",
+   "★",
+   1,
+   1,
+   1.0,
+   2026,
+   "registros após criação de delegacia especializada",
+   "PR26 Q98",
+   87,
+   0.895,
+   4
+  ],
+  [
+   "DPP",
+   "Colaboração premiada",
+   "★",
+   1,
+   1,
+   1.0,
+   2026,
+   "legitimidade e corroboração das provas",
+   "PR26 Q33",
+   88,
+   0.8978,
+   4
+  ],
+  [
+   "DP",
+   "Contravenções penais",
+   "★",
+   1,
+   1,
+   1.0,
+   2026,
+   "poluição sonora e necessidade de perícia",
+   "PR26 Q17",
+   89,
+   0.9006,
+   4
+  ],
+  [
+   "DC",
+   "Defesa do Estado e das instituições",
+   "★",
+   1,
+   1,
+   1.0,
+   2026,
+   "estado de defesa, requisitos e incorreções",
+   "PR26 Q61",
+   90,
+   0.9033,
+   4
+  ],
+  [
+   "DCIV",
+   "Direito do consumidor",
+   "★",
+   1,
+   1,
+   1.0,
+   2025,
+   "Vinculação do fornecedor a anúncio em rede social",
+   "PI25 Q61",
+   91,
+   0.9061,
+   4
+  ],
+  [
+   "DH",
+   "Direitos humanos e não discriminação",
+   "★",
+   1,
+   1,
+   1.0,
+   2026,
+   "discriminação por orientação sexual e investigação",
+   "PR26 Q92",
+   92,
+   0.9088,
+   4
+  ],
+  [
+   "LI",
+   "Direitos, vantagens e afastamentos",
+   "★",
+   1,
+   1,
+   1.0,
+   2026,
+   "servidor da administração indireta nomeado Secretário de Est",
+   "PR26 Q90",
+   93,
+   0.9116,
+   4
+  ],
+  [
+   "ML",
+   "Energia elétrica",
+   "★",
+   1,
+   1,
+   1.0,
+   2025,
+   "Sinais e mecanismos de lesões por eletricidade",
+   "MG25 Q74",
+   94,
+   0.9144,
+   4
+  ],
+  [
+   "DCIV",
+   "Estatutos e legislação especial",
+   "★",
+   1,
+   1,
+   1.0,
+   2025,
+   "Preferência em vaga de estacionamento: idoso e pessoa com de",
+   "MG25 Q28",
+   95,
+   0.9171,
+   4
+  ],
+  [
+   "LPE",
+   "Estelionato eletrônico",
+   "★",
+   1,
+   1,
+   1.0,
+   2026,
+   "competência territorial em fraude via PIX",
+   "PR26 Q58",
+   96,
+   0.9199,
+   4
+  ],
+  [
+   "DCIV",
+   "Família",
+   "★",
+   1,
+   1,
+   1.0,
+   2025,
+   "Impedimentos matrimoniais por afinidade e parentesco socioaf",
+   "PI25 Q62",
+   97,
+   0.9227,
+   4
+  ],
+  [
+   "LI",
+   "Identificação criminal e perfil genético",
+   "★",
+   1,
+   1,
+   1.0,
+   2026,
+   "coleta de material biológico de preso",
+   "PR26 Q86",
+   98,
+   0.9254,
+   4
+  ],
+  [
+   "DA",
+   "Improbidade administrativa",
+   "★",
+   1,
+   1,
+   1.0,
+   2026,
+   "dolo e Lei 14.230/2021",
+   "PR26 Q80",
+   99,
+   0.9282,
+   4
+  ],
+  [
+   "LI",
+   "LGPD e proteção de dados",
+   "★",
+   1,
+   1,
+   1.0,
+   2026,
+   "tratamento de dados tornados públicos",
+   "PR26 Q87",
+   100,
+   0.9309,
+   4
+  ],
+  [
+   "LPE",
+   "Lei Antiterrorismo",
+   "★",
+   1,
+   1,
+   1.0,
+   2026,
+   "incêndio de ônibus por motivação política",
+   "PR26 Q53",
+   101,
+   0.9337,
+   4
+  ],
+  [
+   "DP",
+   "Lei de Drogas",
+   "★",
+   1,
+   1,
+   1.0,
+   2026,
+   "tráfico privilegiado e dedicação a atividades criminosas",
+   "PR26 Q16",
+   102,
+   0.9365,
+   4
+  ],
+  [
+   "DP",
+   "Lei penal e interpretação",
+   "★",
+   1,
+   1,
+   1.0,
+   2026,
+   "analogia e interpretação em crime informático sem invasão",
+   "PR26 Q3",
+   103,
+   0.9392,
+   4
+  ],
+  [
+   "ML",
+   "Maus-tratos infantis",
+   "★",
+   1,
+   1,
+   1.0,
+   2025,
+   "Síndromes de maus-tratos infantis",
+   "MG25 Q73",
+   104,
+   0.942,
+   4
+  ],
+  [
+   "LPE",
+   "Migração ilegal",
+   "★",
+   1,
+   1,
+   1.0,
+   2026,
+   "promoção de migração ilegal sem finalidade de lucro",
+   "PR26 Q54",
+   105,
+   0.9448,
+   4
+  ],
+  [
+   "DC",
+   "Nacionalidade",
+   "★",
+   1,
+   1,
+   1.0,
+   2026,
+   "critérios de nacionalidade originária e filho de estrangeiro",
+   "PR26 Q63",
+   106,
+   0.9475,
+   4
+  ],
+  [
+   "DCIV",
+   "Obrigações",
+   "★",
+   1,
+   1,
+   1.0,
+   2025,
+   "Cessão de crédito, pagamento ao cedente e exceções",
+   "PI25 Q60",
+   107,
+   0.9503,
+   4
+  ],
+  [
+   "DP",
+   "Organizações Criminosas",
+   "★",
+   1,
+   1,
+   1.0,
+   2026,
+   "conceito e estrutura, domínio social",
+   "PR26 Q15",
+   108,
+   0.953,
+   4
+  ],
+  [
+   "DCIV",
+   "Pessoa jurídica",
+   "★",
+   1,
+   1,
+   1.0,
+   2025,
+   "Teorias da natureza da pessoa jurídica e responsabilidade pe",
+   "MG25 Q30",
+   109,
+   0.9558,
+   4
+  ],
+  [
+   "DCIV",
+   "Pessoa natural",
+   "★",
+   1,
+   1,
+   1.0,
+   2025,
+   "Teorias do início da personalidade e nascituro",
+   "MG25 Q26",
+   110,
+   0.9586,
+   4
+  ],
+  [
+   "DA",
+   "Poderes administrativos e abuso de poder",
+   "★",
+   1,
+   1,
+   1.0,
+   2026,
+   "poder de polícia em fiscalização",
+   "PR26 Q74",
+   111,
+   0.9613,
+   4
+  ],
+  [
+   "DPP",
+   "Prisão em flagrante",
+   "★",
+   1,
+   1,
+   1.0,
+   2026,
+   "flagrante em roubo de veículo, prisão dias depois",
+   "PR26 Q32",
+   112,
+   0.9641,
+   4
+  ],
+  [
+   "LPE",
+   "Proteção a testemunhas",
+   "★",
+   1,
+   1,
+   1.0,
+   2025,
+   "Medidas de proteção a testemunhas ameaçadas (Lei 9.807)",
+   "PI25 Q52",
+   113,
+   0.9669,
+   4
+  ],
+  [
+   "ML",
+   "Traumatologia e balística",
+   "★",
+   1,
+   1,
+   1.0,
+   2025,
+   "orlas de disparo de arma de fogo",
+   "PI25 Q80",
+   114,
+   0.9696,
+   4
+  ],
+  [
+   "DPP",
+   "Tribunal do Júri",
+   "★",
+   1,
+   1,
+   1.0,
+   2026,
+   "procedimento, quesitos e votação",
+   "PR26 Q27",
+   115,
+   0.9724,
+   4
+  ],
+  [
+   "DP",
+   "Crimes contra a paz pública",
+   "★",
+   1,
+   1,
+   0.6,
+   2022,
+   "Constituição de milícia privada e o verbo custear",
+   "AM22 Q30",
+   116,
+   0.974,
+   4
+  ],
+  [
+   "DH",
+   "Direitos humanos e atividade policial",
+   "★",
+   1,
+   1,
+   0.6,
+   2022,
+   "liberdade de expressão de policiais",
+   "AM22 Q98",
+   117,
+   0.9757,
+   4
+  ],
+  [
+   "DC",
+   "Direitos políticos e partidos",
+   "★",
+   1,
+   1,
+   0.6,
+   2022,
+   "Nacionalidade nata e elegibilidade para deputado federal",
+   "AM22 Q8",
+   118,
+   0.9773,
+   4
+  ],
+  [
+   "ML",
+   "Identificação médico-legal",
+   "★",
+   1,
+   1,
+   0.6,
+   2022,
+   "Requisitos para aceitar um método de identificação humana",
+   "AM22 Q78",
+   119,
+   0.979,
+   4
+  ],
+  [
+   "DP",
+   "Institutos despenalizadores",
+   "★",
+   1,
+   1,
+   0.6,
+   2022,
+   "Instituto despenalizador aplicável a qualquer categoria de i",
+   "AM22 Q17",
+   120,
+   0.9807,
+   4
+  ],
+  [
+   "DC",
+   "Interpretação constitucional",
+   "★",
+   1,
+   1,
+   0.6,
+   2022,
+   "Norma como resultado decisório da interpretação constitucion",
+   "AM22 Q3",
+   121,
+   0.9823,
+   4
+  ],
+  [
+   "DA",
+   "Licitações e contratos",
+   "★",
+   1,
+   1,
+   0.6,
+   2022,
+   "Forma de contratação para locação de imóvel como depósito",
+   "AM22 Q64",
+   122,
+   0.984,
+   4
+  ],
+  [
+   "ML",
+   "Psiquiatria forense",
+   "★",
+   1,
+   1,
+   0.6,
+   2022,
+   "Fatores que afetam imputabilidade e capacidade de testemunha",
+   "AM22 Q79",
+   123,
+   0.9856,
+   4
+  ],
+  [
+   "DP",
+   "Teoria do crime e bem jurídico",
+   "★",
+   1,
+   1,
+   0.6,
+   2022,
+   "Identificação de bem jurídico coletivo aparente",
+   "AM22 Q18",
+   124,
+   0.9873,
+   4
+  ],
+  [
+   "DAMB",
+   "Unidades de conservação e florestas",
+   "★",
+   1,
+   1,
+   0.6,
+   2022,
+   "Unidade de uso sustentável com cobertura florestal nativa",
+   "AM22 Q69",
+   125,
+   0.989,
+   4
+  ],
+  [
+   "DP",
+   "Culpabilidade e imputabilidade",
+   "★",
+   1,
+   1,
+   0.5,
+   2021,
+   "Obediência hierárquica no transporte de arma por funcionária",
+   "RN21 Q21",
+   126,
+   0.9903,
+   4
+  ],
+  [
+   "DP",
+   "Erro de tipo e de proibição",
+   "★",
+   1,
+   1,
+   0.5,
+   2021,
+   "Amigo induzido a erro retira televisão alheia; autoria media",
+   "RN21 Q23",
+   127,
+   0.9917,
+   4
+  ],
+  [
+   "DP",
+   "Ilicitude e excludentes",
+   "★",
+   1,
+   1,
+   0.5,
+   2021,
+   "Legítima defesa após agressão anterior com reação armada",
+   "RN21 Q19",
+   128,
+   0.9931,
+   4
+  ],
+  [
+   "DFT",
+   "Impostos municipais",
+   "★",
+   1,
+   1,
+   0.5,
+   2021,
+   "ITBI progressivo sobre domínio útil de terreno de marinha",
+   "RN21 Q79",
+   129,
+   0.9945,
+   4
+  ],
+  [
+   "DFT",
+   "Orçamento público",
+   "★",
+   1,
+   1,
+   0.5,
+   2021,
+   "Lei complementar para PPA, LDO e LOA",
+   "RN21 Q77",
+   130,
+   0.9959,
+   4
+  ],
+  [
+   "DAMB",
+   "Política urbana",
+   "★",
+   1,
+   1,
+   0.5,
+   2021,
+   "parcelamento e edificação compulsórios, Estatuto da Cidade",
+   "RN21 Q85",
+   131,
+   0.9972,
+   4
+  ],
+  [
+   "DFT",
+   "Responsabilidade fiscal e transparência",
+   "★",
+   1,
+   1,
+   0.5,
+   2021,
+   "Divulgação fiscal só impressa e bloqueio de transferências v",
+   "RN21 Q76",
+   132,
+   0.9986,
+   4
+  ],
+  [
+   "DFT",
+   "Sistema tributário e fiscalização",
+   "★",
+   1,
+   1,
+   0.5,
+   2021,
+   "Auxílio de força pública estadual a auditor federal em fisca",
+   "RN21 Q78",
+   133,
+   1.0,
+   4
+  ]
+ ],
+ "bank": [
+  [
+   "PCAM22_DEL",
+   1,
+   "DC",
+   "Teoria da Constituição",
+   "Classificação de Constituição quanto a origem, conteúdo e estabilidade",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   2,
+   "DC",
+   "Direitos e garantias fundamentais e remédios",
+   "Cabimento de ação contra omissão legislativa regulamentadora",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   3,
+   "DC",
+   "Interpretação constitucional",
+   "Norma como resultado decisório da interpretação constitucional",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   4,
+   "DC",
+   "Poderes, processo legislativo e controle",
+   "Limites à reforma constitucional e proposta já rejeitada",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   5,
+   "DC",
+   "Poderes, processo legislativo e controle",
+   "Efeitos de ADPF contra lei municipal",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   6,
+   "DC",
+   "Poderes, processo legislativo e controle",
+   "Instrumento para submeter tese controversa ao STF",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   7,
+   "DC",
+   "Poderes, processo legislativo e controle",
+   "Alterações legais sobre servidor efetivo e garantias funcionais",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   8,
+   "DC",
+   "Direitos políticos e partidos",
+   "Nacionalidade nata e elegibilidade para deputado federal",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   9,
+   "DC",
+   "Direitos e garantias fundamentais e remédios",
+   "Efeitos de mandado de injunção coletivo sobre individual",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   10,
+   "DC",
+   "Direitos e garantias fundamentais e remédios",
+   "Acesso a informações públicas por não cidadão",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   11,
+   "DC",
+   "Organização do Estado e competências",
+   "Competência estadual para regular atividade de despachantes",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   12,
+   "DC",
+   "Organização do Estado e competências",
+   "Requisitos constitucionais para cargos em comissão",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   13,
+   "DC",
+   "Poderes, processo legislativo e controle",
+   "Prisão em flagrante de parlamentar federal",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   14,
+   "DC",
+   "Poderes, processo legislativo e controle",
+   "Foro para anular sanção disciplinar aplicada pelo CNJ",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   15,
+   "DC",
+   "Direitos e garantias fundamentais e remédios",
+   "Licença e controle prévio sobre imprensa escrita",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   16,
+   "DP",
+   "Princípios penais",
+   "Princípios do garantismo penal e suas implicações",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   17,
+   "DP",
+   "Institutos despenalizadores",
+   "Instituto despenalizador aplicável a qualquer categoria de infração",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   18,
+   "DP",
+   "Teoria do crime e bem jurídico",
+   "Identificação de bem jurídico coletivo aparente",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   19,
+   "DP",
+   "Crimes contra o patrimônio",
+   "Posse de objetos provenientes de crime anterior",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   20,
+   "DP",
+   "Crimes contra o patrimônio",
+   "Compatibilidade da insignificância com modalidades de furto",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   21,
+   "DP",
+   "Princípios penais",
+   "Crime em que a insignificância é admitida",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   22,
+   "DP",
+   "Crimes contra a Administração Pública e a Justiça",
+   "Consumação do descaminho e papel do pagamento do tributo",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   23,
+   "DP",
+   "Crimes contra a Administração Pública e a Justiça",
+   "Denunciação caluniosa com investigação de fatos diversos",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   24,
+   "DP",
+   "Crimes contra a Administração Pública e a Justiça",
+   "Indicações políticas sem vantagem ilícita comprovada",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   25,
+   "DP",
+   "Extinção da punibilidade e prescrição",
+   "Efeitos do acórdão condenatório sobre a prescrição",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   26,
+   "DP",
+   "Crimes contra a dignidade sexual",
+   "Concurso entre estupro e atentado violento ao pudor após Lei 12.015",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   27,
+   "DP",
+   "Crimes contra o patrimônio",
+   "Apropriação indébita de pequeno valor por réu primário",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   28,
+   "DP",
+   "Crimes contra a Administração Pública e a Justiça",
+   "Exigência reiterada de vantagem por ocupante de cargo, servidoras comissionadas",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   29,
+   "DP",
+   "Crimes contra a fé e a saúde pública",
+   "Falsidade ideológica: elementos do tipo e modalidades de execução",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   30,
+   "DP",
+   "Crimes contra a paz pública",
+   "Constituição de milícia privada e o verbo custear",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   31,
+   "DPP",
+   "Prisão preventiva, cautelares e liberdade provisória",
+   "Contemporaneidade como requisito da prisão preventiva",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   32,
+   "DPP",
+   "Prisão preventiva, cautelares e liberdade provisória",
+   "Novos requisitos da prisão temporária após decisão do STF",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   33,
+   "DPP",
+   "Ação penal",
+   "Admissibilidade da denúncia e possibilidade de emenda da inicial",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   34,
+   "DPP",
+   "Prisão preventiva, cautelares e liberdade provisória",
+   "Preventiva, conversão do flagrante e presunção de não culpabilidade",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   35,
+   "DPP",
+   "Atos processuais, recursos e exceções",
+   "Meio cabível para efeito suspensivo ao recurso em sentido estrito",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   36,
+   "DPP",
+   "Medidas assecuratórias",
+   "Requisitos probatórios do sequestro criminal (art. 126 CPP)",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   37,
+   "DPP",
+   "Atos processuais, recursos e exceções",
+   "Titulares da prerrogativa de contagem de prazos em dobro",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   38,
+   "DPP",
+   "Ação penal",
+   "Efeitos do recebimento de aditamento da denúncia sobre a prescrição",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   39,
+   "DPP",
+   "Medidas assecuratórias",
+   "Requisitos do sequestro especial de bens",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   40,
+   "DPP",
+   "Provas e busca e apreensão",
+   "Condução coercitiva de colaboradora ouvida como testemunha",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   41,
+   "DPP",
+   "Ação penal",
+   "Coisa julgada e nova ação por roubo após condenação por receptação",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   42,
+   "DPP",
+   "Provas e busca e apreensão",
+   "Validade do reconhecimento fotográfico segundo o STJ",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   43,
+   "DPP",
+   "Execução penal e progressão",
+   "Requisitos objetivos e subjetivos para concessão de benefícios",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   44,
+   "DPP",
+   "Execução penal e progressão",
+   "Falta grave e regressão de regime (art. 118 LEP)",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   45,
+   "DPP",
+   "Execução penal e progressão",
+   "Pressupostos da prisão domiciliar (art. 117 LEP)",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   46,
+   "LPE",
+   "Crimes de trânsito (CTB)",
+   "Alteração de norma administrativa de velocidade e efeitos sobre crime",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   47,
+   "LPE",
+   "Lavagem de dinheiro",
+   "Arresto, sequestro e hipoteca legal na Lei 9.613",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   48,
+   "LPE",
+   "Lavagem de dinheiro",
+   "Standard probatório para medidas assecuratórias da Lei 9.613",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   49,
+   "LPE",
+   "Organizações Criminosas",
+   "Acesso do delatado aos elementos de colaboração premiada",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   50,
+   "LPE",
+   "Organizações Criminosas",
+   "Conexão entre organização criminosa e infrações em seu contexto",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   51,
+   "LPE",
+   "Crimes contra a ordem tributária",
+   "Competência para crime tributário após transferência de recuperação judicial",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   52,
+   "LPE",
+   "ECA – crimes",
+   "Concurso entre posse e compartilhamento de pornografia infantojuvenil",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   53,
+   "LPE",
+   "Estatuto do Desarmamento",
+   "Coautoria ou participação no transporte ilegal de munições",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   54,
+   "LPE",
+   "Lei de Drogas",
+   "Pedido defensivo de perícia de dependência química em tráfico",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   55,
+   "LPE",
+   "Crimes contra a ordem tributária",
+   "Insignificância e reiteração em sonegação de ICMS",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   56,
+   "LPE",
+   "Estatuto do Desarmamento",
+   "Enquadramento de posse ou porte de arma na residência",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   57,
+   "LPE",
+   "Organizações Criminosas",
+   "Direito ao silêncio de colaboradora intimada como testemunha",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   58,
+   "LPE",
+   "Lei Maria da Penha",
+   "Agressões verbais entre ex-cônjuges e incidência da lei",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   59,
+   "LPE",
+   "Organizações Criminosas",
+   "Acesso do delatado a acordos e Súmula Vinculante 14",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   60,
+   "LPE",
+   "Interceptação telefônica",
+   "Fundamentação per relationem em interceptação segundo o STJ",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   61,
+   "DA",
+   "Agentes públicos e regime disciplinar",
+   "Perda da função de policial por violação de sigilo funcional",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   62,
+   "DA",
+   "Agentes públicos e regime disciplinar",
+   "Vinculação remuneratória de delegados a ministros do STF",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   63,
+   "DA",
+   "Controle da Administração",
+   "Prazo de análise pelo Tribunal de Contas de aposentadoria inicial",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   64,
+   "DA",
+   "Licitações e contratos",
+   "Forma de contratação para locação de imóvel como depósito",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   65,
+   "DA",
+   "Agentes públicos e regime disciplinar",
+   "Revisão de PAD conforme estatuto policial amazonense",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   66,
+   "DA",
+   "Agentes públicos e regime disciplinar",
+   "Constitucionalidade de paridade e integralidade para policiais inativos",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   67,
+   "DAMB",
+   "Crimes ambientais",
+   "Destino de animais silvestres maltratados apreendidos pela polícia",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   68,
+   "DAMB",
+   "Crimes ambientais",
+   "Poluição hídrica com dano à saúde e interrupção do abastecimento",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   69,
+   "DAMB",
+   "Unidades de conservação e florestas",
+   "Unidade de uso sustentável com cobertura florestal nativa",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   70,
+   "DAMB",
+   "Princípios do direito ambiental",
+   "Proteção ambiental para presentes e futuras gerações",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   71,
+   "DAMB",
+   "Responsabilidade ambiental",
+   "Dano ambiental de empresa licenciada segundo o STJ",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   72,
+   "DAMB",
+   "Crimes ambientais",
+   "Fiel depositário de caminhão apreendido por transporte ilegal de madeira",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   73,
+   "DFT",
+   "Direito tributário",
+   "Divulgação de dados de contribuintes sem quebra de sigilo fiscal",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   74,
+   "DFT",
+   "Direito financeiro",
+   "Restrições da LRF ao Executivo com excesso de despesa de pessoal",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   75,
+   "DFT",
+   "Direito tributário",
+   "Tributos sobre aquisição e propriedade de sede sindical",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   76,
+   "DFT",
+   "Direito financeiro",
+   "Normas constitucionais sobre orçamento, iniciativa de leis e vinculação de receitas",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   77,
+   "DFT",
+   "Direito tributário",
+   "Modalidade de lançamento cabível em caso de sonegação de ICMS",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   78,
+   "ML",
+   "Identificação médico-legal",
+   "Requisitos para aceitar um método de identificação humana",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   79,
+   "ML",
+   "Psiquiatria forense",
+   "Fatores que afetam imputabilidade e capacidade de testemunhar",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   80,
+   "ML",
+   "Traumatologia forense",
+   "Classificação das feridas e suas características",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   81,
+   "ML",
+   "Tanatologia",
+   "Fenômenos cadavéricos e ordem de surgimento",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   82,
+   "ML",
+   "Sexologia forense",
+   "Lesões himenais e seu significado forense",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   83,
+   "ML",
+   "Asfixias e causa jurídica da morte",
+   "Enforcamento com ferida torácica: dinâmica e causa jurídica da morte",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   84,
+   "ML",
+   "Local de crime e cadeia de custódia",
+   "Etapas de preservação de provas após o pacote anticrime",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   85,
+   "ML",
+   "Local de crime e cadeia de custódia",
+   "Primeira providência da autoridade ao chegar a local de fato",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   86,
+   "ML",
+   "Perícia e laudo",
+   "Prazo e requisitos do laudo pericial",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   87,
+   "ML",
+   "Perícia e laudo",
+   "Conceito de corpo de delito e exame de corpo de delito",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   88,
+   "ML",
+   "Perícias, laudos e cadeia de custódia",
+   "vestígio, indício e infração transeunte",
+   "ANULADA",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   89,
+   "CRIM",
+   "Escolas criminológicas",
+   "teorias ecológicas e consensuais norte-americanas",
+   "ANULADA",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   90,
+   "CRIM",
+   "Criminologias críticas e contemporâneas",
+   "racismo e seletividade penal",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   91,
+   "CRIM",
+   "Escolas criminológicas",
+   "labelling approach e desvio",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   92,
+   "CRIM",
+   "Escolas criminológicas",
+   "iluminismo penal e Beccaria",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   93,
+   "CRIM",
+   "Prevenção do delito e teorias da pena",
+   "sistema prisional e estado de coisas inconstitucional",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   94,
+   "CRIM",
+   "Criminologias críticas e contemporâneas",
+   "criminologia crítica e crítica do sistema penal",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   95,
+   "DH",
+   "Sistema global (ONU) e tratados",
+   "Declaração Universal dos Direitos Humanos",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   96,
+   "DH",
+   "Sistema global (ONU) e tratados",
+   "Convenção contra a Tortura",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   97,
+   "DH",
+   "Uso da força policial",
+   "armas menos letais no sistema prisional",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   98,
+   "DH",
+   "Direitos humanos e atividade policial",
+   "liberdade de expressão de policiais",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   99,
+   "DH",
+   "Estatuto da Pessoa com Deficiência",
+   "conscientização e deveres do Estado",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCAM22_DEL",
+   100,
+   "DH",
+   "Sistema interamericano",
+   "efeitos de sentença da Corte IDH",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   1,
+   "DA",
+   "Responsabilidade civil do Estado",
+   "Morte em operação policial",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   2,
+   "DA",
+   "Atos e processo administrativo",
+   "Prazos, decadência, revogação, controle judicial e provas ilícitas",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   3,
+   "LI",
+   "Organização e atribuições",
+   "Órgãos de administração da PCMG na Lei Orgânica",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   4,
+   "DA",
+   "Controle da Administração",
+   "Mandado de segurança: cabimento, recursos, desistência, juros, liminar coletiva",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   5,
+   "DA",
+   "Princípios e serviços públicos",
+   "Concurso, isonomia, não autoincriminação, eficiência e símbolos religiosos",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   6,
+   "DA",
+   "Agentes públicos e regime disciplinar",
+   "Falta disciplinar de servidora inimputável reconhecida na esfera penal",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   7,
+   "DA",
+   "Agentes públicos e regime disciplinar",
+   "Supressão de vantagens de policial processado criminalmente",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   8,
+   "DA",
+   "Princípios e serviços públicos",
+   "Poder de polícia: prescrição de multas, taxas, discricionariedade",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   9,
+   "DA",
+   "Agentes públicos e regime disciplinar",
+   "Regime previdenciário do art. 40 da CF após EC 103/2019",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   10,
+   "LI",
+   "Regime disciplinar",
+   "Lei 5.406/1969: competências e transgressões",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   11,
+   "LI",
+   "Regime disciplinar",
+   "PAD contra delegado: defesa, defensoria e instauração",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   12,
+   "LI",
+   "Regime disciplinar",
+   "Vedações funcionais de policiais civis: críticas, sigilo, recusa de encargos",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   13,
+   "LI",
+   "Organização e atribuições",
+   "LC 129/2013: autonomia, subordinações, conceito de investigação criminal",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   14,
+   "LI",
+   "Organização e atribuições",
+   "Avocação de inquérito para correição e órgão competente",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   15,
+   "LI",
+   "Carreira, provimento e promoção",
+   "Remoção por conveniência da disciplina: procedimento, revisão, auxílios",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   16,
+   "DC",
+   "Organização do Estado e competências",
+   "Limites do poder constituinte decorrente reformador",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   17,
+   "DC",
+   "Organização do Estado e competências",
+   "Participação municipal no saneamento e estrutura territorial estadual",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   18,
+   "DC",
+   "Direitos e garantias fundamentais e remédios",
+   "Extradição de brasileiro nato no exterior e nacionalidade",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   19,
+   "DC",
+   "Teoria da Constituição",
+   "Eficácia limitada versus lei anterior de eficácia plena",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   20,
+   "DC",
+   "Direitos e garantias fundamentais e remédios",
+   "Gravação ambiental por um dos interlocutores como prova",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   21,
+   "DC",
+   "Poderes, processo legislativo e controle",
+   "Emenda parlamentar ampliando fato gerador de taxa; veto derrubado",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   22,
+   "DC",
+   "Teoria da Constituição",
+   "Interpretação constitucional e realismo jurídico",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   23,
+   "DC",
+   "Poderes, processo legislativo e controle",
+   "Militar convidado para função em estatal: efeitos na carreira",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   24,
+   "DC",
+   "Poderes, processo legislativo e controle",
+   "Chegada ao STF por recurso extraordinário no controle difuso",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   25,
+   "DC",
+   "Direitos e garantias fundamentais e remédios",
+   "Políticas para grupos excluídos: igualdade material, discriminação reversa",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   26,
+   "DCIV",
+   "Pessoa natural",
+   "Teorias do início da personalidade e nascituro",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   27,
+   "DCIV",
+   "Responsabilidade civil",
+   "Dano moral por exposição de pai em vídeo viral",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   28,
+   "DCIV",
+   "Estatutos e legislação especial",
+   "Preferência em vaga de estacionamento: idoso e pessoa com deficiência",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   29,
+   "DCIV",
+   "Bens",
+   "Bens que não são móveis pelo Código Civil, em crimes patrimoniais",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   30,
+   "DCIV",
+   "Pessoa jurídica",
+   "Teorias da natureza da pessoa jurídica e responsabilidade penal",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   31,
+   "DP",
+   "Aplicação da pena",
+   "Multa, regime inicial e menoridade relativa em roubo tentado",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   32,
+   "DP",
+   "Crimes contra o patrimônio",
+   "Dano qualificado, ação penal e concurso de crimes",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   33,
+   "DP",
+   "Crimes contra a Administração Pública e a Justiça",
+   "Irmão que auxilia autor de homicídio a fugir da polícia",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   34,
+   "DP",
+   "Crimes contra a pessoa",
+   "Lesão corporal contra delegado: qualificadoras e aumentos",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   35,
+   "DP",
+   "Aplicação da pena",
+   "Furtos em residências vizinhas: continuidade delitiva ou concurso formal",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   36,
+   "DP",
+   "Crimes contra a dignidade sexual",
+   "Exploração de prostituição de adolescente de 16 anos",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   37,
+   "DP",
+   "Aplicação da pena",
+   "Limite de cumprimento e unificação de penas",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   38,
+   "DP",
+   "Aplicação da pena",
+   "Medida de segurança: prazo, perícia, desinternação condicional",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   39,
+   "DP",
+   "Crimes contra a fé e a saúde pública",
+   "Falsidades ideológica e documental, público e particular, dolo",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   40,
+   "DP",
+   "Aplicação da pena",
+   "Suspensão condicional da pena: condições e revogação",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   41,
+   "DP",
+   "Crimes contra a Administração Pública e a Justiça",
+   "Concorrência culposa em peculato doloso de colega",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   42,
+   "LPE",
+   "Lei de Drogas",
+   "Afirmativa incorreta sobre a Lei de Drogas",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   43,
+   "LPE",
+   "Lei Maria da Penha",
+   "Formas de violência: dano emocional e retenção de documentos",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   44,
+   "LPE",
+   "Crimes de trânsito (CTB)",
+   "Agravantes dos crimes de trânsito",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   45,
+   "LPE",
+   "Crimes ambientais",
+   "Penas restritivas aplicáveis a pessoa jurídica em crime ambiental",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   46,
+   "DPP",
+   "Inquérito policial e investigação",
+   "Atos do inquérito e destino dos autos",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   47,
+   "LPE",
+   "Prisão temporária",
+   "Crimes em que não cabe prisão temporária",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   48,
+   "DPP",
+   "Prisão preventiva, cautelares e liberdade provisória",
+   "Fiança pela autoridade policial e obrigações do afiançado",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   49,
+   "DPP",
+   "Provas e busca e apreensão",
+   "Restituição de coisas apreendidas: decisão e procedimento",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   50,
+   "DPP",
+   "Prisão preventiva, cautelares e liberdade provisória",
+   "Hipótese vedada de prisão domiciliar substitutiva",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   51,
+   "DPP",
+   "Competência",
+   "Foro por prerrogativa de delegado, juiz estadual e promotor federal",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   52,
+   "DPP",
+   "Atos processuais, recursos e exceções",
+   "Recurso do MP contra relaxamento de flagrante",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   53,
+   "LPE",
+   "Juizados Especiais Criminais",
+   "Termo circunstanciado e atos da autoridade policial",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   54,
+   "DPP",
+   "Provas e busca e apreensão",
+   "Acareação entre acusado e testemunha",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   55,
+   "DPP",
+   "Outros temas",
+   "Acordo de não persecução penal: homologação e direitos da vítima",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   56,
+   "LPE",
+   "Organizações Criminosas",
+   "Ação controlada na lei de organizações criminosas",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   57,
+   "LPE",
+   "Execução Penal (LEP)",
+   "Percentual de progressão de regime em roubo com arma restrita",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   58,
+   "LPE",
+   "Lei Maria da Penha",
+   "Providências policiais no atendimento a vítima de violência doméstica",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   59,
+   "LPE",
+   "Crimes ambientais",
+   "Destinação de produtos, animais e instrumentos apreendidos em crime ambiental",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   60,
+   "LPE",
+   "Lei de Drogas",
+   "Apreensão e uso de veículos e bens em crimes de drogas",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   61,
+   "DH",
+   "Sistema interamericano",
+   "Composição e eleição da Comissão Interamericana",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   62,
+   "DH",
+   "Sistema global (ONU) e tratados",
+   "Convenção contra discriminação da mulher: trabalho",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   63,
+   "DH",
+   "Sistema interamericano",
+   "Composição da Corte Interamericana",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   64,
+   "DH",
+   "Sistema interamericano",
+   "Caso da Corte Interamericana não relacionado ao Brasil",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   65,
+   "DH",
+   "Sistema global (ONU) e tratados",
+   "Quem pode receber condição de refugiado",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   66,
+   "DH",
+   "Sistema global (ONU) e tratados",
+   "Agenda 2030 e Objetivos de Desenvolvimento Sustentável",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   67,
+   "DH",
+   "Teoria geral e incorporação de tratados",
+   "Eixos do Programa Nacional de Direitos Humanos",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   68,
+   "DH",
+   "Teoria geral e incorporação de tratados",
+   "Mecanismos constitucionais de proteção de direitos humanos",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   69,
+   "DH",
+   "Teoria geral e incorporação de tratados",
+   "Tratados com status de emenda constitucional",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   70,
+   "DH",
+   "Sistema global (ONU) e tratados",
+   "Convenção sobre pessoas com deficiência: afirmativa incorreta",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   71,
+   "ML",
+   "Antropologia forense",
+   "Associação de elementos a finalidades periciais",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   72,
+   "ML",
+   "Toxicologia forense",
+   "Síndromes de transporte de drogas no corpo",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   73,
+   "ML",
+   "Maus-tratos infantis",
+   "Síndromes de maus-tratos infantis",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   74,
+   "ML",
+   "Energia elétrica",
+   "Sinais e mecanismos de lesões por eletricidade",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   75,
+   "ML",
+   "Sexologia forense",
+   "Exames laboratoriais em crimes sexuais; estupro",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   76,
+   "CRIM",
+   "Escolas criminológicas",
+   "discursos criminológicos e seus autores",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   77,
+   "CRIM",
+   "Vitimologia",
+   "conceitos e síndromes em vitimologia",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   78,
+   "CRIM",
+   "Escolas criminológicas",
+   "escolas clássica e positivista",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   79,
+   "CRIM",
+   "Criminologias críticas e contemporâneas",
+   "tendência contemporânea da criminologia",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCMG25_DEL",
+   80,
+   "CRIM",
+   "Conceito, objeto e métodos",
+   "criminologia clínica",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   1,
+   "LI",
+   "Organização e atribuições",
+   "Cooperação entre Polícia Civil e Ministério Público; personalidade e competência",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   2,
+   "LI",
+   "Organização e atribuições",
+   "Composição e escolha do Conselho Superior da Polícia Civil",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   3,
+   "LI",
+   "Carreira, provimento e promoção",
+   "Promoção, exoneração e progressão na carreira de delegado",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   4,
+   "LI",
+   "Regime disciplinar",
+   "Formalidades e órgãos do processo disciplinar de policial civil",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   5,
+   "REG",
+   "Geografia, economia e realidade social",
+   "Definição da Mata dos Cocais no Piauí",
+   "D",
+   "Regional do Piauí: só referência de estilo, fora do ranking"
+  ],
+  [
+   "PCPI25_DEL",
+   6,
+   "REG",
+   "História do estado",
+   "Interiorização colonial do Piauí e sentido de pacificação",
+   "B",
+   "Regional do Piauí: só referência de estilo, fora do ranking"
+  ],
+  [
+   "PCPI25_DEL",
+   7,
+   "REG",
+   "Geografia, economia e realidade social",
+   "Medidas estaduais que elevaram o IDH piauiense 2000-2020",
+   "A",
+   "Regional do Piauí: só referência de estilo, fora do ranking"
+  ],
+  [
+   "PCPI25_DEL",
+   8,
+   "REG",
+   "Geografia, economia e realidade social",
+   "Interpretação de dados de feminicídios no Piauí na pandemia",
+   "B",
+   "Regional do Piauí: só referência de estilo, fora do ranking"
+  ],
+  [
+   "PCPI25_DEL",
+   9,
+   "REG",
+   "Geografia, economia e realidade social",
+   "Causas da exposição de jovens à violência em periferias de Teresina",
+   "C",
+   "Regional do Piauí: só referência de estilo, fora do ranking"
+  ],
+  [
+   "PCPI25_DEL",
+   10,
+   "REG",
+   "Geografia, economia e realidade social",
+   "Divisão territorial do Piauí, julgamento de afirmativas",
+   "E",
+   "Regional do Piauí: só referência de estilo, fora do ranking"
+  ],
+  [
+   "PCPI25_DEL",
+   11,
+   "REG",
+   "Geografia, economia e realidade social",
+   "Implicações sociais de iniciativa comunitária com serviços integrativos",
+   "D",
+   "Regional do Piauí: só referência de estilo, fora do ranking"
+  ],
+  [
+   "PCPI25_DEL",
+   12,
+   "REG",
+   "Política de segurança pública do Piauí",
+   "Objetivos do pacote de medidas de segurança piauiense",
+   "A",
+   "Regional do Piauí: só referência de estilo, fora do ranking"
+  ],
+  [
+   "PCPI25_DEL",
+   13,
+   "DC",
+   "Direitos e garantias fundamentais e remédios",
+   "Responsabilidade do Estado por bala perdida em operação policial",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   14,
+   "DC",
+   "Direitos e garantias fundamentais e remédios",
+   "Acesso a dados de celular apreendido em prisão por tráfico",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   15,
+   "DC",
+   "Poderes, processo legislativo e controle",
+   "Limites do controle de constitucionalidade sobre emendas",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   16,
+   "DC",
+   "Poderes, processo legislativo e controle",
+   "Poder investigatório do Ministério Público no STF",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   17,
+   "DC",
+   "Organização do Estado e competências",
+   "Atribuições e constitucionalidade das guardas municipais",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   18,
+   "DC",
+   "Direitos e garantias fundamentais e remédios",
+   "Juiz das garantias: competência e imparcialidade",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   19,
+   "DC",
+   "Organização do Estado e competências",
+   "Intervenção federal, estado de defesa e estado de sítio",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   20,
+   "DC",
+   "Poderes, processo legislativo e controle",
+   "Funções e efeitos das decisões dos tribunais de contas",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   21,
+   "DC",
+   "Poderes, processo legislativo e controle",
+   "Supremacia da Constituição e bloco de constitucionalidade",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   22,
+   "DC",
+   "Poderes, processo legislativo e controle",
+   "ADPF: omissões, modulação e legitimados",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   23,
+   "DA",
+   "Atos e processo administrativo",
+   "Licitação de bens comuns: modalidade e critério de julgamento (Lei 14.133)",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   24,
+   "DA",
+   "Agentes públicos e regime disciplinar",
+   "Improbidade por nomeação de cônjuge para cargo em comissão",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   25,
+   "DA",
+   "Atos e processo administrativo",
+   "Requisição administrativa de veículo em perseguição policial",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   26,
+   "DA",
+   "Organização administrativa",
+   "Atribuições de delegados segundo lei complementar estadual",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   27,
+   "DA",
+   "Princípios e serviços públicos",
+   "Classificação e regime de imóvel público ocupado por academia",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   28,
+   "DA",
+   "Atos e processo administrativo",
+   "Matriz de riscos em contratos administrativos (Lei 14.133)",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   29,
+   "DA",
+   "Responsabilidade civil do Estado",
+   "Teorias de responsabilidade civil do Estado no STF",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   30,
+   "DA",
+   "Atos e processo administrativo",
+   "Perfeição, validade e eficácia do ato administrativo",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   31,
+   "DA",
+   "Organização administrativa",
+   "Desconcentração e descentralização em órgão de polícia científica",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   32,
+   "DA",
+   "Agentes públicos e regime disciplinar",
+   "Infrações disciplinares puníveis com demissão de delegado",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   33,
+   "DP",
+   "Aplicação da pena",
+   "Execução de pena em regime fechado por peculato e associação",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   34,
+   "DP",
+   "Crimes contra a pessoa",
+   "Qualificadora de homicídio por função pública da vítima",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   35,
+   "DP",
+   "Crimes contra a dignidade sexual",
+   "Assédio sexual por superior contra estagiária menor",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   36,
+   "DP",
+   "Crimes contra a fé e a saúde pública",
+   "Introdução em circulação de moeda falsa fabricada por terceiro",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   37,
+   "DP",
+   "Crimes contra a Administração Pública e a Justiça",
+   "Imputação falsa de contravenção e denunciação caluniosa",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   38,
+   "LPE",
+   "Lei de Drogas",
+   "Circunstâncias judiciais e multa na Lei de Drogas",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   39,
+   "LPE",
+   "Lei Maria da Penha",
+   "Diretrizes de políticas contra violência doméstica",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   40,
+   "LPE",
+   "Crimes hediondos",
+   "Identificar crimes hediondos entre as condutas imputadas",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   41,
+   "DP",
+   "Crimes contra a Administração Pública e a Justiça",
+   "Concussão: exigência de pagamento por servidor para atendimento",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   42,
+   "DP",
+   "Crimes contra o patrimônio",
+   "Furto de bem de pequeno valor e insignificância",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   43,
+   "DP",
+   "Lei penal no tempo e no espaço",
+   "Lei penal em crime cometido em aeronave sobre o oceano",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   44,
+   "DP",
+   "Crimes contra o patrimônio",
+   "Concurso de pessoas em furto frustrado com divisão de tarefas",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   45,
+   "DPP",
+   "Ação penal",
+   "Perempção em ação penal privada",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   46,
+   "DPP",
+   "Competência",
+   "Desaforamento do júri e providências do juiz-presidente",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   47,
+   "DPP",
+   "Competência",
+   "Competência por continência",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   48,
+   "DPP",
+   "Prisão: regras gerais (algemas, BNMP)",
+   "Prisão especial para condenado diplomado em Direito",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   49,
+   "LPE",
+   "ECA – crimes",
+   "Apreensão de adolescente em coautoria com adulto",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   50,
+   "DPP",
+   "Atos processuais, recursos e exceções",
+   "Citação por edital de réu que se oculta",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   51,
+   "LPE",
+   "Interceptação telefônica",
+   "Captação ambiental de sinais eletromagnéticos: requisitos e prazo",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   52,
+   "LPE",
+   "Proteção a testemunhas",
+   "Medidas de proteção a testemunhas ameaçadas (Lei 9.807)",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   53,
+   "DPP",
+   "Inquérito policial e investigação",
+   "Avocação, indiciamento e tratamento protocolar do delegado (Lei 12.830)",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   54,
+   "LPE",
+   "Organizações Criminosas",
+   "Sigilo e acesso aos autos em colaboração premiada",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   55,
+   "DPP",
+   "Atos processuais, recursos e exceções",
+   "Tempo de debates no Júri com múltiplos réus",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   56,
+   "LPE",
+   "Prisão temporária",
+   "Crime investigado e conteúdo do mandado de prisão temporária",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   57,
+   "DCIV",
+   "Parte geral e pessoas",
+   "Início e extinção da personalidade de pessoas naturais e jurídicas",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   58,
+   "DCIV",
+   "Parte geral e pessoas",
+   "Desconsideração da personalidade jurídica em grupo econômico",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   59,
+   "DCIV",
+   "Responsabilidade civil",
+   "Efeitos da absolvição criminal sobre ação indenizatória",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   60,
+   "DCIV",
+   "Obrigações",
+   "Cessão de crédito, pagamento ao cedente e exceções",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   61,
+   "DCIV",
+   "Direito do consumidor",
+   "Vinculação do fornecedor a anúncio em rede social",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   62,
+   "DCIV",
+   "Família",
+   "Impedimentos matrimoniais por afinidade e parentesco socioafetivo",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   63,
+   "DH",
+   "Sistema global (ONU) e tratados",
+   "PIDESC e direitos de pessoa presa",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   64,
+   "DH",
+   "Sistema global (ONU) e tratados",
+   "PIDCP e pena de morte",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   65,
+   "DH",
+   "Sistema global (ONU) e tratados",
+   "direito à educação e escolha dos pais",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   66,
+   "DH",
+   "Sistema interamericano",
+   "petição de ONG e sistema de proteção",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   67,
+   "DH",
+   "Sistema global (ONU) e tratados",
+   "prisão arbitrária e desaparecimento",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   68,
+   "DH",
+   "Sistema global (ONU) e tratados",
+   "Regras Mínimas da ONU para tratamento de presos",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   69,
+   "DH",
+   "Teoria geral e incorporação de tratados",
+   "controle de convencionalidade e lei posterior",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   70,
+   "DH",
+   "Teoria geral e incorporação de tratados",
+   "colisão entre liberdade de expressão e honra",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   71,
+   "CRIM",
+   "Escolas criminológicas",
+   "escola liberal clássica",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   72,
+   "DP",
+   "Crimes contra o patrimônio",
+   "apropriação indébita previdenciária",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   73,
+   "LPE",
+   "Lei Maria da Penha",
+   "atendimento à vítima e não revitimização",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   74,
+   "CRIM",
+   "Escolas criminológicas",
+   "Sutherland e associação diferencial",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   75,
+   "CRIM",
+   "Prevenção do delito e teorias da pena",
+   "teoria das janelas quebradas",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   76,
+   "DPP",
+   "Provas e busca e apreensão",
+   "reconhecimento de pessoas e teses do STJ",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   77,
+   "ML",
+   "Antropologia e identificação",
+   "métodos de identificação humana",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   78,
+   "ML",
+   "Sexologia forense",
+   "estupro e exame de corpo de delito",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   79,
+   "ML",
+   "Tanatologia",
+   "cronotanatognose",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPI25_DEL",
+   80,
+   "ML",
+   "Traumatologia e balística",
+   "orlas de disparo de arma de fogo",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCPR26_DEL",
+   1,
+   "DP",
+   "Crimes contra a pessoa",
+   "infanticídio, concurso de pessoas, comunicabilidade de condição pessoal",
+   "C",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   2,
+   "DP",
+   "Crimes contra o patrimônio",
+   "princípio da insignificância em furto, reincidência",
+   "C",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   3,
+   "DP",
+   "Lei penal e interpretação",
+   "analogia e interpretação em crime informático sem invasão",
+   "D",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   4,
+   "DP",
+   "Crimes contra a Administração Pública e a Justiça",
+   "peculato versus apropriação indébita, conflito aparente",
+   "B",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   5,
+   "DP",
+   "Concurso de crimes",
+   "dano e furto qualificados, rompimento de obstáculo",
+   "B",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   6,
+   "DP",
+   "Concurso de crimes",
+   "tentativa de homicídio e perigo a terceiros",
+   "D",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   7,
+   "DP",
+   "Concurso de crimes",
+   "múltiplas condutas de tráfico no mesmo contexto",
+   "E",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   8,
+   "DP",
+   "Lei penal no tempo e no espaço",
+   "sucessão de leis com alteração de pena",
+   "C",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   9,
+   "DP",
+   "Lei penal no tempo e no espaço",
+   "tráfico permanente e lei nova mais gravosa",
+   "B",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   10,
+   "DP",
+   "Lei penal no tempo e no espaço",
+   "extraterritorialidade, estelionato contra estrangeiro no exterior",
+   "C",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   11,
+   "DP",
+   "Relação de causalidade",
+   "morte por infarto em imobilização policial, nexo causal",
+   "C",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   12,
+   "DP",
+   "Relação de causalidade",
+   "incêndio hospitalar após ferimento, causa superveniente",
+   "D",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   13,
+   "DP",
+   "Ação penal",
+   "ação privada, indivisibilidade, omissão quanto a coautor",
+   "B",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   14,
+   "DP",
+   "Crimes contra a Administração Pública e a Justiça",
+   "corrupção passiva e lavagem, autolavagem",
+   "A",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   15,
+   "DP",
+   "Organizações Criminosas",
+   "conceito e estrutura, domínio social",
+   "E",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   16,
+   "DP",
+   "Lei de Drogas",
+   "tráfico privilegiado e dedicação a atividades criminosas",
+   "C",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   17,
+   "DP",
+   "Contravenções penais",
+   "poluição sonora e necessidade de perícia",
+   "B",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   18,
+   "DP",
+   "Crimes contra a pessoa",
+   "induzimento ao suicídio de menor por grupo virtual",
+   "B",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   19,
+   "DP",
+   "Crimes contra o patrimônio",
+   "locação com documentos falsos e venda do veículo",
+   "A",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   20,
+   "DP",
+   "Crimes contra a Administração Pública e a Justiça",
+   "fraude em licitação, cartel, consumação",
+   "E",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   21,
+   "DPP",
+   "Prisão: regras gerais (algemas, BNMP)",
+   "presunção de inocência e uso de algemas",
+   "E",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   22,
+   "DPP",
+   "Prisão preventiva, cautelares e liberdade provisória",
+   "prisão temporária: prazos, soltura, requisitos",
+   "A",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   23,
+   "DPP",
+   "Inquérito policial e investigação",
+   "furto famélico e destino do inquérito",
+   "B",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   24,
+   "DPP",
+   "Provas e busca e apreensão",
+   "reconhecimento de pessoas por fotografia",
+   "C",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   25,
+   "DPP",
+   "Inquérito policial e investigação",
+   "defesa, denúncia anônima, indiciamento, ANPP no inquérito",
+   "D",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   26,
+   "DPP",
+   "Provas e busca e apreensão",
+   "prints de WhatsApp e cadeia de custódia",
+   "B",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   27,
+   "DPP",
+   "Tribunal do Júri",
+   "procedimento, quesitos e votação",
+   "D",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   28,
+   "DPP",
+   "Provas e busca e apreensão",
+   "investigado ouvido como testemunha, ilicitude por derivação",
+   "A",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   29,
+   "DPP",
+   "Competência",
+   "prefeito e médico, aborto com morte",
+   "E",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   30,
+   "DPP",
+   "Outros temas",
+   "sistema acusatório e poderes probatórios do juiz",
+   "C",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   31,
+   "DPP",
+   "Inquérito policial e investigação",
+   "prazo de conclusão do inquérito, investigado solto",
+   "D",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   32,
+   "DPP",
+   "Prisão em flagrante",
+   "flagrante em roubo de veículo, prisão dias depois",
+   "C",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   33,
+   "DPP",
+   "Colaboração premiada",
+   "legitimidade e corroboração das provas",
+   "B",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   34,
+   "DPP",
+   "Atos processuais, recursos e exceções",
+   "apelação defensiva e reformatio in pejus",
+   "A",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   35,
+   "DPP",
+   "Provas e busca e apreensão",
+   "exame de corpo de delito indireto em crime sexual",
+   "E",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   36,
+   "DPP",
+   "Outros temas",
+   "depoimento especial de crianças e adolescentes",
+   "C",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   37,
+   "DPP",
+   "Inquérito policial e investigação",
+   "inquérito paralisado há cinco anos, impugnação",
+   "B",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   38,
+   "DPP",
+   "Atos processuais, recursos e exceções",
+   "rejeição de denúncia por falta de justa causa, recurso",
+   "A",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   39,
+   "DPP",
+   "Prisão preventiva, cautelares e liberdade provisória",
+   "hipóteses de preventiva, identificar exceção",
+   "C",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   40,
+   "DPP",
+   "Provas e busca e apreensão",
+   "encontro fortuito em busca domiciliar e competência",
+   "E",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   41,
+   "LPE",
+   "Provas digitais",
+   "acesso a celular apreendido, espelhamento WhatsApp Web",
+   "D",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   42,
+   "LPE",
+   "Lei de Drogas",
+   "ingresso domiciliar baseado em denúncia anônima",
+   "C",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   43,
+   "LPE",
+   "Lei de Drogas",
+   "olheiro no tráfico e art. 37",
+   "D",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   44,
+   "LPE",
+   "Lavagem de dinheiro",
+   "medidas assecuratórias e perdimento extraordinário, Lei 15.358/2026",
+   "C",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   45,
+   "LPE",
+   "Lavagem de dinheiro",
+   "poderes do delegado em cautelares na lavagem",
+   "C",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   46,
+   "LPE",
+   "Lei de Tortura",
+   "perda do cargo como efeito da condenação",
+   "E",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   47,
+   "LPE",
+   "Interceptação telefônica",
+   "encontro fortuito e uso em outro inquérito",
+   "A",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   48,
+   "LPE",
+   "Organizações Criminosas",
+   "conduta de quem promove sem integrar a organização",
+   "B",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   49,
+   "LPE",
+   "Lei Maria da Penha",
+   "natureza da ação penal, desistência da vítima",
+   "C",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   50,
+   "LPE",
+   "ANPP e acordos penais",
+   "recusa ministerial e forma de controle",
+   "C",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   51,
+   "LPE",
+   "Execução Penal (LEP)",
+   "exame criminológico na progressão, gravidade abstrata",
+   "E",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   52,
+   "LPE",
+   "Crimes de trânsito (CTB)",
+   "racha com morte, dolo eventual ou culpa",
+   "A",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   53,
+   "LPE",
+   "Lei Antiterrorismo",
+   "incêndio de ônibus por motivação política",
+   "B",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   54,
+   "LPE",
+   "Migração ilegal",
+   "promoção de migração ilegal sem finalidade de lucro",
+   "C",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   55,
+   "LPE",
+   "Crimes hediondos",
+   "furto qualificado com explosivo e hediondez",
+   "D",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   56,
+   "LPE",
+   "Provas digitais",
+   "quebra da cadeia de custódia e efeitos no laudo",
+   "E",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   57,
+   "LPE",
+   "Crimes contra a ordem tributária",
+   "pagamento integral do tributo durante inquérito",
+   "A",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   58,
+   "LPE",
+   "Estelionato eletrônico",
+   "competência territorial em fraude via PIX",
+   "D",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   59,
+   "LPE",
+   "Organizações Criminosas",
+   "proposta de colaboração premiada ao delegado",
+   "B",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   60,
+   "LPE",
+   "Execução Penal (LEP)",
+   "destruição de tornozeleira eletrônica e flagrante",
+   "D",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   61,
+   "DC",
+   "Defesa do Estado e das instituições",
+   "estado de defesa, requisitos e incorreções",
+   "B",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   62,
+   "DC",
+   "Direitos e garantias fundamentais e remédios",
+   "colisão de direitos fundamentais em inquérito (enunciado cortado)",
+   "A",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   63,
+   "DC",
+   "Nacionalidade",
+   "critérios de nacionalidade originária e filho de estrangeiros a serviço",
+   "A",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   64,
+   "DC",
+   "Poderes, processo legislativo e controle",
+   "controle concentrado e iniciativa em reajuste remuneratório",
+   "B",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   65,
+   "DC",
+   "Ordem social",
+   "manifestação cultural e proteção animal",
+   "C",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   66,
+   "DC",
+   "Ordem social",
+   "gratuidade do ensino público e cursos de especialização",
+   "A",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   67,
+   "DC",
+   "Organização do Estado e competências",
+   "competência legislativa privativa da União em trânsito",
+   "A",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   68,
+   "DC",
+   "Poderes, processo legislativo e controle",
+   "competência originária do TJ em mandado de segurança",
+   "A",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   69,
+   "DC",
+   "Organização do Estado e competências",
+   "intervenção estadual em município, Constituição estadual",
+   "B",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   70,
+   "DC",
+   "Administração pública (arts. 37 a 41)",
+   "teto remuneratório na Constituição estadual",
+   "C",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   71,
+   "DA",
+   "Atos e processo administrativo",
+   "autotutela, anulação de ato ampliativo",
+   "A",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   72,
+   "DA",
+   "LINDB e decisão administrativa",
+   "motivação e consequências práticas na invalidação",
+   "C",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   73,
+   "DA",
+   "Licitações (Lei 14.133/2021)",
+   "responsabilidade solidária em contratação direta indevida",
+   "E",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   74,
+   "DA",
+   "Poderes administrativos e abuso de poder",
+   "poder de polícia em fiscalização",
+   "B",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   75,
+   "DA",
+   "Organização administrativa",
+   "desconcentração e descentralização",
+   "D",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   76,
+   "DA",
+   "Responsabilidade civil do Estado",
+   "responsabilidade objetiva e ação regressiva",
+   "E",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   77,
+   "DA",
+   "Abuso de autoridade",
+   "divergência interpretativa e finalidade específica",
+   "B",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   78,
+   "DA",
+   "LINDB e decisão administrativa",
+   "obstáculos reais do gestor no controle",
+   "E",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   79,
+   "DA",
+   "Licitações (Lei 14.133/2021)",
+   "fase preparatória e planejamento da contratação",
+   "A",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   80,
+   "DA",
+   "Improbidade administrativa",
+   "dolo e Lei 14.230/2021",
+   "D",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   81,
+   "LI",
+   "Organização e atribuições",
+   "competência do departamento de combate ao narcotráfico",
+   "C",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   82,
+   "LI",
+   "Carreira, provimento e promoção",
+   "demissão anulada e reintegração",
+   "D",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   83,
+   "LI",
+   "Carreira, provimento e promoção",
+   "lotação de cônjuges na mesma unidade",
+   "B",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   84,
+   "LI",
+   "Carreira, provimento e promoção",
+   "exame toxicológico e desenvolvimento na carreira",
+   "C",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   85,
+   "LI",
+   "Regime disciplinar",
+   "faltas injustificadas e inassiduidade",
+   "B",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   86,
+   "LI",
+   "Identificação criminal e perfil genético",
+   "coleta de material biológico de preso",
+   "E",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   87,
+   "LI",
+   "LGPD e proteção de dados",
+   "tratamento de dados tornados públicos",
+   "E",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   88,
+   "LI",
+   "Carreira, provimento e promoção",
+   "promoção por capacitação e níveis da carreira",
+   "E",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   89,
+   "LI",
+   "Organização e atribuições",
+   "níveis de assessoramento, instrumental e execução",
+   "D",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   90,
+   "LI",
+   "Direitos, vantagens e afastamentos",
+   "servidor da administração indireta nomeado Secretário de Estado",
+   "D",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   91,
+   "DH",
+   "Estatuto da Pessoa com Deficiência",
+   "oitiva de vítima com deficiência intelectual",
+   "C",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   92,
+   "DH",
+   "Direitos humanos e não discriminação",
+   "discriminação por orientação sexual e investigação",
+   "B",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   93,
+   "DH",
+   "Sistema global (ONU) e tratados",
+   "Agenda 2030 em política pública de segurança",
+   "B",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   94,
+   "DH",
+   "Sistema interamericano",
+   "Convenção Americana e providências do flagrante",
+   "C",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   95,
+   "DH",
+   "Uso da força policial",
+   "uso da força em prisão de investigado armado",
+   "C",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   96,
+   "ML",
+   "Traumatologia forense",
+   "relato de tortura e exame pericial",
+   "D",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   97,
+   "ML",
+   "Sexologia forense",
+   "estupro de vulnerável, gestação e DNA",
+   "C",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   98,
+   "CRIM",
+   "Cifras da criminalidade",
+   "registros após criação de delegacia especializada",
+   "A",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   99,
+   "ML",
+   "Perícias, laudos e cadeia de custódia",
+   "provas digitais em sextorsão",
+   "C",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCPR26_DEL",
+   100,
+   "ML",
+   "Antropologia e identificação",
+   "odontograma e identificação de cadáver",
+   "E",
+   "Gabarito preliminar (preliminar)"
+  ],
+  [
+   "PCRN21_DEL",
+   1,
+   "DC",
+   "Direitos e garantias fundamentais e remédios",
+   "Responsabilidade civil do Estado por crime de foragido; omissão e nexo",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   2,
+   "DC",
+   "Direitos e garantias fundamentais e remédios",
+   "Sigilo de correspondência; abertura de pacote suspeito por servidores",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   3,
+   "DC",
+   "Organização do Estado e competências",
+   "Emenda estadual de iniciativa parlamentar sobre infrações do governador",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   4,
+   "DC",
+   "Poderes, processo legislativo e controle",
+   "Vícios no trâmite de medida provisória sobre crimes de racismo",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   5,
+   "DC",
+   "Direitos e garantias fundamentais e remédios",
+   "Acesso de advogado a inquérito sigiloso; súmula vinculante",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   6,
+   "DC",
+   "Poderes, processo legislativo e controle",
+   "Pré-compreensão do intérprete na hermenêutica constitucional",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   7,
+   "DC",
+   "Poderes, processo legislativo e controle",
+   "Veto derrubado contra súmula vinculante; meios de impugnação no STF",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   8,
+   "DC",
+   "Poderes, processo legislativo e controle",
+   "Imunidade material de vereador por manifestações fora do município",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   9,
+   "DC",
+   "Organização do Estado e competências",
+   "Lei estadual fixando competência do TJ para mandado de segurança",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   10,
+   "DC",
+   "Poderes, processo legislativo e controle",
+   "Efeitos da declaração de inconstitucionalidade sobre coisa julgada",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   11,
+   "DC",
+   "Poderes, processo legislativo e controle",
+   "Alcance da inabilitação aplicada a ex-presidente em impeachment",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   12,
+   "DC",
+   "Organização do Estado e competências",
+   "Lei estadual sobre cadeiras adaptadas em escolas: competência legislativa",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   13,
+   "DC",
+   "Direitos e garantias fundamentais e remédios",
+   "Efeitos do mandado de injunção coletivo sobre ações individuais",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   14,
+   "DC",
+   "Organização do Estado e competências",
+   "Previdência diferenciada de policiais civis e competência legislativa",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   15,
+   "DC",
+   "Poderes, processo legislativo e controle",
+   "Recurso cabível contra sentença federal em ação de organismo internacional",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   16,
+   "DP",
+   "Aplicação da pena",
+   "Reincidência e maus antecedentes com condenação extinta por prescrição executória",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   17,
+   "DP",
+   "Crimes contra a pessoa",
+   "Omissão de socorro por nadadora diante de afogamento",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   18,
+   "DP",
+   "Crimes contra o patrimônio",
+   "Furto com restituição do celular; efeitos na tipicidade e pena",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   19,
+   "DP",
+   "Ilicitude e excludentes",
+   "Legítima defesa após agressão anterior com reação armada",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   20,
+   "DP",
+   "Crimes contra o patrimônio",
+   "Furto contra ascendente adotivo; comunicabilidade entre coautores",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   21,
+   "DP",
+   "Culpabilidade e imputabilidade",
+   "Obediência hierárquica no transporte de arma por funcionária",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   22,
+   "DP",
+   "Crimes contra a pessoa",
+   "Agressão a gestante com perda do bebê: lesão ou aborto",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   23,
+   "DP",
+   "Erro de tipo e de proibição",
+   "Amigo induzido a erro retira televisão alheia; autoria mediata",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   24,
+   "DP",
+   "Crimes contra o patrimônio",
+   "Estelionato com devolução parcial do valor pela autora",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   25,
+   "DP",
+   "Crimes contra a pessoa",
+   "Injúria racial pública: tipificação e ação penal",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   26,
+   "DP",
+   "Crimes contra a Administração Pública e a Justiça",
+   "Falso testemunho com retratação antes da sentença; causas de aumento",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   27,
+   "DP",
+   "Extinção da punibilidade e prescrição",
+   "Prescrição em crime permanente e desclassificação pelo júri",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   28,
+   "DP",
+   "Crimes contra a dignidade sexual",
+   "Conjunção carnal com adolescente de 13 anos consentida pelos pais",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   29,
+   "DP",
+   "Crimes contra a Administração Pública e a Justiça",
+   "Fiscal que exige produto sob ameaça de apreensão: concussão",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   30,
+   "DP",
+   "Lei penal no tempo e no espaço",
+   "Homicídio anterior à Lei do feminicídio investigado após vigência",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   31,
+   "DPP",
+   "Provas e busca e apreensão",
+   "Direito ao silêncio e limites de exigências ao investigado",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   32,
+   "DPP",
+   "Inquérito policial e investigação",
+   "Providências do promotor diante de inquérito sem provas essenciais",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   33,
+   "DPP",
+   "Inquérito policial e investigação",
+   "Conduta da autoridade policial diante de denúncia anônima",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   34,
+   "DPP",
+   "Outros temas",
+   "Acordo de não persecução penal e papel do delegado",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   35,
+   "DPP",
+   "Inquérito policial e investigação",
+   "Deveres de testemunha intimada em inquérito, inclusive parentes",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   36,
+   "DPP",
+   "Provas e busca e apreensão",
+   "Recusa a exame de DNA e exigência de ordem judicial",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   37,
+   "DPP",
+   "Prisão preventiva, cautelares e liberdade provisória",
+   "Fiança e liberdade em flagrante de furto reiterado pelo delegado",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   38,
+   "DPP",
+   "Outros temas",
+   "Incidente de insanidade mental na fase de inquérito",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   39,
+   "DPP",
+   "Competência",
+   "Competência territorial em crimes conexos em municípios distintos",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   40,
+   "DPP",
+   "Prisão: regras gerais (algemas, BNMP)",
+   "Flagrante esperado ou preparado na prisão de receptadores",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   41,
+   "DPP",
+   "Provas e busca e apreensão",
+   "Provas encontradas em endereço diverso do mandado de busca",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   42,
+   "DPP",
+   "Atos processuais, recursos e exceções",
+   "Habeas corpus contra indiciamento com indícios de legítima defesa",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   43,
+   "DPP",
+   "Prisão: regras gerais (algemas, BNMP)",
+   "Ausência de audiência de custódia e efeitos sobre a prisão",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   44,
+   "DPP",
+   "Ação penal",
+   "Injúria por faixa anônima: prazos, autoria e queixa",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   45,
+   "DPP",
+   "Provas e busca e apreensão",
+   "Sequestro de imóvel adquirido com proveito do crime e alienação",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   46,
+   "LPE",
+   "Outras leis especiais",
+   "Retratação da representação em ameaça e momento limite",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   47,
+   "LPE",
+   "Lei de Tortura",
+   "Tortura: tentativa, graça, anistia e omissão",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   48,
+   "LPE",
+   "Lei de Drogas",
+   "Tráfico de maconha por primário: majorante ou privilégio",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   49,
+   "LPE",
+   "Outras leis especiais",
+   "Lei Maria da Penha: lesão e ameaça contra ex-companheira",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   50,
+   "LPE",
+   "Estatuto do Desarmamento",
+   "Disparos e posse de arma sem registro: concurso e consunção",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   51,
+   "LPE",
+   "Outras leis especiais",
+   "Crimes de trânsito: empréstimo de veículo a não habilitado",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   52,
+   "LPE",
+   "Outras leis especiais",
+   "Lei de Execução Penal: faca em cela, falta grave no semiaberto",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   53,
+   "LPE",
+   "Crimes contra a ordem tributária",
+   "Sonegação por declaração falsa: natureza do crime e prescrição",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   54,
+   "LPE",
+   "Outras leis especiais",
+   "Crimes da antiga Lei de Licitações e jurisprudência superior",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   55,
+   "LPE",
+   "Outras leis especiais",
+   "Organização criminosa: ação controlada, infiltração, colaboração, sigilo",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   56,
+   "LPE",
+   "Juizados Especiais Criminais",
+   "Infrações de menor potencial ofensivo e institutos despenalizadores",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   57,
+   "LPE",
+   "Outras leis especiais",
+   "Execução penal: progressão, falta grave, exame criminológico, livramento",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   58,
+   "LPE",
+   "Prisão temporária",
+   "Prisão temporária em roubo majorado e requisitos",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   59,
+   "LPE",
+   "Outras leis especiais",
+   "Infiltração de agente em organização criminosa por representação do delegado",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   60,
+   "LPE",
+   "Lei de Drogas",
+   "Policial que avisa criminosos de operação: crimes da Lei de Drogas",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   61,
+   "DA",
+   "Atos e processo administrativo",
+   "Delegação de competência para decidir recursos hierárquicos",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   62,
+   "DA",
+   "Agentes públicos e regime disciplinar",
+   "Nepotismo em lei orgânica da polícia e entendimento do STF",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   63,
+   "DA",
+   "Agentes públicos e regime disciplinar",
+   "Exame psicotécnico sem previsão legal ou editalícia em concurso",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   64,
+   "DA",
+   "Agentes públicos e regime disciplinar",
+   "Improbidade: competência e indisponibilidade de bens",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   65,
+   "DA",
+   "Princípios e serviços públicos",
+   "Cultivo de plantas psicotrópicas e expropriação de imóvel",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   66,
+   "DA",
+   "Atos e processo administrativo",
+   "Acordo de leniência na Lei Anticorrupção: requisitos e legitimidade",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   67,
+   "DA",
+   "Responsabilidade civil do Estado",
+   "Morte de preso em estabelecimento prisional: responsabilidade estatal",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   68,
+   "DA",
+   "Controle da Administração",
+   "Competências do Tribunal de Contas estadual sobre pessoal",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   69,
+   "DA",
+   "Atos e processo administrativo",
+   "Discriminação a pessoa com deficiência na internet; remoção de conteúdo",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   70,
+   "DA",
+   "Agentes públicos e regime disciplinar",
+   "Prova emprestada de interceptação em processo disciplinar",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   71,
+   "DA",
+   "Agentes públicos e regime disciplinar",
+   "Atraso injustificado em inquéritos: classificação da infração disciplinar",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   72,
+   "DA",
+   "Organização administrativa",
+   "Atribuições do Colegiado de Delegados de Polícia Civil",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   73,
+   "DA",
+   "Organização administrativa",
+   "Órgãos de assessoramento da Delegacia-Geral",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   74,
+   "DA",
+   "Organização administrativa",
+   "Avocação, recursos de inquérito e conflitos de atribuição",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   75,
+   "DA",
+   "Organização administrativa",
+   "Retorno de delegado de mandato classista: lotação e inamovibilidade",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   76,
+   "DFT",
+   "Responsabilidade fiscal e transparência",
+   "Divulgação fiscal só impressa e bloqueio de transferências voluntárias",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   77,
+   "DFT",
+   "Orçamento público",
+   "Lei complementar para PPA, LDO e LOA",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   78,
+   "DFT",
+   "Sistema tributário e fiscalização",
+   "Auxílio de força pública estadual a auditor federal em fiscalização de ITR",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   79,
+   "DFT",
+   "Impostos municipais",
+   "ITBI progressivo sobre domínio útil de terreno de marinha",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   80,
+   "DFT",
+   "Direito tributário",
+   "representação fiscal e crimes contra a ordem tributária",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   81,
+   "DAMB",
+   "Princípios do direito ambiental",
+   "competência material ambiental comum",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   82,
+   "DAMB",
+   "Crimes ambientais",
+   "transformação de madeira de lei em carvão",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   83,
+   "DAMB",
+   "Responsabilidade ambiental",
+   "princípio do poluidor-pagador",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   84,
+   "DAMB",
+   "Crimes ambientais",
+   "poluição hídrica e mortandade de peixes",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   85,
+   "DAMB",
+   "Política urbana",
+   "parcelamento e edificação compulsórios, Estatuto da Cidade",
+   "B",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   86,
+   "ML",
+   "Asfixias e causa jurídica da morte",
+   "lesões e diagnóstico diferencial de asfixia mecânica",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   87,
+   "ML",
+   "Traumatologia forense",
+   "balística de projéteis de fuzil",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   88,
+   "ML",
+   "Toxicologia forense",
+   "classificação de substâncias psicoativas",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   89,
+   "ML",
+   "Asfixias e causa jurídica da morte",
+   "incêndio e gases tóxicos",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   90,
+   "ML",
+   "Antropologia forense",
+   "identificação de adolescente sem documento",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   91,
+   "DPP",
+   "Provas e busca e apreensão",
+   "prova pericial",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   92,
+   "DPP",
+   "Provas e busca e apreensão",
+   "exame de corpo de delito",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   93,
+   "DPP",
+   "Provas e busca e apreensão",
+   "confissão e silêncio",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   94,
+   "DPP",
+   "Provas e busca e apreensão",
+   "prova testemunhal",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   95,
+   "DPP",
+   "Provas e busca e apreensão",
+   "prova ilícita e impedimento do juiz",
+   "A",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   96,
+   "CRIM",
+   "Escolas criminológicas",
+   "anomia e estrutura social",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   97,
+   "CRIM",
+   "Vitimologia",
+   "vitimização secundária no atendimento policial",
+   "D",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   98,
+   "CRIM",
+   "Criminologias críticas e contemporâneas",
+   "seletividade penal e população carcerária",
+   "E",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   99,
+   "CRIM",
+   "Escolas criminológicas",
+   "labelling approach e criminologia crítica",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCRN21_DEL",
+   100,
+   "CRIM",
+   "Conceito, objeto e métodos",
+   "instâncias de controle social formal",
+   "C",
+   "Gabarito definitivo"
+  ],
+  [
+   "PCTO14_DEL",
+   1,
+   "LP",
+   "Interpretação e compreensão de texto",
+   "Interpretação de texto – cartaz e ficha técnica",
+   "C",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   2,
+   "LP",
+   "Interpretação e compreensão de texto",
+   "Interpretação de texto – informações implícitas",
+   "D",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   3,
+   "LP",
+   "Tipologia e gêneros textuais",
+   "Tipologia e gêneros – sinopse e sequência narrativa",
+   "B",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   4,
+   "LP",
+   "Argumentação",
+   "Argumentação – tese do texto",
+   "B",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   5,
+   "LP",
+   "Tipologia e gêneros textuais",
+   "Tipologia e gêneros – reportagem e suporte",
+   "A",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   6,
+   "LP",
+   "Morfologia e ortografia",
+   "Ortografia – Acordo Ortográfico",
+   "D",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   7,
+   "LP",
+   "Coesão, coerência e conectores",
+   "Coesão – referenciação",
+   "C",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   8,
+   "LP",
+   "Interpretação e compreensão de texto",
+   "Interpretação de texto – intertextualidade e paródia",
+   "A",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   9,
+   "REG",
+   "História do estado",
+   "História do Tocantins – identidade do norte goiano",
+   "A",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   10,
+   "REG",
+   "Geografia, economia e realidade social",
+   "Geografia do Tocantins – arroz irrigado e várzeas",
+   "B",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   11,
+   "REG",
+   "Geografia, economia e realidade social",
+   "Geografia do Tocantins – MATOPIBA e fronteira agrícola",
+   "C",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   12,
+   "REG",
+   "Geografia, economia e realidade social",
+   "Geografia do Tocantins – bacias hidrográficas (mapa)",
+   "D",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   13,
+   "REG",
+   "Geografia, economia e realidade social",
+   "Geografia do Tocantins – logística e corredor intermodal",
+   "C",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   14,
+   "REG",
+   "Geografia, economia e realidade social",
+   "Geografia do Tocantins – mosaico de unidades de conservação",
+   "A",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   15,
+   "LI",
+   "Regime disciplinar",
+   "Estatuto PC-TO – transgressão disciplinar, natureza",
+   "C",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   16,
+   "LI",
+   "Regime disciplinar",
+   "Estatuto PC-TO – comissão de processo disciplinar",
+   "D",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   17,
+   "LI",
+   "Carreira, provimento e promoção",
+   "Estatuto PC-TO – reversão (provimento)",
+   "B",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   18,
+   "LI",
+   "Regime disciplinar",
+   "Estatuto PC-TO – inassiduidade habitual (disciplinar)",
+   "A",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   19,
+   "LI",
+   "Organização e atribuições",
+   "Estatuto PC-TO – dia do policial civil",
+   "B",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   20,
+   "LI",
+   "Direitos, vantagens e afastamentos",
+   "Estatuto PC-TO – ajuda de custo (indenização) a alunos do curso",
+   "D",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   21,
+   "DP",
+   "Aplicação da pena",
+   "Aplicação da pena – reparação do dano após a denúncia (atenuante)",
+   "C",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   22,
+   "DP",
+   "Aplicação da pena",
+   "Aplicação da pena – prestação de serviços à comunidade",
+   "C",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   23,
+   "DP",
+   "Aplicação da pena",
+   "Aplicação da pena – pena de multa e dias-multa",
+   "A",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   24,
+   "DP",
+   "Aplicação da pena",
+   "Aplicação da pena – efeitos da condenação, perda do cargo",
+   "B",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   25,
+   "DP",
+   "Extinção da punibilidade e prescrição",
+   "Extinção da punibilidade – retratação",
+   "D",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   26,
+   "DP",
+   "Crimes contra o patrimônio",
+   "Crimes contra o patrimônio – ação penal condicionada (furto de coisa comum)",
+   "A",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   27,
+   "DP",
+   "Crimes contra a dignidade sexual",
+   "Crimes contra a dignidade sexual – segredo de justiça",
+   "B",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   28,
+   "DP",
+   "Crimes contra a família",
+   "Crimes contra o casamento – ação penal privada personalíssima",
+   "D",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   29,
+   "DP",
+   "Crimes contra a fé e a saúde pública",
+   "Crimes contra a fé pública – falsificação de cartão",
+   "C",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   30,
+   "DP",
+   "Crimes contra a Administração Pública e a Justiça",
+   "Crimes contra a Administração – corrupção passiva",
+   "A",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   31,
+   "DPP",
+   "Inquérito policial e investigação",
+   "Inquérito policial – arquivamento",
+   "B",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   32,
+   "DPP",
+   "Ação penal",
+   "Ação penal – prazo da denúncia",
+   "A",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   33,
+   "DPP",
+   "Competência",
+   "Competência – conexão e continência",
+   "C",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   34,
+   "DPP",
+   "Inquérito policial e investigação",
+   "Inquérito policial – suspeição da autoridade policial",
+   "D",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   35,
+   "DPP",
+   "Provas e busca e apreensão",
+   "Provas – testemunhas com prerrogativa",
+   "C",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   36,
+   "DPP",
+   "Prisão: regras gerais (algemas, BNMP)",
+   "Prisão temporária – crimes que admitem",
+   "D",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   37,
+   "DPP",
+   "Prisão preventiva, cautelares e liberdade provisória",
+   "Liberdade provisória – dispensa, redução e aumento da fiança",
+   "B",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   38,
+   "DPP",
+   "Prisão preventiva, cautelares e liberdade provisória",
+   "Liberdade provisória – quebramento da fiança",
+   "A",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   39,
+   "DPP",
+   "Prisão preventiva, cautelares e liberdade provisória",
+   "Prisão preventiva – cláusula rebus sic stantibus",
+   "A",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   40,
+   "DPP",
+   "Outros temas",
+   "Juizados Especiais – intimação na Turma Recursal (Lei 9.099)",
+   "D",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   41,
+   "DC",
+   "Direitos e garantias fundamentais e remédios",
+   "Direitos fundamentais – relaxamento da prisão ilegal",
+   "C",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   42,
+   "DC",
+   "Direitos políticos e partidos",
+   "Direitos políticos – suspensão por condenação criminal",
+   "D",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   43,
+   "DC",
+   "Poderes, processo legislativo e controle",
+   "Poder Judiciário – recurso contra condenação por crime político",
+   "C",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   44,
+   "DC",
+   "Poderes, processo legislativo e controle",
+   "Controle de constitucionalidade – legitimados",
+   "A",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   45,
+   "DC",
+   "Organização do Estado e competências",
+   "Competência – juízes federais, carta rogatória e sentença estrangeira",
+   "B",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   46,
+   "DA",
+   "Organização administrativa",
+   "Organização administrativa – descentralização por outorga",
+   "A",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   47,
+   "DA",
+   "Princípios e serviços públicos",
+   "Princípios – impessoalidade e promoção pessoal",
+   "B",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   48,
+   "DA",
+   "Atos e processo administrativo",
+   "Atos administrativos – desvio de finalidade (remoção)",
+   "C",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   49,
+   "DA",
+   "Responsabilidade civil do Estado",
+   "Responsabilidade civil do Estado – prisão ilegal",
+   "D",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   50,
+   "DA",
+   "Controle da Administração",
+   "Controle externo da atividade policial – Ministério Público",
+   "D",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   51,
+   "DH",
+   "Sistema interamericano",
+   "Sistema interamericano – CADH e jurisprudência do STF",
+   "C",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   52,
+   "DH",
+   "Teoria geral e incorporação de tratados",
+   "Tratados de direitos humanos – hierarquia (STF)",
+   "A",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   53,
+   "DH",
+   "Sistema interamericano",
+   "Sistema interamericano – competência da Corte Interamericana",
+   "B",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   54,
+   "DH",
+   "Sistema interamericano",
+   "Sistema interamericano – Comissão e Corte",
+   "D",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   55,
+   "DH",
+   "Sistema global (ONU) e tratados",
+   "Sistema global ONU – órgãos de proteção",
+   "X",
+   "Anulada"
+  ],
+  [
+   "PCTO14_DEL",
+   56,
+   "LPE",
+   "Prisão temporária",
+   "Prisão temporária – Lei 7.960",
+   "D",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   57,
+   "LPE",
+   "Interceptação telefônica",
+   "Interceptação telefônica – Lei 9.296",
+   "X",
+   "Anulada"
+  ],
+  [
+   "PCTO14_DEL",
+   58,
+   "LPE",
+   "Lei de Drogas",
+   "Lei de Drogas – SISNAD",
+   "C",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   59,
+   "LPE",
+   "Estatuto do Desarmamento",
+   "Estatuto do Desarmamento – registro e porte",
+   "B",
+   "Gabarito oficial (Aroeira)"
+  ],
+  [
+   "PCTO14_DEL",
+   60,
+   "LPE",
+   "Juizados Especiais Criminais",
+   "Juizados Especiais Criminais – Lei 9.099",
+   "D",
+   "Gabarito oficial (Aroeira)"
+  ]
+ ],
+ "params": {
+  "REC": {
+   "2026": 1.0,
+   "2025": 1.0,
+   "2024": 0.9,
+   "2023": 0.75,
+   "2022": 0.6,
+   "2021": 0.5,
+   "2015": 0.25,
+   "2014": 0.2,
+   "2013": 0.15,
+   "2012": 0.12
+  },
+  "SMOOTH": 0.15,
+  "EDITAL_MIX": 0.25,
+  "FAIXA_A": 7.3,
+  "FAIXA_B": 4.0
+ }
+}

@@ -1,0 +1,373 @@
+<title>Previsão PC-TO 2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: cabeçalho fixo com a escolha do cargo, uma coluna de leitura com seções curtas; tabelas largas rolam dentro do próprio quadro. */
+:root{
+  --bg:#f4f6f8; --surface:#ffffff; --fg:#13202b; --muted:#566574; --line:#d9e0e6;
+  --accent:#0a6b66; --accent-soft:#dcefee; --accent-strong:#064a46;
+  --a:#0a6b66; --b:#5f8f8b; --c:#a9b6bf;
+  --warn:#9a5a00; --warn-soft:#fbefd9;
+  --heat:10,107,102;
+  --font-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-head:'Space Grotesk','Inter',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e161d; --surface:#16212a; --fg:#e6edf2; --muted:#9bacb8; --line:#2a3a46;
+  --accent:#4cc3bb; --accent-soft:#163a39; --accent-strong:#8fe0da;
+  --a:#4cc3bb; --b:#3f8a85; --c:#4b5c68;
+  --warn:#f0b35a; --warn-soft:#3a2c12; --heat:76,195,187; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e161d; --surface:#16212a; --fg:#e6edf2; --muted:#9bacb8; --line:#2a3a46;
+  --accent:#4cc3bb; --accent-soft:#163a39; --accent-strong:#8fe0da;
+  --a:#4cc3bb; --b:#3f8a85; --c:#4b5c68;
+  --warn:#f0b35a; --warn-soft:#3a2c12; --heat:76,195,187; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+.wrap{max-width:1040px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-head);text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:clamp(26px,4.5vw,38px);font-weight:700;letter-spacing:-.01em}
+h2{font-size:20px;font-weight:600;margin-bottom:6px}
+h3{font-size:15px;font-weight:600}
+p{margin:0 0 10px;max-width:68ch}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:10px max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.bar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;max-width:1040px;margin:0 auto}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg button{font:inherit;font-weight:600;font-size:14px;padding:9px 16px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .seg button[aria-pressed="true"]{color:#06201f}}
+:root[data-theme="dark"] .seg button[aria-pressed="true"]{color:#06201f}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hero{padding:28px 0 8px;display:grid;gap:10px}
+section{padding:26px 0 4px}
+section>.lead{color:var(--muted);margin-bottom:14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
+.fact b{display:block;font-family:var(--font-head);font-size:20px;line-height:1.25;font-variant-numeric:tabular-nums}
+.fact span{font-size:13px;color:var(--muted)}
+.note{background:var(--warn-soft);border:1px solid color-mix(in srgb,var(--warn) 35%,transparent);color:var(--fg);border-radius:10px;padding:12px 14px;font-size:14px}
+.note b{color:var(--warn)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 0;overflow:hidden}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:8px 12px;text-align:left;vertical-align:middle;font-size:14px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap}
+td.num,th.num{text-align:right}
+.chip{display:inline-block;min-width:22px;text-align:center;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700;color:#fff}
+.chip.A{background:var(--a)}.chip.B{background:var(--b)}.chip.C{background:var(--c);color:var(--fg)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .chip.A,:root:not([data-theme="light"]) .chip.B{color:#06201f}}
+:root[data-theme="dark"] .chip.A,:root[data-theme="dark"] .chip.B{color:#06201f}
+.rank td:nth-child(1){width:34px;color:var(--muted)}
+.meter{position:relative;height:22px;min-width:170px;background:linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat}
+.meter .rng{position:absolute;top:8px;height:6px;border-radius:3px;background:var(--accent-soft)}
+.meter .dot{position:absolute;top:3px;width:4px;height:16px;border-radius:2px;background:var(--accent);transform:translateX(-2px)}
+.bar2{height:8px;border-radius:4px;background:var(--accent);min-width:2px}
+.heat td.c{text-align:center;min-width:46px;font-size:13px}
+.heat th.v{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;padding:8px 4px;text-align:left;height:118px}
+.heat td:first-child,.heat th:first-child{position:sticky;left:0;background:var(--surface);z-index:1;min-width:150px}
+details{border-bottom:1px solid var(--line)}
+details:last-child{border-bottom:0}
+summary{cursor:pointer;padding:11px 14px;display:flex;gap:10px;align-items:center;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸";color:var(--muted);transition:transform .15s}
+details[open]>summary::before{transform:rotate(90deg)}
+summary .grow{flex:1;font-weight:600;min-width:0}
+.tema{display:flex;justify-content:space-between;gap:12px;padding:6px 14px 6px 36px;font-size:14px;border-top:1px dashed var(--line)}
+.tema small{color:var(--muted);text-align:right}
+.rec{color:var(--accent);font-weight:600}
+.plano{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin:6px 0 12px}
+label{font-size:13px;color:var(--muted);display:grid;gap:4px;font-weight:600}
+input[type=number]{font:inherit;width:120px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+ul.clean{margin:0;padding-left:18px;display:grid;gap:6px}
+ul.clean li{max-width:70ch}
+a{color:var(--accent-strong)}
+footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+@media (max-width:560px){.rank .meter{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.tag.alta{background:var(--accent-soft);color:var(--accent-strong);border-color:transparent}
+.tag.media{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+td.vs{text-align:right;font-size:13px}
+td.vs.hi{font-weight:700;color:var(--accent-strong)}
+.bloco{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 0}
+.bloco span{font-size:13px;background:var(--accent-soft);color:var(--accent-strong);border-radius:6px;padding:3px 9px}
+.cmp th:not(:first-child),.cmp td:not(:first-child){text-align:right}
+.cmp th{white-space:normal;min-width:78px;vertical-align:bottom}
+.cmp td:first-child,.cmp th:first-child{position:sticky;left:0;background:var(--surface);z-index:1;min-width:150px;text-align:left}
+.cmp td.prev{font-weight:700;background:var(--accent-soft)}
+</style>
+<header class="top"><div class="bar">
+  <div class="eyebrow">PC-TO 2026 · Previsão do edital</div>
+  <div class="seg" role="group" aria-label="Cargo">
+    <button id="b-delegado" aria-pressed="true">Delegado</button>
+    <button id="b-oi" aria-pressed="false">Oficial Investigador</button>
+  </div>
+</div></header>
+
+<div class="wrap">
+<div class="hero">
+  <div class="eyebrow">Previsão, não edital</div>
+  <h1>Como pode ser o edital do PC-TO 2026</h1>
+  <p class="muted">Quadro de questões e conteúdo mais prováveis, montados a partir de 22 provas e editais do Cebraspe em cargos de Polícia Civil (Delegado, agente, investigador e escrivão), com os dois editais de 2026 mais recentes como âncora. O edital do Tocantins ainda não saiu; confira cada item nele.</p>
+</div>
+
+<div class="facts" id="facts"></div>
+<div class="note"><b>Como ler:</b> “Questões previstas” é a melhor estimativa do modelo para o quadro do Tocantins; “Variação” mostra o menor e o maior número visto nas provas do Cebraspe, ajustado ao mesmo total. Estimativa probabilística, nunca garantia. Fatos do Tocantins vêm da imprensa e estão marcados como não oficiais.</div>
+
+<section id="estrutura">
+  <h2>Estrutura provável do concurso</h2>
+  <p class="lead" id="lead-estrutura"></p>
+  <div class="panel scroll"><table id="tb-estrutura"></table></div>
+</section>
+
+<section id="editais">
+  <h2>Editais recentes do Cebraspe usados como referência</h2>
+  <p class="lead" id="lead-editais"></p>
+  <div class="panel scroll"><table id="tb-editais"></table></div>
+</section>
+
+<section id="quadro">
+  <h2>Quadro de questões previsto</h2>
+  <p class="lead" id="lead-quadro"></p>
+  <div class="panel scroll"><table class="rank" id="tb-rank"></table></div>
+  <div class="bloco" id="blocos"></div>
+  <p class="small muted" id="peq" style="margin-top:8px"></p>
+</section>
+
+<section id="comparacao">
+  <h2>Previsão frente aos editais de referência</h2>
+  <p class="lead">Questões de cada disciplina, ajustadas ao mesmo total da previsão. A coluna destacada é a previsão para o Tocantins.</p>
+  <div class="panel scroll"><table class="cmp" id="tb-comp"></table></div>
+  <p class="small muted" id="comp-nota" style="margin-top:8px"></p>
+</section>
+
+<section id="conteudo">
+  <h2>Conteúdo provável por disciplina</h2>
+  <p class="lead" id="lead-temas"></p>
+  <div class="panel" id="temas-box"></div>
+</section>
+
+<section id="local">
+  <h2>Conteúdo do Tocantins</h2>
+  <p class="lead" id="lead-local"></p>
+  <div class="cols">
+    <div class="panel" style="padding:14px"><h3>O que já se sabe</h3><ul class="clean" id="local-sabe" style="margin-top:8px"></ul></div>
+    <div class="panel" style="padding:14px"><h3>O que esperar do Cebraspe</h3><ul class="clean" id="local-espera" style="margin-top:8px"></ul></div>
+  </div>
+</section>
+
+<section id="plano">
+  <h2>Plano de horas sobre a previsão</h2>
+  <p class="lead">Distribui as horas na proporção do quadro previsto. Ponto de partida; refaça quando o edital sair.</p>
+  <div class="plano">
+    <label for="horas">Horas disponíveis<input id="horas" type="number" min="10" max="5000" step="10" value="400"></label>
+    <label for="min">Mínimo por disciplina (h)<input id="min" type="number" min="0" max="50" step="1" value="2"></label>
+  </div>
+  <div class="panel scroll"><table id="tb-plano"></table></div>
+</section>
+
+<section id="base">
+  <h2>Base da previsão</h2>
+  <p class="lead" id="lead-base"></p>
+  <div class="panel scroll"><table id="tb-base"></table></div>
+</section>
+
+<section id="limites">
+  <h2>Limites desta previsão</h2>
+  <ul class="clean">
+    <li>O Cebraspe muda o desenho de estado para estado. O PC-MA 2026 usou três grupos e disciplinas novas (Direito Digital, Processual Civil, Agrário); o PC-PE 2026 usou 12 disciplinas; o PC-DF 2026 usou 120 itens certo/errado. O quadro previsto é a média ponderada, não um desses desenhos.</li>
+    <li>Peso por recência: 2025-26 = 1; 2022 = 0,75; 2018 = 0,5; 2016 = 0,35. Provas de agente e escrivão entram na média do Oficial Investigador com o mesmo peso (decisão do usuário em 17/11/2026).</li>
+    <li>Oficial Investigador: o quadro por disciplina vem do edital oficial do PC-MA 2026, lido em 17/11/2026 (confere com o levantamento anterior de preparatório). Os editais de 2026 do PC-AL e do PC-PE para Agente e Escrivão só publicam blocos, sem número por disciplina; servem para checar presença e formato. Nenhuma das três provas foi aplicada ainda, e o MA é a única âncora numérica de 2026. As 11 provas de 2016 a 2022 vêm de editais anteriores à unificação dos cargos e pesam menos pela recência. Medicina Legal, Criminologia e Administração só aparecem no MA, por isso ficam como possíveis.</li>
+    <li>Número de questões, formato e etapas do Tocantins vêm da imprensa (não oficial). A divisão das 452 vagas por cargo e o conteúdo programático só valem depois do edital.</li>
+    <li>A classificação de disciplina e tema de cada questão foi feita por mim a partir do caderno, sem copiar enunciados. Para Delegado, só PC-MA 2026, PC-DF 2026 e PC-CE 2025 têm tema por questão; as demais entram por disciplina.</li>
+  </ul>
+  <div class="small muted" style="margin-top:14px">Fontes: cadernos, gabaritos e editais no site do Cebraspe (cebraspe.org.br/concursos), incluindo os editais nº 1/2026 do PC-PE, do PC-MA Oficial Investigador e do PC-AL, lidos em 17/11/2026; contratação do Cebraspe pelo governo do Tocantins no Diário Oficial do Estado de 16/11/2026, noticiada em <a href="https://www.portalonorte.com.br/concursos-e-empregos/2026/11/17/cebraspe-e-contratado-par">Portal Norte</a> (imprensa, não oficial); edital de 2014 da Fundação Aroeira (central3.to.gov.br).</div>
+</section>
+</div>
+
+<script id="dados" type="application/json">__DADOS__</script>
+<script>
+(function(){
+  var D = JSON.parse(document.getElementById('dados').textContent);
+  var estado = {cargo:'delegado'};
+  var NOMES = {delegado:'Delegado', oi:'Oficial Investigador'};
+  try { var s = sessionStorage.getItem('pcto-prev'); if (s === 'oi' || s === 'delegado') estado.cargo = s; } catch (e) {}
+  var $ = function(id){ return document.getElementById(id); };
+  var f1 = function(v){ return v.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1}); };
+  function el(t,a,h){ var e=document.createElement(t); if(a) for(var k in a) e.setAttribute(k,a[k]); if(h!=null) e.innerHTML=h; return e; }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+
+  var TXT = {
+    delegado: {
+      facts: [['100 questões','Objetiva prevista; o Cebraspe usou 100 em MA, PE e CE de 2025-26'],['R$ 21.901,70','Subsídio do Delegado (imprensa); 69 vagas na base de 452'],['Discursiva e oral','Questões e peça discursiva, prova oral e títulos, segundo a imprensa'],['5 alternativas ou C/E','MA e PE 2026 usaram múltipla escolha; DF 2026 usou certo/errado']],
+      estrutura: [
+        ['Prova objetiva','100 questões (previsão)','Eliminatória e classificatória','media','Imprensa fala em 100 questões; MA, PE e CE de 2025-26 também têm 100. DF 2026 teve 120 itens certo/errado.'],
+        ['Prova discursiva','Questões e peça profissional','Eliminatória e classificatória','media','Imprensa. No PE 2026 a discursiva cobra Penal, Processual Penal, Constitucional e Legislação Extravagante.'],
+        ['Prova oral e títulos','Conforme o edital','Em geral classificatória','media','Imprensa; formato e peso só no edital.'],
+        ['Capacidade física, psicológica, exames médicos','Corrida de 12 min, flexão, abdominal e shuttle run','Eliminatória','media','Imprensa e padrão do Cebraspe em polícias.'],
+        ['Investigação social e Curso de Formação','Escola Superior de Polícia Civil','Eliminatória','media','Imprensa.']
+      ],
+      leadEst: 'O Cebraspe repete a sequência objetiva, discursiva, físicas, investigação social e curso de formação. O que muda por edital é o número de questões e se cada item é certo/errado ou múltipla escolha.',
+      leadQ: '100 questões, distribuídas pela média ponderada de 10 provas e editais de Delegado do Cebraspe (peso maior para MA, PE, DF e CE de 2025-26). As disciplinas jurídicas centrais ocupam mais da metade da prova.',
+      leadT: 'Assuntos das 3 provas de Delegado com classificação por questão (PC-MA 2026, PC-DF 2026 e PC-CE 2025). Em destaque, o que apareceu em mais de uma prova. Use junto do conteúdo programático dos editais do MA e do PE 2026 como modelo de recorte.',
+      nota: 'PC-DF 2026 tinha 120 itens e o PC-PE 2026 tem 100 questões com 12 disciplinas; valores ajustados a 100. O PC-TO 2014 (Aroeira) tinha 60 questões e 4 alternativas, por isso só serve de referência do conteúdo local.'
+    },
+    oi: {
+      facts: [['80 questões','Objetiva prevista para Oficial Investigador (imprensa); múltipla escolha em MA e PE 2026, certo/errado em AL 2026'],['Nível superior e CNH','MA e AL 2026 exigem o mesmo; no TO a Lei 4.653/2025 unificou escrivão e investigador (imprensa)'],['R$ 7.917,97','Salário inicial do Oficial Investigador (imprensa)'],['Redação','Discursiva eliminatória; no MA 2026 são 30 linhas e 20 pontos, sobre tema da atualidade']],
+      estrutura: [
+        ['Requisitos','Nível superior em qualquer área e CNH categoria B','Para a posse','alta','Editais oficiais do PC-MA 2026 (Oficial Investigador) e do PC-AL 2026 (Agente e Escrivão). Para o TO, a imprensa cita a Lei 4.653/2025, que unificou escrivão e investigador e pede o mesmo.'],
+        ['Prova objetiva','80 questões (previsão)','Eliminatória e classificatória','media','Imprensa fala em 80 questões. MA 2026 OI: 100 questões de múltipla escolha, 5 opções. PE 2026 Agente e Escrivão: 60 questões. AL 2026: 120 itens certo/errado.'],
+        ['Prova discursiva','Redação sobre tema da atualidade','Eliminatória e classificatória','alta','MA 2026 OI: até 30 linhas, 20 pontos, nota mínima 10. PE 2026: 30 linhas, 30 pontos. AL 2026: Atualidades.'],
+        ['Capacidade física, psicológica, exames médicos','Corrida de 12 min, flexão, abdominal e shuttle run','Eliminatória','media','Imprensa e padrão do Cebraspe em polícias.'],
+        ['Investigação social e Curso de Formação','Escola Superior de Polícia Civil','Eliminatória','media','Imprensa.']
+      ],
+      leadEst: 'O cargo tem prova objetiva e redação, depois as etapas físicas e o curso de formação. Em 2026 o Cebraspe usou três desenhos para esse nível: disciplinas separadas com número de questões (MA), dois blocos de itens certo/errado (AL) e dois blocos de múltipla escolha, Noções de Direito e Conhecimentos Específicos (PE).',
+      leadQ: '80 questões. Metade do peso vem do edital oficial do PC-MA 2026 Oficial Investigador (mesmo cargo e mesmos requisitos do TO) e metade da média ponderada de 11 provas de agente, investigador e escrivão. Arquivologia saiu do quadro porque nenhum edital de 2026 a traz. Conhecimentos gerais (Português, Informática, Raciocínio, Contabilidade, Estatística, Administração) pesam quase 40%.',
+      leadT: 'Assuntos mais frequentes nas 11 provas de agente, investigador e escrivão, classificadas item a item. Em destaque, o que apareceu em mais de uma prova; o número entre parênteses é a quantidade de questões.',
+      nota: 'PC-MA 2026 OI tem 100 questões e foi ajustado a 80. PC-AL 2026 (50 + 70 itens) e PC-PE 2026 (20 + 40 questões) só publicam blocos, sem número por disciplina, e por isso não entram na tabela; servem para saber quais disciplinas existem hoje. O PC-TO 2014 (Aroeira) tinha 80 questões e 4 alternativas.'
+    }
+  };
+  var EDITAIS = {
+    delegado: {
+      lead: 'Três editais de Delegado de 2026 e uma prova de 2025 mostram o desenho atual do Cebraspe. O quadro previsto mistura os quatro com a média histórica.',
+      linhas: [
+        ['PC-MA 2026 (prova em 01/11/2026)','100 questões, múltipla escolha, 5 opções','Grupo I 20 (Digital, Civil, Processual Civil, Agrário e Ambiental); Grupo II 32 (Administrativo, Constitucional, Medicina Legal, Direitos Humanos); Grupo III 48 (Penal, Processual Penal, Penal Especial, Criminologia)'],
+        ['PC-PE 2026 (prova em 14/03/2027)','100 questões, múltipla escolha, 5 opções','12 disciplinas: Constitucional 12, Administrativo 12, Penal 15, Processual Penal 15, Penal Extravagante 10, Legislação Estadual 5, Medicina Legal 5, Criminologia 5, Civil e Empresarial 6, Direitos Humanos 5, Tributário 5, Ambiental 5; discursiva com 2 questões e uma peça'],
+        ['PC-DF 2026 (prova aplicada)','120 itens, certo/errado','14 disciplinas; gabarito definitivo com 9 itens anulados'],
+        ['PC-CE 2025 (prova aplicada)','Classificada questão a questão na base','Entra na média por disciplina e na lista de assuntos']
+      ]
+    },
+    oi: {
+      lead: 'Em 2026 os três editais do Cebraspe para esse nível de carreira pedem nível superior e CNH, como o cargo do Tocantins (imprensa). O MA foi lido no edital oficial; AL e PE só publicam blocos.',
+      linhas: [
+        ['PC-MA 2026 Oficial Investigador (edital nº 1, 13/07/2026; prova em 06/12/2026)','100 questões, múltipla escolha, 5 opções; redação de 30 linhas, 20 pontos','Gerais 45: Português 10, Informática 12, Raciocínio Lógico 6, Contabilidade 6, Estatística 4, Administração 4, Legislação e Conhecimentos Regionais 3. Específicos 55: Penal 10, Processual Penal 8, Administrativo 8, Constitucional 8, Legislação Especial 8, Direitos Humanos 5, Medicina Legal 5, Criminologia 3. O estatuto estadual e o regime dos servidores estão dentro de Administrativo.'],
+        ['PC-AL 2026 Agente e Escrivão (edital nº 1, 02/07/2026; prova em 06/12/2026)','120 itens certo/errado; discursiva de Atualidades','Básicos 50: Português, Tecnologia da Informação e Segurança Cibernética, Raciocínio Lógico, Direitos Humanos, Atualidades e Ética. Específicos 70: Penal, Processual Penal, Constitucional, Administrativo, Legislação Institucional de Alagoas, Legislação Penal Especial, Contabilidade com Crimes contra a Ordem Tributária, Estatística e Análise de Dados, Crimes Cibernéticos e Segurança Digital. Sem Medicina Legal, Criminologia e Administração.'],
+        ['PC-PE 2026 Agente e Escrivão (edital nº 1, retificado; prova em 07/03/2027)','60 questões, múltipla escolha, 5 opções; redação de 30 linhas, 30 pontos','Noções de Direito 20: Legislação Estadual, Constitucional, Administrativo, Penal (com leis penais especiais) e Processual Penal. Conhecimentos Específicos 40: Português, Informática, Raciocínio Lógico, Contabilidade e Estatística. Sem Medicina Legal, Criminologia, Direitos Humanos e Administração.']
+      ]
+    }
+  };
+  var LOCAL = {
+    delegado: {
+      lead: 'Em 2014 o conteúdo do Tocantins somou 12 de 60 questões (Regionais do TO 6 e Estatuto da Polícia Civil 6). O Cebraspe reservou bem menos: de 0 a 9% da prova nos editais de 2025-26 (RO 2022 chegou a 15%), média de 4,6% nas provas lidas.',
+      sabe: ['O estatuto da Polícia Civil do Tocantins é a Lei nº 3.461/2019. Segundo a imprensa, o art. 6º define as etapas do concurso: provas ou provas e títulos, aptidão física, exames médicos, avaliação psicológica e curso de formação na Escola Superior de Polícia.','O edital de 2014 cobrava o estatuto da época (Lei nº 1.654/2006), com 6 questões. Hoje vale a Lei nº 3.461/2019.','A Lei nº 1.818/2007 (servidores civis do estado) fica fora da previsão: a Polícia Civil do Tocantins tem estatuto próprio.','Regionais do TO em 2014: história, geografia e economia do Tocantins (6 questões).'],
+      espera: ['No PE 2026 há 5 questões de Legislação Estadual (Constituição estadual, estatuto da Polícia Civil, estatuto dos servidores).','Nas provas de Delegado do Cebraspe, o bloco institucional e regional variou de 0 a 15 questões em 100 (média 4,6); a previsão reserva 4 para o Tocantins.','Lei Orgânica Nacional das Polícias Civis (Lei nº 14.735/2023) aparece em prova e edital do Cebraspe e pode entrar como legislação institucional.','Segurança pública na Constituição do Estado costuma vir junto de Constitucional ou da legislação estadual.']
+    },
+    oi: {
+      lead: 'Em 2014 o Agente teve 10 questões do estatuto e 10 de conhecimentos do Tocantins, em 80. No Cebraspe, agente, investigador e escrivão trazem de 0 a 17% de itens locais (média 7,5%). O formato muda: o MA 2026 põe o estatuto dentro de Administrativo, o AL 2026 tem um bloco próprio de Legislação Institucional e o PE 2026 tem Legislação Estadual dentro de Noções de Direito.',
+      sabe: ['O estatuto da Polícia Civil do Tocantins é a Lei nº 3.461/2019. Segundo a imprensa, o art. 6º define as etapas do concurso.','A imprensa informa que a Lei nº 4.653/2025 unificou escrivão e investigador no cargo de Oficial Investigador de Polícia, com nível superior e CNH. Confira no edital.','O edital de 2014 cobrava o estatuto da época (Lei nº 1.654/2006), com 10 questões no Agente. Hoje vale a Lei nº 3.461/2019.','A Lei nº 1.818/2007 (servidores civis do estado) fica fora da previsão: a Polícia Civil do Tocantins tem estatuto próprio.','Conhecimentos do Tocantins em 2014: 10 questões (história, geografia, economia, formação do estado).'],
+      espera: ['MA 2026: Lei 8.508/2006 (estatuto da PC-MA) e Lei 6.107/1994 (regime dos servidores) estão dentro de Administrativo; mais 3 questões de conhecimentos regionais, históricos e geográficos.','AL 2026: bloco de Legislação Institucional com Constituição estadual, estatuto da Polícia Civil, regime dos servidores, Lei Orgânica Nacional das Polícias Civis e Estatuto do Desarmamento.','No TO, o equivalente provável é a Lei nº 3.461/2019, mais a Constituição do Estado e a Lei Orgânica Nacional (Lei nº 14.735/2023), em bloco próprio ou dentro de Administrativo.','A previsão reserva 5 questões ao Tocantins (Legislação Institucional 2 e Regionais 3).']
+    }
+  };
+
+  function facts(){
+    var h=''; TXT[estado.cargo].facts.forEach(function(f){ h+='<div class="fact"><b>'+esc(f[0])+'</b><span>'+esc(f[1])+'</span></div>'; }); $('facts').innerHTML=h;
+  }
+  function estrutura(){
+    var t=TXT[estado.cargo]; $('lead-estrutura').textContent=t.leadEst;
+    var h='<thead><tr><th>Etapa</th><th>Conteúdo previsto</th><th>Caráter</th><th>Confiança</th><th>Base</th></tr></thead><tbody>';
+    t.estrutura.forEach(function(r){ h+='<tr><td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td><td><span class="tag '+r[3]+'">'+(r[3]==='alta'?'Alta':'Média')+'</span></td><td class="small muted" style="min-width:240px;white-space:normal">'+esc(r[4])+'</td></tr>'; });
+    $('tb-estrutura').innerHTML=h+'</tbody>';
+  }
+  function chance(d){
+    if(estado.cargo==='oi'){ if(d.presrec>=3) return ['Quase certa','alta']; if(d.presrec===2) return ['Provável','alta']; if(d.presrec===1) return ['Possível','media']; return ['Pouco provável',''];}
+    var p=d.pres/d.n;
+    if(p>=.9) return ['Quase certa','alta']; if(p>=.6) return ['Provável','alta']; if(p>=.3) return ['Possível','media']; return ['Pouco provável',''];
+  }
+  function quadro(b){
+    $('lead-quadro').textContent=TXT[estado.cargo].leadQ;
+    var maxv=0; b.rows.forEach(function(d){ if(d.max>maxv) maxv=d.max; });
+    var h='<thead><tr><th>#</th><th>Disciplina</th><th>Faixa</th><th class="num">Questões previstas</th><th>Variação entre provas</th><th>Provas lidas</th><th>Editais recentes</th><th>Chance</th></tr></thead><tbody>';
+    b.rows.forEach(function(d,i){
+      var x0=d.min/maxv*100, x1=d.max/maxv*100, xm=d.q/maxv*100, c=chance(d);
+      h+='<tr><td>'+(i+1)+'</td><td>'+esc(d.nome)+'</td><td><span class="chip '+d.faixa+'">'+d.faixa+'</span></td><td class="num"><b>'+d.q+'</b></td>'+
+        '<td><div class="meter" title="menor '+d.min+' · maior '+d.max+'"><span class="rng" style="left:'+x0+'%;width:'+Math.max(1.5,x1-x0)+'%"></span><span class="dot" style="left:'+xm+'%"></span></div></td>'+
+        '<td class="small">'+d.pres+' de '+d.n+'</td><td class="small">'+d.presrec+' de '+d.nrec+'</td><td><span class="tag '+c[1]+'">'+c[0]+'</span></td></tr>';
+    });
+    var tot=b.rows.reduce(function(s,d){return s+d.q;},0);
+    h+='<tr><td></td><td><b>Total</b></td><td></td><td class="num"><b>'+tot+'</b></td><td></td><td></td><td></td><td></td></tr>';
+    $('tb-rank').innerHTML=h+'</tbody>';
+    var GER={LP:1,INF:1,RLM:1,CONT:1,EST:1,ADM:1,ARQ:1,ETI:1};
+    if(estado.cargo==='oi'){
+      var g=0,j=0,l=0; b.rows.forEach(function(d){ if(GER[d.c]) g+=d.q; else if(d.c==='REG'||d.c==='LI') l+=d.q; else j+=d.q; });
+      $('blocos').innerHTML='<span>Conhecimentos gerais: '+g+' ('+Math.round(g*100/b.T)+'%)</span><span>Jurídicas e especializadas: '+j+'</span><span>Institucional e regional do TO: '+l+'</span>';
+    } else {
+      var l2=0,pe=0,ju=0; b.rows.forEach(function(d){ if(d.c==='REG'||d.c==='LI') l2+=d.q; else if(['DP','DPP','LPE'].indexOf(d.c)>=0) pe+=d.q; else ju+=d.q; });
+      $('blocos').innerHTML='<span>Penal, Processo Penal e Penal Especial: '+pe+'</span><span>Constitucional, Administrativo e demais: '+ju+'</span><span>Institucional e regional do TO: '+l2+'</span>';
+    }
+    var raras=b.rows.filter(function(d){return d.presrec===0&&d.c!=='LI';}).map(function(d){return d.nome;});
+    $('peq').textContent=(raras.length?('Sem aparição nos editais recentes de referência: '+raras.join(', ')+'. Entram no quadro pelo peso das provas antigas; trate como risco menor. '):'')+(b.peq.length?('Abaixo de meia questão na previsão: '+b.peq.filter(function(d){return d.q>=0.05;}).map(function(d){return d.nome+' ('+f1(d.q)+')';}).join('; ')+'. Podem aparecer como uma questão avulsa.'):'');
+  }
+  function comparacao(b){
+    var c=b.comp, h='<thead><tr><th>Disciplina</th><th>Previsão</th>';
+    c.cols.forEach(function(k){ h+='<th>'+esc(k.rot)+'</th>'; }); h+='</tr></thead><tbody>';
+    b.rows.forEach(function(d){
+      h+='<tr><td>'+esc(d.nome)+'</td><td class="prev">'+d.q+'</td>';
+      c.cols.forEach(function(k){ var v=c.vals[d.c][k.id]; h+='<td>'+(v?f1(v):'')+'</td>'; });
+      h+='</tr>';
+    });
+    $('tb-comp').innerHTML=h+'</tbody>'; $('comp-nota').textContent=TXT[estado.cargo].nota;
+  }
+  function editais(){
+    var E=EDITAIS[estado.cargo]; $('lead-editais').textContent=E.lead;
+    var h='<thead><tr><th>Edital</th><th>Formato</th><th>Quadro</th></tr></thead><tbody>';
+    E.linhas.forEach(function(r){ h+='<tr><td style="min-width:170px;white-space:normal"><b>'+esc(r[0])+'</b></td><td style="min-width:160px;white-space:normal">'+esc(r[1])+'</td><td class="small" style="min-width:300px;white-space:normal">'+esc(r[2])+'</td></tr>'; });
+    $('tb-editais').innerHTML=h+'</tbody>';
+  }
+  function temas(b){
+    var box=$('temas-box'); box.innerHTML=''; $('lead-temas').textContent=TXT[estado.cargo].leadT;
+    var ordem=b.rows.filter(function(d){ return b.temas[d.c]&&b.temas[d.c].length; });
+    ordem.forEach(function(d,i){
+      var det=el('details'); if(i<2) det.open=true;
+      det.appendChild(el('summary',null,'<span class="grow">'+esc(d.nome)+'</span><small class="muted">'+d.q+' questões previstas</small><span class="chip '+d.faixa+'">'+d.faixa+'</span>'));
+      b.temas[d.c].forEach(function(t){
+        var rep=t.p.length>1;
+        det.appendChild(el('div',{'class':'tema'},'<span'+(rep?' class="rec"':'')+'>'+esc(t.t)+'</span><small>'+t.q+(t.q===1?' questão':' questões')+' · '+esc(t.p.slice(0,5).join(', '))+(t.p.length>5?' e mais '+(t.p.length-5):'')+'</small>'));
+      });
+      box.appendChild(det);
+    });
+  }
+  function local(){
+    var L=LOCAL[estado.cargo]; $('lead-local').textContent=L.lead;
+    $('local-sabe').innerHTML=L.sabe.map(function(x){return '<li>'+esc(x)+'</li>';}).join('');
+    $('local-espera').innerHTML=L.espera.map(function(x){return '<li>'+esc(x)+'</li>';}).join('');
+  }
+  function plano(b){
+    var H=parseFloat($('horas').value)||0, M=parseFloat($('min').value)||0;
+    var rows=b.rows.map(function(d){ return {d:d,h:H*d.q/b.T}; });
+    var abaixo=rows.filter(function(r){return r.h<M;}), falta=0; abaixo.forEach(function(r){falta+=M-r.h; r.h=M;});
+    var resto=rows.filter(function(r){return r.h>M;}), base=resto.reduce(function(s,r){return s+r.h;},0);
+    if(falta>0&&base>falta) resto.forEach(function(r){ r.h-=falta*r.h/base; });
+    var maxh=rows.reduce(function(m,r){return Math.max(m,r.h);},1);
+    var h='<thead><tr><th>Disciplina</th><th>Faixa</th><th class="num">Questões</th><th>Horas</th><th class="num">h</th></tr></thead><tbody>';
+    rows.forEach(function(r){ h+='<tr><td>'+esc(r.d.nome)+'</td><td><span class="chip '+r.d.faixa+'">'+r.d.faixa+'</span></td><td class="num">'+r.d.q+'</td><td style="min-width:140px"><div class="bar2" style="width:'+(r.h/maxh*100).toFixed(1)+'%"></div></td><td class="num">'+f1(r.h)+'</td></tr>'; });
+    var soma=rows.reduce(function(s,r){return s+r.h;},0);
+    h+='<tr><td><b>Total</b></td><td></td><td class="num"><b>'+b.T+'</b></td><td></td><td class="num"><b>'+f1(soma)+'</b></td></tr>';
+    $('tb-plano').innerHTML=h+'</tbody>';
+  }
+  function base(b){
+    var h='<thead><tr><th>Prova</th><th class="num">Ano</th><th class="num">Questões</th><th class="num">Peso</th></tr></thead><tbody>';
+    b.provas.forEach(function(p){ h+='<tr><td>'+esc(p.uf)+' · '+esc(p.id)+'</td><td class="num">'+esc(p.ano)+'</td><td class="num">'+p.n+'</td><td class="num">'+f1(p.w)+'</td></tr>'; });
+    $('tb-base').innerHTML=h+'</tbody>';
+    var extra=estado.cargo==='delegado'?'Entram também a estrutura do edital do PC-PE 2026 e a do PC-DF 2026.':'Entra também o edital oficial do PC-MA 2026 Oficial Investigador; os editais do PC-AL e do PC-PE 2026 entram só como referência de presença e formato.';
+    $('lead-base').textContent=b.provas.length+' provas aplicadas do Cebraspe para '+NOMES[estado.cargo]+'. '+extra+' Guardo só a classificação e o gabarito, nunca os enunciados.';
+  }
+  function render(){
+    var b=D[estado.cargo];
+    $('b-delegado').setAttribute('aria-pressed',estado.cargo==='delegado'); $('b-oi').setAttribute('aria-pressed',estado.cargo==='oi');
+    facts(); estrutura(); editais(); quadro(b); comparacao(b); temas(b); local(); plano(b); base(b);
+  }
+  $('b-delegado').onclick=function(){ estado.cargo='delegado'; try{sessionStorage.setItem('pcto-prev','delegado');}catch(e){} render(); };
+  $('b-oi').onclick=function(){ estado.cargo='oi'; try{sessionStorage.setItem('pcto-prev','oi');}catch(e){} render(); };
+  $('horas').oninput=$('min').oninput=function(){ plano(D[estado.cargo]); };
+  render();
+})();
+</script>

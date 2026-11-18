@@ -1,0 +1,121 @@
+numero,disciplina,subtema,assunto,gabarito,gabarito_situacao
+1,LP,Interpretação e gramática de textos,Prova aplicada,E,Gabarito definitivo
+2,LP,Interpretação e gramática de textos,Prova aplicada,C,Gabarito definitivo
+3,LP,Interpretação e gramática de textos,Prova aplicada,C,Gabarito definitivo
+4,LP,Interpretação e gramática de textos,Prova aplicada,E,Gabarito definitivo
+5,LP,Interpretação e gramática de textos,Prova aplicada,C,Gabarito definitivo
+6,LP,Interpretação e gramática de textos,Prova aplicada,E,Gabarito definitivo
+7,LP,Interpretação e gramática de textos,Prova aplicada,E,Gabarito definitivo
+8,LP,Interpretação e gramática de textos,Prova aplicada,C,Gabarito definitivo
+9,LP,Interpretação e gramática de textos,Prova aplicada,E,Gabarito definitivo
+10,LP,Interpretação e gramática de textos,Prova aplicada,C,Gabarito definitivo
+11,LP,Interpretação e gramática de textos,Prova aplicada,C,Gabarito definitivo
+12,LP,Interpretação e gramática de textos,Prova aplicada,E,Gabarito definitivo
+13,LP,Interpretação e gramática de textos,Prova aplicada,E,Gabarito definitivo
+14,LP,Interpretação e gramática de textos,Prova aplicada,C,Gabarito definitivo
+15,LP,Interpretação e gramática de textos,Prova aplicada,C,Gabarito definitivo
+16,LP,Interpretação e gramática de textos,Prova aplicada,X,Gabarito definitivo
+17,LP,Interpretação e gramática de textos,Prova aplicada,C,Gabarito definitivo
+18,LP,Interpretação e gramática de textos,Prova aplicada,C,Gabarito definitivo
+19,LP,Interpretação e gramática de textos,Prova aplicada,E,Gabarito definitivo
+20,LP,Interpretação e gramática de textos,Prova aplicada,E,Gabarito definitivo
+21,INF,"Windows, Excel, segurança e hardware",Prova aplicada,E,Gabarito definitivo
+22,INF,"Windows, Excel, segurança e hardware",Prova aplicada,C,Gabarito definitivo
+23,INF,"Windows, Excel, segurança e hardware",Prova aplicada,C,Gabarito definitivo
+24,INF,"Windows, Excel, segurança e hardware",Prova aplicada,C,Gabarito definitivo
+25,INF,"Windows, Excel, segurança e hardware",Prova aplicada,C,Gabarito definitivo
+26,INF,"Windows, Excel, segurança e hardware",Prova aplicada,C,Gabarito definitivo
+27,INF,"Windows, Excel, segurança e hardware",Prova aplicada,E,Gabarito definitivo
+28,INF,"Windows, Excel, segurança e hardware",Prova aplicada,E,Gabarito definitivo
+29,INF,"Windows, Excel, segurança e hardware",Prova aplicada,E,Gabarito definitivo
+30,INF,"Windows, Excel, segurança e hardware",Prova aplicada,E,Gabarito definitivo
+31,DP,"Parte geral, parte especial e medida de segurança",Prova aplicada,C,Gabarito definitivo
+32,DP,"Parte geral, parte especial e medida de segurança",Prova aplicada,E,Gabarito definitivo
+33,DP,"Parte geral, parte especial e medida de segurança",Prova aplicada,C,Gabarito definitivo
+34,DP,"Parte geral, parte especial e medida de segurança",Prova aplicada,E,Gabarito definitivo
+35,DP,"Parte geral, parte especial e medida de segurança",Prova aplicada,E,Gabarito definitivo
+36,DP,"Parte geral, parte especial e medida de segurança",Prova aplicada,C,Gabarito definitivo
+37,DP,"Parte geral, parte especial e medida de segurança",Prova aplicada,E,Gabarito definitivo
+38,DP,"Parte geral, parte especial e medida de segurança",Prova aplicada,E,Gabarito definitivo
+39,DP,"Parte geral, parte especial e medida de segurança",Prova aplicada,C,Gabarito definitivo
+40,DP,"Parte geral, parte especial e medida de segurança",Prova aplicada,E,Gabarito definitivo
+41,DP,"Parte geral, parte especial e medida de segurança",Prova aplicada,C,Gabarito definitivo
+42,DP,"Parte geral, parte especial e medida de segurança",Prova aplicada,C,Gabarito definitivo
+43,DPP,"Inquérito, provas, prisões e competência",Prova aplicada,E,Gabarito definitivo
+44,DPP,"Inquérito, provas, prisões e competência",Prova aplicada,C,Gabarito definitivo
+45,DPP,"Inquérito, provas, prisões e competência",Prova aplicada,E,Gabarito definitivo
+46,DPP,"Inquérito, provas, prisões e competência",Prova aplicada,C,Gabarito definitivo
+47,DPP,"Inquérito, provas, prisões e competência",Prova aplicada,C,Gabarito definitivo
+48,DPP,"Inquérito, provas, prisões e competência",Prova aplicada,E,Gabarito definitivo
+49,DPP,"Inquérito, provas, prisões e competência",Prova aplicada,E,Gabarito definitivo
+50,DPP,"Inquérito, provas, prisões e competência",Prova aplicada,E,Gabarito definitivo
+51,DPP,"Inquérito, provas, prisões e competência",Prova aplicada,E,Gabarito definitivo
+52,DPP,"Inquérito, provas, prisões e competência",Prova aplicada,X,Gabarito definitivo
+53,DPP,"Inquérito, provas, prisões e competência",Prova aplicada,C,Gabarito definitivo
+54,DPP,"Inquérito, provas, prisões e competência",Prova aplicada,C,Gabarito definitivo
+55,DC,Teoria da Constituição e controle de constitucionalidade,Prova aplicada,C,Gabarito definitivo
+56,DC,Teoria da Constituição e controle de constitucionalidade,Prova aplicada,C,Gabarito definitivo
+57,DC,Teoria da Constituição e controle de constitucionalidade,Prova aplicada,C,Gabarito definitivo
+58,DC,Teoria da Constituição e controle de constitucionalidade,Prova aplicada,E,Gabarito definitivo
+59,DC,Teoria da Constituição e controle de constitucionalidade,Prova aplicada,E,Gabarito definitivo
+60,DC,Teoria da Constituição e controle de constitucionalidade,Prova aplicada,E,Gabarito definitivo
+61,DC,"Direitos políticos, remédios, organização e funções essenciais",Prova aplicada,C,Gabarito definitivo
+62,DC,"Direitos políticos, remédios, organização e funções essenciais",Prova aplicada,C,Gabarito definitivo
+63,DC,"Direitos políticos, remédios, organização e funções essenciais",Prova aplicada,E,Gabarito definitivo
+64,DC,"Direitos políticos, remédios, organização e funções essenciais",Prova aplicada,C,Gabarito definitivo
+65,DC,"Direitos políticos, remédios, organização e funções essenciais",Prova aplicada,E,Gabarito definitivo
+66,DC,"Direitos políticos, remédios, organização e funções essenciais",Prova aplicada,E,Gabarito definitivo
+67,DC,"Direitos políticos, remédios, organização e funções essenciais",Prova aplicada,E,Gabarito definitivo
+68,DC,"Direitos políticos, remédios, organização e funções essenciais",Prova aplicada,C,Gabarito definitivo
+69,DA,"Licitações e contratos, concessões e PPP",Prova aplicada,X,Gabarito definitivo
+70,DA,"Licitações e contratos, concessões e PPP",Prova aplicada,C,Gabarito definitivo
+71,DA,"Licitações e contratos, concessões e PPP",Prova aplicada,E,Gabarito definitivo
+72,DA,"Licitações e contratos, concessões e PPP",Prova aplicada,E,Gabarito definitivo
+73,DA,"Licitações e contratos, concessões e PPP",Prova aplicada,C,Gabarito definitivo
+74,DA,"Licitações e contratos, concessões e PPP",Prova aplicada,E,Gabarito definitivo
+75,DA,"Licitações e contratos, concessões e PPP",Prova aplicada,E,Gabarito definitivo
+76,DA,"Licitações e contratos, concessões e PPP",Prova aplicada,C,Gabarito definitivo
+77,DA,"Licitações e contratos, concessões e PPP",Prova aplicada,C,Gabarito definitivo
+78,DA,"Licitações e contratos, concessões e PPP",Prova aplicada,C,Gabarito definitivo
+79,DA,"Licitações e contratos, concessões e PPP",Prova aplicada,E,Gabarito definitivo
+80,DA,Processo administrativo,Prova aplicada,E,Gabarito definitivo
+81,DA,Processo administrativo,Prova aplicada,C,Gabarito definitivo
+82,DA,Processo administrativo,Prova aplicada,C,Gabarito definitivo
+83,DCIV,Negócio jurídico,Prova aplicada,X,Gabarito definitivo
+84,DCIV,Negócio jurídico,Prova aplicada,C,Gabarito definitivo
+85,DCIV,Negócio jurídico,Prova aplicada,E,Gabarito definitivo
+86,DCIV,Negócio jurídico,Prova aplicada,E,Gabarito definitivo
+87,DCIV,Negócio jurídico,Prova aplicada,C,Gabarito definitivo
+88,DCIV,Responsabilidade civil e atos ilícitos,Prova aplicada,C,Gabarito definitivo
+89,DCIV,Responsabilidade civil e atos ilícitos,Prova aplicada,C,Gabarito definitivo
+90,DCIV,Responsabilidade civil e atos ilícitos,Prova aplicada,C,Gabarito definitivo
+91,DCIV,Prescrição e decadência,Prova aplicada,E,Gabarito definitivo
+92,DCIV,Prescrição e decadência,Prova aplicada,C,Gabarito definitivo
+93,DCIV,Prescrição e decadência,Prova aplicada,C,Gabarito definitivo
+94,DCIV,Prescrição e decadência,Prova aplicada,E,Gabarito definitivo
+95,DCIV,Responsabilidade civil,Prova aplicada,C,Gabarito definitivo
+96,DCIV,Responsabilidade civil,Prova aplicada,E,Gabarito definitivo
+97,LI,Organização e funções da Polícia Civil de Alagoas,Prova aplicada,C,Gabarito definitivo
+98,REG,Regime jurídico dos servidores de Alagoas,Prova aplicada,X,Gabarito definitivo
+99,LPE,ECA,Prova aplicada,E,Gabarito definitivo
+100,DH,Direitos humanos (aplicação da lei no tempo),Prova aplicada,E,Gabarito definitivo
+101,LPE,Lei de Drogas,Prova aplicada,E,Gabarito definitivo
+102,LPE,Lei de Drogas,Prova aplicada,E,Gabarito definitivo
+103,LPE,Organização criminosa e infiltração,Prova aplicada,C,Gabarito definitivo
+104,LPE,Tortura,Prova aplicada,C,Gabarito definitivo
+105,LPE,Crimes contra propriedade intelectual (software),Prova aplicada,E,Gabarito definitivo
+106,LPE,Lei Maria da Penha,Prova aplicada,X,Gabarito definitivo
+107,LPE,Estatuto da Pessoa Idosa,Prova aplicada,E,Gabarito definitivo
+108,LPE,Estatuto da Pessoa Idosa,Prova aplicada,C,Gabarito definitivo
+109,ML,Divisões da medicina legal,Prova aplicada,C,Gabarito definitivo
+110,DPP,Perícia e assistente técnico,Prova aplicada,E,Gabarito definitivo
+111,ML,Documentos médico-legais,Prova aplicada,E,Gabarito definitivo
+112,ML,Identificação (dactiloscopia),Prova aplicada,C,Gabarito definitivo
+113,ML,Documentos médico-legais,Prova aplicada,E,Gabarito definitivo
+114,ML,Traumatologia forense (armas de fogo e brancas),Prova aplicada,C,Gabarito definitivo
+115,ML,Traumatologia forense (armas de fogo e brancas),Prova aplicada,E,Gabarito definitivo
+116,ML,Traumatologia forense (armas de fogo e brancas),Prova aplicada,C,Gabarito definitivo
+117,ML,Tanatologia (cronotanatognose),Prova aplicada,E,Gabarito definitivo
+118,ML,Tanatologia (cronotanatognose),Prova aplicada,E,Gabarito definitivo
+119,ML,Energias (elétrica e térmica),Prova aplicada,E,Gabarito definitivo
+120,ML,Energias (elétrica e térmica),Prova aplicada,C,Gabarito definitivo

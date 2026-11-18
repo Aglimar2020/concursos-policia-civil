@@ -1,0 +1,101 @@
+numero,disciplina,subtema,assunto,gabarito,gabarito_situacao
+1,LP,Interpretação e gramática do texto,Prova aplicada,E,Gabarito definitivo
+2,LP,Interpretação e gramática do texto,Prova aplicada,X,Gabarito definitivo
+3,LP,Interpretação e gramática do texto,Prova aplicada,D,Gabarito definitivo
+4,LP,Interpretação e gramática do texto,Prova aplicada,D,Gabarito definitivo
+5,LP,Interpretação e gramática do texto,Prova aplicada,C,Gabarito definitivo
+6,LP,Interpretação e gramática do texto,Prova aplicada,A,Gabarito definitivo
+7,LP,Interpretação e gramática do texto,Prova aplicada,E,Gabarito definitivo
+8,LP,Interpretação e gramática do texto,Prova aplicada,A,Gabarito definitivo
+9,LP,Interpretação e gramática do texto,Prova aplicada,A,Gabarito definitivo
+10,LP,Interpretação e gramática do texto,Prova aplicada,B,Gabarito definitivo
+11,LP,Interpretação e gramática do texto,Prova aplicada,C,Gabarito definitivo
+12,LP,Interpretação e gramática do texto,Prova aplicada,B,Gabarito definitivo
+13,LP,Interpretação e gramática do texto,Prova aplicada,E,Gabarito definitivo
+14,LP,Interpretação e gramática do texto,Prova aplicada,D,Gabarito definitivo
+15,LP,Interpretação e gramática do texto,Prova aplicada,A,Gabarito definitivo
+16,LP,Interpretação e gramática do texto,Prova aplicada,C,Gabarito definitivo
+17,LP,Interpretação e gramática do texto,Prova aplicada,C,Gabarito definitivo
+18,LP,Interpretação e gramática do texto,Prova aplicada,C,Gabarito definitivo
+19,RLM,Lógica e raciocínio,Prova aplicada,X,Gabarito definitivo
+20,RLM,Lógica e raciocínio,Prova aplicada,A,Gabarito definitivo
+21,REG,"História, geografia e economia de Rondônia",Prova aplicada,B,Gabarito definitivo
+22,REG,"História, geografia e economia de Rondônia",Prova aplicada,C,Gabarito definitivo
+23,REG,"História, geografia e economia de Rondônia",Prova aplicada,C,Gabarito definitivo
+24,REG,"História, geografia e economia de Rondônia",Prova aplicada,C,Gabarito definitivo
+25,REG,"História, geografia e economia de Rondônia",Prova aplicada,A,Gabarito definitivo
+26,REG,"História, geografia e economia de Rondônia",Prova aplicada,C,Gabarito definitivo
+27,REG,"História, geografia e economia de Rondônia",Prova aplicada,E,Gabarito definitivo
+28,REG,"História, geografia e economia de Rondônia",Prova aplicada,A,Gabarito definitivo
+29,REG,"História, geografia e economia de Rondônia",Prova aplicada,D,Gabarito definitivo
+30,REG,"História, geografia e economia de Rondônia",Prova aplicada,A,Gabarito definitivo
+31,EST,Estatística,Prova aplicada,B,Gabarito definitivo
+32,EST,Estatística,Prova aplicada,D,Gabarito definitivo
+33,EST,Estatística,Prova aplicada,E,Gabarito definitivo
+34,EST,Estatística,Prova aplicada,A,Gabarito definitivo
+35,EST,Estatística,Prova aplicada,B,Gabarito definitivo
+36,INF,"Informática, segurança e Windows/Word",Prova aplicada,A,Gabarito definitivo
+37,INF,"Informática, segurança e Windows/Word",Prova aplicada,D,Gabarito definitivo
+38,INF,"Informática, segurança e Windows/Word",Prova aplicada,B,Gabarito definitivo
+39,INF,"Informática, segurança e Windows/Word",Prova aplicada,X,Gabarito definitivo
+40,INF,"Informática, segurança e Windows/Word",Prova aplicada,E,Gabarito definitivo
+41,INF,"Informática, segurança e Windows/Word",Prova aplicada,B,Gabarito definitivo
+42,INF,"Informática, segurança e Windows/Word",Prova aplicada,E,Gabarito definitivo
+43,INF,"Informática, segurança e Windows/Word",Prova aplicada,E,Gabarito definitivo
+44,INF,"Informática, segurança e Windows/Word",Prova aplicada,X,Gabarito definitivo
+45,INF,"Informática, segurança e Windows/Word",Prova aplicada,B,Gabarito definitivo
+46,ADM,Administração,Prova aplicada,B,Gabarito definitivo
+47,ADM,Administração,Prova aplicada,B,Gabarito definitivo
+48,ADM,Administração,Prova aplicada,A,Gabarito definitivo
+49,ADM,Administração,Prova aplicada,E,Gabarito definitivo
+50,ADM,Administração,Prova aplicada,A,Gabarito definitivo
+51,ADM,Administração,Prova aplicada,D,Gabarito definitivo
+52,ADM,Administração,Prova aplicada,A,Gabarito definitivo
+53,ADM,Administração,Prova aplicada,E,Gabarito definitivo
+54,ADM,Administração,Prova aplicada,D,Gabarito definitivo
+55,DA,Lei 14.133/2021,Prova aplicada,D,Gabarito definitivo
+56,CONT,Contabilidade,Prova aplicada,A,Gabarito definitivo
+57,CONT,Contabilidade,Prova aplicada,D,Gabarito definitivo
+58,CONT,Contabilidade,Prova aplicada,D,Gabarito definitivo
+59,CONT,Contabilidade,Prova aplicada,D,Gabarito definitivo
+60,CONT,Contabilidade,Prova aplicada,A,Gabarito definitivo
+61,CONT,Contabilidade,Prova aplicada,B,Gabarito definitivo
+62,CONT,Contabilidade,Prova aplicada,D,Gabarito definitivo
+63,CONT,Contabilidade,Prova aplicada,C,Gabarito definitivo
+64,CONT,Contabilidade,Prova aplicada,E,Gabarito definitivo
+65,DFT,Execução da despesa orçamentária,Prova aplicada,B,Gabarito definitivo
+66,DPP,Prisão e inquérito policial,Prova aplicada,A,Gabarito definitivo
+67,DPP,Prisão e inquérito policial,Prova aplicada,C,Gabarito definitivo
+68,DPP,Prisão e inquérito policial,Prova aplicada,B,Gabarito definitivo
+69,DP,Direito Penal,Prova aplicada,E,Gabarito definitivo
+70,DP,Direito Penal,Prova aplicada,C,Gabarito definitivo
+71,DPP,Prisão e inquérito policial,Prova aplicada,E,Gabarito definitivo
+72,DPP,Prisão e inquérito policial,Prova aplicada,D,Gabarito definitivo
+73,DPP,Prisão e inquérito policial,Prova aplicada,A,Gabarito definitivo
+74,DP,Direito Penal,Prova aplicada,B,Gabarito definitivo
+75,DP,Direito Penal,Prova aplicada,A,Gabarito definitivo
+76,DH,Convenção Americana de Direitos Humanos,Prova aplicada,E,Gabarito definitivo
+77,DH,Convenção Americana de Direitos Humanos,Prova aplicada,A,Gabarito definitivo
+78,DC,Direito Constitucional,Prova aplicada,C,Gabarito definitivo
+79,DC,Direito Constitucional,Prova aplicada,B,Gabarito definitivo
+80,DC,Direito Constitucional,Prova aplicada,X,Gabarito definitivo
+81,DC,Direito Constitucional,Prova aplicada,B,Gabarito definitivo
+82,DC,Direito Constitucional,Prova aplicada,A,Gabarito definitivo
+83,DC,Direito Constitucional,Prova aplicada,C,Gabarito definitivo
+84,DC,Direito Constitucional,Prova aplicada,E,Gabarito definitivo
+85,DC,Direito Constitucional,Prova aplicada,D,Gabarito definitivo
+86,LI,Estatuto da Polícia Civil de Rondônia,Prova aplicada,B,Gabarito definitivo
+87,REG,Regime jurídico dos servidores de Rondônia,Prova aplicada,C,Gabarito definitivo
+88,DA,Direito Administrativo,Prova aplicada,A,Gabarito definitivo
+89,DA,Direito Administrativo,Prova aplicada,D,Gabarito definitivo
+90,DA,Direito Administrativo,Prova aplicada,A,Gabarito definitivo
+91,DA,Direito Administrativo,Prova aplicada,D,Gabarito definitivo
+92,DA,Direito Administrativo,Prova aplicada,E,Gabarito definitivo
+93,DA,Direito Administrativo,Prova aplicada,X,Gabarito definitivo
+94,DA,Direito Administrativo,Prova aplicada,C,Gabarito definitivo
+95,LI,Estatuto da Polícia Civil de Rondônia,Prova aplicada,B,Gabarito definitivo
+96,ML,Medicina legal,Prova aplicada,E,Gabarito definitivo
+97,ML,Medicina legal,Prova aplicada,B,Gabarito definitivo
+98,ML,Medicina legal,Prova aplicada,C,Gabarito definitivo
+99,ML,Medicina legal,Prova aplicada,A,Gabarito definitivo
+100,ML,Medicina legal,Prova aplicada,D,Gabarito definitivo

@@ -1,0 +1,101 @@
+numero,disciplina,subtema,assunto,gabarito,gabarito_situacao
+1,DDIG,Inteligência artificial e prova digital,Relatório de IA generativa como prova (STJ),B,Gabarito preliminar
+2,DDIG,Fraudes bancárias digitais,Golpe da falsa central e responsabilidade do banco,C,Gabarito preliminar
+3,DDIG,LGPD e proteção de dados,Fiscalização e processo sancionador da ANPD,A,Gabarito preliminar
+4,DDIG,Marco Civil da Internet,Provedores de conexão e de aplicações; guarda de registros,D,Gabarito preliminar
+5,DCIV,Pessoa natural,Tutela jurídica do nascituro,C,Gabarito preliminar
+6,DCIV,Parte geral e pessoas,Invalidade e vícios do negócio jurídico,E,Gabarito preliminar
+7,DCIV,Responsabilidade civil,Dano por incêndio em imóvel vizinho,A,Gabarito preliminar
+8,DCIV,LINDB (Decreto 9.830/2019),Decisão administrativa e interpretação nova de norma,B,Gabarito preliminar
+9,DPC,Habeas corpus e prisão civil,Cabimento de HC no processo civil,A,Gabarito preliminar
+10,DPC,Competência internacional,Ação sobre imóvel situado no Brasil,C,Gabarito preliminar
+11,DPC,Tutela provisória e citação,Tutela de urgência e citação por suspeita de ocultação,C,Gabarito preliminar
+12,DPC,Competência e sua modificação,Conflito de competência e prorrogação,A,Gabarito preliminar
+13,DAGR,Reforma agrária e questão fundiária,Política de reforma agrária pós-1988,A,Gabarito preliminar
+14,DAGR,Contratos agrários,Arrendamento rural e parceria,D,Gabarito preliminar
+15,DAGR,Terras indígenas,Demarcação e reassentamento de ocupantes,D,Gabarito preliminar
+16,DAGR,Terras quilombolas,Procedimento de titulação de remanescentes de quilombos,C,Gabarito preliminar
+17,DAMB,Unidades de conservação e florestas,Aspectos legais e crimes em unidades de conservação,A,Gabarito preliminar
+18,DAMB,Responsabilidade ambiental,Responsabilidade ambiental e jurisprudência dos tribunais superiores,C,Gabarito preliminar
+19,DAMB,Licenciamento e infrações ambientais,Licenciamento e crimes contra o meio ambiente,D,Gabarito preliminar
+20,DAMB,Crimes ambientais,Sanções penais e administrativas por lesão ao meio ambiente,E,Gabarito preliminar
+21,DA,Princípios e serviços públicos,"Fontes, regime jurídico-administrativo e princípios",E,Gabarito preliminar
+22,DA,Atos e processo administrativo,"Cassação, revogação, anulação e silêncio administrativo",D,Gabarito preliminar
+23,DA,Poderes administrativos e abuso de poder,Poder de polícia e fiscalização de estabelecimento,D,Gabarito preliminar
+24,DA,Bens públicos e intervenção na propriedade,Uso e utilização de bens públicos,C,Gabarito preliminar
+25,DA,Agentes públicos e regime disciplinar,Responsabilidade e regime dos agentes públicos,E,Gabarito preliminar
+26,DA,Organização administrativa,Agência reguladora e ato normativo (consulta pública),D,Gabarito preliminar
+27,DA,Poderes administrativos e abuso de poder,Poderes e deveres da administração; abuso de poder,B,Gabarito preliminar
+28,DA,Improbidade administrativa,Lei Anticorrupção e Lei de Improbidade,A,Gabarito preliminar
+29,DC,Constituição do Estado do Maranhão,Limitações do poder de tributar,D,Gabarito preliminar
+30,DC,Nacionalidade,Cargos privativos de brasileiro nato e perda,B,Gabarito preliminar
+31,DC,"Poderes, processo legislativo e controle",Processo de emenda constitucional,B,Gabarito preliminar
+32,DC,Segurança pública (art. 144) e defesa do Estado,Órgãos de segurança pública e atribuições,D,Gabarito preliminar
+33,DC,Direitos e garantias fundamentais e remédios,Direitos e garantias individuais; prisão ilegal,E,Gabarito preliminar
+34,DC,"Poderes, processo legislativo e controle",Comissões parlamentares de inquérito,E,Gabarito preliminar
+35,DC,Direitos e garantias fundamentais e remédios,Aprovação de tratados de direitos humanos pelo Congresso,A,Gabarito preliminar
+36,DC,Constituição do Estado do Maranhão,Terras devolutas e outros temas da Constituição estadual,B,Gabarito preliminar
+37,ML,Perícia e laudo,Perícia psíquica de tortura (Protocolo de Istambul),B,Gabarito preliminar
+38,ML,Traumatologia forense,Ferida perfurante e linhas de força cutâneas,A,Gabarito preliminar
+39,ML,Traumatologia e balística,Lesões por projétil: entrada e saída,B,Gabarito preliminar
+40,ML,Asfixias e causa jurídica da morte,Morte súbita durante a alimentação,C,Gabarito preliminar
+41,ML,Tanatologia,Entomologia forense e cronotanatognose,C,Gabarito preliminar
+42,ML,Perícia e laudo,Investigação de morte em custódia (Protocolo de Minnesota),D,Gabarito preliminar
+43,ML,Tanatologia,Concepto: idade gestacional e vida extrauterina,E,Gabarito preliminar
+44,ML,Toxicologia forense,Envenenamento por substância cáustica,D,Gabarito preliminar
+45,DH,Teoria geral e incorporação de tratados,Direitos de segunda dimensão/geração,C,Gabarito preliminar
+46,DH,Teoria geral e incorporação de tratados,Incorporação e status dos tratados de direitos humanos,C,Gabarito preliminar
+47,DH,Sistema interamericano,Pacto de San José: integridade pessoal,C,Gabarito preliminar
+48,DH,Sistema interamericano,Competência da Corte Interamericana,E,Gabarito preliminar
+49,DH,Sistema global (ONU) e tratados,Convenção 169 da OIT: consulta a povos tradicionais,D,Gabarito preliminar
+50,DH,Uso da força policial,Regras da ONU sobre uso de armas de fogo,A,Gabarito preliminar
+51,DH,Sistema global (ONU) e tratados,Regras de Mandela: sanções disciplinares,C,Gabarito preliminar
+52,DH,Sistema global (ONU) e tratados,Conceito de tortura em instrumentos internacionais,D,Gabarito preliminar
+53,DP,Lei penal no tempo e no espaço,Novatio legis in pejus e crime mais gravoso,B,Gabarito preliminar
+54,DP,Lei penal no tempo e no espaço,Lei excepcional ou temporária,E,Gabarito preliminar
+55,DP,"Iter criminis, tentativa e desistência",Disparo contra pessoa atrás de porta; tentativa e erro,D,Gabarito preliminar
+56,DP,Ilicitude e excludentes,Excludentes por policial militar,A,Gabarito preliminar
+57,DP,Culpabilidade e imputabilidade,Obediência hierárquica e falsidade em documento,D,Gabarito preliminar
+58,DP,Concurso de pessoas,Teorias sobre autoria e participação,B,Gabarito preliminar
+59,DP,Crimes contra a dignidade sexual,Estupro de vulnerável e registro de cena,E,Gabarito preliminar
+60,DP,Crimes contra o patrimônio,Receptação e subtração de cabos de energia por milícia,E,Gabarito preliminar
+61,DP,Crimes contra a pessoa,Feminicídio,A,Gabarito preliminar
+62,DP,Crimes contra o patrimônio,Furto simples e qualificado,B,Gabarito preliminar
+63,DP,Extinção da punibilidade e prescrição,Prescrição da pretensão punitiva,A,Gabarito preliminar
+64,DP,Crimes contra a pessoa,Crimes contra a liberdade pessoal (ameaça e outros),D,Gabarito preliminar
+65,DPP,Lei processual no tempo,Norma processual nova e atos já praticados,C,Gabarito preliminar
+66,DPP,Inquérito policial e investigação,Indiciamento e condução do inquérito (Lei 12.830/2013),C,Gabarito preliminar
+67,DPP,Ação penal,Inércia do MP e ação penal privada subsidiária,B,Gabarito preliminar
+68,DPP,Competência,Conexão e continência,A,Gabarito preliminar
+69,DPP,Provas e busca e apreensão,Reconhecimento fotográfico de suspeito,C,Gabarito preliminar
+70,DPP,Juizados Especiais Criminais,Transação penal,E,Gabarito preliminar
+71,DPP,Prisão em flagrante,Flagrante após perseguição,A,Gabarito preliminar
+72,DPP,Outros temas,"Coisa julgada, habeas corpus e reconhecimento de autoria",A,Gabarito preliminar
+73,DPP,Outros temas,Processo penal constitucional e jurisprudência,E,Gabarito preliminar
+74,DPP,Nulidades,Nulidades no processo penal,C,Gabarito preliminar
+75,DPP,"Atos processuais, recursos e exceções",Recursos em geral e fungibilidade,B,Gabarito preliminar
+76,DPP,Provas e busca e apreensão,Acesso a celular e jurisprudência do STJ,C,Gabarito preliminar
+77,LPE,Prisão temporária,Prazo em crime hediondo (Leis 8.072 e 7.960),C,Gabarito preliminar
+78,LPE,Crimes de preconceito (Lei 7.716),Classificação e disciplina dos crimes de preconceito,C,Gabarito preliminar
+79,LPE,Estatuto do Desarmamento,Posse de arma de fogo sem registro,E,Gabarito preliminar
+80,LPE,Lei de Drogas,Tráfico privilegiado,B,Gabarito preliminar
+81,LPE,Provas e busca e apreensão,Busca domiciliar: horário e consentimento,A,Gabarito preliminar
+82,LPE,ECA – crimes,Venda de bebida alcoólica a adolescente,B,Gabarito preliminar
+83,LPE,Lei Maria da Penha,Medidas protetivas em local sem comarca,C,Gabarito preliminar
+84,LPE,Lavagem de dinheiro,Alienação antecipada de bens apreendidos,B,Gabarito preliminar
+85,LPE,Lei de Tortura,Tortura-castigo e efeitos da condenação,C,Gabarito preliminar
+86,LPE,Organizações Criminosas,Entrega vigiada (Marco Legal do Crime Organizado),A,Gabarito preliminar
+87,LPE,Execução Penal (LEP),Progressão de regime em crime hediondo com morte,E,Gabarito preliminar
+88,LPE,Lavagem de dinheiro,Ocultação de bens e indiciamento de ex-prefeito,A,Gabarito preliminar
+89,CRIM,Controle social,Conceito e estratégias de controle social,B,Gabarito preliminar
+90,CRIM,Prevenção do delito e teorias da pena,Modelos de reação ao crime,B,Gabarito preliminar
+91,CRIM,"Conceito, objeto e métodos",Método empírico da criminologia moderna,C,Gabarito preliminar
+92,CRIM,Vitimologia,Vítima e culpabilização no processo,E,Gabarito preliminar
+93,CRIM,Prevenção do delito e teorias da pena,Prevenção secundária,A,Gabarito preliminar
+94,CRIM,Escolas criminológicas,Teorias sociológicas e cidade (Escola de Chicago),B,Gabarito preliminar
+95,CRIM,Política criminal,Funções da criminologia e da política criminal,E,Gabarito preliminar
+96,CRIM,Prevenção do delito e teorias da pena,Prevenção primária,C,Gabarito preliminar
+97,CRIM,"Conceito, objeto e métodos",Pilares das ciências criminais,E,Gabarito preliminar
+98,CRIM,Prevenção do delito e teorias da pena,Programas orientados às causas do crime,B,Gabarito preliminar
+99,CRIM,"Conceito, objeto e métodos",Objetos da criminologia moderna,E,Gabarito preliminar
+100,CRIM,Criminologias críticas e contemporâneas,Teoria do etiquetamento (labelling approach),C,Gabarito preliminar

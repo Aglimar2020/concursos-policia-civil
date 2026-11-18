@@ -1,0 +1,101 @@
+numero,disciplina,subtema,assunto,gabarito,gabarito_situacao
+1,ML,Medicina legal,Prova aplicada,X,Gabarito definitivo
+2,ML,Medicina legal,Prova aplicada,B,Gabarito definitivo
+3,ML,Medicina legal,Prova aplicada,B,Gabarito definitivo
+4,ML,Medicina legal,Prova aplicada,X,Gabarito definitivo
+5,ML,Medicina legal,Prova aplicada,A,Gabarito definitivo
+6,ML,Medicina legal,Prova aplicada,A,Gabarito definitivo
+7,CRIM,Criminologia,Prova aplicada,B,Gabarito definitivo
+8,CRIM,Criminologia,Prova aplicada,D,Gabarito definitivo
+9,CRIM,Criminologia,Prova aplicada,D,Gabarito definitivo
+10,CRIM,Criminologia,Prova aplicada,D,Gabarito definitivo
+11,CRIM,Criminologia,Prova aplicada,A,Gabarito definitivo
+12,CRIM,Criminologia,Prova aplicada,C,Gabarito definitivo
+13,REG,Constituição do Estado de Pernambuco,Prova aplicada,E,Gabarito definitivo
+14,DP,Direito Penal,Prova aplicada,X,Gabarito definitivo
+15,LI,Legislação institucional da Polícia Civil,Prova aplicada,B,Gabarito definitivo
+16,REG,Regime jurídico dos servidores de Pernambuco,Prova aplicada,B,Gabarito definitivo
+17,LI,Legislação institucional da Polícia Civil,Prova aplicada,A,Gabarito definitivo
+18,DP,Direito Penal,Prova aplicada,D,Gabarito definitivo
+19,DP,Direito Penal,Prova aplicada,A,Gabarito definitivo
+20,DP,Direito Penal,Prova aplicada,E,Gabarito definitivo
+21,DP,Direito Penal,Prova aplicada,D,Gabarito definitivo
+22,DP,Direito Penal,Prova aplicada,B,Gabarito definitivo
+23,DP,Direito Penal,Prova aplicada,B,Gabarito definitivo
+24,LPE,Legislação penal extravagante,Prova aplicada,B,Gabarito definitivo
+25,DP,Direito Penal,Prova aplicada,A,Gabarito definitivo
+26,DP,Direito Penal,Prova aplicada,D,Gabarito definitivo
+27,DP,Direito Penal,Prova aplicada,C,Gabarito definitivo
+28,DPP,Processo penal e investigação,Prova aplicada,E,Gabarito definitivo
+29,DPP,Processo penal e investigação,Prova aplicada,X,Gabarito definitivo
+30,DPP,Processo penal e investigação,Prova aplicada,C,Gabarito definitivo
+31,DPP,Processo penal e investigação,Prova aplicada,D,Gabarito definitivo
+32,DPP,Processo penal e investigação,Prova aplicada,A,Gabarito definitivo
+33,LI,Legislação institucional da Polícia Civil,Prova aplicada,A,Gabarito definitivo
+34,DPP,Processo penal e investigação,Prova aplicada,C,Gabarito definitivo
+35,DPP,Processo penal e investigação,Prova aplicada,C,Gabarito definitivo
+36,DPP,Processo penal e investigação,Prova aplicada,D,Gabarito definitivo
+37,DP,Direito Penal,Prova aplicada,A,Gabarito definitivo
+38,DPP,Processo penal e investigação,Prova aplicada,A,Gabarito definitivo
+39,DP,Direito Penal,Prova aplicada,B,Gabarito definitivo
+40,DP,Direito Penal,Prova aplicada,B,Gabarito definitivo
+41,LPE,Legislação penal extravagante,Prova aplicada,A,Gabarito definitivo
+42,LPE,Legislação penal extravagante,Prova aplicada,D,Gabarito definitivo
+43,LPE,Legislação penal extravagante,Prova aplicada,C,Gabarito definitivo
+44,LPE,Legislação penal extravagante,Prova aplicada,X,Gabarito definitivo
+45,LPE,Legislação penal extravagante,Prova aplicada,E,Gabarito definitivo
+46,DC,Direito Constitucional,Prova aplicada,D,Gabarito definitivo
+47,DC,Direito Constitucional,Prova aplicada,D,Gabarito definitivo
+48,DC,Direito Constitucional,Prova aplicada,B,Gabarito definitivo
+49,DC,Direito Constitucional,Prova aplicada,C,Gabarito definitivo
+50,DC,Direito Constitucional,Prova aplicada,A,Gabarito definitivo
+51,DC,Direito Constitucional,Prova aplicada,A,Gabarito definitivo
+52,DC,Direito Constitucional,Prova aplicada,E,Gabarito definitivo
+53,DC,Direito Constitucional,Prova aplicada,A,Gabarito definitivo
+54,DC,Direito Constitucional,Prova aplicada,D,Gabarito definitivo
+55,DA,Direito Administrativo,Prova aplicada,D,Gabarito definitivo
+56,DA,Direito Administrativo,Prova aplicada,E,Gabarito definitivo
+57,DA,Direito Administrativo,Prova aplicada,B,Gabarito definitivo
+58,DA,Direito Administrativo,Prova aplicada,B,Gabarito definitivo
+59,DA,Direito Administrativo,Prova aplicada,D,Gabarito definitivo
+60,DA,Direito Administrativo,Prova aplicada,D,Gabarito definitivo
+61,DA,Direito Administrativo,Prova aplicada,B,Gabarito definitivo
+62,DA,Direito Administrativo,Prova aplicada,D,Gabarito definitivo
+63,DA,Direito Administrativo,Prova aplicada,B,Gabarito definitivo
+64,DCIV,Direito Civil,Prova aplicada,E,Gabarito definitivo
+65,DCIV,Direito Civil,Prova aplicada,D,Gabarito definitivo
+66,DCIV,Direito Civil,Prova aplicada,A,Gabarito definitivo
+67,DCIV,Direito Civil,Prova aplicada,C,Gabarito definitivo
+68,DCIV,Direito Civil,Prova aplicada,C,Gabarito definitivo
+69,DCIV,Direito Civil,Prova aplicada,A,Gabarito definitivo
+70,DEMP,Direito Empresarial,Prova aplicada,C,Gabarito definitivo
+71,DEMP,Direito Empresarial,Prova aplicada,C,Gabarito definitivo
+72,DEMP,Direito Empresarial,Prova aplicada,B,Gabarito definitivo
+73,DEMP,Direito Empresarial,Prova aplicada,D,Gabarito definitivo
+74,DFT,Direito Tributário,Prova aplicada,A,Gabarito definitivo
+75,DFT,Direito Tributário,Prova aplicada,A,Gabarito definitivo
+76,DFT,Direito Tributário,Prova aplicada,C,Gabarito definitivo
+77,DFT,Direito Tributário,Prova aplicada,X,Gabarito definitivo
+78,DFT,Direito Tributário,Prova aplicada,B,Gabarito definitivo
+79,DFT,Direito Tributário,Prova aplicada,A,Gabarito definitivo
+80,DFT,Direito Tributário,Prova aplicada,A,Gabarito definitivo
+81,DFT,Direito Tributário,Prova aplicada,A,Gabarito definitivo
+82,DFT,Direito Tributário,Prova aplicada,B,Gabarito definitivo
+83,DAMB,Direito Ambiental,Prova aplicada,B,Gabarito definitivo
+84,DAMB,Direito Ambiental,Prova aplicada,C,Gabarito definitivo
+85,DAMB,Direito Ambiental,Prova aplicada,B,Gabarito definitivo
+86,DAMB,Direito Ambiental,Prova aplicada,A,Gabarito definitivo
+87,DAMB,Direito Ambiental,Prova aplicada,E,Gabarito definitivo
+88,DAMB,Direito Ambiental,Prova aplicada,B,Gabarito definitivo
+89,DAMB,Direito Ambiental,Prova aplicada,C,Gabarito definitivo
+90,DAMB,Direito Ambiental,Prova aplicada,E,Gabarito definitivo
+91,DAMB,Direito Ambiental,Prova aplicada,C,Gabarito definitivo
+92,DC,Competência originária e privativa,Prova aplicada,D,Gabarito definitivo
+93,DEL,Direito Eleitoral,Prova aplicada,C,Gabarito definitivo
+94,DEL,Direito Eleitoral,Prova aplicada,C,Gabarito definitivo
+95,DEL,Direito Eleitoral,Prova aplicada,A,Gabarito definitivo
+96,DEL,Direito Eleitoral,Prova aplicada,A,Gabarito definitivo
+97,DEL,Direito Eleitoral,Prova aplicada,A,Gabarito definitivo
+98,DEL,Direito Eleitoral,Prova aplicada,E,Gabarito definitivo
+99,DEL,Direito Eleitoral,Prova aplicada,B,Gabarito definitivo
+100,DEL,Direito Eleitoral,Prova aplicada,A,Gabarito definitivo

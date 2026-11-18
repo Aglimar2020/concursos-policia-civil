@@ -1,0 +1,2050 @@
+{
+ "_meta": {
+  "gerado_em": "2026-11-12",
+  "params": {
+   "REC": {
+    "2026": 1.0,
+    "2025": 1.0,
+    "2024": 0.9,
+    "2023": 0.75,
+    "2022": 0.6,
+    "2021": 0.5,
+    "2015": 0.25,
+    "2014": 0.2,
+    "2013": 0.15,
+    "2012": 0.12
+   },
+   "SMOOTH": 0.15,
+   "EDITAL_MIX": 0.25,
+   "FAIXA_A": 7.3,
+   "FAIXA_B": 4.0
+  },
+  "aviso": "Estimativa, não garantia. Cenários com confiança baixa ou muito baixa servem para orientar, não para prever."
+ },
+ "cenarios": [
+  {
+   "id": "FGV_GERAL",
+   "nome": "FGV, média das provas de Delegado",
+   "banca": "FGV",
+   "tipo": "historico_provas",
+   "total": 100,
+   "tipo_itens": "disciplinas",
+   "completo": true,
+   "confianca": "media",
+   "resumo_confianca": "5 provas FGV de Delegado (PR 2026, MG 2025, PI 2025, AM 2022, RN 2021) e 460 questões classificadas, com peso por recência.",
+   "itens": [
+    {
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 14.57,
+     "esp100": 14.57,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 14.31,
+     "esp100": 14.31,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 13.79,
+     "esp100": 13.79,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DC",
+     "nome": "Direito Constitucional",
+     "esp": 12.23,
+     "esp100": 12.23,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DA",
+     "nome": "Direito Administrativo",
+     "esp": 10.6,
+     "esp100": 10.6,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DH",
+     "nome": "Direitos Humanos",
+     "esp": 7.81,
+     "esp100": 7.81,
+     "faixa": "A"
+    },
+    {
+     "codigo": "ML",
+     "nome": "Medicina Legal e Ciências Forenses",
+     "esp": 6.81,
+     "esp100": 6.81,
+     "faixa": "B"
+    },
+    {
+     "codigo": "LI",
+     "nome": "Legislação Institucional",
+     "esp": 6.06,
+     "esp100": 6.06,
+     "faixa": "B"
+    },
+    {
+     "codigo": "CRIM",
+     "nome": "Criminologia",
+     "esp": 4.52,
+     "esp100": 4.52,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DCIV",
+     "nome": "Direito Civil e do Consumidor",
+     "esp": 3.61,
+     "esp100": 3.61,
+     "faixa": "C"
+    },
+    {
+     "codigo": "REG",
+     "nome": "Conhecimentos Regionais",
+     "esp": 2.45,
+     "esp100": 2.45,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DAMB",
+     "nome": "Direito Ambiental",
+     "esp": 1.68,
+     "esp100": 1.68,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DFT",
+     "nome": "Direito Financeiro e Tributário",
+     "esp": 1.56,
+     "esp100": 1.56,
+     "faixa": "C"
+    }
+   ],
+   "fontes": [
+    "Radar PC-TO Delegado (artefato do usuário)"
+   ],
+   "ressalvas": [
+    "Participação ponderada por recência (PR 2026 = 1; PI 2025 = 1; MG 2025 = 1; AM 2022 = 0,6; RN 2021 = 0,5), com suavização de 15% pela presença. Conhecimentos Regionais vem só do PC-PI 2025 (conteúdo do Piauí). Cinco provas FGV de Delegado lidas por inteiro (PR 2026 pela estrutura oficial do edital, as demais pelas questões classificadas).",
+    "Língua Portuguesa não aparece nas provas FGV de Delegado lidas."
+   ]
+  },
+  {
+   "id": "FGV_TO26",
+   "nome": "PC-TO 2026 com hipótese FGV (disciplinas de 2014)",
+   "banca": "FGV",
+   "tipo": "hipotese",
+   "total": 100,
+   "tipo_itens": "disciplinas",
+   "completo": true,
+   "confianca": "baixa",
+   "resumo_confianca": "Hipótese do modelo: 75% do histórico FGV mais 25% de ênfase igual, aplicada às 9 disciplinas do edital de 2014.",
+   "itens": [
+    {
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 15.93,
+     "esp100": 15.93,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 15.7,
+     "esp100": 15.7,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 15.23,
+     "esp100": 15.23,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DC",
+     "nome": "Direito Constitucional",
+     "esp": 13.83,
+     "esp100": 13.83,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DA",
+     "nome": "Direito Administrativo",
+     "esp": 12.35,
+     "esp100": 12.35,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DH",
+     "nome": "Direitos Humanos",
+     "esp": 9.84,
+     "esp100": 9.84,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LI",
+     "nome": "Legislação Institucional",
+     "esp": 8.25,
+     "esp100": 8.25,
+     "faixa": "A"
+    },
+    {
+     "codigo": "REG",
+     "nome": "Conhecimentos Regionais",
+     "esp": 4.99,
+     "esp100": 4.99,
+     "faixa": "B"
+    },
+    {
+     "codigo": "LP",
+     "nome": "Língua Portuguesa",
+     "esp": 3.89,
+     "esp100": 3.89,
+     "faixa": "C"
+    }
+   ],
+   "fontes": [
+    "Radar PC-TO Delegado (artefato do usuário)"
+   ],
+   "ressalvas": [
+    "Hipótese, não edital: o PC-TO 2026 ainda não tem banca nem edital. Aplica o modelo (75% histórico FGV de Delegado + 25% ênfase igual) às 9 disciplinas do edital de 2014. Língua Portuguesa não tem histórico FGV de Delegado na base e entra pelo piso do modelo (metade do menor peso observado)."
+   ]
+  },
+  {
+   "id": "FGV_PR26",
+   "nome": "FGV, PC-PR 2026 (prova aplicada)",
+   "banca": "FGV",
+   "tipo": "estrutura_oficial",
+   "total": 100,
+   "tipo_itens": "disciplinas",
+   "completo": true,
+   "confianca": "media",
+   "resumo_confianca": "Estrutura oficial de uma prova recente (100 questões, gabarito preliminar).",
+   "itens": [
+    {
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 20.0,
+     "esp100": 20.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 20.0,
+     "esp100": 20.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 20.0,
+     "esp100": 20.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DC",
+     "nome": "Direito Constitucional",
+     "esp": 10.0,
+     "esp100": 10.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DA",
+     "nome": "Direito Administrativo",
+     "esp": 10.0,
+     "esp100": 10.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LI",
+     "nome": "Legislação Institucional",
+     "esp": 10.0,
+     "esp100": 10.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DH",
+     "nome": "Direitos Humanos",
+     "esp": 5.0,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "ML",
+     "nome": "Medicina Legal e Ciências Forenses",
+     "esp": 5.0,
+     "esp100": 5.0,
+     "faixa": "B"
+    }
+   ],
+   "fontes": [
+    "https://conhecimento.fgv.br/sites/default/files/concursos/cns101-delegado-de-policia-cns101-tipo-1.pdf"
+   ],
+   "ressalvas": [
+    "Estrutura oficial do edital 01/2026 da FGV, prova com 100 questões. Gabarito preliminar. Referência recente de como a FGV monta a prova de Delegado."
+   ]
+  },
+  {
+   "id": "AROEIRA_TO14",
+   "nome": "PC-TO 2014, Fundação Aroeira (edital anterior)",
+   "banca": "Fundação Aroeira",
+   "tipo": "historico_outra_banca",
+   "total": 60,
+   "tipo_itens": "disciplinas",
+   "completo": true,
+   "confianca": "historica",
+   "resumo_confianca": "Uma prova de 2014, 12 anos atrás e de outra banca. Útil como referência do conteúdo local e do recorte do Tocantins.",
+   "itens": [
+    {
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 10.0,
+     "esp100": 16.67,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 10.0,
+     "esp100": 16.67,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LP",
+     "nome": "Língua Portuguesa",
+     "esp": 8.0,
+     "esp100": 13.33,
+     "faixa": "A"
+    },
+    {
+     "codigo": "REG",
+     "nome": "Conhecimentos Regionais",
+     "esp": 6.0,
+     "esp100": 10.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LI",
+     "nome": "Legislação Institucional",
+     "esp": 6.0,
+     "esp100": 10.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DC",
+     "nome": "Direito Constitucional",
+     "esp": 5.0,
+     "esp100": 8.33,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DA",
+     "nome": "Direito Administrativo",
+     "esp": 5.0,
+     "esp100": 8.33,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DH",
+     "nome": "Direitos Humanos",
+     "esp": 5.0,
+     "esp100": 8.33,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 5.0,
+     "esp100": 8.33,
+     "faixa": "A"
+    }
+   ],
+   "fontes": [
+    "https://central3.to.gov.br/arquivo/296556/"
+   ],
+   "ressalvas": [
+    "Edital 2014 da Fundação Aroeira: Prova 1 com 20 questões (Português 8, Regionais do TO 6, Estatuto dos Policiais Civis do TO 6), Prova 2 com 40 questões jurídicas (Penal 10, Processo Penal 10, Constitucional 5, Administrativo 5, Direitos Humanos 5, Legislação Especial 5) e Prova 3 discursiva (20 pontos). 4 alternativas. Outra banca: não entra no cálculo FGV.",
+    "60 questões objetivas e discursiva de 20 pontos; 4 alternativas."
+   ]
+  },
+  {
+   "id": "CESGRANRIO_AP26",
+   "nome": "Cesgranrio, PC-AP 2026 (edital oficial)",
+   "banca": "Cesgranrio",
+   "tipo": "estrutura_de_edital",
+   "total": 80,
+   "tipo_itens": "disciplinas",
+   "completo": true,
+   "confianca": "media",
+   "resumo_confianca": "Estrutura do edital oficial nº 001/2026 (80 questões, 10 itens), lida no portal da Cesgranrio em 12/11/2026. Prova em 06/12/2026, ainda não aplicada.",
+   "itens": [
+    {
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 17,
+     "esp100": 21.25,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 17,
+     "esp100": 21.25,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DA",
+     "nome": "Direito Administrativo",
+     "esp": 10,
+     "esp100": 12.5,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DC",
+     "nome": "Direito Constitucional",
+     "esp": 10,
+     "esp100": 12.5,
+     "faixa": "A"
+    },
+    {
+     "codigo": "REG",
+     "nome": "Conhecimentos Regionais",
+     "esp": 6,
+     "esp100": 7.5,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DCIV",
+     "nome": "Direito Civil e do Consumidor",
+     "esp": 4,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DFT",
+     "nome": "Direito Financeiro e Tributário",
+     "esp": 4,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DAMB",
+     "nome": "Direito Ambiental",
+     "esp": 4,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "ML",
+     "nome": "Medicina Legal e Ciências Forenses",
+     "esp": 4,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "CRIM",
+     "nome": "Criminologia",
+     "esp": 4,
+     "esp100": 5.0,
+     "faixa": "B"
+    }
+   ],
+   "fontes": [
+    "https://concursos.cesgranrio.org.br/portal/avaliacoes/26",
+    "https://concursos.cesgranrio.org.br/portal/avaliacoes/26",
+    "https://concursos.cesgranrio.org.br/media/gpoweb-prd-hibrido3/eventos/26/conteudos/3c95b94c-6b1a-452a-8738-ec58574ff8f2.pdf"
+   ],
+   "ressalvas": [
+    "A estrutura anterior (por levantamento de preparatórios) tinha Civil 5, Tributário 3 e História/Geografia/Legislação em 2+2+2; o edital oficial traz Civil/Empresarial 4, Tributário 4 e 6 de História, Geografia e Legislação Institucional.",
+    "Zero em qualquer disciplina elimina o candidato; mínimo de 60% do total.",
+    "Fim das inscrições confirmado: 23/10/2026 (a divergência com 19/10 estava no levantamento anterior).",
+    "REG soma História do Amapá, Geografia do Amapá e Legislação Institucional (6 questões)."
+   ]
+  },
+  {
+   "id": "CEBRASPE_PE26",
+   "nome": "Cebraspe, PC-PE 2026 (edital oficial)",
+   "banca": "Cebraspe",
+   "tipo": "estrutura_de_edital",
+   "total": 100,
+   "tipo_itens": "disciplinas",
+   "completo": true,
+   "confianca": "media",
+   "resumo_confianca": "Estrutura do edital oficial nº 1/2026 (100 questões, 12 disciplinas), lida no site do Cebraspe em 12/11/2026. Prova objetiva em 14/03/2027, ainda não aplicada.",
+   "itens": [
+    {
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 15,
+     "esp100": 15.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 15,
+     "esp100": 15.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DC",
+     "nome": "Direito Constitucional",
+     "esp": 12,
+     "esp100": 12.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DA",
+     "nome": "Direito Administrativo",
+     "esp": 12,
+     "esp100": 12.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 10,
+     "esp100": 10.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DCIV",
+     "nome": "Direito Civil e do Consumidor",
+     "esp": 6,
+     "esp100": 6.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "LI",
+     "nome": "Legislação Institucional",
+     "esp": 5,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "ML",
+     "nome": "Medicina Legal e Ciências Forenses",
+     "esp": 5,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "CRIM",
+     "nome": "Criminologia",
+     "esp": 5,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DH",
+     "nome": "Direitos Humanos",
+     "esp": 5,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DFT",
+     "nome": "Direito Financeiro e Tributário",
+     "esp": 5,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DAMB",
+     "nome": "Direito Ambiental",
+     "esp": 5,
+     "esp100": 5.0,
+     "faixa": "B"
+    }
+   ],
+   "fontes": [
+    "https://cdn.cebraspe.org.br/concursos/PC_PE_26/arquivos/19E649EFD47D414D072E0EBB585FDBE3E315F1A3D8F6C94626FB29E70ECB66FB.pdf"
+   ],
+   "ressalvas": [
+    "Edital nº 2 (21/10/2026) retificou conteúdos de Noções de Direito Penal; Edital nº 3 (11/11/2026) retificou outros itens. Conferir o texto atualizado.",
+    "Datas do cronograma do edital são 'previstas' e podem mudar.",
+    "Legislação Penal e Processual Penal Extravagante está em LPE; Legislação Estadual em LI."
+   ]
+  },
+  {
+   "id": "CEBRASPE_DF26",
+   "nome": "Cebraspe, PC-DF 2026 (prova aplicada em 05/07/2026)",
+   "banca": "Cebraspe",
+   "tipo": "estrutura_oficial",
+   "total": 120,
+   "tipo_itens": "disciplinas",
+   "completo": true,
+   "confianca": "media",
+   "resumo_confianca": "Prova aplicada: 120 itens certo/errado, gabarito definitivo (9 anulados). Os valores foram normalizados para 100 itens. Cebraspe no formato certo/errado, diferente do PC-MA e do PC-PE (múltipla escolha).",
+   "itens": [
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 18,
+     "esp100": 15.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DA",
+     "nome": "Direito Administrativo",
+     "esp": 17,
+     "esp100": 14.17,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DC",
+     "nome": "Direito Constitucional",
+     "esp": 14,
+     "esp100": 11.67,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DCIV",
+     "nome": "Direito Civil e do Consumidor",
+     "esp": 11,
+     "esp100": 9.17,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 11,
+     "esp100": 9.17,
+     "faixa": "A"
+    },
+    {
+     "codigo": "ML",
+     "nome": "Medicina Legal e Ciências Forenses",
+     "esp": 10,
+     "esp100": 8.33,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DEMP",
+     "nome": "Direito Empresarial",
+     "esp": 8,
+     "esp100": 6.67,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 8,
+     "esp100": 6.67,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DAMB",
+     "nome": "Direito Ambiental",
+     "esp": 8,
+     "esp100": 6.67,
+     "faixa": "B"
+    },
+    {
+     "codigo": "REG",
+     "nome": "Conhecimentos Regionais",
+     "esp": 7,
+     "esp100": 5.83,
+     "faixa": "B"
+    },
+    {
+     "codigo": "LI",
+     "nome": "Legislação Institucional",
+     "esp": 4,
+     "esp100": 3.33,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DFT",
+     "nome": "Direito Financeiro e Tributário",
+     "esp": 4,
+     "esp100": 3.33,
+     "faixa": "C"
+    }
+   ],
+   "fontes": [
+    "https://cdn.cebraspe.org.br/concursos/pc_df_26_delegado/arquivos/710BA7293977732DDD213CAE2E329E52507C348D3E446135F8978861CDA880F1.pdf",
+    "https://cdn.cebraspe.org.br/concursos/pc_df_26_delegado/arquivos/793E15AB2B5B357F2DD614A0ACAEE093B9DFE97618931164855D005CDFF89841.pdf"
+   ],
+   "ressalvas": [
+    "Itens C/E: cada item vale um ponto, comando agrupa de 1 a 6 itens.",
+    "Inclui disciplinas locais do DF (RIDE e política para mulheres) e Direito Empresarial.",
+    "Classificação de disciplina e tema feita pelo modelo."
+   ]
+  },
+  {
+   "id": "CEBRASPE_MA26",
+   "nome": "Cebraspe, PC-MA 2026 (prova aplicada em 01/11/2026)",
+   "banca": "Cebraspe",
+   "tipo": "estrutura_oficial",
+   "total": 100,
+   "tipo_itens": "disciplinas",
+   "completo": true,
+   "confianca": "media",
+   "resumo_confianca": "Prova aplicada: 100 questões classificadas, cinco alternativas, três grupos (20 + 32 + 48). Gabarito preliminar. É a primeira prova de Delegado do Cebraspe na base.",
+   "itens": [
+    {
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 12,
+     "esp100": 12.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 12,
+     "esp100": 12.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 12,
+     "esp100": 12.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "CRIM",
+     "nome": "Criminologia",
+     "esp": 12,
+     "esp100": 12.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DA",
+     "nome": "Direito Administrativo",
+     "esp": 8,
+     "esp100": 8.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DC",
+     "nome": "Direito Constitucional",
+     "esp": 8,
+     "esp100": 8.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "ML",
+     "nome": "Medicina Legal e Ciências Forenses",
+     "esp": 8,
+     "esp100": 8.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DH",
+     "nome": "Direitos Humanos",
+     "esp": 8,
+     "esp100": 8.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DDIG",
+     "nome": "Direito Digital",
+     "esp": 4,
+     "esp100": 4.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DCIV",
+     "nome": "Direito Civil e do Consumidor",
+     "esp": 4,
+     "esp100": 4.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DPC",
+     "nome": "Direito Processual Civil",
+     "esp": 4,
+     "esp100": 4.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DAGR",
+     "nome": "Direito Agrário",
+     "esp": 4,
+     "esp100": 4.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DAMB",
+     "nome": "Direito Ambiental",
+     "esp": 4,
+     "esp100": 4.0,
+     "faixa": "B"
+    }
+   ],
+   "fontes": [
+    "https://cdn.cebraspe.org.br/concursos/pc_ma_26_delegado/arquivos/656D00BAE831C932D2309E85E6891E3D78938C176E115A3AFEEF23B66F3D607E.pdf",
+    "https://cdn.cebraspe.org.br/concursos/pc_ma_26_delegado/arquivos/9892AC4A388835CB0E67704806457AFA7174603677B44DF48E96E8DC06C9D10B.pdf"
+   ],
+   "ressalvas": [
+    "Uma única prova: a distribuição pode mudar em outro concurso do Cebraspe.",
+    "Gabarito preliminar; reprocessar quando sair o definitivo.",
+    "Classificação de disciplina e tema feita pelo modelo a partir do enunciado e do bloco da prova; revise se algum tema parecer fora do lugar."
+   ]
+  },
+  {
+   "id": "CEBRASPE_CE25",
+   "nome": "Cebraspe, PC-CE 2025 (prova aplicada)",
+   "banca": "Cebraspe",
+   "tipo": "estrutura_oficial",
+   "total": 100,
+   "tipo_itens": "disciplinas",
+   "completo": true,
+   "confianca": "media",
+   "resumo_confianca": "Prova aplicada de Delegado: 100 questões classificadas, gabarito definitivo. Lida no site do Cebraspe em 17/11/2026.",
+   "itens": [
+    {
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 11,
+     "esp100": 11.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 10,
+     "esp100": 10.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DA",
+     "nome": "Direito Administrativo",
+     "esp": 9,
+     "esp100": 9.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 9,
+     "esp100": 9.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "CRIM",
+     "nome": "Criminologia",
+     "esp": 9,
+     "esp100": 9.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DPC",
+     "nome": "Direito Processual Civil",
+     "esp": 9,
+     "esp100": 9.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "ML",
+     "nome": "Medicina Legal e Ciências Forenses",
+     "esp": 8,
+     "esp100": 8.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DFT",
+     "nome": "Direito Financeiro e Tributário",
+     "esp": 8,
+     "esp100": 8.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DAMB",
+     "nome": "Direito Ambiental",
+     "esp": 8,
+     "esp100": 8.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DC",
+     "nome": "Direito Constitucional",
+     "esp": 5,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DEMP",
+     "nome": "Direito Empresarial",
+     "esp": 5,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DCIV",
+     "nome": "Direito Civil e do Consumidor",
+     "esp": 4,
+     "esp100": 4.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "REG",
+     "nome": "Conhecimentos Regionais",
+     "esp": 3,
+     "esp100": 3.0,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DH",
+     "nome": "Direitos Humanos",
+     "esp": 1,
+     "esp100": 1.0,
+     "faixa": "C"
+    },
+    {
+     "codigo": "LI",
+     "nome": "Legislação Institucional",
+     "esp": 1,
+     "esp100": 1.0,
+     "faixa": "C"
+    }
+   ],
+   "fontes": [
+    "https://cdn.cebraspe.org.br/concursos/pc_ce_25_delegado/arquivos/084_PC_CE_001_01.pdf"
+   ],
+   "ressalvas": [
+    "Classificação de disciplina e tema feita pelo modelo a partir do caderno; revise se algum tema parecer fora do lugar.",
+    "O desenho de cada edital muda; use junto com a média Cebraspe."
+   ]
+  },
+  {
+   "id": "CEBRASPE_AL23",
+   "nome": "Cebraspe, PC-AL 2023 (prova aplicada)",
+   "banca": "Cebraspe",
+   "tipo": "estrutura_oficial",
+   "total": 120,
+   "tipo_itens": "disciplinas",
+   "completo": true,
+   "confianca": "media",
+   "resumo_confianca": "Prova aplicada de Delegado: 120 questões classificadas, gabarito definitivo. Lida no site do Cebraspe em 17/11/2026.",
+   "itens": [
+    {
+     "codigo": "LP",
+     "nome": "Língua Portuguesa",
+     "esp": 20,
+     "esp100": 16.67,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DC",
+     "nome": "Direito Constitucional",
+     "esp": 14,
+     "esp100": 11.67,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DA",
+     "nome": "Direito Administrativo",
+     "esp": 14,
+     "esp100": 11.67,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DCIV",
+     "nome": "Direito Civil e do Consumidor",
+     "esp": 14,
+     "esp100": 11.67,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 13,
+     "esp100": 10.83,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 12,
+     "esp100": 10.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "ML",
+     "nome": "Medicina Legal e Ciências Forenses",
+     "esp": 11,
+     "esp100": 9.17,
+     "faixa": "A"
+    },
+    {
+     "codigo": "INF",
+     "nome": "Informática e Tecnologia",
+     "esp": 10,
+     "esp100": 8.33,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 9,
+     "esp100": 7.5,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LI",
+     "nome": "Legislação Institucional",
+     "esp": 1,
+     "esp100": 0.83,
+     "faixa": "C"
+    },
+    {
+     "codigo": "REG",
+     "nome": "Conhecimentos Regionais",
+     "esp": 1,
+     "esp100": 0.83,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DH",
+     "nome": "Direitos Humanos",
+     "esp": 1,
+     "esp100": 0.83,
+     "faixa": "C"
+    }
+   ],
+   "fontes": [
+    "https://cdn.cebraspe.org.br/concursos/pc_al_22_delegado/arquivos/705_DELEGADO_PC_AL_001_01.PDF"
+   ],
+   "ressalvas": [
+    "Classificação de disciplina e tema feita pelo modelo a partir do caderno; revise se algum tema parecer fora do lugar.",
+    "O desenho de cada edital muda; use junto com a média Cebraspe."
+   ]
+  },
+  {
+   "id": "CEBRASPE_RJ22",
+   "nome": "Cebraspe, PC-RJ 2022 (prova aplicada)",
+   "banca": "Cebraspe",
+   "tipo": "estrutura_oficial",
+   "total": 100,
+   "tipo_itens": "disciplinas",
+   "completo": true,
+   "confianca": "media",
+   "resumo_confianca": "Prova aplicada de Delegado: 100 questões classificadas, gabarito definitivo. Lida no site do Cebraspe em 17/11/2026.",
+   "itens": [
+    {
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 21,
+     "esp100": 21.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DC",
+     "nome": "Direito Constitucional",
+     "esp": 20,
+     "esp100": 20.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DA",
+     "nome": "Direito Administrativo",
+     "esp": 17,
+     "esp100": 17.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 11,
+     "esp100": 11.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 11,
+     "esp100": 11.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "ML",
+     "nome": "Medicina Legal e Ciências Forenses",
+     "esp": 10,
+     "esp100": 10.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DCIV",
+     "nome": "Direito Civil e do Consumidor",
+     "esp": 9,
+     "esp100": 9.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DDIG",
+     "nome": "Direito Digital",
+     "esp": 1,
+     "esp100": 1.0,
+     "faixa": "C"
+    }
+   ],
+   "fontes": [
+    "https://cdn.cebraspe.org.br/concursos/pc_rj_21_delegado/arquivos/662_PCRJ_001_01.PDF"
+   ],
+   "ressalvas": [
+    "Classificação de disciplina e tema feita pelo modelo a partir do caderno; revise se algum tema parecer fora do lugar.",
+    "O desenho de cada edital muda; use junto com a média Cebraspe."
+   ]
+  },
+  {
+   "id": "CEBRASPE_ES22",
+   "nome": "Cebraspe, PC-ES 2022 (prova aplicada)",
+   "banca": "Cebraspe",
+   "tipo": "estrutura_oficial",
+   "total": 80,
+   "tipo_itens": "disciplinas",
+   "completo": true,
+   "confianca": "media",
+   "resumo_confianca": "Prova aplicada de Delegado: 80 questões classificadas, gabarito definitivo. Lida no site do Cebraspe em 17/11/2026.",
+   "itens": [
+    {
+     "codigo": "LP",
+     "nome": "Língua Portuguesa",
+     "esp": 9,
+     "esp100": 11.25,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 7,
+     "esp100": 8.75,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 7,
+     "esp100": 8.75,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 7,
+     "esp100": 8.75,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DA",
+     "nome": "Direito Administrativo",
+     "esp": 7,
+     "esp100": 8.75,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DC",
+     "nome": "Direito Constitucional",
+     "esp": 7,
+     "esp100": 8.75,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DH",
+     "nome": "Direitos Humanos",
+     "esp": 7,
+     "esp100": 8.75,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LI",
+     "nome": "Legislação Institucional",
+     "esp": 6,
+     "esp100": 7.5,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DCIV",
+     "nome": "Direito Civil e do Consumidor",
+     "esp": 6,
+     "esp100": 7.5,
+     "faixa": "A"
+    },
+    {
+     "codigo": "ML",
+     "nome": "Medicina Legal e Ciências Forenses",
+     "esp": 6,
+     "esp100": 7.5,
+     "faixa": "A"
+    },
+    {
+     "codigo": "CRIM",
+     "nome": "Criminologia",
+     "esp": 6,
+     "esp100": 7.5,
+     "faixa": "A"
+    },
+    {
+     "codigo": "INF",
+     "nome": "Informática e Tecnologia",
+     "esp": 5,
+     "esp100": 6.25,
+     "faixa": "B"
+    }
+   ],
+   "fontes": [
+    "https://cdn.cebraspe.org.br/concursos/PC_ES_22_DELEGADO/arquivos/729_PC_ES_001_01.PDF"
+   ],
+   "ressalvas": [
+    "Classificação de disciplina e tema feita pelo modelo a partir do caderno; revise se algum tema parecer fora do lugar.",
+    "O desenho de cada edital muda; use junto com a média Cebraspe."
+   ]
+  },
+  {
+   "id": "CEBRASPE_PB22",
+   "nome": "Cebraspe, PC-PB 2022 (prova aplicada)",
+   "banca": "Cebraspe",
+   "tipo": "estrutura_oficial",
+   "total": 80,
+   "tipo_itens": "disciplinas",
+   "completo": true,
+   "confianca": "media",
+   "resumo_confianca": "Prova aplicada de Delegado: 80 questões classificadas, gabarito definitivo. Lida no site do Cebraspe em 17/11/2026.",
+   "itens": [
+    {
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 12,
+     "esp100": 15.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 11,
+     "esp100": 13.75,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 11,
+     "esp100": 13.75,
+     "faixa": "A"
+    },
+    {
+     "codigo": "ML",
+     "nome": "Medicina Legal e Ciências Forenses",
+     "esp": 11,
+     "esp100": 13.75,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DC",
+     "nome": "Direito Constitucional",
+     "esp": 9,
+     "esp100": 11.25,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LP",
+     "nome": "Língua Portuguesa",
+     "esp": 6,
+     "esp100": 7.5,
+     "faixa": "A"
+    },
+    {
+     "codigo": "CRIM",
+     "nome": "Criminologia",
+     "esp": 6,
+     "esp100": 7.5,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DA",
+     "nome": "Direito Administrativo",
+     "esp": 4,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DFT",
+     "nome": "Direito Financeiro e Tributário",
+     "esp": 4,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "INF",
+     "nome": "Informática e Tecnologia",
+     "esp": 3,
+     "esp100": 3.75,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DCIV",
+     "nome": "Direito Civil e do Consumidor",
+     "esp": 3,
+     "esp100": 3.75,
+     "faixa": "C"
+    }
+   ],
+   "fontes": [
+    "https://cdn.cebraspe.org.br/concursos/pc_pb_21/arquivos/627_PCPB_001_01.PDF"
+   ],
+   "ressalvas": [
+    "Classificação de disciplina e tema feita pelo modelo a partir do caderno; revise se algum tema parecer fora do lugar.",
+    "O desenho de cada edital muda; use junto com a média Cebraspe."
+   ]
+  },
+  {
+   "id": "CEBRASPE_RO22",
+   "nome": "Cebraspe, PC-RO 2022 (prova aplicada)",
+   "banca": "Cebraspe",
+   "tipo": "estrutura_oficial",
+   "total": 100,
+   "tipo_itens": "disciplinas",
+   "completo": true,
+   "confianca": "media",
+   "resumo_confianca": "Prova aplicada de Delegado: 100 questões classificadas, gabarito definitivo. Lida no site do Cebraspe em 17/11/2026.",
+   "itens": [
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 17,
+     "esp100": 17.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 15,
+     "esp100": 15.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "REG",
+     "nome": "Conhecimentos Regionais",
+     "esp": 13,
+     "esp100": 13.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DA",
+     "nome": "Direito Administrativo",
+     "esp": 13,
+     "esp100": 13.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DC",
+     "nome": "Direito Constitucional",
+     "esp": 7,
+     "esp100": 7.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 7,
+     "esp100": 7.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DFT",
+     "nome": "Direito Financeiro e Tributário",
+     "esp": 5,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DAMB",
+     "nome": "Direito Ambiental",
+     "esp": 5,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "ML",
+     "nome": "Medicina Legal e Ciências Forenses",
+     "esp": 5,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DCIV",
+     "nome": "Direito Civil e do Consumidor",
+     "esp": 5,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "CRIM",
+     "nome": "Criminologia",
+     "esp": 5,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "LI",
+     "nome": "Legislação Institucional",
+     "esp": 2,
+     "esp100": 2.0,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DH",
+     "nome": "Direitos Humanos",
+     "esp": 1,
+     "esp100": 1.0,
+     "faixa": "C"
+    }
+   ],
+   "fontes": [
+    "https://cdn.cebraspe.org.br/concursos/pc_ro_22/arquivos/732_PCRO_002_01.PDF"
+   ],
+   "ressalvas": [
+    "Classificação de disciplina e tema feita pelo modelo a partir do caderno; revise se algum tema parecer fora do lugar.",
+    "O desenho de cada edital muda; use junto com a média Cebraspe."
+   ]
+  },
+  {
+   "id": "CEBRASPE_PE16",
+   "nome": "Cebraspe, SDS/PE 2016 (prova aplicada)",
+   "banca": "Cebraspe",
+   "tipo": "estrutura_oficial",
+   "total": 100,
+   "tipo_itens": "disciplinas",
+   "completo": true,
+   "confianca": "baixa",
+   "resumo_confianca": "Prova aplicada de Delegado: 100 questões classificadas, gabarito definitivo. Lida no site do Cebraspe em 17/11/2026.",
+   "itens": [
+    {
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 13,
+     "esp100": 13.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DC",
+     "nome": "Direito Constitucional",
+     "esp": 10,
+     "esp100": 10.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 9,
+     "esp100": 9.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DA",
+     "nome": "Direito Administrativo",
+     "esp": 9,
+     "esp100": 9.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DFT",
+     "nome": "Direito Financeiro e Tributário",
+     "esp": 9,
+     "esp100": 9.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DAMB",
+     "nome": "Direito Ambiental",
+     "esp": 9,
+     "esp100": 9.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DEL",
+     "nome": "Direito Eleitoral",
+     "esp": 8,
+     "esp100": 8.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "ML",
+     "nome": "Medicina Legal e Ciências Forenses",
+     "esp": 6,
+     "esp100": 6.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "CRIM",
+     "nome": "Criminologia",
+     "esp": 6,
+     "esp100": 6.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 6,
+     "esp100": 6.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DCIV",
+     "nome": "Direito Civil e do Consumidor",
+     "esp": 6,
+     "esp100": 6.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DEMP",
+     "nome": "Direito Empresarial",
+     "esp": 4,
+     "esp100": 4.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "LI",
+     "nome": "Legislação Institucional",
+     "esp": 3,
+     "esp100": 3.0,
+     "faixa": "C"
+    },
+    {
+     "codigo": "REG",
+     "nome": "Conhecimentos Regionais",
+     "esp": 2,
+     "esp100": 2.0,
+     "faixa": "C"
+    }
+   ],
+   "fontes": [
+    "https://cdn.cebraspe.org.br/concursos/SDS_PE_16_CIVIL/arquivos/257_SDS_PE_001_01.PDF"
+   ],
+   "ressalvas": [
+    "Classificação de disciplina e tema feita pelo modelo a partir do caderno; revise se algum tema parecer fora do lugar.",
+    "O desenho de cada edital muda; use junto com a média Cebraspe.",
+    "Prova de 2016: referência histórica, de 10 anos atrás."
+   ]
+  },
+  {
+   "id": "CEBRASPE_MEDIA",
+   "nome": "Cebraspe, média ponderada das provas de Delegado (11 provas)",
+   "banca": "Cebraspe",
+   "tipo": "historico_provas",
+   "total": 100,
+   "tipo_itens": "disciplinas",
+   "completo": true,
+   "confianca": "media",
+   "resumo_confianca": "Média do perfil por disciplina de 9 provas aplicadas de Delegado (MA 2026, DF 2026, CE 2025, AL 2023, RJ 2022, ES 2022, PB 2022, RO 2022, PE 2016), com peso por recência (2025-26 = 1; 2023 = 0,85; 2022 = 0,75; 2016 = 0,35).",
+   "itens": [
+    {
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 12.5,
+     "esp100": 12.5,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 10.96,
+     "esp100": 10.96,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DA",
+     "nome": "Direito Administrativo",
+     "esp": 10.7,
+     "esp100": 10.7,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 10.4,
+     "esp100": 10.4,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DC",
+     "nome": "Direito Constitucional",
+     "esp": 10.19,
+     "esp100": 10.19,
+     "faixa": "A"
+    },
+    {
+     "codigo": "ML",
+     "nome": "Medicina Legal e Ciências Forenses",
+     "esp": 8.53,
+     "esp100": 8.53,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DCIV",
+     "nome": "Direito Civil e do Consumidor",
+     "esp": 6.68,
+     "esp100": 6.68,
+     "faixa": "B"
+    },
+    {
+     "codigo": "CRIM",
+     "nome": "Criminologia",
+     "esp": 5.29,
+     "esp100": 5.29,
+     "faixa": "B"
+    },
+    {
+     "codigo": "LP",
+     "nome": "Língua Portuguesa",
+     "esp": 3.92,
+     "esp100": 3.92,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DAMB",
+     "nome": "Direito Ambiental",
+     "esp": 3.55,
+     "esp100": 3.55,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DFT",
+     "nome": "Direito Financeiro e Tributário",
+     "esp": 3.05,
+     "esp100": 3.05,
+     "faixa": "C"
+    },
+    {
+     "codigo": "REG",
+     "nome": "Conhecimentos Regionais",
+     "esp": 2.78,
+     "esp100": 2.78,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DH",
+     "nome": "Direitos Humanos",
+     "esp": 2.36,
+     "esp100": 2.36,
+     "faixa": "C"
+    },
+    {
+     "codigo": "INF",
+     "nome": "Informática e Tecnologia",
+     "esp": 2.03,
+     "esp100": 2.03,
+     "faixa": "C"
+    },
+    {
+     "codigo": "LI",
+     "nome": "Legislação Institucional",
+     "esp": 1.84,
+     "esp100": 1.84,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DEMP",
+     "nome": "Direito Empresarial",
+     "esp": 1.81,
+     "esp100": 1.81,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DPC",
+     "nome": "Direito Processual Civil",
+     "esp": 1.81,
+     "esp100": 1.81,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DDIG",
+     "nome": "Direito Digital",
+     "esp": 0.66,
+     "esp100": 0.66,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DAGR",
+     "nome": "Direito Agrário",
+     "esp": 0.56,
+     "esp100": 0.56,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DEL",
+     "nome": "Direito Eleitoral",
+     "esp": 0.39,
+     "esp100": 0.39,
+     "faixa": "C"
+    }
+   ],
+   "fontes": [],
+   "ressalvas": [
+    "As provas variam de 80 a 120 questões e de 12 a 15 disciplinas; a média mostra o que o Cebraspe repete, não o desenho do edital do Tocantins.",
+    "Disciplinas regionais (REG) e institucionais (LI) refletem o estado de cada prova, não o Tocantins."
+   ]
+  },
+  {
+   "id": "AOCP_BA26",
+   "nome": "Instituto AOCP, PC-BA 2026 (blocos do edital)",
+   "banca": "Instituto AOCP",
+   "tipo": "estrutura_de_edital",
+   "total": 100,
+   "tipo_itens": "blocos",
+   "completo": false,
+   "confianca": "muito_baixa",
+   "resumo_confianca": "Edital lido (Tabela 7.1): 100 questões, 40 gerais (inclui Medicina Legal e Legislação Geral da Bahia) e 60 específicos de 10 disciplinas. O edital não divide as questões por disciplina. Prova em 06/12/2026.",
+   "itens": [
+    {
+     "codigo": "GER",
+     "nome": "Conhecimentos Gerais",
+     "esp": 40,
+     "esp100": 40.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "ESP",
+     "nome": "Conhecimentos Específicos",
+     "esp": 60,
+     "esp100": 60.0,
+     "faixa": "A"
+    }
+   ],
+   "fontes": [
+    "https://www.institutoaocp.org.br/concursos/706",
+    "https://arquivos-site.institutoaocp.org.br/publicacoes/b4ede8b8-2d46-453f-bd62-8db933257439.pdf"
+   ],
+   "ressalvas": [
+    "Edital lido em 12/11/2026 (Tabela 7.1): 100 questões, 40 conhecimentos gerais + 60 específicos, 1 ponto cada, mínimo 70. O edital NÃO divide as questões por disciplina; só lista as disciplinas no Anexo I. Medicina Legal e Legislação Geral (leis estaduais da Bahia) são conhecimentos gerais, comuns a todos os cargos.",
+    "Prova discursiva corrigida só para os mais bem classificados (260 candidatos de ampla concorrência para Delegado).",
+    "Inscritos para Delegado: 10.049 deferidos para 100 vagas, segundo o Estratégia (fonte não oficial).",
+    "O edital não publica número de questões por disciplina (confirmado na Tabela 7.1), por isso não entra na comparação nem no cenário misto. Específicos: Administrativo, Civil e Empresarial, Constitucional, Penal, Processual Penal, Processual Civil, Tributário, Ambiental, Legislação Extravagante, Criminologia."
+   ]
+  }
+ ],
+ "locais": [
+  {
+   "uf": "PR",
+   "prova": "PC-PR – Delegado de Polícia 2026",
+   "banca": "FGV",
+   "total": 100,
+   "li": 10,
+   "reg": 0,
+   "pct": 10.0,
+   "origem": "prova aplicada"
+  },
+  {
+   "uf": "MG",
+   "prova": "PC-MG – Delegado de Polícia Substituto 2025",
+   "banca": "FGV",
+   "total": 80,
+   "li": 7,
+   "reg": 0,
+   "pct": 8.8,
+   "origem": "prova aplicada"
+  },
+  {
+   "uf": "PI",
+   "prova": "PC-PI – Delegado de Polícia 2025",
+   "banca": "FGV",
+   "total": 80,
+   "li": 4,
+   "reg": 8,
+   "pct": 15.0,
+   "origem": "prova aplicada"
+  },
+  {
+   "uf": "AM",
+   "prova": "PC-AM – Delegado de Polícia 2022",
+   "banca": "FGV",
+   "total": 100,
+   "li": 0,
+   "reg": 0,
+   "pct": 0.0,
+   "origem": "prova aplicada"
+  },
+  {
+   "uf": "RN",
+   "prova": "PC-RN – Delegado de Polícia 2021",
+   "banca": "FGV",
+   "total": 100,
+   "li": 0,
+   "reg": 0,
+   "pct": 0.0,
+   "origem": "prova aplicada"
+  },
+  {
+   "uf": "TO",
+   "prova": "PC-TO – Delegado de Polícia (Aroeira) 2014",
+   "banca": "Fundação Aroeira",
+   "total": 60,
+   "li": 6,
+   "reg": 6,
+   "pct": 20.0,
+   "origem": "prova de 2014"
+  },
+  {
+   "uf": "MA",
+   "prova": "PC-MA Delegado 2026 (prova aplicada)",
+   "banca": "Cebraspe",
+   "total": 100,
+   "li": 0,
+   "reg": 0,
+   "pct": 0.0,
+   "origem": "prova aplicada em 01/11/2026; 2 questões da Constituição do Estado do Maranhão em Constitucional"
+  },
+  {
+   "uf": "PE",
+   "prova": "PC-PE Delegado 2026 (edital oficial)",
+   "banca": "Cebraspe",
+   "total": 100,
+   "li": 5,
+   "reg": 0,
+   "pct": 5.0,
+   "origem": "edital, prova não aplicada (Legislação Estadual: 5 questões)"
+  },
+  {
+   "uf": "DF",
+   "prova": "PC-DF Delegado 2026 (prova aplicada)",
+   "banca": "Cebraspe",
+   "total": 120,
+   "li": 4,
+   "reg": 7,
+   "pct": 9.2,
+   "origem": "prova aplicada em 05/07/2026; LI 4 itens, REG 7 itens (RIDE e política para mulheres)"
+  },
+  {
+   "uf": "AP",
+   "prova": "PC-AP Delegado 2026 (edital oficial)",
+   "banca": "Cesgranrio",
+   "total": 80,
+   "li": 0,
+   "reg": 6,
+   "pct": 7.5,
+   "origem": "edital, prova não aplicada"
+  },
+  {
+   "uf": "CE",
+   "prova": "PC-CE 2025 (prova aplicada)",
+   "banca": "Cebraspe",
+   "total": 100,
+   "li": 1,
+   "reg": 3,
+   "pct": 4.0,
+   "origem": "prova aplicada (2025)"
+  },
+  {
+   "uf": "AL",
+   "prova": "PC-AL 2023 (prova aplicada)",
+   "banca": "Cebraspe",
+   "total": 120,
+   "li": 1,
+   "reg": 1,
+   "pct": 1.7,
+   "origem": "prova aplicada (2023)"
+  },
+  {
+   "uf": "RJ",
+   "prova": "PC-RJ 2022 (prova aplicada)",
+   "banca": "Cebraspe",
+   "total": 100,
+   "li": 0,
+   "reg": 0,
+   "pct": 0.0,
+   "origem": "prova aplicada (2022)"
+  },
+  {
+   "uf": "ES",
+   "prova": "PC-ES 2022 (prova aplicada)",
+   "banca": "Cebraspe",
+   "total": 80,
+   "li": 6,
+   "reg": 0,
+   "pct": 7.5,
+   "origem": "prova aplicada (2022)"
+  },
+  {
+   "uf": "PB",
+   "prova": "PC-PB 2022 (prova aplicada)",
+   "banca": "Cebraspe",
+   "total": 80,
+   "li": 0,
+   "reg": 0,
+   "pct": 0.0,
+   "origem": "prova aplicada (2022)"
+  },
+  {
+   "uf": "RO",
+   "prova": "PC-RO 2022 (prova aplicada)",
+   "banca": "Cebraspe",
+   "total": 100,
+   "li": 2,
+   "reg": 13,
+   "pct": 15.0,
+   "origem": "prova aplicada (2022)"
+  },
+  {
+   "uf": "PE",
+   "prova": "SDS/PE 2016 (prova aplicada)",
+   "banca": "Cebraspe",
+   "total": 100,
+   "li": 3,
+   "reg": 2,
+   "pct": 5.0,
+   "origem": "prova aplicada (2016)"
+  }
+ ],
+ "situacao_uf": [
+  {
+   "id": "PCMA26_DEL",
+   "uf": "MA",
+   "orgao": "PC-MA",
+   "ano": 2026,
+   "banca": "Cebraspe",
+   "status": "prova_realizada",
+   "edital_confirmado": true,
+   "caderno": "disponivel_confirmado",
+   "prova": "2026-11-01",
+   "ressalvas": [
+    "Número de questões por disciplina não foi publicado nas fontes lidas, só por grupo (20, 32 e 48).",
+    "O levantamento anterior estava desatualizado (dizia só 'Cebraspe já contratado').",
+    "Edital nº 2 (informações sobre a prova) e comunicado sobre a interdição da Ponte Marcelino Machado publicados na página do concurso."
+   ]
+  },
+  {
+   "id": "PCTO26",
+   "uf": "TO",
+   "orgao": "PC-TO",
+   "ano": 2026,
+   "banca": null,
+   "status": "autorizado",
+   "edital_confirmado": false,
+   "caderno": "nao_aplicada",
+   "prova": null,
+   "ressalvas": [
+    "Banca não definida: os radares trabalham com cenários de banca, não com previsão única."
+   ]
+  },
+  {
+   "id": "PCPE26",
+   "uf": "PE",
+   "orgao": "PC-PE",
+   "ano": 2026,
+   "banca": "Cebraspe",
+   "status": "inscricoes_abertas",
+   "edital_confirmado": true,
+   "caderno": "nao_aplicada",
+   "prova": "2027-03-14",
+   "ressalvas": [
+    "Edital nº 2 (21/10/2026) retificou conteúdos de Noções de Direito Penal; Edital nº 3 (11/11/2026) retificou outros itens. Conferir o texto atualizado.",
+    "Datas do cronograma do edital são 'previstas' e podem mudar.",
+    "Taxa de R$ 350,00 e salário de R$ 13.560,00 vêm do levantamento anterior; conferir no edital."
+   ]
+  },
+  {
+   "id": "PCAP26_DEL",
+   "uf": "AP",
+   "orgao": "PC-AP",
+   "ano": 2026,
+   "banca": "Cesgranrio",
+   "status": "inscricoes_encerradas",
+   "edital_confirmado": true,
+   "caderno": "nao_aplicada",
+   "prova": "2026-12-06",
+   "ressalvas": [
+    "A estrutura anterior (por levantamento de preparatórios) tinha Civil 5, Tributário 3 e História/Geografia/Legislação em 2+2+2; o edital oficial traz Civil/Empresarial 4, Tributário 4 e 6 de História, Geografia e Legislação Institucional.",
+    "Zero em qualquer disciplina elimina o candidato; mínimo de 60% do total.",
+    "Fim das inscrições confirmado: 23/10/2026 (a divergência com 19/10 estava no levantamento anterior)."
+   ]
+  },
+  {
+   "id": "PCBA26",
+   "uf": "BA",
+   "orgao": "PC-BA",
+   "ano": 2026,
+   "banca": "Instituto AOCP",
+   "status": "prova_marcada",
+   "edital_confirmado": true,
+   "caderno": "nao_aplicada",
+   "prova": "2026-12-06",
+   "ressalvas": [
+    "Edital lido em 12/11/2026 (Tabela 7.1): 100 questões, 40 conhecimentos gerais + 60 específicos, 1 ponto cada, mínimo 70. O edital NÃO divide as questões por disciplina; só lista as disciplinas no Anexo I. Medicina Legal e Legislação Geral (leis estaduais da Bahia) são conhecimentos gerais, comuns a todos os cargos.",
+    "Prova discursiva corrigida só para os mais bem classificados (260 candidatos de ampla concorrência para Delegado).",
+    "Inscritos para Delegado: 10.049 deferidos para 100 vagas, segundo o Estratégia (fonte não oficial)."
+   ]
+  },
+  {
+   "id": "PCDF26_DEL",
+   "uf": "DF",
+   "orgao": "PC-DF",
+   "ano": 2026,
+   "banca": "Cebraspe",
+   "status": "prova_realizada",
+   "edital_confirmado": true,
+   "caderno": "disponivel_confirmado",
+   "prova": "2026-07-05",
+   "ressalvas": [
+    "Prova de 120 itens certo/errado em 05/07/2026 (diferente do padrão de múltipla escolha de PE e MA).",
+    "A coluna de vagas do painel registra 150 (total do levantamento); a página do Cebraspe mostra 50. Conferir no edital."
+   ]
+  },
+  {
+   "id": "PCPR26_DEL",
+   "uf": "PR",
+   "orgao": "PC-PR",
+   "ano": 2026,
+   "banca": "FGV",
+   "status": "prova_realizada",
+   "edital_confirmado": true,
+   "caderno": "disponivel_confirmado",
+   "prova": "2026-10-11",
+   "ressalvas": [
+    "Gabarito definitivo aplicado para o tipo 1 da prova; o PDF do FGV ainda traz o cabeçalho 'Gabaritos preliminares'.",
+    "Edital cria cadastro de reserva (sem número de vagas na página)."
+   ]
+  },
+  {
+   "id": "PCAC26",
+   "uf": "AC",
+   "orgao": "PC-AC",
+   "ano": 2026,
+   "banca": "Idecan",
+   "status": "banca_definida",
+   "edital_confirmado": false,
+   "caderno": "nao_aplicada",
+   "prova": null,
+   "ressalvas": [
+    "Última checagem em 22/10/2026."
+   ]
+  },
+  {
+   "id": "PCRJ26",
+   "uf": "RJ",
+   "orgao": "PC-RJ",
+   "ano": 2026,
+   "banca": "Cesgranrio",
+   "status": "autorizado",
+   "edital_confirmado": false,
+   "caderno": "nao_aplicada",
+   "prova": null,
+   "ressalvas": [
+    "Última checagem em 22/10/2026; não reverificado nesta rodada."
+   ]
+  },
+  {
+   "id": "PCMT26",
+   "uf": "MT",
+   "orgao": "PJC-MT",
+   "ano": 2026,
+   "banca": null,
+   "status": "autorizado",
+   "edital_confirmado": false,
+   "caderno": "nao_aplicada",
+   "prova": null,
+   "ressalvas": [
+    "Última checagem em 22/10/2026; não reverificado nesta rodada."
+   ]
+  }
+ ]
+}

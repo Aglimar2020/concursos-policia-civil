@@ -1,0 +1,277 @@
+<title>PC-TO 2026 Cebraspe</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: cabeçalho fixo com a escolha do cargo, uma coluna de leitura com seções curtas; tabelas largas rolam dentro do próprio quadro. */
+:root{
+  --bg:#f4f6f8; --surface:#ffffff; --fg:#13202b; --muted:#566574; --line:#d9e0e6;
+  --accent:#0a6b66; --accent-soft:#dcefee; --accent-strong:#064a46;
+  --a:#0a6b66; --b:#5f8f8b; --c:#a9b6bf;
+  --warn:#9a5a00; --warn-soft:#fbefd9;
+  --heat:10,107,102;
+  --font-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-head:'Space Grotesk','Inter',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e161d; --surface:#16212a; --fg:#e6edf2; --muted:#9bacb8; --line:#2a3a46;
+  --accent:#4cc3bb; --accent-soft:#163a39; --accent-strong:#8fe0da;
+  --a:#4cc3bb; --b:#3f8a85; --c:#4b5c68;
+  --warn:#f0b35a; --warn-soft:#3a2c12; --heat:76,195,187; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e161d; --surface:#16212a; --fg:#e6edf2; --muted:#9bacb8; --line:#2a3a46;
+  --accent:#4cc3bb; --accent-soft:#163a39; --accent-strong:#8fe0da;
+  --a:#4cc3bb; --b:#3f8a85; --c:#4b5c68;
+  --warn:#f0b35a; --warn-soft:#3a2c12; --heat:76,195,187; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+.wrap{max-width:1040px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-head);text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:clamp(26px,4.5vw,38px);font-weight:700;letter-spacing:-.01em}
+h2{font-size:20px;font-weight:600;margin-bottom:6px}
+h3{font-size:15px;font-weight:600}
+p{margin:0 0 10px;max-width:68ch}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:10px max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.bar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;max-width:1040px;margin:0 auto}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg button{font:inherit;font-weight:600;font-size:14px;padding:9px 16px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .seg button[aria-pressed="true"]{color:#06201f}}
+:root[data-theme="dark"] .seg button[aria-pressed="true"]{color:#06201f}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hero{padding:28px 0 8px;display:grid;gap:10px}
+section{padding:26px 0 4px}
+section>.lead{color:var(--muted);margin-bottom:14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
+.fact b{display:block;font-family:var(--font-head);font-size:20px;line-height:1.25;font-variant-numeric:tabular-nums}
+.fact span{font-size:13px;color:var(--muted)}
+.note{background:var(--warn-soft);border:1px solid color-mix(in srgb,var(--warn) 35%,transparent);color:var(--fg);border-radius:10px;padding:12px 14px;font-size:14px}
+.note b{color:var(--warn)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 0;overflow:hidden}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:8px 12px;text-align:left;vertical-align:middle;font-size:14px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap}
+td.num,th.num{text-align:right}
+.chip{display:inline-block;min-width:22px;text-align:center;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700;color:#fff}
+.chip.A{background:var(--a)}.chip.B{background:var(--b)}.chip.C{background:var(--c);color:var(--fg)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .chip.A,:root:not([data-theme="light"]) .chip.B{color:#06201f}}
+:root[data-theme="dark"] .chip.A,:root[data-theme="dark"] .chip.B{color:#06201f}
+.rank td:nth-child(1){width:34px;color:var(--muted)}
+.meter{position:relative;height:22px;min-width:170px;background:linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat}
+.meter .rng{position:absolute;top:8px;height:6px;border-radius:3px;background:var(--accent-soft)}
+.meter .dot{position:absolute;top:3px;width:4px;height:16px;border-radius:2px;background:var(--accent);transform:translateX(-2px)}
+.bar2{height:8px;border-radius:4px;background:var(--accent);min-width:2px}
+.heat td.c{text-align:center;min-width:46px;font-size:13px}
+.heat th.v{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;padding:8px 4px;text-align:left;height:118px}
+.heat td:first-child,.heat th:first-child{position:sticky;left:0;background:var(--surface);z-index:1;min-width:150px}
+details{border-bottom:1px solid var(--line)}
+details:last-child{border-bottom:0}
+summary{cursor:pointer;padding:11px 14px;display:flex;gap:10px;align-items:center;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸";color:var(--muted);transition:transform .15s}
+details[open]>summary::before{transform:rotate(90deg)}
+summary .grow{flex:1;font-weight:600;min-width:0}
+.tema{display:flex;justify-content:space-between;gap:12px;padding:6px 14px 6px 36px;font-size:14px;border-top:1px dashed var(--line)}
+.tema small{color:var(--muted);text-align:right}
+.rec{color:var(--accent);font-weight:600}
+.plano{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin:6px 0 12px}
+label{font-size:13px;color:var(--muted);display:grid;gap:4px;font-weight:600}
+input[type=number]{font:inherit;width:120px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+ul.clean{margin:0;padding-left:18px;display:grid;gap:6px}
+ul.clean li{max-width:70ch}
+a{color:var(--accent-strong)}
+footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line)}
+@media (max-width:560px){.rank .meter{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header class="top"><div class="bar">
+  <div class="eyebrow">PC-TO 2026 · Cebraspe</div>
+  <div class="seg" role="group" aria-label="Cargo">
+    <button id="b-delegado" aria-pressed="true">Delegado</button>
+    <button id="b-oi" aria-pressed="false">Oficial Investigador</button>
+  </div>
+</div></header>
+
+<div class="wrap">
+<div class="hero">
+  <div class="eyebrow">Direcionamento de estudo</div>
+  <h1>Polícia Civil do Tocantins 2026, com banca Cebraspe</h1>
+  <p class="muted">O que o Cebraspe costuma cobrar em provas de Polícia Civil, lido em cadernos já aplicados. O edital do Tocantins ainda não saiu, então este painel mostra a tendência da banca, não o conteúdo do concurso.</p>
+</div>
+
+<div class="facts">
+  <div class="fact"><b>Cebraspe</b><span>Contrato publicado no Diário Oficial do Estado em 16/11/2026</span></div>
+  <div class="fact"><b>452 vagas</b><span>Delegado, Perito Oficial e Oficial Investigador; divisão por cargo só no edital</span></div>
+  <div class="fact"><b>R$ 21.901,70</b><span>Delegado. Oficial Investigador: R$ 7.917,97; Perito Oficial: R$ 17.694,68</span></div>
+  <div class="fact"><b>Edital em até 30 dias</b><span>Previsão do governo; etapas, datas e conteúdo ainda não divulgados</span></div>
+</div>
+<div class="note"><b>Antes de decidir qualquer coisa:</b> o conteúdo programático, o número de questões e o formato (múltipla escolha ou certo/errado) só valem depois do edital. Use as faixas abaixo para começar pelo que o Cebraspe repete em todo estado, e reveja o plano quando o edital sair.</div>
+
+<section id="esperar">
+  <h2>O que esperar por disciplina</h2>
+  <p class="lead" id="lead-esperar"></p>
+  <div class="panel scroll"><table class="rank" id="tb-rank"></table></div>
+  <p class="small muted" style="margin-top:8px">Faixa A: média de 7,3% da prova ou mais (cerca de 7 questões em 100). Faixa B: de 4% a 7,3%. Faixa C: abaixo de 4%. A barra clara vai da menor à maior participação em uma prova; o traço escuro é a média ponderada, com peso maior para provas recentes (2025 e 2026 pesam 1; 2022, 0,75; 2018, 0,5; 2016, 0,35).</p>
+</section>
+
+<section id="mapa">
+  <h2>Disciplina por prova</h2>
+  <p class="lead">Percentual da prova que cada disciplina ocupou. Células vazias: a disciplina não apareceu.</p>
+  <div class="panel scroll"><table class="heat" id="tb-heat"></table></div>
+</section>
+
+<section id="temas">
+  <h2>Temas que se repetem</h2>
+  <p class="lead" id="lead-temas"></p>
+  <div class="panel" id="temas-box"></div>
+</section>
+
+<section id="plano">
+  <h2>Plano de horas</h2>
+  <p class="lead">Distribui as horas de estudo na proporção da média do Cebraspe. É um ponto de partida, não um plano final.</p>
+  <div class="plano">
+    <label for="horas">Horas disponíveis<input id="horas" type="number" min="10" max="5000" step="10" value="400"></label>
+    <label for="min">Mínimo por disciplina (h)<input id="min" type="number" min="0" max="50" step="1" value="2"></label>
+  </div>
+  <div class="panel scroll"><table id="tb-plano"></table></div>
+</section>
+
+<section id="base">
+  <h2>Provas lidas</h2>
+  <p class="lead" id="lead-base"></p>
+  <div class="panel scroll"><table id="tb-base"></table></div>
+</section>
+
+<section id="limites">
+  <h2>Limites desta leitura</h2>
+  <ul class="clean">
+    <li>A classificação de disciplina e tema de cada questão foi feita por mim a partir do caderno, sem copiar enunciados. Algumas questões de caso hipotético foram classificadas pela posição no bloco da prova. Se algum tema parecer fora do lugar, me avise.</li>
+    <li>As provas variam de 60 a 120 questões e o desenho muda por estado; a média mostra o que se repete, não o que o edital do Tocantins vai trazer.</li>
+    <li>Disciplinas regionais e institucionais (conhecimentos do estado, estatuto e lei orgânica da polícia) aparecem em quase toda prova do Cebraspe, mas o conteúdo é sempre do estado da prova. Para o Tocantins, espere o Estatuto dos Policiais Civis e conhecimentos do TO; confirme no edital.</li>
+    <li>Gabarito preliminar no PC-MA 2026 (Delegado). Demais provas com gabarito definitivo.</li>
+    <li>Fora desta base: PC-PE 2023/24 (só gabaritos publicados, sem caderno). As provas de escrivão entram na média de Oficial Investigador com o mesmo peso das de agente e investigador, pois o conteúdo é muito parecido. Polícia Federal, polícia penal e polícias militares não entram.</li>
+  </ul>
+  <div class="cols" style="margin-top:14px">
+    <div class="small muted">Fontes: cadernos e gabaritos no site do Cebraspe (cebraspe.org.br/concursos); contratação do Cebraspe pelo governo do Tocantins em <a href="https://www.portalonorte.com.br/concursos-e-empregos/2026/11/17/cebraspe-e-contratado-para-organizar-concurso-da-policia-civil-do-tocantins-com-452-vagas.html">Portal O Norte</a> e <a href="https://clebertoledo.com.br/tocantins/contrato-com-cebraspe-e-publicado-e-concurso-da-policia-civil-do-tocantins-tera-edital-em-ate-30-dias-para-452-vagas/">Cleber Toledo</a>, de 17/11/2026 (fontes de imprensa, não oficiais). Painel gerado em __GERADO__.</div>
+  </div>
+</section>
+</div>
+
+<script id="dados" type="application/json">__DADOS__</script>
+<script>
+(function(){
+  var D = JSON.parse(document.getElementById('dados').textContent);
+  var estado = {cargo: 'delegado'};
+  var NOMES = {delegado: 'Delegado', oi: 'Oficial Investigador'};
+  try { var s = sessionStorage.getItem('pcto-cargo'); if (s === 'oi' || s === 'delegado') estado.cargo = s; } catch (e) {}
+  var $ = function(id){ return document.getElementById(id); };
+  var fmt1 = function(v){ return v.toLocaleString('pt-BR', {minimumFractionDigits:1, maximumFractionDigits:1}); };
+  function el(tag, attrs, html){ var e = document.createElement(tag); if (attrs) for (var k in attrs) e.setAttribute(k, attrs[k]); if (html != null) e.innerHTML = html; return e; }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  function rank(b){
+    var maxv = 0; b.disc.forEach(function(d){ if (d.max > maxv) maxv = d.max; });
+    var h = '<thead><tr><th>#</th><th>Disciplina</th><th>Faixa</th><th class="num">Média %</th><th>Variação entre provas</th><th class="num">Provas</th></tr></thead><tbody>';
+    b.disc.forEach(function(d, i){
+      var x0 = (d.min / maxv * 100), x1 = (d.max / maxv * 100), xm = (d.med / maxv * 100);
+      h += '<tr><td>' + (i+1) + '</td><td>' + esc(d.nome) + '</td><td><span class="chip ' + d.faixa + '">' + d.faixa + '</span></td>' +
+        '<td class="num">' + fmt1(d.med) + '</td>' +
+        '<td><div class="meter" title="mín ' + fmt1(d.min) + '% · máx ' + fmt1(d.max) + '%"><span class="rng" style="left:' + x0 + '%;width:' + Math.max(1.5, x1 - x0) + '%"></span><span class="dot" style="left:' + xm + '%"></span></div></td>' +
+        '<td class="num">' + d.n + ' de ' + b.provas.length + '</td></tr>';
+    });
+    $('tb-rank').innerHTML = h + '</tbody>';
+    var a = b.disc.filter(function(d){ return d.faixa === 'A'; });
+    var soma = a.reduce(function(s, d){ return s + d.med; }, 0);
+    var todas = b.disc.filter(function(d){ return d.n === b.provas.length; });
+    $('lead-esperar').textContent = a.length + ' disciplinas na faixa A somam cerca de ' + Math.round(soma) + '% da prova. ' +
+      (todas.length ? 'Aparecem em todas as ' + b.provas.length + ' provas lidas: ' + todas.map(function(d){ return d.nome; }).join(', ') + '.' : '');
+  }
+
+  function heat(b){
+    var h = '<thead><tr><th>Disciplina</th>';
+    b.provas.forEach(function(p){ h += '<th class="v">' + esc(p.rot) + ' (' + p.total + ')</th>'; });
+    h += '</tr></thead><tbody>';
+    b.disc.forEach(function(d){
+      h += '<tr><td>' + esc(d.nome) + '</td>';
+      b.provas.forEach(function(p){
+        var v = d.pct[p.id] || 0;
+        if (!v) { h += '<td class="c"></td>'; return; }
+        var a = Math.min(.85, .12 + v / 22);
+        h += '<td class="c" style="background:rgba(var(--heat),' + a.toFixed(2) + ')">' + fmt1(v) + '</td>';
+      });
+      h += '</tr>';
+    });
+    $('tb-heat').innerHTML = h + '</tbody>';
+  }
+
+  function temas(b){
+    var box = $('temas-box'); box.innerHTML = '';
+    var ordem = b.disc.filter(function(d){ return b.temas[d.c]; });
+    var nprovas = 0; b.provas.forEach(function(p){ if (['PCMA26_DEL','PCDF26_DEL','PCCE25_DEL','PCMA17_INV'].indexOf(p.id) >= 0) nprovas++; });
+    $('lead-temas').textContent = 'Assuntos mais frequentes nas ' + nprovas + ' provas com classificação por assunto (' +
+      (estado.cargo === 'delegado' ? 'PC-MA 2026, PC-DF 2026 e PC-CE 2025' : 'PC-MA 2018 Investigador') +
+      '). As outras provas foram classificadas só por disciplina. Em destaque, o que apareceu em mais de uma prova.';
+    if (!ordem.length) { box.appendChild(el('p', {style:'padding:12px 14px'}, 'Sem classificação por assunto neste cargo.')); return; }
+    ordem.forEach(function(d, i){
+      var det = el('details'); if (i < 2) det.open = true;
+      var s = el('summary', null, '<span class="grow">' + esc(d.nome) + '</span><span class="chip ' + d.faixa + '">' + d.faixa + '</span>');
+      det.appendChild(s);
+      b.temas[d.c].forEach(function(t){
+        var rep = t.p.length > 1;
+        det.appendChild(el('div', {'class':'tema'}, '<span' + (rep ? ' class="rec"' : '') + '>' + esc(t.t) + '</span><small>' + t.q + (t.q === 1 ? ' questão' : ' questões') + ' · ' + esc(t.p.join(', ')) + '</small>'));
+      });
+      box.appendChild(det);
+    });
+  }
+
+  function plano(b){
+    var H = parseFloat($('horas').value) || 0, M = parseFloat($('min').value) || 0;
+    var tot = b.disc.reduce(function(s, d){ return s + d.med; }, 0);
+    var h = '<thead><tr><th>Disciplina</th><th>Faixa</th><th class="num">Peso %</th><th>Horas</th><th class="num">h</th></tr></thead><tbody>';
+    var rows = b.disc.map(function(d){ return {d: d, h: H * d.med / tot}; });
+    // piso mínimo: disciplinas abaixo do piso ficam no piso e o excedente sai proporcionalmente das demais
+    var abaixo = rows.filter(function(r){ return r.h < M; }), falta = 0;
+    abaixo.forEach(function(r){ falta += M - r.h; r.h = M; });
+    var resto = rows.filter(function(r){ return r.h > M; }), base = resto.reduce(function(s, r){ return s + r.h; }, 0);
+    if (falta > 0 && base > falta) resto.forEach(function(r){ r.h -= falta * r.h / base; });
+    var maxh = rows.reduce(function(m, r){ return Math.max(m, r.h); }, 1);
+    rows.forEach(function(r){
+      h += '<tr><td>' + esc(r.d.nome) + '</td><td><span class="chip ' + r.d.faixa + '">' + r.d.faixa + '</span></td><td class="num">' + fmt1(r.d.med * 100 / tot) + '</td>' +
+        '<td style="min-width:140px"><div class="bar2" style="width:' + (r.h / maxh * 100).toFixed(1) + '%"></div></td><td class="num">' + fmt1(r.h) + '</td></tr>';
+    });
+    var soma = rows.reduce(function(s, r){ return s + r.h; }, 0);
+    h += '<tr><td><b>Total</b></td><td></td><td class="num"><b>100,0</b></td><td></td><td class="num"><b>' + fmt1(soma) + '</b></td></tr>';
+    $('tb-plano').innerHTML = h + '</tbody>';
+  }
+
+  function base(b){
+    var h = '<thead><tr><th>Prova</th><th class="num">Questões</th><th>Formato</th><th>Gabarito</th><th>Caderno</th></tr></thead><tbody>';
+    b.provas.forEach(function(p){
+      h += '<tr><td>' + esc(p.rot) + '</td><td class="num">' + p.total + '</td><td>' + esc(p.fmt) + '</td><td>' + esc(p.sit) + '</td><td>' +
+        (p.url ? '<a href="' + esc(p.url) + '">abrir no Cebraspe</a>' : '<span class="muted">página do concurso</span>') + '</td></tr>';
+    });
+    $('tb-base').innerHTML = h + '</tbody>';
+    $('lead-base').textContent = b.provas.length + ' provas aplicadas e ' + b.nq.toLocaleString('pt-BR') + ' questões classificadas para ' + NOMES[estado.cargo] + '. Só o resultado da classificação está guardado; os enunciados ficam no site da banca.';
+  }
+
+  function render(){
+    var b = D[estado.cargo];
+    $('b-delegado').setAttribute('aria-pressed', estado.cargo === 'delegado');
+    $('b-oi').setAttribute('aria-pressed', estado.cargo === 'oi');
+    rank(b); heat(b); temas(b); plano(b); base(b);
+  }
+  $('b-delegado').onclick = function(){ estado.cargo = 'delegado'; try { sessionStorage.setItem('pcto-cargo', 'delegado'); } catch (e) {} render(); };
+  $('b-oi').onclick = function(){ estado.cargo = 'oi'; try { sessionStorage.setItem('pcto-cargo', 'oi'); } catch (e) {} render(); };
+  $('horas').oninput = $('min').oninput = function(){ plano(D[estado.cargo]); };
+  render();
+})();
+</script>

@@ -1,0 +1,49 @@
+# Como atualizar a base
+
+## 1. Depois de uma prova (exemplo: PC-MA Delegado, 01/11/2026)
+
+1. Baixe do site da banca o **caderno de prova** e o **gabarito** (preliminar ou definitivo).
+2. Coloque os PDFs em `entrada/` (só para você guardar; eles não entram na base).
+3. Peça ao Claude: **"inclua o caderno do PC-MA Delegado"**, informando a pasta ou anexando o PDF. O Claude lê o caderno, classifica cada questão por disciplina e assunto, confere com o gabarito e roda o script abaixo. O Claude **não grava enunciados**, só a classificação e o gabarito.
+4. Se preferir fazer à mão: copie `entrada/modelo_questoes.csv`, preencha uma linha por questão e rode:
+
+```
+python3 -I scripts/adicionar_caderno.py entrada/pcma26_delegado.csv ^
+  --prova-id PCMA26_DEL --banca Cebraspe --uf MA --ano 2026 ^
+  --cargo Delegado --grupo-cargo delegado --nome "PC-MA – Delegado de Polícia Civil" ^
+  --total 100 --url-caderno <link> --url-gabarito <link> ^
+  --gabarito-situacao "Gabarito preliminar" --edital-id PCMA26_DEL
+```
+
+(No Windows, use `^` no fim da linha; no Linux/macOS, use `\`.)
+
+O script valida o arquivo, troca as linhas daquela prova (pode rodar de novo quando sair o gabarito definitivo), refaz a estrutura por disciplina, marca o caderno como "confirmado" no painel e regera o painel de editais.
+
+Para o **Radar Delegado** refletir a nova prova, rode depois:
+
+```
+python3 -I scripts/construir_cenarios.py
+python3 -I scripts/gerar_radar.py
+```
+
+`gerar_radar.py` gera os dois radares (Delegado e Oficial Investigador). Para um só: `gerar_radar.py delegado` ou `gerar_radar.py oficial_investigador`.
+
+`construir_cenarios.py` lê as estruturas de edital em `dados/editais.json` e as provas do Radar FGV. Quando uma banca nova ganhar provas aplicadas com divisão por disciplina (por exemplo, o Cebraspe com o PC-MA), peça ao Claude para transformar esse perfil em cenário próprio.
+
+## 2. Quando um edital sair ou mudar
+
+Peça: **"atualize o painel de editais"**. O Claude confere o site da banca e as notícias, ajusta `dados/editais.json` e roda `python3 -I scripts/gerar_painel_editais.py`.
+Ao editar à mão, mantenha os campos `edital_oficial.confirmado`, `caderno.status` e `ressalvas`.
+
+## 3. Significado dos selos
+
+| Campo | Valores |
+|---|---|
+| `edital_oficial.confirmado` | `true` só se o edital foi aberto no site da banca ou do órgão. |
+| `caderno.status` | `nao_aplicada`, `aplicada_nao_confirmado`, `disponivel_confirmado` |
+
+## 4. Regras
+
+- Prova marcada como "gabarito preliminar" deve ser reprocessada quando sair o definitivo.
+- Questão anulada: gabarito `X`, situação "Anulada".
+- Nada de enunciados nem textos de prova na base.

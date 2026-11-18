@@ -1,0 +1,81 @@
+numero,disciplina,subtema,assunto,gabarito,gabarito_situacao
+1,LP,"Interpretação, gramática e redação oficial",Prova aplicada,A,Gabarito definitivo
+2,LP,"Interpretação, gramática e redação oficial",Prova aplicada,A,Gabarito definitivo
+3,LP,"Interpretação, gramática e redação oficial",Prova aplicada,D,Gabarito definitivo
+4,LP,"Interpretação, gramática e redação oficial",Prova aplicada,E,Gabarito definitivo
+5,LP,"Interpretação, gramática e redação oficial",Prova aplicada,C,Gabarito definitivo
+6,LP,"Interpretação, gramática e redação oficial",Prova aplicada,C,Gabarito definitivo
+7,LP,"Interpretação, gramática e redação oficial",Prova aplicada,C,Gabarito definitivo
+8,LP,"Interpretação, gramática e redação oficial",Prova aplicada,X,Gabarito definitivo
+9,RLM,Lógica e raciocínio,Prova aplicada,D,Gabarito definitivo
+10,RLM,Lógica e raciocínio,Prova aplicada,B,Gabarito definitivo
+11,RLM,Lógica e raciocínio,Prova aplicada,D,Gabarito definitivo
+12,EST,Estatística,Prova aplicada,E,Gabarito definitivo
+13,EST,Estatística,Prova aplicada,C,Gabarito definitivo
+14,EST,Estatística,Prova aplicada,B,Gabarito definitivo
+15,DC,Direito Constitucional,Prova aplicada,C,Gabarito definitivo
+16,DC,Direito Constitucional,Prova aplicada,E,Gabarito definitivo
+17,DC,Direito Constitucional,Prova aplicada,B,Gabarito definitivo
+18,DA,Direito Administrativo e regime disciplinar,Prova aplicada,X,Gabarito definitivo
+19,DA,Direito Administrativo e regime disciplinar,Prova aplicada,B,Gabarito definitivo
+20,DA,Direito Administrativo e regime disciplinar,Prova aplicada,C,Gabarito definitivo
+21,DP,Direito Penal,Prova aplicada,E,Gabarito definitivo
+22,DP,Direito Penal,Prova aplicada,A,Gabarito definitivo
+23,DP,Direito Penal,Prova aplicada,A,Gabarito definitivo
+24,DP,Direito Penal,Prova aplicada,A,Gabarito definitivo
+25,DP,Direito Penal,Prova aplicada,B,Gabarito definitivo
+26,DP,Direito Penal,Prova aplicada,D,Gabarito definitivo
+27,DP,Direito Penal,Prova aplicada,C,Gabarito definitivo
+28,DP,Direito Penal,Prova aplicada,E,Gabarito definitivo
+29,DP,Direito Penal,Prova aplicada,A,Gabarito definitivo
+30,DP,Direito Penal,Prova aplicada,E,Gabarito definitivo
+31,DPP,Processo penal e inquérito,Prova aplicada,B,Gabarito definitivo
+32,DPP,Processo penal e inquérito,Prova aplicada,C,Gabarito definitivo
+33,DPP,Processo penal e inquérito,Prova aplicada,E,Gabarito definitivo
+34,DPP,Processo penal e inquérito,Prova aplicada,C,Gabarito definitivo
+35,DPP,Processo penal e inquérito,Prova aplicada,A,Gabarito definitivo
+36,DPP,Processo penal e inquérito,Prova aplicada,A,Gabarito definitivo
+37,DPP,Processo penal e inquérito,Prova aplicada,C,Gabarito definitivo
+38,DPP,Processo penal e inquérito,Prova aplicada,C,Gabarito definitivo
+39,DPP,Processo penal e inquérito,Prova aplicada,X,Gabarito definitivo
+40,DPP,Processo penal e inquérito,Prova aplicada,B,Gabarito definitivo
+41,LPE,Legislação penal especial,Prova aplicada,E,Gabarito definitivo
+42,LPE,Legislação penal especial,Prova aplicada,B,Gabarito definitivo
+43,LPE,Legislação penal especial,Prova aplicada,C,Gabarito definitivo
+44,LPE,Legislação penal especial,Prova aplicada,A,Gabarito definitivo
+45,LPE,Legislação penal especial,Prova aplicada,B,Gabarito definitivo
+46,LPE,Legislação penal especial,Prova aplicada,A,Gabarito definitivo
+47,LPE,Legislação penal especial,Prova aplicada,E,Gabarito definitivo
+48,LPE,Legislação penal especial,Prova aplicada,E,Gabarito definitivo
+49,LPE,Legislação penal especial,Prova aplicada,B,Gabarito definitivo
+50,LPE,Legislação penal especial,Prova aplicada,B,Gabarito definitivo
+51,LPE,Legislação penal especial,Prova aplicada,D,Gabarito definitivo
+52,LPE,Legislação penal especial,Prova aplicada,A,Gabarito definitivo
+53,INF,Informática e tecnologia,Prova aplicada,C,Gabarito definitivo
+54,INF,Informática e tecnologia,Prova aplicada,A,Gabarito definitivo
+55,INF,Informática e tecnologia,Prova aplicada,E,Gabarito definitivo
+56,INF,Informática e tecnologia,Prova aplicada,C,Gabarito definitivo
+57,INF,Informática e tecnologia,Prova aplicada,A,Gabarito definitivo
+58,INF,Informática e tecnologia,Prova aplicada,D,Gabarito definitivo
+59,INF,Informática e tecnologia,Prova aplicada,B,Gabarito definitivo
+60,INF,Informática e tecnologia,Prova aplicada,E,Gabarito definitivo
+61,INF,Informática e tecnologia,Prova aplicada,B,Gabarito definitivo
+62,INF,Informática e tecnologia,Prova aplicada,A,Gabarito definitivo
+63,INF,Informática e tecnologia,Prova aplicada,D,Gabarito definitivo
+64,INF,Informática e tecnologia,Prova aplicada,C,Gabarito definitivo
+65,INF,Informática e tecnologia,Prova aplicada,E,Gabarito definitivo
+66,INF,Informática e tecnologia,Prova aplicada,B,Gabarito definitivo
+67,ARQ,Arquivologia e acesso à informação,Prova aplicada,E,Gabarito definitivo
+68,ARQ,Arquivologia e acesso à informação,Prova aplicada,A,Gabarito definitivo
+69,ARQ,Arquivologia e acesso à informação,Prova aplicada,A,Gabarito definitivo
+70,ARQ,Arquivologia e acesso à informação,Prova aplicada,C,Gabarito definitivo
+71,ARQ,Arquivologia e acesso à informação,Prova aplicada,D,Gabarito definitivo
+72,ARQ,Arquivologia e acesso à informação,Prova aplicada,E,Gabarito definitivo
+73,ARQ,Arquivologia e acesso à informação,Prova aplicada,A,Gabarito definitivo
+74,ARQ,Arquivologia e acesso à informação,Prova aplicada,E,Gabarito definitivo
+75,ARQ,Arquivologia e acesso à informação,Prova aplicada,D,Gabarito definitivo
+76,ARQ,Arquivologia e acesso à informação,Prova aplicada,E,Gabarito definitivo
+77,ARQ,Arquivologia e acesso à informação,Prova aplicada,C,Gabarito definitivo
+78,ARQ,Arquivologia e acesso à informação,Prova aplicada,C,Gabarito definitivo
+79,ARQ,Arquivologia e acesso à informação,Prova aplicada,E,Gabarito definitivo
+80,ARQ,Arquivologia e acesso à informação,Prova aplicada,C,Gabarito definitivo

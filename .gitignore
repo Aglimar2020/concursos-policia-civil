@@ -1,0 +1,11 @@
+# PDFs de cadernos e gabaritos (material protegido da banca; backup no Drive, seção 9.5)
+/provas/
+*.pdf
+*.PDF
+# Materiais de estudo do usuário (privados, seção 10.3)
+/materiais/
+# Python
+__pycache__/
+*.pyc
+# Configuração local do Claude Code
+.claude/settings.local.json

@@ -1,0 +1,61 @@
+numero,disciplina,subtema,assunto,gabarito,gabarito_situacao
+1,LP,"Interpretação, gramática e redação oficial",Prova aplicada,B,Gabarito definitivo
+2,LP,"Interpretação, gramática e redação oficial",Prova aplicada,C,Gabarito definitivo
+3,LP,"Interpretação, gramática e redação oficial",Prova aplicada,A,Gabarito definitivo
+4,LP,"Interpretação, gramática e redação oficial",Prova aplicada,C,Gabarito definitivo
+5,LP,"Interpretação, gramática e redação oficial",Prova aplicada,E,Gabarito definitivo
+6,LP,"Interpretação, gramática e redação oficial",Prova aplicada,A,Gabarito definitivo
+7,LP,"Interpretação, gramática e redação oficial",Prova aplicada,B,Gabarito definitivo
+8,LP,"Interpretação, gramática e redação oficial",Prova aplicada,A,Gabarito definitivo
+9,LP,"Interpretação, gramática e redação oficial",Prova aplicada,C,Gabarito definitivo
+10,LP,"Interpretação, gramática e redação oficial",Prova aplicada,C,Gabarito definitivo
+11,LP,"Interpretação, gramática e redação oficial",Prova aplicada,X,Gabarito definitivo
+12,LP,"Interpretação, gramática e redação oficial",Prova aplicada,B,Gabarito definitivo
+13,INF,"Excel, Windows e rede",Prova aplicada,E,Gabarito definitivo
+14,INF,"Excel, Windows e rede",Prova aplicada,E,Gabarito definitivo
+15,INF,"Excel, Windows e rede",Prova aplicada,B,Gabarito definitivo
+16,INF,"Excel, Windows e rede",Prova aplicada,A,Gabarito definitivo
+17,INF,"Excel, Windows e rede",Prova aplicada,D,Gabarito definitivo
+18,INF,"Excel, Windows e rede",Prova aplicada,B,Gabarito definitivo
+19,INF,"Excel, Windows e rede",Prova aplicada,D,Gabarito definitivo
+20,INF,"Excel, Windows e rede",Prova aplicada,D,Gabarito definitivo
+21,DC,Direito Constitucional,Prova aplicada,D,Gabarito definitivo
+22,DC,Direito Constitucional,Prova aplicada,A,Gabarito definitivo
+23,DC,Direito Constitucional,Prova aplicada,A,Gabarito definitivo
+24,DC,Direito Constitucional,Prova aplicada,E,Gabarito definitivo
+25,DC,Direito Constitucional,Prova aplicada,B,Gabarito definitivo
+26,DC,Direito Constitucional,Prova aplicada,D,Gabarito definitivo
+27,DC,Direito Constitucional,Prova aplicada,E,Gabarito definitivo
+28,DC,Direito Constitucional,Prova aplicada,E,Gabarito definitivo
+29,DC,Direito Constitucional,Prova aplicada,D,Gabarito definitivo
+30,DC,Direito Constitucional,Prova aplicada,D,Gabarito definitivo
+31,DA,Direito Administrativo,Prova aplicada,A,Gabarito definitivo
+32,DA,Direito Administrativo,Prova aplicada,B,Gabarito definitivo
+33,DA,Direito Administrativo,Prova aplicada,X,Gabarito definitivo
+34,DA,Direito Administrativo,Prova aplicada,E,Gabarito definitivo
+35,DA,Direito Administrativo,Prova aplicada,C,Gabarito definitivo
+36,LI,Estatuto da Polícia Civil de Pernambuco,Prova aplicada,A,Gabarito definitivo
+37,DA,"Licitações, serviços públicos e controle",Prova aplicada,B,Gabarito definitivo
+38,DA,"Licitações, serviços públicos e controle",Prova aplicada,B,Gabarito definitivo
+39,DA,"Licitações, serviços públicos e controle",Prova aplicada,E,Gabarito definitivo
+40,DA,"Licitações, serviços públicos e controle",Prova aplicada,E,Gabarito definitivo
+41,DP,Direito Penal,Prova aplicada,C,Gabarito definitivo
+42,DP,Direito Penal,Prova aplicada,X,Gabarito definitivo
+43,DP,Direito Penal,Prova aplicada,C,Gabarito definitivo
+44,DP,Direito Penal,Prova aplicada,D,Gabarito definitivo
+45,DP,Direito Penal,Prova aplicada,E,Gabarito definitivo
+46,DP,Direito Penal,Prova aplicada,B,Gabarito definitivo
+47,DP,Direito Penal,Prova aplicada,E,Gabarito definitivo
+48,DP,Direito Penal,Prova aplicada,D,Gabarito definitivo
+49,DP,Direito Penal,Prova aplicada,E,Gabarito definitivo
+50,DP,Direito Penal,Prova aplicada,A,Gabarito definitivo
+51,DP,Direito Penal,Prova aplicada,E,Gabarito definitivo
+52,DPP,Processo penal,Prova aplicada,E,Gabarito definitivo
+53,DPP,Processo penal,Prova aplicada,E,Gabarito definitivo
+54,DPP,Processo penal,Prova aplicada,D,Gabarito definitivo
+55,DPP,Processo penal,Prova aplicada,C,Gabarito definitivo
+56,DPP,Processo penal,Prova aplicada,E,Gabarito definitivo
+57,DPP,Processo penal,Prova aplicada,D,Gabarito definitivo
+58,DPP,Processo penal,Prova aplicada,B,Gabarito definitivo
+59,DPP,Processo penal,Prova aplicada,A,Gabarito definitivo
+60,DPP,Processo penal,Prova aplicada,B,Gabarito definitivo

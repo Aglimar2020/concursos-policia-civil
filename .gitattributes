@@ -1,0 +1,4 @@
+# Texto normalizado em LF (mantém os arquivos como estão hoje)
+* text=auto eol=lf
+# CSVs ficam byte a byte (gerados com CRLF pelo módulo csv do Python)
+*.csv -text

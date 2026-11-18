@@ -1,0 +1,121 @@
+numero,disciplina,subtema,assunto,gabarito,gabarito_situacao
+1,LP,Interpretação e gramática de textos,Prova aplicada,E,Gabarito definitivo
+2,LP,Interpretação e gramática de textos,Prova aplicada,C,Gabarito definitivo
+3,LP,Interpretação e gramática de textos,Prova aplicada,C,Gabarito definitivo
+4,LP,Interpretação e gramática de textos,Prova aplicada,E,Gabarito definitivo
+5,LP,Interpretação e gramática de textos,Prova aplicada,C,Gabarito definitivo
+6,LP,Interpretação e gramática de textos,Prova aplicada,C,Gabarito definitivo
+7,LP,Interpretação e gramática de textos,Prova aplicada,E,Gabarito definitivo
+8,LP,Interpretação e gramática de textos,Prova aplicada,E,Gabarito definitivo
+9,LP,Interpretação e gramática de textos,Prova aplicada,C,Gabarito definitivo
+10,LP,Interpretação e gramática de textos,Prova aplicada,C,Gabarito definitivo
+11,LP,Interpretação e gramática de textos,Prova aplicada,C,Gabarito definitivo
+12,LP,Interpretação e gramática de textos,Prova aplicada,X,Gabarito definitivo
+13,LP,Interpretação e gramática de textos,Prova aplicada,E,Gabarito definitivo
+14,LP,Interpretação e gramática de textos,Prova aplicada,C,Gabarito definitivo
+15,LP,Interpretação e gramática de textos,Prova aplicada,C,Gabarito definitivo
+16,LP,Interpretação e gramática de textos,Prova aplicada,E,Gabarito definitivo
+17,LP,Interpretação e gramática de textos,Prova aplicada,E,Gabarito definitivo
+18,LP,Interpretação e gramática de textos,Prova aplicada,C,Gabarito definitivo
+19,LP,Interpretação e gramática de textos,Prova aplicada,C,Gabarito definitivo
+20,LP,Interpretação e gramática de textos,Prova aplicada,X,Gabarito definitivo
+21,ETI,Ética no serviço público,Prova aplicada,C,Gabarito definitivo
+22,ETI,Ética no serviço público,Prova aplicada,C,Gabarito definitivo
+23,ETI,Ética no serviço público,Prova aplicada,E,Gabarito definitivo
+24,ETI,Ética no serviço público,Prova aplicada,E,Gabarito definitivo
+25,ETI,Ética no serviço público,Prova aplicada,E,Gabarito definitivo
+26,ETI,Ética no serviço público,Prova aplicada,C,Gabarito definitivo
+27,ETI,Ética no serviço público,Prova aplicada,C,Gabarito definitivo
+28,ETI,Ética no serviço público,Prova aplicada,E,Gabarito definitivo
+29,ETI,Ética no serviço público,Prova aplicada,C,Gabarito definitivo
+30,ETI,Ética no serviço público,Prova aplicada,E,Gabarito definitivo
+31,DH,Direitos humanos,Prova aplicada,E,Gabarito definitivo
+32,DH,Direitos humanos,Prova aplicada,C,Gabarito definitivo
+33,DH,Direitos humanos,Prova aplicada,C,Gabarito definitivo
+34,DH,Direitos humanos,Prova aplicada,E,Gabarito definitivo
+35,DH,Direitos humanos,Prova aplicada,C,Gabarito definitivo
+36,DH,Direitos humanos,Prova aplicada,C,Gabarito definitivo
+37,DH,Direitos humanos,Prova aplicada,E,Gabarito definitivo
+38,DH,Direitos humanos,Prova aplicada,C,Gabarito definitivo
+39,DH,Direitos humanos,Prova aplicada,X,Gabarito definitivo
+40,DH,Direitos humanos,Prova aplicada,C,Gabarito definitivo
+41,DH,Direitos humanos,Prova aplicada,E,Gabarito definitivo
+42,DH,Direitos humanos,Prova aplicada,C,Gabarito definitivo
+43,INF,"Redes, Windows, nuvem e segurança",Prova aplicada,E,Gabarito definitivo
+44,INF,"Redes, Windows, nuvem e segurança",Prova aplicada,E,Gabarito definitivo
+45,INF,"Redes, Windows, nuvem e segurança",Prova aplicada,C,Gabarito definitivo
+46,INF,"Redes, Windows, nuvem e segurança",Prova aplicada,C,Gabarito definitivo
+47,INF,"Redes, Windows, nuvem e segurança",Prova aplicada,E,Gabarito definitivo
+48,INF,"Redes, Windows, nuvem e segurança",Prova aplicada,X,Gabarito definitivo
+49,INF,"Redes, Windows, nuvem e segurança",Prova aplicada,E,Gabarito definitivo
+50,INF,"Redes, Windows, nuvem e segurança",Prova aplicada,C,Gabarito definitivo
+51,DC,Segurança pública (art. 144),Prova aplicada,E,Gabarito definitivo
+52,DA,Poderes administrativos e abuso de poder,Prova aplicada,E,Gabarito definitivo
+53,DA,Poderes administrativos e abuso de poder,Prova aplicada,E,Gabarito definitivo
+54,DA,Poderes administrativos e abuso de poder,Prova aplicada,E,Gabarito definitivo
+55,DA,Poderes administrativos e abuso de poder,Prova aplicada,C,Gabarito definitivo
+56,DA,Poderes administrativos e abuso de poder,Prova aplicada,C,Gabarito definitivo
+57,DA,Poderes administrativos e abuso de poder,Prova aplicada,C,Gabarito definitivo
+58,DA,Licitações e contratos,Prova aplicada,C,Gabarito definitivo
+59,DA,Licitações e contratos,Prova aplicada,E,Gabarito definitivo
+60,DA,Licitações e contratos,Prova aplicada,E,Gabarito definitivo
+61,DA,Licitações e contratos,Prova aplicada,C,Gabarito definitivo
+62,DA,Organização administrativa,Prova aplicada,C,Gabarito definitivo
+63,DA,Organização administrativa,Prova aplicada,C,Gabarito definitivo
+64,DA,Responsabilidade civil do Estado,Prova aplicada,E,Gabarito definitivo
+65,DC,Direitos e garantias fundamentais,Prova aplicada,E,Gabarito definitivo
+66,DC,Direitos e garantias fundamentais,Prova aplicada,C,Gabarito definitivo
+67,DC,Direitos e garantias fundamentais,Prova aplicada,E,Gabarito definitivo
+68,DC,Direitos e garantias fundamentais,Prova aplicada,C,Gabarito definitivo
+69,DC,Direitos e garantias fundamentais,Prova aplicada,C,Gabarito definitivo
+70,DC,Direitos e garantias fundamentais,Prova aplicada,E,Gabarito definitivo
+71,DC,Direitos e garantias fundamentais,Prova aplicada,E,Gabarito definitivo
+72,DC,Direito de greve de servidores,Prova aplicada,E,Gabarito definitivo
+73,DC,Segurança pública e polícias,Prova aplicada,C,Gabarito definitivo
+74,DC,Segurança pública e polícias,Prova aplicada,E,Gabarito definitivo
+75,DC,Segurança pública e polícias,Prova aplicada,C,Gabarito definitivo
+76,DC,Segurança pública e polícias,Prova aplicada,E,Gabarito definitivo
+77,DP,Crimes contra a pessoa,Prova aplicada,E,Gabarito definitivo
+78,DP,Crimes contra a pessoa,Prova aplicada,E,Gabarito definitivo
+79,DP,Crimes contra a pessoa,Prova aplicada,E,Gabarito definitivo
+80,DP,Crimes contra a pessoa,Prova aplicada,C,Gabarito definitivo
+81,DP,Crimes contra a pessoa,Prova aplicada,E,Gabarito definitivo
+82,DP,Crimes contra a pessoa,Prova aplicada,E,Gabarito definitivo
+83,DP,Crimes contra a pessoa,Prova aplicada,C,Gabarito definitivo
+84,DP,Crimes contra a administração pública e patrimônio,Prova aplicada,C,Gabarito definitivo
+85,DP,Crimes contra a administração pública e patrimônio,Prova aplicada,E,Gabarito definitivo
+86,DP,Crimes contra a administração pública e patrimônio,Prova aplicada,C,Gabarito definitivo
+87,DP,Crimes contra a administração pública e patrimônio,Prova aplicada,E,Gabarito definitivo
+88,DP,Crimes contra o patrimônio e administração,Prova aplicada,C,Gabarito definitivo
+89,DP,Crimes contra o patrimônio e administração,Prova aplicada,E,Gabarito definitivo
+90,DP,Crimes contra o patrimônio e administração,Prova aplicada,E,Gabarito definitivo
+91,DP,Crimes contra o patrimônio e administração,Prova aplicada,C,Gabarito definitivo
+92,LPE,Maria da Penha e Juizados Especiais,Prova aplicada,C,Gabarito definitivo
+93,LPE,Maria da Penha e Juizados Especiais,Prova aplicada,E,Gabarito definitivo
+94,LPE,Maria da Penha e Juizados Especiais,Prova aplicada,E,Gabarito definitivo
+95,DPP,"Inquérito, ação penal, prisões e provas",Prova aplicada,E,Gabarito definitivo
+96,DPP,"Inquérito, ação penal, prisões e provas",Prova aplicada,C,Gabarito definitivo
+97,DPP,"Inquérito, ação penal, prisões e provas",Prova aplicada,C,Gabarito definitivo
+98,DPP,"Inquérito, ação penal, prisões e provas",Prova aplicada,E,Gabarito definitivo
+99,DPP,"Inquérito, ação penal, prisões e provas",Prova aplicada,C,Gabarito definitivo
+100,DPP,"Inquérito, ação penal, prisões e provas",Prova aplicada,E,Gabarito definitivo
+101,DPP,"Inquérito, ação penal, prisões e provas",Prova aplicada,C,Gabarito definitivo
+102,DPP,"Inquérito, ação penal, prisões e provas",Prova aplicada,E,Gabarito definitivo
+103,DPP,"Inquérito, ação penal, prisões e provas",Prova aplicada,E,Gabarito definitivo
+104,DPP,"Inquérito, ação penal, prisões e provas",Prova aplicada,C,Gabarito definitivo
+105,DPP,"Inquérito, ação penal, prisões e provas",Prova aplicada,C,Gabarito definitivo
+106,DPP,"Inquérito, ação penal, prisões e provas",Prova aplicada,C,Gabarito definitivo
+107,REG,Regime jurídico dos servidores de Alagoas,Prova aplicada,E,Gabarito definitivo
+108,REG,Regime jurídico dos servidores de Alagoas,Prova aplicada,C,Gabarito definitivo
+109,REG,Regime jurídico dos servidores de Alagoas,Prova aplicada,C,Gabarito definitivo
+110,REG,Regime jurídico dos servidores de Alagoas,Prova aplicada,E,Gabarito definitivo
+111,REG,Regime jurídico dos servidores de Alagoas,Prova aplicada,E,Gabarito definitivo
+112,REG,Constituição do Estado de Alagoas,Prova aplicada,C,Gabarito definitivo
+113,REG,Constituição do Estado de Alagoas,Prova aplicada,E,Gabarito definitivo
+114,REG,Constituição do Estado de Alagoas,Prova aplicada,C,Gabarito definitivo
+115,REG,Constituição do Estado de Alagoas,Prova aplicada,E,Gabarito definitivo
+116,REG,Constituição do Estado de Alagoas,Prova aplicada,E,Gabarito definitivo
+117,LI,Estatuto da Polícia Civil de Alagoas,Prova aplicada,C,Gabarito definitivo
+118,LI,Estatuto da Polícia Civil de Alagoas,Prova aplicada,C,Gabarito definitivo
+119,LI,Estatuto da Polícia Civil de Alagoas,Prova aplicada,E,Gabarito definitivo
+120,LI,Estatuto da Polícia Civil de Alagoas,Prova aplicada,E,Gabarito definitivo

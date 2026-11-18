@@ -1,0 +1,121 @@
+numero,disciplina,subtema,assunto,gabarito,gabarito_situacao
+1,DA,Licitações (Lei 14.133/2021),Portal Nacional de Contratações Públicas,E,Gabarito definitivo
+2,DA,Improbidade administrativa,Lei Anticorrupção e atos contra administração estrangeira,X,Anulada
+3,LI,Regime disciplinar,Transgressão de policial civil do DF: divulgação de informação restrita,E,Gabarito definitivo
+4,LI,Regime disciplinar,Responsabilidade administrativa e absolvição penal (LC-DF 840/2011),C,Gabarito definitivo
+5,DA,Improbidade administrativa,Caixa dois e improbidade: dupla responsabilização,E,Gabarito definitivo
+6,DA,Princípios e serviços públicos,Nepotismo e princípios do art. 37,C,Gabarito definitivo
+7,DA,Organização administrativa,Órgãos públicos independentes e personalidade,E,Gabarito definitivo
+8,DA,Organização administrativa,Criação de empresa pública por lei,E,Gabarito definitivo
+9,DA,Atos e processo administrativo,Decreto e resolução,E,Gabarito definitivo
+10,DA,Atos e processo administrativo,Teoria dos motivos determinantes,C,Gabarito definitivo
+11,DA,Poderes administrativos e abuso de poder,Poder hierárquico e avocação,E,Gabarito definitivo
+12,DA,Bens públicos e intervenção na propriedade,Alienação de bem de uso especial,C,Gabarito definitivo
+13,DA,Licitações (Lei 14.133/2021),Modalidade concurso,E,Gabarito definitivo
+14,DA,Controle da Administração,Controle administrativo interno,C,Gabarito definitivo
+15,DA,Agentes públicos e regime disciplinar,Readaptação e formas de provimento,E,Gabarito definitivo
+16,DA,Organização administrativa,Natureza jurídica da OAB,C,Gabarito definitivo
+17,DC,Teoria da Constituição,Classificação ontológica de Loewenstein,C,Gabarito definitivo
+18,DC,Teoria da Constituição,Limites ao poder constituinte reformador,C,Gabarito definitivo
+19,DC,"Poderes, processo legislativo e controle",ADI contra norma anterior à Constituição,E,Gabarito definitivo
+20,DC,"Poderes, processo legislativo e controle",Controle repressivo e projetos de lei,E,Gabarito definitivo
+21,DC,Teoria da Constituição,Princípio do efeito integrador,E,Gabarito definitivo
+22,DC,Direitos e garantias fundamentais e remédios,Inviolabilidade domiciliar e conceito de casa,C,Gabarito definitivo
+23,DC,Direitos e garantias fundamentais e remédios,Mandado de injunção coletivo,X,Anulada
+24,DC,Direitos e garantias fundamentais e remédios,Bloco de constitucionalidade e tratados,E,Gabarito definitivo
+25,DC,Organização do Estado e competências,Competência legislativa concorrente,E,Gabarito definitivo
+26,DC,Organização do Estado e competências,Competências legislativas do Distrito Federal,C,Gabarito definitivo
+27,DC,Organização do Estado e competências,Competência suplementar dos estados,E,Gabarito definitivo
+28,DC,"Poderes, processo legislativo e controle",CPI e reserva de jurisdição,C,Gabarito definitivo
+29,DC,Administração pública (arts. 37 a 41),Nomeação de delegado para chefe de polícia,X,Anulada
+30,DC,Segurança pública (art. 144) e defesa do Estado,Rol taxativo dos órgãos de segurança pública,C,Gabarito definitivo
+31,LI,Organização e atribuições,Política Nacional de Segurança Pública (Lei 13.675/2018),X,Anulada
+32,LI,Organização e atribuições,Conselho Superior de Polícia Civil (Lei 14.735/2023),E,Gabarito definitivo
+33,DA,LINDB e decisão administrativa,Decisão fundada em valores jurídicos abstratos,C,Gabarito definitivo
+34,DA,LINDB e decisão administrativa,Invalidação e consequências práticas,E,Gabarito definitivo
+35,DA,LINDB e decisão administrativa,Regularização proporcional de ato inválido,C,Gabarito definitivo
+36,DCIV,Pessoa natural,Fim da existência da pessoa natural,C,Gabarito definitivo
+37,DCIV,Pessoa natural,Pseudônimo e direitos da personalidade,E,Gabarito definitivo
+38,DCIV,Pessoa natural,Domicílio com várias residências,E,Gabarito definitivo
+39,DCIV,Parte geral e pessoas,Silêncio como anuência,C,Gabarito definitivo
+40,DCIV,Parte geral e pessoas,Coação e invalidade do negócio jurídico,E,Gabarito definitivo
+41,DCIV,Responsabilidade civil,Uso não autorizado de imagem,C,Gabarito definitivo
+42,DCIV,Parte geral e pessoas,Prescrição,C,Gabarito definitivo
+43,DCIV,Parte geral e pessoas,Decadência,E,Gabarito definitivo
+44,DCIV,Bens,Posse de má-fé,C,Gabarito definitivo
+45,DCIV,Bens,Aquisição de veículo de boa-fé,E,Gabarito definitivo
+46,DCIV,Pessoa jurídica,Desconsideração da personalidade jurídica,E,Gabarito definitivo
+47,DEMP,Empresário e sociedades empresárias,Sociedades e estabelecimento empresarial,C,Gabarito definitivo
+48,DEMP,Empresário e sociedades empresárias,Sociedades e estabelecimento empresarial,E,Gabarito definitivo
+49,DEMP,Empresário e sociedades empresárias,Sociedades e estabelecimento empresarial,C,Gabarito definitivo
+50,DEMP,Empresário e sociedades empresárias,Sociedades e estabelecimento empresarial,C,Gabarito definitivo
+51,DEMP,Empresário e sociedades empresárias,Sociedades e estabelecimento empresarial,E,Gabarito definitivo
+52,DEMP,Recuperação judicial e falência,Despesas de credores na recuperação,C,Gabarito definitivo
+53,DEMP,Recuperação judicial e falência,Alienação de bens e falência,E,Gabarito definitivo
+54,DEMP,Liberdade econômica,Livre iniciativa,E,Gabarito definitivo
+55,DP,Culpabilidade e imputabilidade,Coação moral de vigilante,C,Gabarito definitivo
+56,DP,Erro de tipo e de proibição,Resultado diverso do pretendido (aberratio),E,Gabarito definitivo
+57,DP,"Iter criminis, tentativa e desistência",Arrependimento posterior,E,Gabarito definitivo
+58,DP,Aplicação da pena,Substituição por restritiva de direitos,C,Gabarito definitivo
+59,DP,Crimes contra a pessoa,Perseguição (stalking),E,Gabarito definitivo
+60,LPE,Estatuto do Desarmamento,Arma guardada em residência,E,Gabarito definitivo
+61,LPE,Lei de Drogas,Tráfico de drogas e causa de diminuição,C,Gabarito definitivo
+62,DP,Aplicação da pena,Agravante por prevalecimento de relações,E,Gabarito definitivo
+63,DP,Erro de tipo e de proibição,Erro sobre a ilicitude do fato,C,Gabarito definitivo
+64,LPE,Abuso de Autoridade,Reparação mínima de danos na sentença,E,Gabarito definitivo
+65,DP,"Iter criminis, tentativa e desistência",Arrependimento posterior: natureza e efeitos,C,Gabarito definitivo
+66,DP,Concurso de crimes,Concurso formal e cálculo da pena,C,Gabarito definitivo
+67,LPE,Crimes de trânsito (CTB),Lesão corporal culposa na direção de veículo,X,Anulada
+68,LPE,Lei de Tortura,Perda do cargo pela condenação por tortura,C,Gabarito definitivo
+69,DP,Crimes contra a pessoa,Feminicídio e violência doméstica,X,Anulada
+70,DP,Crimes contra a fé e a saúde pública,Falsificação de documento público,C,Gabarito definitivo
+71,DFT,Sistema tributário e fiscalização,IBS: competência compartilhada,C,Gabarito definitivo
+72,DFT,Sistema tributário e fiscalização,IBS e ISS: incidência,X,Anulada
+73,LPE,Crimes contra a ordem tributária,Persecução penal e sigilo fiscal,E,Gabarito definitivo
+74,LPE,Crimes contra a ordem tributária,Apropriação indébita previdenciária,E,Gabarito definitivo
+75,LPE,Crimes contra a ordem tributária,Não recolhimento de ICMS cobrado,C,Gabarito definitivo
+76,LPE,Crimes contra a ordem tributária,Compartilhamento de informações bancárias,C,Gabarito definitivo
+77,DFT,Direito tributário,Repetição do indébito e crédito tributário,E,Gabarito definitivo
+78,DFT,Direito tributário,Prescrição do crédito tributário,E,Gabarito definitivo
+79,ML,Energia elétrica,Lesões por descarga atmosférica,C,Gabarito definitivo
+80,ML,Perícia e laudo,Parecer médico-legal,C,Gabarito definitivo
+81,ML,Sexologia forense,Estupro e conjunção carnal em perícia,E,Gabarito definitivo
+82,ML,Sexologia forense,Estupro e conjunção carnal em perícia,C,Gabarito definitivo
+83,ML,Sexologia forense,Perícia em vítima de violência sexual,C,Gabarito definitivo
+84,ML,Sexologia forense,Perícia em vítima de violência sexual,C,Gabarito definitivo
+85,ML,Infanticídio e aborto,Infanticídio e estado puerperal,E,Gabarito definitivo
+86,ML,Infanticídio e aborto,Perícia em caso de aborto,E,Gabarito definitivo
+87,DPP,Provas e busca e apreensão,Prova pericial e nulidade,E,Gabarito definitivo
+88,DPP,Provas e busca e apreensão,Prova ilícita por derivação,C,Gabarito definitivo
+89,DPP,Provas e busca e apreensão,Busca domiciliar noturna sem mandado,C,Gabarito definitivo
+90,DPP,Provas e busca e apreensão,Reconhecimento por fotografia,E,Gabarito definitivo
+91,DPP,Provas e busca e apreensão,Testemunha sem compromisso,X,Anulada
+92,LPE,Lei Maria da Penha,Medidas protetivas de urgência,E,Gabarito definitivo
+93,LPE,Lei Maria da Penha,Medidas protetivas de urgência,C,Gabarito definitivo
+94,LPE,Lei Maria da Penha,Medidas protetivas de urgência,C,Gabarito definitivo
+95,LPE,Lei Henry Borel,Risco à vida de criança vítima de violência,C,Gabarito definitivo
+96,LPE,Lei Henry Borel,Medidas protetivas no inquérito (Lei Henry Borel),E,Gabarito definitivo
+97,LPE,Lei Maria da Penha,Medidas protetivas de urgência,C,Gabarito definitivo
+98,LPE,Organizações Criminosas,Colaboração premiada,E,Gabarito definitivo
+99,LPE,Lavagem de dinheiro,Crime antecedente e inquérito,C,Gabarito definitivo
+100,LPE,Lei de Drogas,Infiltração e meios de investigação,C,Gabarito definitivo
+101,DPP,"Prisão preventiva, cautelares e liberdade provisória",Fiança em infração inafiançável,C,Gabarito definitivo
+102,DPP,"Prisão preventiva, cautelares e liberdade provisória",Prisão em investigação de organização criminosa,E,Gabarito definitivo
+103,DPP,Prisão em flagrante,Auto de prisão em flagrante e liberdade,C,Gabarito definitivo
+104,DAMB,Crimes ambientais,Crime ambiental em mar territorial,E,Gabarito definitivo
+105,DAMB,Crimes ambientais,Autuação de empresa e infração ambiental,C,Gabarito definitivo
+106,DAMB,Crimes ambientais,Pessoa jurídica condenada por crime ambiental,E,Gabarito definitivo
+107,DAMB,Responsabilidade ambiental,Responsabilidade civil por dano ambiental,C,Gabarito definitivo
+108,DAMB,Responsabilidade ambiental,Competência fiscalizatória do IBAMA,E,Gabarito definitivo
+109,DAMB,Política ambiental e SISNAMA,Biossegurança e organismos geneticamente modificados,X,Anulada
+110,DAMB,Unidades de conservação e florestas,SNUC e CONAMA,C,Gabarito definitivo
+111,DAMB,Unidades de conservação e florestas,Reserva da biosfera,C,Gabarito definitivo
+112,REG,RIDE do Distrito Federal e Entorno,Região Integrada de Desenvolvimento do DF e Entorno,C,Gabarito definitivo
+113,REG,RIDE do Distrito Federal e Entorno,Região Integrada de Desenvolvimento do DF e Entorno,C,Gabarito definitivo
+114,REG,RIDE do Distrito Federal e Entorno,Região Integrada de Desenvolvimento do DF e Entorno,E,Gabarito definitivo
+115,REG,RIDE do Distrito Federal e Entorno,Região Integrada de Desenvolvimento do DF e Entorno,C,Gabarito definitivo
+116,REG,Política distrital para mulheres (II PDPM),II Plano Distrital de Política para Mulheres,C,Gabarito definitivo
+117,REG,Política distrital para mulheres (II PDPM),II Plano Distrital de Política para Mulheres,E,Gabarito definitivo
+118,REG,Política distrital para mulheres (II PDPM),II Plano Distrital de Política para Mulheres,C,Gabarito definitivo
+119,ML,Primeiros socorros,Atendimento a vítima de mal súbito,C,Gabarito definitivo
+120,ML,Primeiros socorros,Posição lateral de segurança,E,Gabarito definitivo

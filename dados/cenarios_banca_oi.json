@@ -1,0 +1,2288 @@
+{
+ "_meta": {
+  "gerado_em": "2026-11-12",
+  "params": {
+   "REC": {
+    "2026": 1.0,
+    "2025": 1.0,
+    "2024": 0.9,
+    "2023": 0.75,
+    "2022": 0.6,
+    "2021": 0.5,
+    "2015": 0.25,
+    "2014": 0.2,
+    "2013": 0.15,
+    "2012": 0.12
+   },
+   "SMOOTH": 0.15,
+   "EDITAL_MIX": 0.25,
+   "FAIXA_A": 7.3,
+   "FAIXA_B": 4.0
+  },
+  "aviso": "Estimativa, não garantia. Cenários com confiança baixa ou muito baixa servem para orientar, não para prever."
+ },
+ "cenarios": [
+  {
+   "id": "FGV_GERAL_OI",
+   "nome": "FGV, média das provas de agente, investigador e inspetor",
+   "banca": "FGV",
+   "tipo": "historico_provas",
+   "total": 100,
+   "tipo_itens": "disciplinas",
+   "completo": true,
+   "confianca": "media",
+   "resumo_confianca": "13 provas FGV (9 completas e 4 parciais) e 886 questões classificadas, com peso por recência e por cargo (escrivão 0,7).",
+   "itens": [
+    {
+     "codigo": "LP",
+     "nome": "Língua Portuguesa",
+     "esp": 17.34,
+     "esp100": 17.34,
+     "faixa": "A"
+    },
+    {
+     "codigo": "INF",
+     "nome": "Informática e Tecnologia",
+     "esp": 11.65,
+     "esp100": 11.65,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DC",
+     "nome": "Direito Constitucional",
+     "esp": 9.65,
+     "esp100": 9.65,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DA",
+     "nome": "Direito Administrativo",
+     "esp": 8.19,
+     "esp100": 8.19,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 8.05,
+     "esp100": 8.05,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 6.94,
+     "esp100": 6.94,
+     "faixa": "B"
+    },
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 5.84,
+     "esp100": 5.84,
+     "faixa": "B"
+    },
+    {
+     "codigo": "RLM",
+     "nome": "Raciocínio Lógico e Matemática",
+     "esp": 5.41,
+     "esp100": 5.41,
+     "faixa": "B"
+    },
+    {
+     "codigo": "LI",
+     "nome": "Legislação Institucional",
+     "esp": 4.56,
+     "esp100": 4.56,
+     "faixa": "B"
+    },
+    {
+     "codigo": "ML",
+     "nome": "Medicina Legal e Ciências Forenses",
+     "esp": 4.33,
+     "esp100": 4.33,
+     "faixa": "B"
+    },
+    {
+     "codigo": "REG",
+     "nome": "Conhecimentos Regionais",
+     "esp": 3.75,
+     "esp100": 3.75,
+     "faixa": "C"
+    },
+    {
+     "codigo": "CONT",
+     "nome": "Contabilidade",
+     "esp": 3.57,
+     "esp100": 3.57,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DH",
+     "nome": "Direitos Humanos",
+     "esp": 3.42,
+     "esp100": 3.42,
+     "faixa": "C"
+    },
+    {
+     "codigo": "ADM",
+     "nome": "Noções de Administração",
+     "esp": 2.91,
+     "esp100": 2.91,
+     "faixa": "C"
+    },
+    {
+     "codigo": "CRIM",
+     "nome": "Criminologia",
+     "esp": 2.19,
+     "esp100": 2.19,
+     "faixa": "C"
+    },
+    {
+     "codigo": "EST",
+     "nome": "Estatística",
+     "esp": 1.34,
+     "esp100": 1.34,
+     "faixa": "C"
+    },
+    {
+     "codigo": "ARQ",
+     "nome": "Arquivologia",
+     "esp": 0.85,
+     "esp100": 0.85,
+     "faixa": "C"
+    }
+   ],
+   "fontes": [
+    "Radar FGV Polícia Civil (artefato do usuário)"
+   ],
+   "ressalvas": [
+    "Participação ponderada de 9 provas FGV completas de agente/investigador/inspetor (escrivão com peso 0,7). TRT-24, TRT-13 e Polícia Científica AP entram só nos assuntos (fontes parciais)."
+   ]
+  },
+  {
+   "id": "FGV_PR26_OI",
+   "nome": "FGV, PC-PR 2026 Agente (prova aplicada)",
+   "banca": "FGV",
+   "tipo": "estrutura_oficial",
+   "total": 100,
+   "tipo_itens": "disciplinas",
+   "completo": true,
+   "confianca": "media",
+   "resumo_confianca": "Contagem real do caderno de uma prova recente (100 questões, gabarito preliminar).",
+   "itens": [
+    {
+     "codigo": "LP",
+     "nome": "Língua Portuguesa",
+     "esp": 25,
+     "esp100": 25.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "INF",
+     "nome": "Informática e Tecnologia",
+     "esp": 25,
+     "esp100": 25.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "ML",
+     "nome": "Medicina Legal e Ciências Forenses",
+     "esp": 10,
+     "esp100": 10.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "RLM",
+     "nome": "Raciocínio Lógico e Matemática",
+     "esp": 5,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "REG",
+     "nome": "Conhecimentos Regionais",
+     "esp": 5,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "CONT",
+     "nome": "Contabilidade",
+     "esp": 5,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "EST",
+     "nome": "Estatística",
+     "esp": 5,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "LI",
+     "nome": "Legislação Institucional",
+     "esp": 5,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 3,
+     "esp100": 3.0,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DC",
+     "nome": "Direito Constitucional",
+     "esp": 3,
+     "esp100": 3.0,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DA",
+     "nome": "Direito Administrativo",
+     "esp": 3,
+     "esp100": 3.0,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DH",
+     "nome": "Direitos Humanos",
+     "esp": 3,
+     "esp100": 3.0,
+     "faixa": "C"
+    },
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 2,
+     "esp100": 2.0,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 1,
+     "esp100": 1.0,
+     "faixa": "C"
+    }
+   ],
+   "fontes": [
+    "https://conhecimento.fgv.br/sites/default/files/concursos/cns201-agente-de-policia-judiciaria-cns201-tipo-1.pdf"
+   ],
+   "ressalvas": [
+    "Prova aplicada em 11/10/2026: 100 questões, gabarito preliminar. Contagem real do caderno por conteúdo (Português 25, Informática 25, Medicina Legal 10, Raciocínio Lógico, Regionais, Contabilidade, Estatística e Legislação Institucional 5 cada, e 15 jurídicas). Entra no cálculo geral."
+   ]
+  },
+  {
+   "id": "FGV_RJ26_OI",
+   "nome": "PC-RJ 2026 Oficial (hipótese: estrutura de 2022)",
+   "banca": "FGV",
+   "tipo": "hipotese",
+   "total": 100,
+   "tipo_itens": "disciplinas",
+   "completo": true,
+   "confianca": "baixa",
+   "resumo_confianca": "Hipótese: reaproveita a estrutura dos editais FGV de 2021/2022 do RJ; não há edital nem banca confirmada.",
+   "itens": [
+    {
+     "codigo": "LP",
+     "nome": "Língua Portuguesa",
+     "esp": 30,
+     "esp100": 30.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DC",
+     "nome": "Direito Constitucional",
+     "esp": 15,
+     "esp100": 15.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DA",
+     "nome": "Direito Administrativo",
+     "esp": 15,
+     "esp100": 15.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 15,
+     "esp100": 15.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "INF",
+     "nome": "Informática e Tecnologia",
+     "esp": 10,
+     "esp100": 10.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 8.39,
+     "esp100": 8.39,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 6.61,
+     "esp100": 6.61,
+     "faixa": "B"
+    }
+   ],
+   "fontes": [
+    "Radar FGV Polícia Civil (artefato do usuário)"
+   ],
+   "ressalvas": [
+    "Hipótese: o edital da FGV de 2026 noticiado em junho cobre Peritos e Piloto Policial; as vagas de Delegado serão com a Cesgranrio e não há banca confirmada para Oficial/Investigador. A vista só reaproveita a estrutura dos editais FGV 2021/2022 (Inspetor e Investigador)."
+   ]
+  },
+  {
+   "id": "AROEIRA_TO14_AGT",
+   "nome": "PC-TO 2014 Agente, Fundação Aroeira (edital anterior)",
+   "banca": "Fundação Aroeira",
+   "tipo": "historico_outra_banca",
+   "total": 80,
+   "tipo_itens": "disciplinas",
+   "completo": true,
+   "confianca": "historica",
+   "resumo_confianca": "Uma prova de 2014 (Agente), 12 anos atrás e de outra banca. Referência do conteúdo local do Tocantins.",
+   "itens": [
+    {
+     "codigo": "LP",
+     "nome": "Língua Portuguesa",
+     "esp": 10,
+     "esp100": 12.5,
+     "faixa": "A"
+    },
+    {
+     "codigo": "INF",
+     "nome": "Informática e Tecnologia",
+     "esp": 10,
+     "esp100": 12.5,
+     "faixa": "A"
+    },
+    {
+     "codigo": "REG",
+     "nome": "Conhecimentos Regionais",
+     "esp": 10,
+     "esp100": 12.5,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DH",
+     "nome": "Direitos Humanos",
+     "esp": 10,
+     "esp100": 12.5,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LI",
+     "nome": "Legislação Institucional",
+     "esp": 10,
+     "esp100": 12.5,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 10,
+     "esp100": 12.5,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 8,
+     "esp100": 10.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DA",
+     "nome": "Direito Administrativo",
+     "esp": 4,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DC",
+     "nome": "Direito Constitucional",
+     "esp": 4,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 4,
+     "esp100": 5.0,
+     "faixa": "B"
+    }
+   ],
+   "fontes": [
+    "http://www.fundacaoaroeira.com.br/2014/concurso/sspto/aepa/"
+   ],
+   "ressalvas": [
+    "Estrutura real do edital 002/2014 da SSP-TO para Agente (Fundação Aroeira): 80 questões com 4 alternativas – 40 de conhecimentos básicos e 40 específicas. A prova de Delegado 2014 (60 questões, mesmo estilo) entra como referência de assuntos. Outra banca: não entra no cálculo FGV."
+   ]
+  },
+  {
+   "id": "CEBRASPE_MA26_OI",
+   "nome": "Cebraspe, PC-MA 2026 Oficial Investigador (edital)",
+   "banca": "Cebraspe",
+   "tipo": "estrutura_de_edital",
+   "total": 100,
+   "tipo_itens": "disciplinas",
+   "completo": true,
+   "confianca": "media",
+   "resumo_confianca": "Estrutura do edital oficial nº 1/2026 (13/07/2026): 100 questões de múltipla escolha, 15 disciplinas, nível superior e CNH. Lido no site do Cebraspe em 17/11/2026. Prova em 06/12/2026, ainda não aplicada.",
+   "itens": [
+    {
+     "codigo": "INF",
+     "nome": "Informática e Tecnologia",
+     "esp": 12,
+     "esp100": 12.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LP",
+     "nome": "Língua Portuguesa",
+     "esp": 10,
+     "esp100": 10.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 10,
+     "esp100": 10.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 8,
+     "esp100": 8.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DA",
+     "nome": "Direito Administrativo",
+     "esp": 8,
+     "esp100": 8.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DC",
+     "nome": "Direito Constitucional",
+     "esp": 8,
+     "esp100": 8.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 8,
+     "esp100": 8.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "RLM",
+     "nome": "Raciocínio Lógico e Matemática",
+     "esp": 6,
+     "esp100": 6.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "CONT",
+     "nome": "Contabilidade",
+     "esp": 6,
+     "esp100": 6.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DH",
+     "nome": "Direitos Humanos",
+     "esp": 5,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "ML",
+     "nome": "Medicina Legal e Ciências Forenses",
+     "esp": 5,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "EST",
+     "nome": "Estatística",
+     "esp": 4,
+     "esp100": 4.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "ADM",
+     "nome": "Noções de Administração",
+     "esp": 4,
+     "esp100": 4.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "CRIM",
+     "nome": "Criminologia",
+     "esp": 3,
+     "esp100": 3.0,
+     "faixa": "C"
+    },
+    {
+     "codigo": "REG",
+     "nome": "Conhecimentos Regionais",
+     "esp": 3,
+     "esp100": 3.0,
+     "faixa": "C"
+    }
+   ],
+   "fontes": [
+    "https://cdn.cebraspe.org.br/concursos/pc_ma_26_investigador/arquivos/9EE70E72CE79EB274C5319BEEB5B9B7D8519FF48DA21986A0830B5DB02C4F8B0.pdf",
+    "https://cdn.cebraspe.org.br/concursos/pc_ma_26_investigador/arquivos/9EE70E72CE79EB274C5319BEEB5B9B7D8519FF48DA21986A0830B5DB02C4F8B0.pdf",
+    "http://www.cebraspe.org.br/concursos/pc_ma_26_investigador"
+   ],
+   "ressalvas": [
+    "Datas e conteúdo podem mudar por retificação; conferir o edital atualizado.",
+    "'Legislação e Conhecimentos Regionais' (3 questões) está mapeada em REG.",
+    "Português 10, Informática 12, Raciocínio Lógico 6, Contabilidade 6, Estatística 4, Administração 4."
+   ]
+  },
+  {
+   "id": "CEBRASPE_MA17_INV",
+   "nome": "PC-MA 2017/2018 Investigador, Cebraspe (prova aplicada)",
+   "banca": "Cebraspe",
+   "tipo": "estrutura_oficial",
+   "total": 60,
+   "tipo_itens": "disciplinas",
+   "completo": true,
+   "confianca": "baixa",
+   "resumo_confianca": "Prova aplicada em 28/01/2018: 60 questões (20 de conhecimentos gerais e 40 específicos), cinco alternativas, gabarito definitivo. Referência histórica do Cebraspe no Maranhão, de 8 anos atrás.",
+   "itens": [
+    {
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 10,
+     "esp100": 16.67,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 9,
+     "esp100": 15.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DC",
+     "nome": "Direito Constitucional",
+     "esp": 7,
+     "esp100": 11.67,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DA",
+     "nome": "Direito Administrativo",
+     "esp": 6,
+     "esp100": 10.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LP",
+     "nome": "Língua Portuguesa",
+     "esp": 5,
+     "esp100": 8.33,
+     "faixa": "A"
+    },
+    {
+     "codigo": "INF",
+     "nome": "Informática e Tecnologia",
+     "esp": 5,
+     "esp100": 8.33,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 5,
+     "esp100": 8.33,
+     "faixa": "A"
+    },
+    {
+     "codigo": "ETI",
+     "nome": "Ética no Serviço Público",
+     "esp": 3,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "RLM",
+     "nome": "Raciocínio Lógico e Matemática",
+     "esp": 3,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "LI",
+     "nome": "Legislação Institucional",
+     "esp": 3,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "ADM",
+     "nome": "Noções de Administração",
+     "esp": 2,
+     "esp100": 3.33,
+     "faixa": "C"
+    },
+    {
+     "codigo": "ATU",
+     "nome": "Atualidades",
+     "esp": 2,
+     "esp100": 3.33,
+     "faixa": "C"
+    }
+   ],
+   "fontes": [
+    "https://cdn.cebraspe.org.br/concursos/PC_MA_17_APC/arquivos/373_SSPMA_APC_002_01.PDF"
+   ],
+   "ressalvas": [
+    "Prova de 2018, de outro formato que o edital de 2026 (que tem 100 questões e 15 disciplinas).",
+    "Classificação de disciplina e tema feita pelo modelo."
+   ]
+  },
+  {
+   "id": "CEBRASPE_MA17_ESC",
+   "nome": "PC-MA 2017/2018 Escrivão, Cebraspe (prova aplicada)",
+   "banca": "Cebraspe",
+   "tipo": "estrutura_oficial",
+   "total": 60,
+   "tipo_itens": "disciplinas",
+   "completo": true,
+   "confianca": "baixa",
+   "resumo_confianca": "Prova aplicada em 28/01/2018: 60 questões (20 de conhecimentos gerais e 40 específicos), cinco alternativas, gabarito definitivo. Referência histórica do Cebraspe no Maranhão, de 8 anos atrás.",
+   "itens": [
+    {
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 9,
+     "esp100": 15.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 9,
+     "esp100": 15.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DA",
+     "nome": "Direito Administrativo",
+     "esp": 7,
+     "esp100": 11.67,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DC",
+     "nome": "Direito Constitucional",
+     "esp": 7,
+     "esp100": 11.67,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LP",
+     "nome": "Língua Portuguesa",
+     "esp": 6,
+     "esp100": 10.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "INF",
+     "nome": "Informática e Tecnologia",
+     "esp": 5,
+     "esp100": 8.33,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 5,
+     "esp100": 8.33,
+     "faixa": "A"
+    },
+    {
+     "codigo": "RLM",
+     "nome": "Raciocínio Lógico e Matemática",
+     "esp": 3,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "LI",
+     "nome": "Legislação Institucional",
+     "esp": 3,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "ATU",
+     "nome": "Atualidades",
+     "esp": 2,
+     "esp100": 3.33,
+     "faixa": "C"
+    },
+    {
+     "codigo": "ADM",
+     "nome": "Noções de Administração",
+     "esp": 2,
+     "esp100": 3.33,
+     "faixa": "C"
+    },
+    {
+     "codigo": "ETI",
+     "nome": "Ética no Serviço Público",
+     "esp": 1,
+     "esp100": 1.67,
+     "faixa": "C"
+    },
+    {
+     "codigo": "ARQ",
+     "nome": "Arquivologia",
+     "esp": 1,
+     "esp100": 1.67,
+     "faixa": "C"
+    }
+   ],
+   "fontes": [
+    "https://cdn.cebraspe.org.br/concursos/PC_MA_17_APC/arquivos/373_SSPMA_APC_001_01.PDF"
+   ],
+   "ressalvas": [
+    "Prova de 2018, de outro formato que o edital de 2026 (que tem 100 questões e 15 disciplinas).",
+    "Classificação de disciplina e tema feita pelo modelo."
+   ]
+  },
+  {
+   "id": "CEBRASPE_PB22_AGT",
+   "nome": "Cebraspe, PC-PB 2022 Agente de Investigação (prova aplicada)",
+   "banca": "Cebraspe",
+   "tipo": "estrutura_oficial",
+   "total": 80,
+   "tipo_itens": "disciplinas",
+   "completo": true,
+   "confianca": "baixa",
+   "resumo_confianca": "Prova aplicada: 80 questões classificadas, gabarito definitivo. Lida no site do Cebraspe em 17/11/2026.",
+   "itens": [
+    {
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 12,
+     "esp100": 15.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 12,
+     "esp100": 15.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 12,
+     "esp100": 15.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "INF",
+     "nome": "Informática e Tecnologia",
+     "esp": 12,
+     "esp100": 15.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "CONT",
+     "nome": "Contabilidade",
+     "esp": 12,
+     "esp100": 15.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LP",
+     "nome": "Língua Portuguesa",
+     "esp": 8,
+     "esp100": 10.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DC",
+     "nome": "Direito Constitucional",
+     "esp": 4,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "RLM",
+     "nome": "Raciocínio Lógico e Matemática",
+     "esp": 3,
+     "esp100": 3.75,
+     "faixa": "C"
+    },
+    {
+     "codigo": "EST",
+     "nome": "Estatística",
+     "esp": 3,
+     "esp100": 3.75,
+     "faixa": "C"
+    },
+    {
+     "codigo": "LI",
+     "nome": "Legislação Institucional",
+     "esp": 1,
+     "esp100": 1.25,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DA",
+     "nome": "Direito Administrativo",
+     "esp": 1,
+     "esp100": 1.25,
+     "faixa": "C"
+    }
+   ],
+   "fontes": [
+    "https://cdn.cebraspe.org.br/concursos/pc_pb_21/arquivos/629_PC_PB_003_01.PDF"
+   ],
+   "ressalvas": [
+    "Classificação de disciplina e tema feita pelo modelo a partir do caderno.",
+    "Cargo de agente e escrivão: a mistura de disciplinas gerais (Língua Portuguesa, Informática, Estatística, Contabilidade, Administração) varia por concurso."
+   ]
+  },
+  {
+   "id": "CEBRASPE_RO22_AGT",
+   "nome": "Cebraspe, PC-RO 2022 Agente de Polícia (prova aplicada)",
+   "banca": "Cebraspe",
+   "tipo": "estrutura_oficial",
+   "total": 100,
+   "tipo_itens": "disciplinas",
+   "completo": true,
+   "confianca": "baixa",
+   "resumo_confianca": "Prova aplicada: 100 questões classificadas, gabarito definitivo. Lida no site do Cebraspe em 17/11/2026.",
+   "itens": [
+    {
+     "codigo": "LP",
+     "nome": "Língua Portuguesa",
+     "esp": 15,
+     "esp100": 15.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "REG",
+     "nome": "Conhecimentos Regionais",
+     "esp": 10,
+     "esp100": 10.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "INF",
+     "nome": "Informática e Tecnologia",
+     "esp": 10,
+     "esp100": 10.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DA",
+     "nome": "Direito Administrativo",
+     "esp": 9,
+     "esp100": 9.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "CONT",
+     "nome": "Contabilidade",
+     "esp": 9,
+     "esp100": 9.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "ADM",
+     "nome": "Noções de Administração",
+     "esp": 8,
+     "esp100": 8.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DC",
+     "nome": "Direito Constitucional",
+     "esp": 8,
+     "esp100": 8.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 6,
+     "esp100": 6.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "RLM",
+     "nome": "Raciocínio Lógico e Matemática",
+     "esp": 5,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "EST",
+     "nome": "Estatística",
+     "esp": 5,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "ML",
+     "nome": "Medicina Legal e Ciências Forenses",
+     "esp": 5,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 4,
+     "esp100": 4.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "LI",
+     "nome": "Legislação Institucional",
+     "esp": 3,
+     "esp100": 3.0,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DH",
+     "nome": "Direitos Humanos",
+     "esp": 2,
+     "esp100": 2.0,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DFT",
+     "nome": "Direito Financeiro e Tributário",
+     "esp": 1,
+     "esp100": 1.0,
+     "faixa": "C"
+    }
+   ],
+   "fontes": [
+    "https://cdn.cebraspe.org.br/concursos/pc_ro_22/arquivos/733_PCROAGENTE_001_01.PDF"
+   ],
+   "ressalvas": [
+    "Classificação de disciplina e tema feita pelo modelo a partir do caderno.",
+    "Cargo de agente e escrivão: a mistura de disciplinas gerais (Língua Portuguesa, Informática, Estatística, Contabilidade, Administração) varia por concurso."
+   ]
+  },
+  {
+   "id": "CEBRASPE_PE16_AGT",
+   "nome": "Cebraspe, SDS/PE 2016 Agente de Polícia (prova aplicada)",
+   "banca": "Cebraspe",
+   "tipo": "estrutura_oficial",
+   "total": 60,
+   "tipo_itens": "disciplinas",
+   "completo": true,
+   "confianca": "baixa",
+   "resumo_confianca": "Prova aplicada: 60 questões classificadas, gabarito definitivo. Lida no site do Cebraspe em 17/11/2026.",
+   "itens": [
+    {
+     "codigo": "LP",
+     "nome": "Língua Portuguesa",
+     "esp": 12,
+     "esp100": 20.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DC",
+     "nome": "Direito Constitucional",
+     "esp": 10,
+     "esp100": 16.67,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 10,
+     "esp100": 16.67,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DA",
+     "nome": "Direito Administrativo",
+     "esp": 9,
+     "esp100": 15.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 9,
+     "esp100": 15.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "INF",
+     "nome": "Informática e Tecnologia",
+     "esp": 8,
+     "esp100": 13.33,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LI",
+     "nome": "Legislação Institucional",
+     "esp": 1,
+     "esp100": 1.67,
+     "faixa": "C"
+    },
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 1,
+     "esp100": 1.67,
+     "faixa": "C"
+    }
+   ],
+   "fontes": [
+    "https://cdn.cebraspe.org.br/concursos/SDS_PE_16_CIVIL/arquivos/258_SDS_PE_001_01.PDF"
+   ],
+   "ressalvas": [
+    "Classificação de disciplina e tema feita pelo modelo a partir do caderno.",
+    "Cargo de agente e escrivão: a mistura de disciplinas gerais (Língua Portuguesa, Informática, Estatística, Contabilidade, Administração) varia por concurso.",
+    "Prova de 2016: referência histórica, de 10 anos atrás."
+   ]
+  },
+  {
+   "id": "CEBRASPE_AL21_AGT",
+   "nome": "Cebraspe, PC-AL 2021 Agente de Polícia (prova aplicada)",
+   "banca": "Cebraspe",
+   "tipo": "estrutura_oficial",
+   "total": 120,
+   "tipo_itens": "disciplinas",
+   "completo": true,
+   "confianca": "baixa",
+   "resumo_confianca": "Prova aplicada: 120 questões classificadas, gabarito definitivo. Lida no site do Cebraspe em 17/11/2026.",
+   "itens": [
+    {
+     "codigo": "LP",
+     "nome": "Língua Portuguesa",
+     "esp": 20,
+     "esp100": 16.67,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 15,
+     "esp100": 12.5,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DC",
+     "nome": "Direito Constitucional",
+     "esp": 13,
+     "esp100": 10.83,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DA",
+     "nome": "Direito Administrativo",
+     "esp": 13,
+     "esp100": 10.83,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DH",
+     "nome": "Direitos Humanos",
+     "esp": 12,
+     "esp100": 10.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 12,
+     "esp100": 10.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "ETI",
+     "nome": "Ética no Serviço Público",
+     "esp": 10,
+     "esp100": 8.33,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LI",
+     "nome": "Legislação Institucional",
+     "esp": 9,
+     "esp100": 7.5,
+     "faixa": "A"
+    },
+    {
+     "codigo": "INF",
+     "nome": "Informática e Tecnologia",
+     "esp": 8,
+     "esp100": 6.67,
+     "faixa": "B"
+    },
+    {
+     "codigo": "REG",
+     "nome": "Conhecimentos Regionais",
+     "esp": 5,
+     "esp100": 4.17,
+     "faixa": "B"
+    },
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 3,
+     "esp100": 2.5,
+     "faixa": "C"
+    }
+   ],
+   "fontes": [
+    "https://cdn.cebraspe.org.br/concursos/pc_al_21/arquivos/MATRIZ_600_PCAL_001.PDF"
+   ],
+   "ressalvas": [
+    "Classificação de disciplina e tema feita pelo modelo a partir do caderno.",
+    "Cargo de agente e escrivão: a mistura de disciplinas gerais (Língua Portuguesa, Informática, Estatística, Contabilidade, Administração) varia por concurso."
+   ]
+  },
+  {
+   "id": "CEBRASPE_GO16_AGT",
+   "nome": "Cebraspe, PC-GO 2016 Agente de Polícia Substituto (prova aplicada)",
+   "banca": "Cebraspe",
+   "tipo": "estrutura_oficial",
+   "total": 70,
+   "tipo_itens": "disciplinas",
+   "completo": true,
+   "confianca": "baixa",
+   "resumo_confianca": "Prova aplicada: 70 questões classificadas, gabarito definitivo. Lida no site do Cebraspe em 17/11/2026.",
+   "itens": [
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 22,
+     "esp100": 31.43,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LP",
+     "nome": "Língua Portuguesa",
+     "esp": 8,
+     "esp100": 11.43,
+     "faixa": "A"
+    },
+    {
+     "codigo": "REG",
+     "nome": "Conhecimentos Regionais",
+     "esp": 6,
+     "esp100": 8.57,
+     "faixa": "A"
+    },
+    {
+     "codigo": "INF",
+     "nome": "Informática e Tecnologia",
+     "esp": 6,
+     "esp100": 8.57,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 6,
+     "esp100": 8.57,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LI",
+     "nome": "Legislação Institucional",
+     "esp": 6,
+     "esp100": 8.57,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DC",
+     "nome": "Direito Constitucional",
+     "esp": 5,
+     "esp100": 7.14,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DA",
+     "nome": "Direito Administrativo",
+     "esp": 5,
+     "esp100": 7.14,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 3,
+     "esp100": 4.29,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DEL",
+     "nome": "Direito Eleitoral",
+     "esp": 2,
+     "esp100": 2.86,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DH",
+     "nome": "Direitos Humanos",
+     "esp": 1,
+     "esp100": 1.43,
+     "faixa": "C"
+    }
+   ],
+   "fontes": [
+    "https://cdn.cebraspe.org.br/concursos/pc_go_16/arquivos/277_PCGO_001_01.pdf"
+   ],
+   "ressalvas": [
+    "Classificação de disciplina e tema feita pelo modelo a partir do caderno.",
+    "Cargo de agente e escrivão: a mistura de disciplinas gerais (Língua Portuguesa, Informática, Estatística, Contabilidade, Administração) varia por concurso.",
+    "Prova de 2016: referência histórica, de 10 anos atrás."
+   ]
+  },
+  {
+   "id": "CEBRASPE_PB22_ESC",
+   "nome": "Cebraspe, PC-PB 2022 Escrivão de Polícia (prova aplicada)",
+   "banca": "Cebraspe",
+   "tipo": "estrutura_oficial",
+   "total": 80,
+   "tipo_itens": "disciplinas",
+   "completo": true,
+   "confianca": "baixa",
+   "resumo_confianca": "Prova aplicada: 80 questões classificadas, gabarito definitivo. Lida no site do Cebraspe em 17/11/2026.",
+   "itens": [
+    {
+     "codigo": "INF",
+     "nome": "Informática e Tecnologia",
+     "esp": 14,
+     "esp100": 17.5,
+     "faixa": "A"
+    },
+    {
+     "codigo": "ARQ",
+     "nome": "Arquivologia",
+     "esp": 14,
+     "esp100": 17.5,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 12,
+     "esp100": 15.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 10,
+     "esp100": 12.5,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 10,
+     "esp100": 12.5,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LP",
+     "nome": "Língua Portuguesa",
+     "esp": 8,
+     "esp100": 10.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "RLM",
+     "nome": "Raciocínio Lógico e Matemática",
+     "esp": 3,
+     "esp100": 3.75,
+     "faixa": "C"
+    },
+    {
+     "codigo": "EST",
+     "nome": "Estatística",
+     "esp": 3,
+     "esp100": 3.75,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DC",
+     "nome": "Direito Constitucional",
+     "esp": 3,
+     "esp100": 3.75,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DA",
+     "nome": "Direito Administrativo",
+     "esp": 2,
+     "esp100": 2.5,
+     "faixa": "C"
+    },
+    {
+     "codigo": "LI",
+     "nome": "Legislação Institucional",
+     "esp": 1,
+     "esp100": 1.25,
+     "faixa": "C"
+    }
+   ],
+   "fontes": [
+    "https://cdn.cebraspe.org.br/concursos/pc_pb_21/arquivos/628_PCPB_002_01.PDF"
+   ],
+   "ressalvas": [
+    "Classificação de disciplina e tema feita pelo modelo a partir do caderno.",
+    "Cargo de agente e escrivão: a mistura de disciplinas gerais (Língua Portuguesa, Informática, Estatística, Contabilidade, Administração) varia por concurso."
+   ]
+  },
+  {
+   "id": "CEBRASPE_AL21_ESC",
+   "nome": "Cebraspe, PC-AL 2021 Escrivão de Polícia (prova aplicada)",
+   "banca": "Cebraspe",
+   "tipo": "estrutura_oficial",
+   "total": 120,
+   "tipo_itens": "disciplinas",
+   "completo": true,
+   "confianca": "baixa",
+   "resumo_confianca": "Prova aplicada: 120 questões classificadas, gabarito definitivo. Lida no site do Cebraspe em 17/11/2026.",
+   "itens": [
+    {
+     "codigo": "LP",
+     "nome": "Língua Portuguesa",
+     "esp": 20,
+     "esp100": 16.67,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 15,
+     "esp100": 12.5,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DA",
+     "nome": "Direito Administrativo",
+     "esp": 14,
+     "esp100": 11.67,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DH",
+     "nome": "Direitos Humanos",
+     "esp": 12,
+     "esp100": 10.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DC",
+     "nome": "Direito Constitucional",
+     "esp": 12,
+     "esp100": 10.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "ETI",
+     "nome": "Ética no Serviço Público",
+     "esp": 10,
+     "esp100": 8.33,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 10,
+     "esp100": 8.33,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LI",
+     "nome": "Legislação Institucional",
+     "esp": 9,
+     "esp100": 7.5,
+     "faixa": "A"
+    },
+    {
+     "codigo": "INF",
+     "nome": "Informática e Tecnologia",
+     "esp": 8,
+     "esp100": 6.67,
+     "faixa": "B"
+    },
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 5,
+     "esp100": 4.17,
+     "faixa": "B"
+    },
+    {
+     "codigo": "REG",
+     "nome": "Conhecimentos Regionais",
+     "esp": 5,
+     "esp100": 4.17,
+     "faixa": "B"
+    }
+   ],
+   "fontes": [
+    "https://cdn.cebraspe.org.br/concursos/pc_al_21/arquivos/MATRIZ_600_PCAL_002.PDF"
+   ],
+   "ressalvas": [
+    "Classificação de disciplina e tema feita pelo modelo a partir do caderno.",
+    "Cargo de agente e escrivão: a mistura de disciplinas gerais (Língua Portuguesa, Informática, Estatística, Contabilidade, Administração) varia por concurso."
+   ]
+  },
+  {
+   "id": "CEBRASPE_PE16_ESC",
+   "nome": "Cebraspe, SDS/PE 2016 Escrivão de Polícia (prova aplicada)",
+   "banca": "Cebraspe",
+   "tipo": "estrutura_oficial",
+   "total": 60,
+   "tipo_itens": "disciplinas",
+   "completo": true,
+   "confianca": "baixa",
+   "resumo_confianca": "Prova aplicada: 60 questões classificadas, gabarito definitivo. Lida no site do Cebraspe em 17/11/2026.",
+   "itens": [
+    {
+     "codigo": "LP",
+     "nome": "Língua Portuguesa",
+     "esp": 12,
+     "esp100": 20.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DC",
+     "nome": "Direito Constitucional",
+     "esp": 10,
+     "esp100": 16.67,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DA",
+     "nome": "Direito Administrativo",
+     "esp": 10,
+     "esp100": 16.67,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 10,
+     "esp100": 16.67,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 9,
+     "esp100": 15.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "INF",
+     "nome": "Informática e Tecnologia",
+     "esp": 8,
+     "esp100": 13.33,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 1,
+     "esp100": 1.67,
+     "faixa": "C"
+    }
+   ],
+   "fontes": [
+    "https://cdn.cebraspe.org.br/concursos/SDS_PE_16_CIVIL/arquivos/258_SDS_PE_002_01.PDF"
+   ],
+   "ressalvas": [
+    "Classificação de disciplina e tema feita pelo modelo a partir do caderno.",
+    "Cargo de agente e escrivão: a mistura de disciplinas gerais (Língua Portuguesa, Informática, Estatística, Contabilidade, Administração) varia por concurso.",
+    "Prova de 2016: referência histórica, de 10 anos atrás."
+   ]
+  },
+  {
+   "id": "CEBRASPE_GO16_ESC",
+   "nome": "Cebraspe, PC-GO 2016 Escrivão de Polícia Substituto (prova aplicada)",
+   "banca": "Cebraspe",
+   "tipo": "estrutura_oficial",
+   "total": 70,
+   "tipo_itens": "disciplinas",
+   "completo": true,
+   "confianca": "baixa",
+   "resumo_confianca": "Prova aplicada: 70 questões classificadas, gabarito definitivo. Lida no site do Cebraspe em 17/11/2026.",
+   "itens": [
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 22,
+     "esp100": 31.43,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LP",
+     "nome": "Língua Portuguesa",
+     "esp": 8,
+     "esp100": 11.43,
+     "faixa": "A"
+    },
+    {
+     "codigo": "REG",
+     "nome": "Conhecimentos Regionais",
+     "esp": 6,
+     "esp100": 8.57,
+     "faixa": "A"
+    },
+    {
+     "codigo": "INF",
+     "nome": "Informática e Tecnologia",
+     "esp": 6,
+     "esp100": 8.57,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 6,
+     "esp100": 8.57,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LI",
+     "nome": "Legislação Institucional",
+     "esp": 6,
+     "esp100": 8.57,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DC",
+     "nome": "Direito Constitucional",
+     "esp": 5,
+     "esp100": 7.14,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DA",
+     "nome": "Direito Administrativo",
+     "esp": 5,
+     "esp100": 7.14,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 3,
+     "esp100": 4.29,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DEL",
+     "nome": "Direito Eleitoral",
+     "esp": 2,
+     "esp100": 2.86,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DH",
+     "nome": "Direitos Humanos",
+     "esp": 1,
+     "esp100": 1.43,
+     "faixa": "C"
+    }
+   ],
+   "fontes": [
+    "https://cdn.cebraspe.org.br/concursos/pc_go_16/arquivos/277_PCGO_002_01.pdf"
+   ],
+   "ressalvas": [
+    "Classificação de disciplina e tema feita pelo modelo a partir do caderno.",
+    "Cargo de agente e escrivão: a mistura de disciplinas gerais (Língua Portuguesa, Informática, Estatística, Contabilidade, Administração) varia por concurso.",
+    "Prova de 2016: referência histórica, de 10 anos atrás."
+   ]
+  },
+  {
+   "id": "CEBRASPE_MEDIA_OI",
+   "nome": "Cebraspe, média ponderada das provas de agente, investigador e escrivão (11 provas)",
+   "banca": "Cebraspe",
+   "tipo": "historico_provas",
+   "total": 100,
+   "tipo_itens": "disciplinas",
+   "completo": true,
+   "confianca": "media",
+   "resumo_confianca": "Média do perfil por disciplina de 11 provas aplicadas: agente e investigador (PB 2022, RO 2022, AL 2021, PE 2016, GO 2016, MA 2018 Investigador) e escrivão (PB 2022, AL 2021, PE 2016, GO 2016, MA 2018), com peso só por recência. O escrivão tem o mesmo peso do agente, pois o Cebraspe cobra conteúdo muito parecido nos dois cargos.",
+   "itens": [
+    {
+     "codigo": "LP",
+     "nome": "Língua Portuguesa",
+     "esp": 13.35,
+     "esp100": 13.35,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 11.67,
+     "esp100": 11.67,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 11.65,
+     "esp100": 11.65,
+     "faixa": "A"
+    },
+    {
+     "codigo": "INF",
+     "nome": "Informática e Tecnologia",
+     "esp": 10.72,
+     "esp100": 10.72,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 9.7,
+     "esp100": 9.7,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DC",
+     "nome": "Direito Constitucional",
+     "esp": 9.17,
+     "esp100": 9.17,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DA",
+     "nome": "Direito Administrativo",
+     "esp": 8.63,
+     "esp100": 8.63,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LI",
+     "nome": "Legislação Institucional",
+     "esp": 4.33,
+     "esp100": 4.33,
+     "faixa": "B"
+    },
+    {
+     "codigo": "REG",
+     "nome": "Conhecimentos Regionais",
+     "esp": 3.2,
+     "esp100": 3.2,
+     "faixa": "C"
+    },
+    {
+     "codigo": "CONT",
+     "nome": "Contabilidade",
+     "esp": 2.98,
+     "esp100": 2.98,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DH",
+     "nome": "Direitos Humanos",
+     "esp": 2.73,
+     "esp100": 2.73,
+     "faixa": "C"
+    },
+    {
+     "codigo": "ETI",
+     "nome": "Ética no Serviço Público",
+     "esp": 2.48,
+     "esp100": 2.48,
+     "faixa": "C"
+    },
+    {
+     "codigo": "RLM",
+     "nome": "Raciocínio Lógico e Matemática",
+     "esp": 2.38,
+     "esp100": 2.38,
+     "faixa": "C"
+    },
+    {
+     "codigo": "ARQ",
+     "nome": "Arquivologia",
+     "esp": 2.31,
+     "esp100": 2.31,
+     "faixa": "C"
+    },
+    {
+     "codigo": "EST",
+     "nome": "Estatística",
+     "esp": 1.55,
+     "esp100": 1.55,
+     "faixa": "C"
+    },
+    {
+     "codigo": "ADM",
+     "nome": "Noções de Administração",
+     "esp": 1.54,
+     "esp100": 1.54,
+     "faixa": "C"
+    },
+    {
+     "codigo": "ML",
+     "nome": "Medicina Legal e Ciências Forenses",
+     "esp": 0.62,
+     "esp100": 0.62,
+     "faixa": "C"
+    },
+    {
+     "codigo": "ATU",
+     "nome": "Atualidades",
+     "esp": 0.55,
+     "esp100": 0.55,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DEL",
+     "nome": "Direito Eleitoral",
+     "esp": 0.33,
+     "esp100": 0.33,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DFT",
+     "nome": "Direito Financeiro e Tributário",
+     "esp": 0.12,
+     "esp100": 0.12,
+     "faixa": "C"
+    }
+   ],
+   "fontes": [],
+   "ressalvas": [
+    "Os editais de agente do Cebraspe diferem bastante entre si (de 60 a 100 questões).",
+    "Disciplinas regionais (REG) e institucionais (LI) refletem o estado de cada prova, não o Tocantins."
+   ]
+  },
+  {
+   "id": "CESGRANRIO_AP26_OI",
+   "nome": "Cesgranrio, PC-AP 2026 Oficial Investigador (edital oficial)",
+   "banca": "Cesgranrio",
+   "tipo": "estrutura_de_edital",
+   "total": 80,
+   "tipo_itens": "disciplinas",
+   "completo": true,
+   "confianca": "media",
+   "resumo_confianca": "Estrutura do edital oficial nº 001/2026 (80 questões, 11 itens), lida no portal da Cesgranrio em 12/11/2026. Prova em 06/12/2026, ainda não aplicada.",
+   "itens": [
+    {
+     "codigo": "INF",
+     "nome": "Informática e Tecnologia",
+     "esp": 12,
+     "esp100": 15.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LP",
+     "nome": "Língua Portuguesa",
+     "esp": 8,
+     "esp100": 10.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "RLM",
+     "nome": "Raciocínio Lógico e Matemática",
+     "esp": 8,
+     "esp100": 10.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "EST",
+     "nome": "Estatística",
+     "esp": 8,
+     "esp100": 10.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "CONT",
+     "nome": "Contabilidade",
+     "esp": 8,
+     "esp100": 10.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 8,
+     "esp100": 10.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 8,
+     "esp100": 10.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "REG",
+     "nome": "Conhecimentos Regionais",
+     "esp": 6,
+     "esp100": 7.5,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DC",
+     "nome": "Direito Constitucional",
+     "esp": 5,
+     "esp100": 6.25,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DA",
+     "nome": "Direito Administrativo",
+     "esp": 5,
+     "esp100": 6.25,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DH",
+     "nome": "Direitos Humanos",
+     "esp": 4,
+     "esp100": 5.0,
+     "faixa": "B"
+    }
+   ],
+   "fontes": [
+    "https://concursos.cesgranrio.org.br/portal/avaliacoes/26"
+   ],
+   "ressalvas": [
+    "Zero em qualquer disciplina elimina o candidato; mínimo de 60% do total.",
+    "Não é exigida formação jurídica (qualquer curso superior e CNH B).",
+    "REG soma História do Amapá, Geografia do Amapá e Legislação Institucional (6 questões)."
+   ]
+  }
+ ],
+ "locais": [
+  {
+   "uf": "PR",
+   "prova": "PC-PR – Agente de Polícia Judiciária 2026",
+   "banca": "FGV",
+   "total": 100,
+   "li": 5,
+   "reg": 5,
+   "pct": 10.0,
+   "origem": "prova aplicada"
+  },
+  {
+   "uf": "MG",
+   "prova": "PC-MG – Investigador de Polícia 2025",
+   "banca": "FGV",
+   "total": 70,
+   "li": 6,
+   "reg": 0,
+   "pct": 8.6,
+   "origem": "prova aplicada"
+  },
+  {
+   "uf": "PI",
+   "prova": "PC-PI – Oficial Investigador 2025",
+   "banca": "FGV",
+   "total": 80,
+   "li": 4,
+   "reg": 8,
+   "pct": 15.0,
+   "origem": "prova aplicada"
+  },
+  {
+   "uf": "TRT24",
+   "prova": "TRT-24 – Agente da Polícia Judicial (parcial) 2025",
+   "banca": "FGV",
+   "total": 20,
+   "li": 0,
+   "reg": 0,
+   "pct": 0.0,
+   "origem": "prova parcial"
+  },
+  {
+   "uf": "AM",
+   "prova": "PC-AM – Escrivão de Polícia 2022",
+   "banca": "FGV",
+   "total": 80,
+   "li": 1,
+   "reg": 5,
+   "pct": 7.5,
+   "origem": "prova aplicada"
+  },
+  {
+   "uf": "AM",
+   "prova": "PC-AM – Investigador de Polícia 2022",
+   "banca": "FGV",
+   "total": 80,
+   "li": 1,
+   "reg": 5,
+   "pct": 7.5,
+   "origem": "prova aplicada"
+  },
+  {
+   "uf": "AP",
+   "prova": "Polícia Científica AP – Papiloscopista (parcial) 2022",
+   "banca": "FGV",
+   "total": 33,
+   "li": 0,
+   "reg": 0,
+   "pct": 0.0,
+   "origem": "prova parcial"
+  },
+  {
+   "uf": "RJ",
+   "prova": "PC-RJ – Inspetor de Polícia 2022",
+   "banca": "FGV",
+   "total": 100,
+   "li": 3,
+   "reg": 0,
+   "pct": 3.0,
+   "origem": "prova aplicada"
+  },
+  {
+   "uf": "RJ",
+   "prova": "PC-RJ – Investigador Policial 2022",
+   "banca": "FGV",
+   "total": 100,
+   "li": 0,
+   "reg": 0,
+   "pct": 0.0,
+   "origem": "prova aplicada"
+  },
+  {
+   "uf": "TRT13",
+   "prova": "TRT-13 – Técnico Judiciário, Polícia Judicial (parcial) 2022",
+   "banca": "FGV",
+   "total": 38,
+   "li": 0,
+   "reg": 0,
+   "pct": 0.0,
+   "origem": "prova parcial"
+  },
+  {
+   "uf": "RN",
+   "prova": "PC-RN – Agente e Escrivão 2021",
+   "banca": "FGV",
+   "total": 100,
+   "li": 3,
+   "reg": 0,
+   "pct": 3.0,
+   "origem": "prova aplicada"
+  },
+  {
+   "uf": "MA",
+   "prova": "PC-MA – Escrivão (só Português) 2012",
+   "banca": "FGV",
+   "total": 15,
+   "li": 0,
+   "reg": 0,
+   "pct": 0.0,
+   "origem": "prova parcial"
+  },
+  {
+   "uf": "MA",
+   "prova": "PC-MA – Investigador de Polícia 2012",
+   "banca": "FGV",
+   "total": 70,
+   "li": 3,
+   "reg": 0,
+   "pct": 4.3,
+   "origem": "prova aplicada"
+  },
+  {
+   "uf": "TO",
+   "prova": "PC-TO – Agente de Polícia (Aroeira) 2014",
+   "banca": "Fundação Aroeira",
+   "total": 80,
+   "li": 10,
+   "reg": 10,
+   "pct": 25.0,
+   "origem": "prova de 2014"
+  },
+  {
+   "uf": "TO",
+   "prova": "PC-TO – Delegado de Polícia (Aroeira) 2014",
+   "banca": "Fundação Aroeira",
+   "total": 60,
+   "li": 6,
+   "reg": 6,
+   "pct": 20.0,
+   "origem": "prova de 2014"
+  },
+  {
+   "uf": "AP",
+   "prova": "PC-AP Oficial Investigador 2026 (edital)",
+   "banca": "Cesgranrio",
+   "total": 80,
+   "li": 0,
+   "reg": 6,
+   "pct": 7.5,
+   "origem": "edital, prova não aplicada"
+  },
+  {
+   "uf": "MA",
+   "prova": "PC-MA Oficial Investigador 2026 (edital)",
+   "banca": "Cebraspe",
+   "total": 100,
+   "li": 0,
+   "reg": 3,
+   "pct": 3.0,
+   "origem": "edital, prova não aplicada"
+  },
+  {
+   "uf": "PB",
+   "prova": "PC-PB 2022 Agente de Investigação (prova aplicada)",
+   "banca": "Cebraspe",
+   "total": 80,
+   "li": 1,
+   "reg": 0,
+   "pct": 1.2,
+   "origem": "prova aplicada (2022)"
+  },
+  {
+   "uf": "RO",
+   "prova": "PC-RO 2022 Agente de Polícia (prova aplicada)",
+   "banca": "Cebraspe",
+   "total": 100,
+   "li": 3,
+   "reg": 10,
+   "pct": 13.0,
+   "origem": "prova aplicada (2022)"
+  },
+  {
+   "uf": "PE",
+   "prova": "SDS/PE 2016 Agente de Polícia (prova aplicada)",
+   "banca": "Cebraspe",
+   "total": 60,
+   "li": 1,
+   "reg": 0,
+   "pct": 1.7,
+   "origem": "prova aplicada (2016)"
+  },
+  {
+   "uf": "AL",
+   "prova": "PC-AL 2021 Agente de Polícia (prova aplicada)",
+   "banca": "Cebraspe",
+   "total": 120,
+   "li": 9,
+   "reg": 5,
+   "pct": 11.7,
+   "origem": "prova aplicada (2021)"
+  },
+  {
+   "uf": "GO",
+   "prova": "PC-GO 2016 Agente de Polícia Substituto (prova aplicada)",
+   "banca": "Cebraspe",
+   "total": 70,
+   "li": 6,
+   "reg": 6,
+   "pct": 17.1,
+   "origem": "prova aplicada (2016)"
+  },
+  {
+   "uf": "PB",
+   "prova": "PC-PB 2022 Escrivão de Polícia (prova aplicada)",
+   "banca": "Cebraspe",
+   "total": 80,
+   "li": 1,
+   "reg": 0,
+   "pct": 1.2,
+   "origem": "prova aplicada (2022)"
+  },
+  {
+   "uf": "AL",
+   "prova": "PC-AL 2021 Escrivão de Polícia (prova aplicada)",
+   "banca": "Cebraspe",
+   "total": 120,
+   "li": 9,
+   "reg": 5,
+   "pct": 11.7,
+   "origem": "prova aplicada (2021)"
+  },
+  {
+   "uf": "PE",
+   "prova": "SDS/PE 2016 Escrivão de Polícia (prova aplicada)",
+   "banca": "Cebraspe",
+   "total": 60,
+   "li": 0,
+   "reg": 0,
+   "pct": 0.0,
+   "origem": "prova aplicada (2016)"
+  },
+  {
+   "uf": "GO",
+   "prova": "PC-GO 2016 Escrivão de Polícia Substituto (prova aplicada)",
+   "banca": "Cebraspe",
+   "total": 70,
+   "li": 6,
+   "reg": 6,
+   "pct": 17.1,
+   "origem": "prova aplicada (2016)"
+  }
+ ],
+ "situacao_uf": [
+  {
+   "id": "PCMA26_OI",
+   "uf": "MA",
+   "orgao": "PC-MA",
+   "ano": 2026,
+   "banca": "Cebraspe",
+   "status": "prova_marcada",
+   "edital_confirmado": true,
+   "caderno": "nao_aplicada",
+   "prova": "2026-12-06",
+   "ressalvas": [
+    "Datas e conteúdo podem mudar por retificação; conferir o edital atualizado."
+   ]
+  },
+  {
+   "id": "PCTO26",
+   "uf": "TO",
+   "orgao": "PC-TO",
+   "ano": 2026,
+   "banca": null,
+   "status": "autorizado",
+   "edital_confirmado": false,
+   "caderno": "nao_aplicada",
+   "prova": null,
+   "ressalvas": [
+    "Banca não definida: os radares trabalham com cenários de banca, não com previsão única."
+   ]
+  },
+  {
+   "id": "PCPE26",
+   "uf": "PE",
+   "orgao": "PC-PE",
+   "ano": 2026,
+   "banca": "Cebraspe",
+   "status": "inscricoes_abertas",
+   "edital_confirmado": true,
+   "caderno": "nao_aplicada",
+   "prova": "2027-03-14",
+   "ressalvas": [
+    "Edital nº 2 (21/10/2026) retificou conteúdos de Noções de Direito Penal; Edital nº 3 (11/11/2026) retificou outros itens. Conferir o texto atualizado.",
+    "Datas do cronograma do edital são 'previstas' e podem mudar.",
+    "Taxa de R$ 350,00 e salário de R$ 13.560,00 vêm do levantamento anterior; conferir no edital."
+   ]
+  },
+  {
+   "id": "PCAP26_OI",
+   "uf": "AP",
+   "orgao": "PC-AP",
+   "ano": 2026,
+   "banca": "Cesgranrio",
+   "status": "inscricoes_encerradas",
+   "edital_confirmado": true,
+   "caderno": "nao_aplicada",
+   "prova": "2026-12-06",
+   "ressalvas": [
+    "Zero em qualquer disciplina elimina o candidato; mínimo de 60% do total.",
+    "Não é exigida formação jurídica (qualquer curso superior e CNH B)."
+   ]
+  },
+  {
+   "id": "PCBA26",
+   "uf": "BA",
+   "orgao": "PC-BA",
+   "ano": 2026,
+   "banca": "Instituto AOCP",
+   "status": "prova_marcada",
+   "edital_confirmado": true,
+   "caderno": "nao_aplicada",
+   "prova": "2026-12-06",
+   "ressalvas": [
+    "Edital lido em 12/11/2026 (Tabela 7.1): 100 questões, 40 conhecimentos gerais + 60 específicos, 1 ponto cada, mínimo 70. O edital NÃO divide as questões por disciplina; só lista as disciplinas no Anexo I. Medicina Legal e Legislação Geral (leis estaduais da Bahia) são conhecimentos gerais, comuns a todos os cargos.",
+    "Prova discursiva corrigida só para os mais bem classificados (260 candidatos de ampla concorrência para Delegado).",
+    "Inscritos para Delegado: 10.049 deferidos para 100 vagas, segundo o Estratégia (fonte não oficial)."
+   ]
+  },
+  {
+   "id": "PCAL26_AGT",
+   "uf": "AL",
+   "orgao": "PC-AL",
+   "ano": 2026,
+   "banca": "Cebraspe",
+   "status": "prova_marcada",
+   "edital_confirmado": true,
+   "caderno": "nao_aplicada",
+   "prova": "2026-12-06",
+   "ressalvas": [
+    "Agente e Escrivão são cargos próximos do Oficial Investigador: entram como referência de estrutura e de presença das disciplinas, não no cálculo numérico por disciplina."
+   ]
+  },
+  {
+   "id": "PCAC26",
+   "uf": "AC",
+   "orgao": "PC-AC",
+   "ano": 2026,
+   "banca": "Idecan",
+   "status": "banca_definida",
+   "edital_confirmado": false,
+   "caderno": "nao_aplicada",
+   "prova": null,
+   "ressalvas": [
+    "Última checagem em 22/10/2026."
+   ]
+  },
+  {
+   "id": "PCMT26",
+   "uf": "MT",
+   "orgao": "PJC-MT",
+   "ano": 2026,
+   "banca": null,
+   "status": "autorizado",
+   "edital_confirmado": false,
+   "caderno": "nao_aplicada",
+   "prova": null,
+   "ressalvas": [
+    "Última checagem em 22/10/2026; não reverificado nesta rodada."
+   ]
+  },
+  {
+   "id": "PCES25_OI",
+   "uf": "ES",
+   "orgao": "PC-ES",
+   "ano": 2025,
+   "banca": "Ibade",
+   "status": "inscricoes_encerradas",
+   "edital_confirmado": false,
+   "caderno": "aplicada_nao_confirmado",
+   "prova": null,
+   "ressalvas": [
+    "Inscrições encerraram em 16/11/2025; andamento posterior não verificado nesta rodada."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,168 @@
+#!/usr/bin/env python3
+"""Inclui um caderno de prova já classificado na base e atualiza o painel.
+
+Entrada: um CSV com UMA linha por questão (modelo em entrada/modelo_questoes.csv):
+  numero, disciplina, subtema, assunto, gabarito, gabarito_situacao
+Guarde só a classificação e o gabarito. Não cole enunciados.
+
+O script:
+  1. valida o CSV (números únicos, disciplinas conhecidas, gabarito preenchido);
+  2. troca as linhas dessa prova em dados/provas/questoes.csv (pode rodar de novo);
+  3. cria/atualiza a prova em dados/provas/provas.json;
+  4. refaz a contagem por disciplina em dados/provas/estrutura.csv;
+  5. se --edital-id for dado, marca o caderno como disponivel_confirmado em editais.json;
+  6. regera paineis/painel_editais.html.
+
+Exemplo (PC-MA Delegado, depois de 01/11/2026):
+  python3 -I scripts/adicionar_caderno.py entrada/pcma26_delegado.csv \\
+      --prova-id PCMA26_DEL --banca Cebraspe --uf MA --ano 2026 \\
+      --cargo Delegado --grupo-cargo delegado --nome "PC-MA – Delegado de Polícia Civil" \\
+      --url-caderno https://... --url-gabarito https://... \\
+      --gabarito-situacao "Gabarito preliminar" --edital-id PCMA26_DEL
+"""
+import argparse
+import csv
+import json
+import os
+import subprocess
+import sys
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+D = os.path.join(RAIZ, "dados")
+P = os.path.join(D, "provas")
+CAMPOS_Q = ["prova_id", "banca", "uf", "ano", "grupo_cargo", "numero", "disciplina", "subtema", "assunto", "gabarito", "gabarito_situacao"]
+CAMPOS_E = ["prova_id", "banca", "grupo_cargo", "disciplina", "n_questoes", "fonte_oficial"]
+PESO_CARGO = {"delegado": 1.0, "investigador_agente": 1.0, "escrivao": 0.7, "papiloscopista": 0.6, "policia_judicial": 0.5}
+
+
+def ler_csv(caminho):
+    with open(caminho, encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def validar(linhas, conhecidas, total_esperado):
+    erros, avisos = [], []
+    obrig = ["numero", "disciplina", "assunto", "gabarito"]
+    if not linhas:
+        erros.append("CSV vazio")
+        return erros, avisos
+    for c in obrig:
+        if c not in linhas[0]:
+            erros.append(f"coluna ausente: {c}")
+    if erros:
+        return erros, avisos
+    nums = []
+    for i, l in enumerate(linhas, start=2):
+        try:
+            nums.append(int(l["numero"]))
+        except ValueError:
+            erros.append(f"linha {i}: numero inválido ({l['numero']!r})")
+        if l["disciplina"] not in conhecidas:
+            avisos.append(f"linha {i}: disciplina nova {l['disciplina']!r} (cadastre em dados/disciplinas.json)")
+        if not (l.get("gabarito") or "").strip():
+            avisos.append(f"linha {i}: gabarito vazio (questão {l['numero']})")
+        if len(l.get("assunto", "")) > 200:
+            avisos.append(f"linha {i}: assunto muito longo; parece enunciado colado. Guarde só a classificação.")
+    if len(nums) != len(set(nums)):
+        erros.append("há números de questão repetidos")
+    if total_esperado and len(linhas) != total_esperado:
+        avisos.append(f"{len(linhas)} questões no CSV, mas a prova tem {total_esperado}")
+    return erros, avisos
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("csv")
+    ap.add_argument("--prova-id", required=True)
+    ap.add_argument("--banca", required=True)
+    ap.add_argument("--uf", required=True)
+    ap.add_argument("--ano", type=int, required=True)
+    ap.add_argument("--cargo", required=True, help="nome do cargo, ex.: Delegado")
+    ap.add_argument("--grupo-cargo", required=True, choices=sorted(PESO_CARGO))
+    ap.add_argument("--nome", required=True)
+    ap.add_argument("--total", type=int, default=0, help="nº de questões da prova (para conferir)")
+    ap.add_argument("--url-caderno", default="")
+    ap.add_argument("--url-gabarito", default="")
+    ap.add_argument("--gabarito-situacao", default="Gabarito preliminar")
+    ap.add_argument("--fonte-oficial", choices=["sim", "nao"], default="sim")
+    ap.add_argument("--edital-id", default="")
+    ap.add_argument("--sem-painel", action="store_true")
+    a = ap.parse_args()
+
+    with open(os.path.join(D, "disciplinas.json"), encoding="utf-8") as f:
+        conhecidas = {x["codigo"] for x in json.load(f)}
+    linhas = ler_csv(a.csv)
+    erros, avisos = validar(linhas, conhecidas, a.total)
+    for w in avisos:
+        print("AVISO:", w)
+    if erros:
+        for e in erros:
+            print("ERRO:", e)
+        sys.exit(1)
+
+    # questões: substitui as da mesma prova
+    q_path = os.path.join(P, "questoes.csv")
+    existentes = [r for r in ler_csv(q_path) if r["prova_id"] != a.prova_id]
+    novas = []
+    for l in sorted(linhas, key=lambda x: int(x["numero"])):
+        novas.append({"prova_id": a.prova_id, "banca": a.banca, "uf": a.uf, "ano": a.ano, "grupo_cargo": a.grupo_cargo,
+                      "numero": int(l["numero"]), "disciplina": l["disciplina"], "subtema": l.get("subtema", ""),
+                      "assunto": l["assunto"], "gabarito": (l.get("gabarito") or "").strip(),
+                      "gabarito_situacao": (l.get("gabarito_situacao") or a.gabarito_situacao)})
+    with open(q_path, "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=CAMPOS_Q)
+        w.writeheader()
+        w.writerows(existentes + novas)
+
+    # provas.json
+    pj = os.path.join(P, "provas.json")
+    with open(pj, encoding="utf-8") as f:
+        provas = json.load(f)
+    reg = {"id": a.prova_id, "banca": a.banca, "uf": a.uf, "ano": a.ano, "nome": a.nome, "cargo": a.cargo,
+           "grupo_cargo": a.grupo_cargo, "n_questoes": len(novas), "uso": "completa", "peso_cargo": PESO_CARGO[a.grupo_cargo],
+           "peso_no_radar": {}, "gabarito_situacao": a.gabarito_situacao, "url_caderno": a.url_caderno,
+           "url_gabarito": a.url_gabarito, "url_pagina": "", "fonte_oficial": a.fonte_oficial == "sim",
+           "radares_de_origem": ["entrada_manual"]}
+    provas = [p for p in provas if p["id"] != a.prova_id] + [reg]
+    with open(pj, "w", encoding="utf-8") as f:
+        json.dump(provas, f, ensure_ascii=False, indent=1)
+
+    # estrutura por disciplina
+    e_path = os.path.join(P, "estrutura.csv")
+    est = [r for r in ler_csv(e_path) if r["prova_id"] != a.prova_id]
+    cont = {}
+    for q in novas:
+        cont[q["disciplina"]] = cont.get(q["disciplina"], 0) + 1
+    for dc, nq in cont.items():
+        est.append({"prova_id": a.prova_id, "banca": a.banca, "grupo_cargo": a.grupo_cargo, "disciplina": dc,
+                    "n_questoes": nq, "fonte_oficial": "True" if a.fonte_oficial == "sim" else "False"})
+    with open(e_path, "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=CAMPOS_E)
+        w.writeheader()
+        w.writerows(est)
+
+    # editais.json
+    if a.edital_id:
+        ej = os.path.join(D, "editais.json")
+        with open(ej, encoding="utf-8") as f:
+            ed = json.load(f)
+        achou = False
+        for e in ed["editais"]:
+            if e["id"] == a.edital_id:
+                achou = True
+                e["caderno"] = {"status": "disponivel_confirmado", "url": a.url_caderno,
+                                "nota": f"Caderno incluído e classificado na base ({len(novas)} questões). {a.gabarito_situacao}."}
+                if e["status"] in ("prova_marcada", "inscricoes_encerradas"):
+                    e["status"] = "prova_realizada"
+        if not achou:
+            print("AVISO: edital-id não encontrado em editais.json:", a.edital_id)
+        with open(ej, "w", encoding="utf-8") as f:
+            json.dump(ed, f, ensure_ascii=False, indent=1)
+
+    print(f"OK: {a.prova_id}: {len(novas)} questões, {len(cont)} disciplinas")
+    if not a.sem_painel:
+        subprocess.run([sys.executable, "-I", os.path.join(RAIZ, "scripts", "gerar_painel_editais.py")], check=True)
+
+
+if __name__ == "__main__":
+    main()
