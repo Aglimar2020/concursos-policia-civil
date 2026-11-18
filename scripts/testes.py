@@ -1,0 +1,228 @@
+#!/usr/bin/env python3
+"""Testes de qualidade da base e dos painéis (seção 11 do CLAUDE.md). Só lê; nunca grava.
+
+Uso:
+  py -3 -X utf8 -I scripts/testes.py            # relatório; sai com 0 mesmo com falhas (linha de base)
+  py -3 -X utf8 -I scripts/testes.py --estrito  # sai com 1 se houver FALHA (para bloquear a geração)
+
+Status de cada teste:
+  OK        verificado e correto
+  FALHA     verificado e com problema (detalhe ao lado)
+  PENDENTE  ainda não verificável: falta dado ou etapa (diz qual)
+"""
+import csv
+import json
+import os
+import sys
+from collections import Counter, defaultdict
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+D = os.path.join(RAIZ, "dados")
+P = os.path.join(D, "provas")
+TOL = 0.05            # tolerância para somas em pontos (ex.: 100 ± 0,05)
+MAX_TEXTO = 200       # acima disso, um campo de classificação parece enunciado colado
+PARETO = (0.50, 2 / 3, 0.80)   # cortes dos núcleos 1, 2 e 3 (seção 6)
+
+resultados = []       # (grupo, nome, status, detalhe)
+
+
+def reg(grupo, nome, status, detalhe=""):
+    resultados.append((grupo, nome, status, detalhe))
+
+
+def ok_ou_falha(grupo, nome, problemas, amostra=5, ok_msg=""):
+    if problemas:
+        extra = f" (+{len(problemas) - amostra})" if len(problemas) > amostra else ""
+        reg(grupo, nome, "FALHA", f"{len(problemas)}: " + "; ".join(map(str, problemas[:amostra])) + extra)
+    else:
+        reg(grupo, nome, "OK", ok_msg)
+
+
+def ler_json(*p):
+    with open(os.path.join(*p), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def ler_csv(*p):
+    with open(os.path.join(*p), encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+# ---------------------------------------------------------------- carga
+provas = ler_json(P, "provas.json")
+PV = {p["id"]: p for p in provas}
+Q = ler_csv(P, "questoes.csv")
+EST = ler_csv(P, "estrutura.csv")
+DISC = {d["codigo"] for d in ler_json(D, "disciplinas.json")}
+cont_prova = Counter(r["prova_id"] for r in Q)
+cont_disc = Counter((r["prova_id"], r["disciplina"]) for r in Q)
+
+# ---------------------------------------------------------------- 1. base de provas e questões
+G = "Base"
+ok_or = sorted(set(cont_prova) - set(PV))
+ok_ou_falha(G, "toda prova de questoes.csv está em provas.json", ok_or)
+ok_ou_falha(G, "toda prova de provas.json tem questões", sorted(set(PV) - set(cont_prova)))
+ok_ou_falha(G, "n lido = total nas provas 'completa'",
+            [f"{i}: {cont_prova[i]} de {p['n_questoes']}" for i, p in PV.items()
+             if p.get("uso") == "completa" and cont_prova[i] != p["n_questoes"]],
+            ok_msg=f"{sum(1 for p in provas if p.get('uso') == 'completa')} provas completas")
+dup = [k for k, n in Counter((r["prova_id"], r["numero"]) for r in Q).items() if n > 1]
+ok_ou_falha(G, "sem questão duplicada (prova + número)", dup)
+ok_ou_falha(G, "disciplina de cada questão existe em disciplinas.json",
+            sorted({r["disciplina"] for r in Q} - DISC))
+ok_ou_falha(G, "sem disciplina OUT", [f"{r['prova_id']} q{r['numero']}" for r in Q if r["disciplina"] == "OUT"])
+
+# ---------------------------------------------------------------- 2. gabaritos
+G = "Gabarito"
+ok_ou_falha(G, "toda questão tem gabarito",
+            [f"{r['prova_id']} q{r['numero']}" for r in Q if not r["gabarito"].strip()])
+ok_ou_falha(G, "toda questão tem situação do gabarito",
+            [f"{r['prova_id']} q{r['numero']}" for r in Q if not r["gabarito_situacao"].strip()])
+anul = defaultdict(int)
+for r in Q:
+    if r["gabarito"].strip().upper() == "X" and r["gabarito_situacao"] != "Anulada":
+        anul[r["prova_id"]] += 1
+ok_ou_falha(G, f"gabarito X tem situação 'Anulada' ({sum(anul.values())} itens fora da regra; contagem = provas)",
+            [f"{k}: {v}" for k, v in sorted(anul.items())], amostra=20)
+inv = [r for r in Q if r["gabarito_situacao"] == "Anulada" and r["gabarito"].strip().upper() != "X"]
+ok_ou_falha(G, "situação 'Anulada' tem gabarito X", [f"{r['prova_id']} q{r['numero']}" for r in inv])
+ok_ou_falha(G, "provas.json registra preliminar/definitivo",
+            [i for i, p in PV.items() if not str(p.get("gabarito_situacao", "")).strip()], amostra=20)
+grafias = sorted({r["gabarito_situacao"] for r in Q})
+reg(G, "grafias de gabarito_situacao", "FALHA" if len(grafias) > 4 else "OK",
+    f"{len(grafias)} valores: " + " | ".join(grafias))
+
+# ---------------------------------------------------------------- 3. sem enunciado (seção 2)
+G = "Sem enunciado"
+proibidas = [c for c in (Q[0].keys() if Q else []) if c.lower() in ("enunciado", "texto", "alternativas", "alternativa", "comando")]
+ok_ou_falha(G, "sem colunas de enunciado/alternativas", proibidas)
+longos = [f"{r['prova_id']} q{r['numero']} ({c}, {len(r[c])} car.)" for r in Q for c in ("subtema", "assunto") if len(r[c]) > MAX_TEXTO]
+ok_ou_falha(G, f"subtema/assunto com até {MAX_TEXTO} caracteres", longos,
+            ok_msg=f"maior assunto: {max((len(r['assunto']) for r in Q), default=0)} car.")
+alt = [f"{r['prova_id']} q{r['numero']}" for r in Q if any(m in r["assunto"] for m in ("(A)", "(B)", "(C)", "(D)", "(E)"))]
+ok_ou_falha(G, "assunto sem marcadores de alternativa", alt)
+
+# ---------------------------------------------------------------- 4. mapa de calor = base
+G = "Mapa de calor"
+est = {(r["prova_id"], r["disciplina"]): int(r["n_questoes"]) for r in EST}
+div = sorted(f"{k[0]}/{k[1]}: estrutura {est.get(k, 0)} × base {cont_disc.get(k, 0)}"
+             for k in set(est) | set(cont_disc) if est.get(k, 0) != cont_disc.get(k, 0))
+ok_ou_falha(G, "estrutura.csv = contagem do questoes.csv", div)
+
+# ---------------------------------------------------------------- 5. entrada/ = base (trava da E2)
+G = "Entrada"
+dif_ent = []
+ent_dir = os.path.join(RAIZ, "entrada")
+por = defaultdict(dict)
+for r in Q:
+    por[r["prova_id"]][r["numero"]] = r
+for nome in sorted(os.listdir(ent_dir)) if os.path.isdir(ent_dir) else []:
+    if not nome.endswith(".csv") or nome == "modelo_questoes.csv":
+        continue
+    linhas = ler_csv(ent_dir, nome)
+    # nome do arquivo -> id da prova: pcal21_escrivao.csv -> PCAL21_ESC
+    base_nome, _, cargo = nome[:-4].partition("_")
+    SUF = {"delegado": "DEL", "agente": "AGT", "escrivao": "ESC", "investigador": "INV"}
+    alvo = base_nome.upper() + "_" + SUF.get(cargo, cargo.upper())
+    if alvo not in por:
+        dif_ent.append(f"{nome}: prova {alvo} não está na base")
+        continue
+    if len(linhas) != len(por[alvo]):
+        dif_ent.append(f"{nome}: {len(linhas)} linhas × {len(por[alvo])} na base")
+    n = sum(1 for l in linhas for c in ("disciplina", "subtema", "assunto", "gabarito", "gabarito_situacao")
+            if por[alvo].get(l["numero"], {}).get(c) != l[c])
+    if n:
+        dif_ent.append(f"{nome} × {alvo}: {n} campos diferentes")
+ok_ou_falha(G, "entrada/*.csv igual à base", dif_ent)
+
+# ---------------------------------------------------------------- 6. cenários e vistas
+G = "Cenários"
+for arq in ("cenarios_banca.json", "cenarios_banca_oi.json"):
+    c = ler_json(D, arq)
+    params = c["_meta"]["params"]
+    somas, faixas = [], []
+    for cen in c["cenarios"]:
+        s = sum(i["esp100"] for i in cen["itens"])
+        if abs(s - 100) > TOL * len(cen["itens"]):   # arredondamento de 2 casas por item
+            somas.append(f"{cen['id']}: {s:.2f}")
+        for i in cen["itens"]:
+            if i.get("agregado") or cen.get("tipo_itens") == "blocos":
+                continue
+            esperada = "A" if i["esp100"] >= params["FAIXA_A"] else "B" if i["esp100"] >= params["FAIXA_B"] else "C"
+            if i["faixa"] != esperada:
+                faixas.append(f"{cen['id']}/{i['codigo']}: {i['faixa']}≠{esperada}")
+    ok_ou_falha(G, f"{arq}: soma de cada cenário = 100", somas, ok_msg=f"{len(c['cenarios'])} cenários")
+    ok_ou_falha(G, f"{arq}: faixa coerente com os cortes", faixas)
+
+# ---------------------------------------------------------------- 7. assuntos: Pareto, núcleos, estrelas
+G = "Assuntos"
+for arq in ("assuntos_delegado.json", "assuntos_policia_civil.json"):
+    A = ler_json(P, arq)
+    tot = sum(a["indice"] for a in A) or 1
+    A = sorted(A, key=lambda a: a["ranking"])
+    mono, nuc, est_, ac = [], [], [], 0.0
+    for a in A:
+        antes = ac
+        ac += a["indice"] / tot
+        if abs(ac - a["acumulado"]) > 0.002:
+            mono.append(f"#{a['ranking']}: {a['acumulado']} × calc {ac:.4f}")
+        esperado = 1 if antes < PARETO[0] else 2 if antes < PARETO[1] else 3 if antes < PARETO[2] else 4
+        if a["nucleo"] != esperado:
+            nuc.append(f"#{a['ranking']} {a['assunto']}: {a['nucleo']}≠{esperado}")
+        e = "★★★" if a["provas"] >= 5 or a["indice"] >= 5 else "★★" if a["provas"] >= 3 or a["indice"] >= 2.5 else "★"
+        if a["prioridade"] != e:
+            est_.append(f"{a['assunto']}: {a['prioridade']}≠{e}")
+    ok_ou_falha(G, f"{arq}: acumulado de Pareto monótono e chega a 1", mono + ([] if abs(ac - 1) < 0.002 else [f"final {ac:.4f}"]))
+    ok_ou_falha(G, f"{arq}: núcleos conforme cortes 50/66,7/80%", nuc)
+    ok_ou_falha(G, f"{arq}: estrelas conforme regra", est_)
+    ok_ou_falha(G, f"{arq}: sem assunto duplicado",
+                [k for k, n in Counter((a["disciplina"], a["assunto"]) for a in A).items() if n > 1])
+    ok_ou_falha(G, f"{arq}: sem disciplina OUT", [a["assunto"] for a in A if a["disciplina"] == "OUT"])
+
+# ---------------------------------------------------------------- 8. painéis (seção 2)
+G = "Painéis"
+pdir = os.path.join(RAIZ, "paineis")
+htmls = sorted(f for f in os.listdir(pdir) if f.endswith(".html")) if os.path.isdir(pdir) else []
+sem_aviso, cdn = [], []
+for h in htmls:
+    t = open(os.path.join(pdir, h), encoding="utf-8").read()
+    if not ("sem vínculo" in t and "Cebraspe" in t and "garantia" in t):
+        sem_aviso.append(h)
+    if "fonts.googleapis" in t or "<script src=" in t:
+        cdn.append(h)
+ok_ou_falha(G, "aviso 'sem vínculo' e 'não é garantia' no rodapé", sem_aviso)
+ok_ou_falha(G, "sem dependência de CDN (fontes ou scripts externos)", cdn)
+
+# ---------------------------------------------------------------- 9. ainda não verificáveis
+G = "Pendentes"
+tem = lambda campo: any(campo in p for p in provas)
+for campo, etapa in (("formato", "E5"), ("ano_edital", "E5"), ("ano_prova", "E5")):
+    if tem(campo):
+        ok_ou_falha(G, f"campo '{campo}' em todas as provas", [i for i, p in PV.items() if campo not in p])
+    else:
+        reg(G, f"campo '{campo}' em provas.json", "PENDENTE", f"campo não existe ainda ({etapa})")
+if "pg" in (Q[0] if Q else {}):
+    ok_ou_falha(G, "nº de questões com pg = n", [i for i in PV if sum(1 for r in Q if r["prova_id"] == i and r.get("pg")) != cont_prova[i]])
+else:
+    reg(G, "nº de questões com pg = n", "PENDENTE", "coluna pg não existe (E10, mapear_paginas.py)")
+reg(G, "links oficiais respondem e tamanhos conferem", "PENDENTE", "precisa de internet (E10, verificar_links.py)")
+if os.path.exists(os.path.join(RAIZ, "config", "taxonomia.json")):
+    tx = ler_json(RAIZ, "config", "taxonomia.json")
+    reg(G, "taxonomia", "PENDENTE", "arquivo existe; teste a implementar junto com o formato (E6)")
+else:
+    reg(G, "todo assunto existe em config/taxonomia.json", "PENDENTE", "config/taxonomia.json não existe (E6)")
+reg(G, "comparativo: % somam 100 por banca; Spearman e Jaccard", "PENDENTE", "comparativo não existe (E9)")
+reg(G, "filtros: linhas = contador; hash restaura estado", "PENDENTE", "filtros vinculados não existem (E11)")
+
+# ---------------------------------------------------------------- relatório
+largura = max(len(n) for _, n, _, _ in resultados)
+grupo_atual = None
+for g, n, s, d in resultados:
+    if g != grupo_atual:
+        print(f"\n[{g}]")
+        grupo_atual = g
+    print(f"  {s:8} {n:{largura}}  {d}".rstrip())
+c = Counter(s for _, _, s, _ in resultados)
+print(f"\nResumo: {c['OK']} OK, {c['FALHA']} FALHA, {c['PENDENTE']} PENDENTE (de {len(resultados)} testes)")
+if "--estrito" in sys.argv[1:] and c["FALHA"]:
+    sys.exit(1)
