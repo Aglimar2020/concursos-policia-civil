@@ -632,7 +632,8 @@
     "lido_em": "2026-11-18"
    }
   ],
-  "classificacao_partes": "partes achadas na E10 (18/11/2026); gabarito de cada parte conferido com a base"
+  "classificacao_partes": "partes achadas na E10 (18/11/2026); gabarito de cada parte conferido com a base",
+  "classificacao_vocabulario": "vocabulário fino da linha OI (E14, 18/11/2026): subtemas harmonizados com a FGV; gabarito inalterado"
  },
  {
   "id": "PCMA17_ESC",
@@ -677,7 +678,8 @@
     "lido_em": "2026-11-18"
    }
   ],
-  "classificacao_partes": "partes achadas na E10 (18/11/2026); gabarito de cada parte conferido com a base"
+  "classificacao_partes": "partes achadas na E10 (18/11/2026); gabarito de cada parte conferido com a base",
+  "classificacao_vocabulario": "vocabulário fino da linha OI (E14, 18/11/2026): subtemas harmonizados com a FGV; gabarito inalterado"
  },
  {
   "id": "PCDF26_DEL",
@@ -984,7 +986,8 @@
    }
   ],
   "classificacao_partes": "partes achadas na E10 (18/11/2026); gabarito de cada parte conferido com a base",
-  "gabarito_obs": "Questões 19 e 20 anuladas pelo gabarito definitivo '_VF' da parte de conhecimentos gerais (09/03/2022), posterior ao de 07/03/2022; aplicado em 18/11/2026 por decisão do usuário."
+  "gabarito_obs": "Questões 19 e 20 anuladas pelo gabarito definitivo '_VF' da parte de conhecimentos gerais (09/03/2022), posterior ao de 07/03/2022; aplicado em 18/11/2026 por decisão do usuário.",
+  "classificacao_vocabulario": "vocabulário fino da linha OI (E14, 18/11/2026): subtemas harmonizados com a FGV; gabarito inalterado"
  },
  {
   "id": "PCPE16_AGT",
@@ -1029,7 +1032,8 @@
     "lido_em": "2026-11-18"
    }
   ],
-  "classificacao_partes": "partes achadas na E10 (18/11/2026); gabarito de cada parte conferido com a base"
+  "classificacao_partes": "partes achadas na E10 (18/11/2026); gabarito de cada parte conferido com a base",
+  "classificacao_vocabulario": "vocabulário fino da linha OI (E14, 18/11/2026): subtemas harmonizados com a FGV; gabarito inalterado"
  },
  {
   "id": "PCRO22_AGT",
@@ -1074,7 +1078,8 @@
     "lido_em": "2026-11-18"
    }
   ],
-  "classificacao_partes": "partes achadas na E10 (18/11/2026); gabarito de cada parte conferido com a base"
+  "classificacao_partes": "partes achadas na E10 (18/11/2026); gabarito de cada parte conferido com a base",
+  "classificacao_vocabulario": "vocabulário fino da linha OI (E14, 18/11/2026): subtemas harmonizados com a FGV; gabarito inalterado"
  },
  {
   "id": "PCGO16_AGT",
@@ -1127,7 +1132,8 @@
     "lido_em": "2026-11-18"
    }
   ],
-  "classificacao_partes": "partes achadas na E10 (18/11/2026); gabarito de cada parte conferido com a base"
+  "classificacao_partes": "partes achadas na E10 (18/11/2026); gabarito de cada parte conferido com a base",
+  "classificacao_vocabulario": "vocabulário fino da linha OI (E14, 18/11/2026): subtemas harmonizados com a FGV; gabarito inalterado"
  },
  {
   "id": "PCPB21_ESC",
@@ -1172,7 +1178,8 @@
     "lido_em": "2026-11-18"
    }
   ],
-  "classificacao_partes": "partes achadas na E10 (18/11/2026); gabarito de cada parte conferido com a base"
+  "classificacao_partes": "partes achadas na E10 (18/11/2026); gabarito de cada parte conferido com a base",
+  "classificacao_vocabulario": "vocabulário fino da linha OI (E14, 18/11/2026): subtemas harmonizados com a FGV; gabarito inalterado"
  },
  {
   "id": "PCAL22_DEL",
@@ -1262,7 +1269,8 @@
     "lido_em": "2026-11-18"
    }
   ],
-  "classificacao_partes": "partes achadas na E10 (18/11/2026); gabarito de cada parte conferido com a base"
+  "classificacao_partes": "partes achadas na E10 (18/11/2026); gabarito de cada parte conferido com a base",
+  "classificacao_vocabulario": "vocabulário fino da linha OI (E14, 18/11/2026): subtemas harmonizados com a FGV; gabarito inalterado"
  },
  {
   "id": "PCGO16_ESC",
@@ -1315,7 +1323,8 @@
     "lido_em": "2026-11-18"
    }
   ],
-  "classificacao_partes": "partes achadas na E10 (18/11/2026); gabarito de cada parte conferido com a base"
+  "classificacao_partes": "partes achadas na E10 (18/11/2026); gabarito de cada parte conferido com a base",
+  "classificacao_vocabulario": "vocabulário fino da linha OI (E14, 18/11/2026): subtemas harmonizados com a FGV; gabarito inalterado"
  },
  {
   "id": "PCAL21_AGT",
@@ -1342,7 +1351,8 @@
   "radares_de_origem": [
    "entrada_manual"
   ],
-  "observacao": "Aplicada em 29/08/2021; cancelada pelo Edital 5 (29/10/2021, investigação de fraude) e restabelecida em 2022 pelo Edital 6, que o tornou sem efeito. Gabarito definitivo do Cebraspe. Texto do caderno do Cebraspe sem mapeamento de fonte; classificação feita pela cópia legível do caderno no QConcursos."
+  "observacao": "Aplicada em 29/08/2021; cancelada pelo Edital 5 (29/10/2021, investigação de fraude) e restabelecida em 2022 pelo Edital 6, que o tornou sem efeito. Gabarito definitivo do Cebraspe. Texto do caderno do Cebraspe sem mapeamento de fonte; classificação feita pela cópia legível do caderno no QConcursos.",
+  "classificacao_vocabulario": "vocabulário fino da linha OI (E14, 18/11/2026): subtemas harmonizados com a FGV; gabarito inalterado"
  },
  {
   "id": "PCAL21_ESC",
@@ -1369,6 +1379,7 @@
   "radares_de_origem": [
    "entrada_manual"
   ],
-  "observacao": "Aplicada em 29/08/2021; cancelada pelo Edital 5 (29/10/2021, investigação de fraude) e restabelecida em 2022 pelo Edital 6, que o tornou sem efeito. Gabarito definitivo do Cebraspe. Texto do caderno do Cebraspe sem mapeamento de fonte; classificação feita pela cópia legível do caderno no QConcursos."
+  "observacao": "Aplicada em 29/08/2021; cancelada pelo Edital 5 (29/10/2021, investigação de fraude) e restabelecida em 2022 pelo Edital 6, que o tornou sem efeito. Gabarito definitivo do Cebraspe. Texto do caderno do Cebraspe sem mapeamento de fonte; classificação feita pela cópia legível do caderno no QConcursos.",
+  "classificacao_vocabulario": "vocabulário fino da linha OI (E14, 18/11/2026): subtemas harmonizados com a FGV; gabarito inalterado"
  }
 ]

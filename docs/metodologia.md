@@ -48,7 +48,7 @@ Usa-se o **ano de aplicação** da prova, não o do edital. Ano sem peso na tabe
 
 ## 6. Comparativo FGV × Cebraspe
 
-Sempre em % da prova, sobre a mesma taxonomia: diferença em pontos percentuais por disciplina; correlação de Spearman (postos com empates pela média); sobreposição de top 5 e top 10; Jaccard por disciplina; **assuntos de ouro** = Núcleo 1 nas duas bancas; estilo de cobrança (formato, anuladas, recortes que citam STF/STJ por aproximação textual); selo de cada lado. Limite: o vocabulário de subtemas da linha OI no Cebraspe é largo, o que reduz os assuntos de ouro e infla "só Cebraspe".
+Sempre em % da prova, sobre a mesma taxonomia: diferença em pontos percentuais por disciplina; correlação de Spearman (postos com empates pela média); sobreposição de top 5 e top 10; Jaccard por disciplina; **assuntos de ouro** = Núcleo 1 nas duas bancas; estilo de cobrança (formato, anuladas, recortes que citam STF/STJ por aproximação textual); selo de cada lado. Limite: subtemas com nome ou largura diferentes entre as bancas aparecem como "só FGV" ou "só Cebraspe" mesmo sendo a mesma matéria. A linha OI do Cebraspe foi harmonizada com o vocabulário da FGV em 18/11/2026 (assuntos em ambas as bancas de 33 para 100).
 
 ## 7. Planejador
 

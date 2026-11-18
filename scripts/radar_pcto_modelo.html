@@ -595,7 +595,7 @@ function renderHeat(){
 // ---------- comparativo (seção 8) ----------
 function renderCmp(){
   const A = 'comparativo', k = X.comparativo, sf = k.selo.FGV, sc = k.selo.Cebraspe;
-  document.getElementById('cmp-note').textContent = 'Sempre em % da prova, sobre a mesma taxonomia. Perfis: ' + X.cmp_fontes + '. Assuntos: rankings de cada banca (seção 6). A semelhança de assuntos depende do vocabulário: provas Cebraspe classificadas com subtemas largos aparecem como “só Cebraspe”.';
+  document.getElementById('cmp-note').textContent = 'Sempre em % da prova, sobre a mesma taxonomia. Perfis: ' + X.cmp_fontes + '. Assuntos: rankings de cada banca (seção 6). A semelhança de assuntos depende do vocabulário: subtemas com nome ou largura diferentes aparecem como “só FGV” ou “só Cebraspe” mesmo sendo a mesma matéria (a linha OI do Cebraspe foi harmonizada com o vocabulário da FGV em 18/11/2026).';
   document.getElementById('cmp-kpis').innerHTML = [
     ['Spearman (disciplinas)', k.spearman === null ? '–' : f2(k.spearman), k.n_disc+' disciplinas'],
     ['Top 5 em comum', k.top5.length+' de 5', k.top5.join(', ')],

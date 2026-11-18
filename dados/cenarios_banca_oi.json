@@ -583,8 +583,8 @@
     {
      "codigo": "DPP",
      "nome": "Direito Processual Penal",
-     "esp": 9,
-     "esp100": 15.0,
+     "esp": 8,
+     "esp100": 13.33,
      "faixa": "A"
     },
     {
@@ -602,6 +602,13 @@
      "faixa": "A"
     },
     {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 6,
+     "esp100": 10.0,
+     "faixa": "A"
+    },
+    {
      "codigo": "LP",
      "nome": "Língua Portuguesa",
      "esp": 5,
@@ -611,13 +618,6 @@
     {
      "codigo": "INF",
      "nome": "Informática e Tecnologia",
-     "esp": 5,
-     "esp100": 8.33,
-     "faixa": "A"
-    },
-    {
-     "codigo": "LPE",
-     "nome": "Legislação Penal Especial",
      "esp": 5,
      "esp100": 8.33,
      "faixa": "A"
@@ -1299,8 +1299,8 @@
     {
      "codigo": "LPE",
      "nome": "Legislação Penal Especial",
-     "esp": 12,
-     "esp100": 15.0,
+     "esp": 13,
+     "esp100": 16.25,
      "faixa": "A"
     },
     {
@@ -1313,8 +1313,8 @@
     {
      "codigo": "DPP",
      "nome": "Direito Processual Penal",
-     "esp": 10,
-     "esp100": 12.5,
+     "esp": 9,
+     "esp100": 11.25,
      "faixa": "A"
     },
     {
@@ -1498,15 +1498,15 @@
      "faixa": "A"
     },
     {
-     "codigo": "DPP",
-     "nome": "Direito Processual Penal",
-     "esp": 10,
-     "esp100": 16.67,
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 9,
+     "esp100": 15.0,
      "faixa": "A"
     },
     {
-     "codigo": "DP",
-     "nome": "Direito Penal",
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
      "esp": 9,
      "esp100": 15.0,
      "faixa": "A"
@@ -1521,8 +1521,8 @@
     {
      "codigo": "LPE",
      "nome": "Legislação Penal Especial",
-     "esp": 1,
-     "esp100": 1.67,
+     "esp": 2,
+     "esp100": 3.33,
      "faixa": "C"
     }
    ],
@@ -1549,8 +1549,8 @@
     {
      "codigo": "LPE",
      "nome": "Legislação Penal Especial",
-     "esp": 22,
-     "esp100": 31.43,
+     "esp": 23,
+     "esp100": 32.86,
      "faixa": "A"
     },
     {
@@ -1575,18 +1575,18 @@
      "faixa": "A"
     },
     {
-     "codigo": "DPP",
-     "nome": "Direito Processual Penal",
-     "esp": 6,
-     "esp100": 8.57,
-     "faixa": "A"
-    },
-    {
      "codigo": "LI",
      "nome": "Legislação Institucional",
      "esp": 6,
      "esp100": 8.57,
      "faixa": "A"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 5,
+     "esp100": 7.14,
+     "faixa": "B"
     },
     {
      "codigo": "DC",
@@ -1652,17 +1652,17 @@
      "faixa": "A"
     },
     {
-     "codigo": "DPP",
-     "nome": "Direito Processual Penal",
-     "esp": 11.68,
-     "esp100": 11.68,
-     "faixa": "A"
-    },
-    {
      "codigo": "DP",
      "nome": "Direito Penal",
      "esp": 11.64,
      "esp100": 11.64,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 11.21,
+     "esp100": 11.21,
      "faixa": "A"
     },
     {
@@ -1675,8 +1675,8 @@
     {
      "codigo": "LPE",
      "nome": "Legislação Penal Especial",
-     "esp": 9.72,
-     "esp100": 9.72,
+     "esp": 10.2,
+     "esp100": 10.2,
      "faixa": "A"
     },
     {
@@ -1924,15 +1924,15 @@
     {
      "codigo": "DPP",
      "nome": "Direito Processual Penal",
-     "esp": 7.98,
-     "esp100": 9.98,
+     "esp": 7.79,
+     "esp100": 9.74,
      "faixa": "A"
     },
     {
      "codigo": "LPE",
      "nome": "Legislação Penal Especial",
-     "esp": 7.19,
-     "esp100": 8.98,
+     "esp": 7.38,
+     "esp100": 9.23,
      "faixa": "A"
     },
     {
@@ -2097,8 +2097,15 @@
     {
      "codigo": "DPP",
      "nome": "Direito Processual Penal",
-     "esp": 7.74,
-     "esp100": 9.68,
+     "esp": 7.57,
+     "esp100": 9.46,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 7.11,
+     "esp100": 8.89,
      "faixa": "A"
     },
     {
@@ -2106,13 +2113,6 @@
      "nome": "Direito Constitucional",
      "esp": 7.04,
      "esp100": 8.8,
-     "faixa": "A"
-    },
-    {
-     "codigo": "LPE",
-     "nome": "Legislação Penal Especial",
-     "esp": 6.94,
-     "esp100": 8.67,
      "faixa": "A"
     },
     {

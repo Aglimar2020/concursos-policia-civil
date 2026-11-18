@@ -8,12 +8,6 @@
  "disciplinas": {
   "DP": {
    "assuntos": {
-    "Aplicação da lei penal": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ]
-    },
     "Aplicação da lei penal no espaço": {
      "sinonimos": [],
      "origem": [
@@ -47,12 +41,6 @@
       "FGV"
      ]
     },
-    "Concurso de crimes e de pessoas": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ]
-    },
     "Concurso de pessoas": {
      "sinonimos": [],
      "origem": [
@@ -65,18 +53,6 @@
       "FGV"
      ]
     },
-    "Crimes contra a administração da Justiça": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ]
-    },
-    "Crimes contra a administração pública": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ]
-    },
     "Crimes contra a Administração Pública": {
      "sinonimos": [],
      "origem": [
@@ -84,11 +60,15 @@
      ]
     },
     "Crimes contra a Administração Pública e a Justiça": {
-     "sinonimos": [],
+     "sinonimos": [
+      "Crimes contra a administração da Justiça",
+      "Crimes contra a administração pública"
+     ],
      "origem": [
       "FGV",
       "Fundação Aroeira"
-     ]
+     ],
+     "decisao": "E14 (18/11/2026): nome antigo 'Crimes contra a administração da Justiça' da linha OI Cebraspe virou sinônimo. E14 (18/11/2026): nome antigo 'Crimes contra a administração pública' da linha OI Cebraspe virou sinônimo."
     },
     "Crimes contra a dignidade sexual": {
      "sinonimos": [],
@@ -105,18 +85,15 @@
      ]
     },
     "Crimes contra a fé e a saúde pública": {
-     "sinonimos": [],
+     "sinonimos": [
+      "Crimes contra a fé pública"
+     ],
      "origem": [
       "Cebraspe",
       "FGV",
       "Fundação Aroeira"
-     ]
-    },
-    "Crimes contra a fé pública": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ]
+     ],
+     "decisao": "E14 (18/11/2026): nome antigo 'Crimes contra a fé pública' da linha OI Cebraspe virou sinônimo."
     },
     "Crimes contra a paz pública": {
      "sinonimos": [],
@@ -174,12 +151,6 @@
       "Cebraspe",
       "FGV",
       "Fundação Aroeira"
-     ]
-    },
-    "Ilicitude e culpabilidade": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
      ]
     },
     "Ilicitude e excludentes": {
@@ -258,12 +229,6 @@
      "origem": [
       "Cebraspe",
       "FGV"
-     ]
-    },
-    "Punibilidade e penas": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
      ]
     },
     "Relação de causalidade": {
@@ -724,12 +689,6 @@
       "Fundação Aroeira"
      ]
     },
-    "Prisões e medidas cautelares": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ]
-    },
     "Procedimentos": {
      "sinonimos": [],
      "origem": [
@@ -761,17 +720,14 @@
   "DC": {
    "assuntos": {
     "Administração pública (arts. 37 a 41)": {
-     "sinonimos": [],
+     "sinonimos": [
+      "Administração pública e servidores"
+     ],
      "origem": [
       "Cebraspe",
       "FGV"
-     ]
-    },
-    "Administração pública e servidores": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ]
+     ],
+     "decisao": "E14 (18/11/2026): nome antigo 'Administração pública e servidores' da linha OI Cebraspe virou sinônimo."
     },
     "Competência legislativa": {
      "sinonimos": [],
@@ -798,18 +754,16 @@
      ]
     },
     "Direitos e garantias fundamentais e remédios": {
-     "sinonimos": [],
+     "sinonimos": [
+      "Direitos e garantias individuais",
+      "Direitos sociais"
+     ],
      "origem": [
       "Cebraspe",
       "FGV",
       "Fundação Aroeira"
-     ]
-    },
-    "Direitos e garantias individuais": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ]
+     ],
+     "decisao": "E14 (18/11/2026): nome antigo 'Direitos e garantias individuais' da linha OI Cebraspe virou sinônimo. E14 (18/11/2026): nome antigo 'Direitos sociais' da linha OI Cebraspe virou sinônimo."
     },
     "Direitos políticos": {
      "sinonimos": [],
@@ -822,12 +776,6 @@
      "origem": [
       "FGV",
       "Fundação Aroeira"
-     ]
-    },
-    "Direitos sociais": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
      ]
     },
     "Funções essenciais à Justiça": {
@@ -849,12 +797,6 @@
       "FGV"
      ]
     },
-    "Nacionalidade e direitos políticos": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ]
-    },
     "Ordem social": {
      "sinonimos": [],
      "origem": [
@@ -862,44 +804,32 @@
       "FGV"
      ]
     },
-    "Organização do Estado": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ]
-    },
     "Organização do Estado e competências": {
-     "sinonimos": [],
+     "sinonimos": [
+      "Organização do Estado"
+     ],
      "origem": [
       "Cebraspe",
       "FGV",
       "Fundação Aroeira"
-     ]
-    },
-    "Poderes e processo legislativo": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ]
+     ],
+     "decisao": "E14 (18/11/2026): nome antigo 'Organização do Estado' da linha OI Cebraspe virou sinônimo."
     },
     "Poderes, processo legislativo e controle": {
-     "sinonimos": [],
+     "sinonimos": [
+      "Poderes e processo legislativo"
+     ],
      "origem": [
       "Cebraspe",
       "FGV",
       "Fundação Aroeira"
-     ]
+     ],
+     "decisao": "E14 (18/11/2026): nome antigo 'Poderes e processo legislativo' da linha OI Cebraspe virou sinônimo."
     },
     "Princípios fundamentais e outros": {
      "sinonimos": [],
      "origem": [
       "FGV"
-     ]
-    },
-    "Princípios fundamentais e teoria da Constituição": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
      ]
     },
     "Processo legislativo": {
@@ -914,18 +844,15 @@
       "Cebraspe"
      ]
     },
-    "Segurança pública (art. 144)": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ]
-    },
     "Segurança pública (art. 144) e defesa do Estado": {
-     "sinonimos": [],
+     "sinonimos": [
+      "Segurança pública (art. 144)"
+     ],
      "origem": [
       "Cebraspe",
       "FGV"
-     ]
+     ],
+     "decisao": "E14 (18/11/2026): nome antigo 'Segurança pública (art. 144)' da linha OI Cebraspe virou sinônimo."
     },
     "Teoria da Constituição": {
      "sinonimos": [],
@@ -945,26 +872,27 @@
      ]
     },
     "Agentes públicos e regime disciplinar": {
-     "sinonimos": [],
+     "sinonimos": [
+      "Servidores públicos (regime jurídico)"
+     ],
      "origem": [
       "Cebraspe",
       "FGV",
       "Fundação Aroeira"
-     ]
-    },
-    "Atos administrativos": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ]
+     ],
+     "decisao": "E14 (18/11/2026): nome antigo 'Servidores públicos (regime jurídico)' da linha OI Cebraspe virou sinônimo."
     },
     "Atos e processo administrativo": {
-     "sinonimos": [],
+     "sinonimos": [
+      "Atos administrativos",
+      "Processo administrativo"
+     ],
      "origem": [
       "Cebraspe",
       "FGV",
       "Fundação Aroeira"
-     ]
+     ],
+     "decisao": "E14 (18/11/2026): nome antigo 'Atos administrativos' da linha OI Cebraspe virou sinônimo. E14 (18/11/2026): nome antigo 'Processo administrativo' da linha OI Cebraspe virou sinônimo."
     },
     "Bens públicos": {
      "sinonimos": [],
@@ -986,24 +914,15 @@
      ]
     },
     "Controle da Administração": {
-     "sinonimos": [],
+     "sinonimos": [
+      "Controle da administração"
+     ],
      "origem": [
       "Cebraspe",
       "FGV",
       "Fundação Aroeira"
-     ]
-    },
-    "Controle da administração": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ]
-    },
-    "Fontes e princípios": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ]
+     ],
+     "decisao": "E14 (18/11/2026): nome antigo 'Controle da administração' da linha OI Cebraspe virou sinônimo."
     },
     "Improbidade administrativa": {
      "sinonimos": [],
@@ -1055,18 +974,16 @@
      ]
     },
     "Princípios e serviços públicos": {
-     "sinonimos": [],
+     "sinonimos": [
+      "Fontes e princípios",
+      "Serviços públicos"
+     ],
      "origem": [
       "Cebraspe",
       "FGV",
       "Fundação Aroeira"
-     ]
-    },
-    "Processo administrativo": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ]
+     ],
+     "decisao": "E14 (18/11/2026): nome antigo 'Fontes e princípios' da linha OI Cebraspe virou sinônimo. E14 (18/11/2026): nome antigo 'Serviços públicos' da linha OI Cebraspe virou sinônimo."
     },
     "Processo administrativo disciplinar": {
      "sinonimos": [],
@@ -1086,18 +1003,6 @@
       "Cebraspe",
       "FGV",
       "Fundação Aroeira"
-     ]
-    },
-    "Servidores públicos (regime jurídico)": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ]
-    },
-    "Serviços públicos": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
      ]
     }
    }
@@ -1958,12 +1863,6 @@
       "Fundação Aroeira"
      ]
     },
-    "Interpretação e gramática": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ]
-    },
     "Morfologia e ortografia": {
      "sinonimos": [],
      "origem": [
@@ -1971,23 +1870,14 @@
       "Fundação Aroeira"
      ]
     },
-    "Morfossintaxe": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ]
-    },
     "Pontuação": {
-     "sinonimos": [],
+     "sinonimos": [
+      "Pontuação e ortografia"
+     ],
      "origem": [
       "FGV"
-     ]
-    },
-    "Pontuação e ortografia": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ]
+     ],
+     "decisao": "E14 (18/11/2026): nome antigo 'Pontuação e ortografia' da linha OI Cebraspe virou sinônimo."
     },
     "Pronomes": {
      "sinonimos": [],
@@ -2001,17 +1891,14 @@
       "Cebraspe"
      ]
     },
-    "Reescrita de frases e trechos": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ]
-    },
     "Reescrita e correção de frases": {
-     "sinonimos": [],
+     "sinonimos": [
+      "Reescrita de frases e trechos"
+     ],
      "origem": [
       "FGV"
-     ]
+     ],
+     "decisao": "E14 (18/11/2026): nome antigo 'Reescrita de frases e trechos' da linha OI Cebraspe virou sinônimo."
     },
     "Regência e crase": {
      "sinonimos": [],
@@ -2027,10 +1914,13 @@
      ]
     },
     "Sintaxe e orações": {
-     "sinonimos": [],
+     "sinonimos": [
+      "Morfossintaxe"
+     ],
      "origem": [
       "FGV"
-     ]
+     ],
+     "decisao": "E14 (18/11/2026): nome antigo 'Morfossintaxe' da linha OI Cebraspe virou sinônimo."
     },
     "Tipologia e gêneros textuais": {
      "sinonimos": [],
@@ -2053,12 +1943,6 @@
      "sinonimos": [],
      "origem": [
       "FGV"
-     ]
-    },
-    "Banco de dados, big data e programação": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
      ]
     },
     "Banco de dados, IA e software": {
@@ -2101,12 +1985,6 @@
       "Fundação Aroeira"
      ]
     },
-    "Modelos OSI/TCP-IP": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ]
-    },
     "Planilhas (Excel/Calc)": {
      "sinonimos": [],
      "origem": [
@@ -2126,10 +2004,13 @@
      ]
     },
     "Redes e protocolos": {
-     "sinonimos": [],
+     "sinonimos": [
+      "Modelos OSI/TCP-IP"
+     ],
      "origem": [
       "FGV"
-     ]
+     ],
+     "decisao": "E14 (18/11/2026): nome antigo 'Modelos OSI/TCP-IP' da linha OI Cebraspe virou sinônimo."
     },
     "Segurança da informação": {
      "sinonimos": [],
@@ -2145,18 +2026,15 @@
       "Cebraspe"
      ]
     },
-    "Windows e Linux": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ]
-    },
     "Windows e sistema operacional": {
-     "sinonimos": [],
+     "sinonimos": [
+      "Windows e Linux"
+     ],
      "origem": [
       "FGV",
       "Fundação Aroeira"
-     ]
+     ],
+     "decisao": "E14 (18/11/2026): nome antigo 'Windows e Linux' da linha OI Cebraspe virou sinônimo."
     }
    }
   },
@@ -2240,12 +2118,6 @@
       "FGV"
      ]
     },
-    "Contabilidade geral": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ]
-    },
     "Depreciação": {
      "sinonimos": [],
      "origem": [
@@ -2327,12 +2199,6 @@
       "FGV"
      ]
     },
-    "Estatística": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ]
-    },
     "Inferência estatística": {
      "sinonimos": [],
      "origem": [
@@ -2357,12 +2223,6 @@
       "FGV"
      ]
     },
-    "Probabilidade e estatística descritiva": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ]
-    },
     "Regressão e correlação": {
      "sinonimos": [],
      "origem": [
@@ -2373,12 +2233,6 @@
   },
   "ARQ": {
    "assuntos": {
-    "Arquivologia e acesso à informação": {
-     "sinonimos": [],
-     "origem": [
-      "Cebraspe"
-     ]
-    },
     "Gestão documental e ciclo vital": {
      "sinonimos": [],
      "origem": [

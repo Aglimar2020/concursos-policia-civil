@@ -1,0 +1,881 @@
+prova_id,numero,disciplina,subtema,assunto
+PCMA17_INV,1,LP,Reescrita e correção de frases,Correção gramatical e substituição
+PCMA17_INV,2,LP,Pontuação,Pontuação do texto
+PCMA17_INV,3,LP,Reescrita e correção de frases,Reescrita de período
+PCMA17_INV,4,LP,Sintaxe e orações,Função sintática de trecho
+PCMA17_INV,5,LP,Reescrita e correção de frases,Correção e sentido de trecho
+PCMA17_INV,6,ADM,Funções e teoria da administração,Funções da administração e objetivos organizacionais
+PCMA17_INV,7,ADM,"Comportamento, motivação e liderança",Liderança e motivação em delegacia
+PCMA17_INV,8,ETI,Ética no serviço público,Ética e decisão entre honesto e desonesto
+PCMA17_INV,9,ETI,Ética no serviço público,Atitudes do servidor público
+PCMA17_INV,10,ETI,Ética no serviço público,Atitudes: hierarquia e conduta do servidor
+PCMA17_INV,11,ATU,Atualidades,Trabalho análogo ao escravo
+PCMA17_INV,12,ATU,Atualidades,Rebeliões em presídios em 2017
+PCMA17_INV,13,INF,Windows e sistema operacional,Windows 8: uso do mouse e ícones
+PCMA17_INV,14,INF,Editores de texto (Word/Writer),Word 2016: formatação sucessiva
+PCMA17_INV,15,INF,"Internet, navegadores e e-mail",Chrome: menu de guia
+PCMA17_INV,16,INF,Windows e sistema operacional,Compactação de arquivos no Windows 8
+PCMA17_INV,17,INF,Segurança da informação,Vírus de macro
+PCMA17_INV,18,RLM,Lógica proposicional e argumentação,Tabela-verdade
+PCMA17_INV,19,RLM,Lógica proposicional e argumentação,Negação de proposição
+PCMA17_INV,20,RLM,Lógica proposicional e argumentação,Equivalência de proposição
+PCMA17_INV,21,DA,Atos e processo administrativo,Atributos do ato: unilateral e vinculado
+PCMA17_INV,22,DA,Atos e processo administrativo,Elementos do ato administrativo
+PCMA17_INV,23,DA,Improbidade administrativa,Uso de equipamentos da repartição
+PCMA17_INV,24,DA,Improbidade administrativa,Enriquecimento ilícito (Lei 8.429/1992)
+PCMA17_INV,25,DA,Improbidade administrativa,Representação e processo (Lei 8.429/1992)
+PCMA17_INV,26,DA,Poderes administrativos e abuso de poder,Poder de polícia
+PCMA17_INV,27,LI,Organização e atribuições,Funções da Polícia Civil do MA (Lei 8.508/2006)
+PCMA17_INV,28,LI,"Direitos, vantagens e afastamentos",Licenças no RJU do MA (Lei 6.107/1994)
+PCMA17_INV,29,LI,"Direitos, vantagens e afastamentos",Prerrogativas no RJU do MA
+PCMA17_INV,30,DC,Ordem social,Direitos sociais
+PCMA17_INV,31,DC,Princípios fundamentais e outros,Princípios fundamentais da CF
+PCMA17_INV,32,DC,Direitos políticos e partidos,Improbidade e suspensão de direitos políticos
+PCMA17_INV,33,DC,Organização do Estado e competências,Organização político-administrativa
+PCMA17_INV,34,DC,"Poderes, processo legislativo e controle",Delegação de atribuições do Presidente
+PCMA17_INV,35,DC,Segurança pública (art. 144) e defesa do Estado,Atribuições das polícias civis
+PCMA17_INV,36,DC,"Poderes, processo legislativo e controle",Ministério Público: ingresso na carreira
+PCMA17_INV,37,DP,Crimes contra a Administração Pública e a Justiça,Falsificação com participação de agentes penitenciários
+PCMA17_INV,38,DP,Ilicitude e excludentes,Legítima defesa em cumprimento de mandado de prisão
+PCMA17_INV,39,DP,Crimes contra a Administração Pública e a Justiça,Concussão ou corrupção por investigador
+PCMA17_INV,40,DP,Crimes contra a dignidade sexual,Ação penal no estupro
+PCMA17_INV,41,DP,Princípios penais,Princípio da legalidade
+PCMA17_INV,42,DP,"Iter criminis, tentativa e desistência",Crimes que admitem tentativa
+PCMA17_INV,43,DP,Crimes contra o patrimônio,Subtração em shopping (manobrista)
+PCMA17_INV,44,DP,Concurso aparente de normas,Conflito aparente de normas
+PCMA17_INV,45,DP,Concurso de crimes,Furto contra vários proprietários
+PCMA17_INV,46,DP,Culpabilidade e imputabilidade,Coação moral irresistível
+PCMA17_INV,47,DPP,Lei processual e princípios,"Lei processual no tempo, no espaço e quanto às pessoas"
+PCMA17_INV,48,DPP,Inquérito policial e investigação,Inquérito policial
+PCMA17_INV,49,DPP,Ação penal,Ação penal e renúncia na Lei Maria da Penha
+PCMA17_INV,50,DPP,Competência,Competência da justiça federal e estadual
+PCMA17_INV,51,DPP,Provas e busca e apreensão,Provas: interceptação e gravação
+PCMA17_INV,52,LPE,Prisão temporária,Prisão temporária: crimes que admitem
+PCMA17_INV,53,DPP,"Prisão preventiva, cautelares e liberdade provisória",Fiança e liberdade provisória
+PCMA17_INV,54,DPP,Habeas corpus e recursos,Habeas corpus: hipóteses de cabimento
+PCMA17_INV,55,DPP,Procedimentos,Crimes de responsabilidade de funcionário público
+PCMA17_INV,56,LPE,Abuso de Autoridade,Ato vexatório contra pessoa presa
+PCMA17_INV,57,LPE,Lei de Tortura,Constrangimento para obter confissão
+PCMA17_INV,58,LPE,Lavagem de dinheiro,Ocultação de bens e ação penal
+PCMA17_INV,59,LPE,Crimes de trânsito (CTB),Infração de trânsito média
+PCMA17_INV,60,LPE,Estatuto do Idoso,Crimes do Estatuto do Idoso
+PCMA17_ESC,1,LP,Reescrita e correção de frases,Correção gramatical e substituição
+PCMA17_ESC,2,LP,Pontuação,Pontuação do texto
+PCMA17_ESC,3,LP,Reescrita e correção de frases,Reescrita de período
+PCMA17_ESC,4,LP,Sintaxe e orações,Função sintática de trecho
+PCMA17_ESC,5,LP,Reescrita e correção de frases,Correção e sentido de trecho
+PCMA17_ESC,6,LP,Redação oficial,Tipo de correspondência oficial (conduta na requisição de materiais)
+PCMA17_ESC,7,ATU,Atualidades,Trabalho análogo ao escravo
+PCMA17_ESC,8,ATU,Atualidades,Rebeliões em presídios em 2017
+PCMA17_ESC,9,ADM,Funções e teoria da administração,Funções da administração e objetivos organizacionais
+PCMA17_ESC,10,ADM,"Comportamento, motivação e liderança",Liderança e motivação em delegacia
+PCMA17_ESC,11,ETI,Ética no serviço público,Atitudes do servidor público
+PCMA17_ESC,12,ARQ,Gestão documental e ciclo vital,Classificação de documentos de arquivo
+PCMA17_ESC,13,INF,Windows e sistema operacional,Windows 8: uso do mouse e ícones
+PCMA17_ESC,14,INF,Editores de texto (Word/Writer),Word 2016: formatação sucessiva
+PCMA17_ESC,15,INF,"Internet, navegadores e e-mail",Chrome: menu de guia
+PCMA17_ESC,16,INF,Windows e sistema operacional,Compactação de arquivos no Windows 8
+PCMA17_ESC,17,INF,Segurança da informação,Vírus de macro
+PCMA17_ESC,18,RLM,Lógica proposicional e argumentação,Tabela-verdade
+PCMA17_ESC,19,RLM,Lógica proposicional e argumentação,Negação de proposição
+PCMA17_ESC,20,RLM,Lógica proposicional e argumentação,Equivalência de proposição
+PCMA17_ESC,21,DA,Agentes públicos e regime disciplinar,Forma de nomeação para cargo de confiança
+PCMA17_ESC,22,DA,Princípios e serviços públicos,Princípio da eficiência
+PCMA17_ESC,23,DA,Poderes administrativos e abuso de poder,Poderes da administração
+PCMA17_ESC,24,DA,Improbidade administrativa,Lesão ao patrimônio público (Lei 8.429/1992)
+PCMA17_ESC,25,LI,Regime disciplinar,Demissão no RJU do MA (Lei 6.107/1994)
+PCMA17_ESC,26,LI,Regime disciplinar,Policial civil: infração em período de férias
+PCMA17_ESC,27,LI,"Carreira, provimento e promoção",Estágio probatório de escrivão
+PCMA17_ESC,28,DA,Agentes públicos e regime disciplinar,Revisão de decisão sancionatória a servidor
+PCMA17_ESC,29,DA,Princípios e serviços públicos,Natureza do serviço de segurança pública
+PCMA17_ESC,30,DA,Agentes públicos e regime disciplinar,Concurso público e isonomia
+PCMA17_ESC,31,DC,Direitos e garantias fundamentais e remédios,"Liberdade de profissão (art. 5º, XIII)"
+PCMA17_ESC,32,DC,Direitos e garantias fundamentais e remédios,Intranscendência da pena e herança
+PCMA17_ESC,33,DC,Segurança pública (art. 144) e defesa do Estado,Rol de órgãos de segurança pública
+PCMA17_ESC,34,DC,Segurança pública (art. 144) e defesa do Estado,Subordinação das polícias civis
+PCMA17_ESC,35,DC,Funções essenciais à Justiça,Ministério Público: funções
+PCMA17_ESC,36,DC,Administração pública (arts. 37 a 41),Funções de confiança
+PCMA17_ESC,37,DC,Direitos e garantias fundamentais e remédios,Habeas corpus: legitimidade e cabimento
+PCMA17_ESC,38,DP,Crimes contra a pessoa,Homicídio qualificado
+PCMA17_ESC,39,DP,Lei penal no tempo e no espaço,Retroatividade benéfica da lei penal
+PCMA17_ESC,40,DP,Crimes contra a dignidade sexual,Estupro e vítima vulnerável
+PCMA17_ESC,41,DP,Crimes contra a Administração Pública e a Justiça,Exploração de prestígio junto a delegado
+PCMA17_ESC,42,DP,Culpabilidade e imputabilidade,Imputabilidade
+PCMA17_ESC,43,DP,Concurso de pessoas,Convite para subtração e participação
+PCMA17_ESC,44,DP,Crimes contra o patrimônio,Furto e favorecimento por familiar
+PCMA17_ESC,45,DP,"Iter criminis, tentativa e desistência",Crimes que admitem tentativa
+PCMA17_ESC,46,DP,Ilicitude e excludentes,Uso de força por policial em prisão
+PCMA17_ESC,47,DPP,Lei processual e princípios,Aplicação da lei processual penal
+PCMA17_ESC,48,DPP,Inquérito policial e investigação,Prazo do inquérito (caso hipotético)
+PCMA17_ESC,49,DPP,Inquérito policial e investigação,Diligências (caso hipotético)
+PCMA17_ESC,50,DPP,"Prisão preventiva, cautelares e liberdade provisória",Prisão de Maria (caso hipotético)
+PCMA17_ESC,51,DPP,"Prisão preventiva, cautelares e liberdade provisória",Pedido de liberdade após preventiva (caso hipotético)
+PCMA17_ESC,52,DPP,Ação penal,Representação como condição de procedibilidade
+PCMA17_ESC,53,DPP,Competência,Regras de fixação de competência
+PCMA17_ESC,54,DPP,"Prisão preventiva, cautelares e liberdade provisória",Hipóteses de prisão preventiva
+PCMA17_ESC,55,DPP,Provas e busca e apreensão,Direito ao silêncio e não autoincriminação
+PCMA17_ESC,56,LPE,Lei Maria da Penha,Violência doméstica e familiar
+PCMA17_ESC,57,LPE,Crimes Hediondos,Rol de crimes hediondos
+PCMA17_ESC,58,LPE,Crimes de trânsito (CTB),Infração de trânsito grave
+PCMA17_ESC,59,LPE,Lei de Drogas,Semeadura para consumo pessoal
+PCMA17_ESC,60,LPE,Organizações Criminosas,Conceito de organização criminosa
+PCPB21_AGT,1,LP,Interpretação e compreensão de texto,Ideia central: polícia comunitária
+PCPB21_AGT,2,LP,Tipologia e gêneros textuais,Tipologia textual predominante
+PCPB21_AGT,3,LP,Interpretação e compreensão de texto,Conceito de polícia comunitária no texto
+PCPB21_AGT,4,LP,Regência e crase,Crase: uso facultativo
+PCPB21_AGT,5,LP,Reescrita e correção de frases,Substituição de gerúndio mantendo o sentido
+PCPB21_AGT,6,LP,Pontuação,Supressão de vírgula
+PCPB21_AGT,7,LP,Redação oficial,Manual de Redação da Presidência: correspondência oficial
+PCPB21_AGT,8,LP,Redação oficial,Manual de Redação da Presidência: correspondência oficial
+PCPB21_AGT,9,RLM,Probabilidade,Probabilidade em grupo de suspeitos
+PCPB21_AGT,10,RLM,Probabilidade,Probabilidade em tabela de dupla entrada
+PCPB21_AGT,11,RLM,Lógica proposicional e argumentação,Tabela-verdade
+PCPB21_AGT,12,EST,Amostragem,Amostra aleatória simples
+PCPB21_AGT,13,EST,Regressão e correlação,Correlação linear de Pearson
+PCPB21_AGT,14,EST,Inferência estatística,Estimação da média e intervalo
+PCPB21_AGT,15,DC,Princípios fundamentais e outros,"Sistemas de governo, formas de governo e de Estado"
+PCPB21_AGT,16,DC,Segurança pública (art. 144) e defesa do Estado,Polícia civil e Constituições estaduais
+PCPB21_AGT,17,DC,Direitos e garantias fundamentais e remédios,Direitos humanos e direitos fundamentais na CF
+PCPB21_AGT,18,LI,Regime disciplinar,Regime disciplinar do policial civil (PB): abandono de cargo
+PCPB21_AGT,19,DA,Atos e processo administrativo,Classificação de atos (parecer e embargo de obra)
+PCPB21_AGT,20,DC,Direitos e garantias fundamentais e remédios,Direitos dos trabalhadores aplicáveis aos servidores
+PCPB21_AGT,21,DP,Teoria do crime,Crime preterdoloso
+PCPB21_AGT,22,DP,Crimes contra a Administração Pública e a Justiça,Corrupção ativa e passiva
+PCPB21_AGT,23,DP,Crimes contra a Administração Pública e a Justiça,Peculato
+PCPB21_AGT,24,DP,Crimes contra o patrimônio,Furto: perdão judicial e privilégio
+PCPB21_AGT,25,DP,Crimes contra a pessoa,Induzimento ao suicídio de adolescente
+PCPB21_AGT,26,DP,Culpabilidade e imputabilidade,Causas de exclusão da imputabilidade
+PCPB21_AGT,27,DP,Crimes contra o patrimônio,Furto/roubo em casa do pai (imunidade)
+PCPB21_AGT,28,DP,Crimes contra a dignidade sexual,Violação sexual mediante fraude (médico)
+PCPB21_AGT,29,DP,Crimes contra a dignidade sexual,Consentimento do ofendido no estupro
+PCPB21_AGT,30,DP,Crimes contra a pessoa,Crimes contra a honra
+PCPB21_AGT,31,DP,Crimes contra a fé e a saúde pública,Uso de documento falso (atestado)
+PCPB21_AGT,32,DP,Teoria do crime,Crime omissivo próprio
+PCPB21_AGT,33,DPP,Inquérito policial e investigação,Finalidade do inquérito policial
+PCPB21_AGT,34,DPP,Provas e busca e apreensão,Acareação
+PCPB21_AGT,35,DPP,"Prisão preventiva, cautelares e liberdade provisória",Prisão preventiva
+PCPB21_AGT,36,DPP,Inquérito policial e investigação,Notícia anônima e instauração do inquérito
+PCPB21_AGT,37,DPP,Inquérito policial e investigação,Arquivamento e desarquivamento do inquérito
+PCPB21_AGT,38,DPP,Provas e busca e apreensão,Busca e apreensão em órgão público
+PCPB21_AGT,39,DPP,Inquérito policial e investigação,Valor probatório do inquérito
+PCPB21_AGT,40,DPP,Prisão em flagrante,Prisão em flagrante (perseguição)
+PCPB21_AGT,41,DPP,"Prisão preventiva, cautelares e liberdade provisória",Prisão cautelar de estrangeiro
+PCPB21_AGT,42,DPP,Inquérito policial e investigação,Inquérito policial (itens)
+PCPB21_AGT,43,DPP,Provas e busca e apreensão,Provas no processo penal (itens)
+PCPB21_AGT,44,DPP,"Prisão preventiva, cautelares e liberdade provisória",Prisão cautelar (itens)
+PCPB21_AGT,45,LPE,Lei de Drogas,Tráfico de drogas e jurisprudência
+PCPB21_AGT,46,LPE,Crimes de preconceito (Lei 7.716),Crimes de racismo
+PCPB21_AGT,47,LPE,Organizações Criminosas,Organização criminosa e infrações correlatas
+PCPB21_AGT,48,LPE,Organizações Criminosas,Organização criminosa e infrações correlatas
+PCPB21_AGT,49,LPE,Crimes Hediondos,Hediondos e equiparados
+PCPB21_AGT,50,LPE,Crimes contra a ordem tributária,Lei 8.137 e jurisprudência do STJ
+PCPB21_AGT,51,LPE,Estatuto do Desarmamento,Lei 10.826 e jurisprudência
+PCPB21_AGT,52,LPE,Identificação criminal,Identificação criminal
+PCPB21_AGT,53,LPE,Abuso de Autoridade,Lei 13.869/2019
+PCPB21_AGT,54,LPE,Interceptação telefônica,Lei 9.296 e medidas correlatas
+PCPB21_AGT,55,LPE,ECA – crimes,Crimes contra criança e adolescente e investigação
+PCPB21_AGT,56,LPE,Lei de Drogas,Procedimento especial da Lei 11.343
+PCPB21_AGT,57,INF,"Banco de dados, IA e software",Big data: dados intermediários
+PCPB21_AGT,58,INF,Sistemas de informação e teoria da informação,Levantamento de dados para sistemas de informação
+PCPB21_AGT,59,INF,Redes e protocolos,Camada do modelo OSI
+PCPB21_AGT,60,INF,Programação,Interface de programação (API)
+PCPB21_AGT,61,INF,Redes e protocolos,Camadas comuns a OSI e TCP/IP
+PCPB21_AGT,62,INF,Programação,Compilador de Python
+PCPB21_AGT,63,INF,"Banco de dados, IA e software",Banco relacional: chave estrangeira
+PCPB21_AGT,64,INF,Redes e protocolos,Tipos de rede de computadores
+PCPB21_AGT,65,INF,"Banco de dados, IA e software",Mineração de dados: árvore de decisão
+PCPB21_AGT,66,INF,Sistemas de informação e teoria da informação,Teoria da informação
+PCPB21_AGT,67,INF,Redes e nuvem,Computação em nuvem
+PCPB21_AGT,68,INF,Planilhas (Excel/Calc),Excel: erro de referência
+PCPB21_AGT,69,CONT,Normas e conceitos contábeis,Teoria contábil e natureza da contabilidade
+PCPB21_AGT,70,CONT,Normas e conceitos contábeis,Objeto da contabilidade
+PCPB21_AGT,71,CONT,Balanço patrimonial e patrimônio,Balancete e equação patrimonial
+PCPB21_AGT,72,CONT,Escrituração e regime de competência,Variação cambial em compra no exterior
+PCPB21_AGT,73,CONT,Escrituração e regime de competência,Juros moratórios
+PCPB21_AGT,74,CONT,Escrituração e regime de competência,Tributos sobre mercadorias (lucro presumido)
+PCPB21_AGT,75,CONT,Escrituração e regime de competência,Fatos contábeis modificativos
+PCPB21_AGT,76,CONT,Escrituração e regime de competência,Razão: movimento e saldos
+PCPB21_AGT,77,CONT,Balanço patrimonial e patrimônio,Balanço patrimonial
+PCPB21_AGT,78,CONT,DRE e DFC,DRE: ganho na venda de equipamento
+PCPB21_AGT,79,CONT,DRE e DFC,Fluxo de caixa
+PCPB21_AGT,80,CONT,Normas e conceitos contábeis,Perícia contábil (Resolução CFC 1.328)
+PCPE16_AGT,1,LP,Interpretação e compreensão de texto,Informações do texto sobre crime
+PCPE16_AGT,2,LP,Reescrita e correção de frases,Reescritura mantendo correção e sentido
+PCPE16_AGT,3,LP,Pontuação,Vírgula de aposto explicativo
+PCPE16_AGT,4,LP,Sintaxe e orações,Oração subordinada completiva nominal
+PCPE16_AGT,5,LP,Interpretação e compreensão de texto,Pacto pela Vida: razão do êxito
+PCPE16_AGT,6,LP,Sintaxe e orações,"Partícula ""se"" como índice de indeterminação"
+PCPE16_AGT,7,LP,"Coesão, coerência e conectores","Locução ""não só... como também"""
+PCPE16_AGT,8,LP,Morfologia e ortografia,Classificação morfossintática de advérbio
+PCPE16_AGT,9,LP,Redação oficial,"Manual de Redação: aviso, ofício, vocativo e fecho"
+PCPE16_AGT,10,LP,Redação oficial,"Manual de Redação: aviso, ofício, vocativo e fecho"
+PCPE16_AGT,11,LP,Redação oficial,"Manual de Redação: aviso, ofício, vocativo e fecho"
+PCPE16_AGT,12,LP,Redação oficial,"Manual de Redação: aviso, ofício, vocativo e fecho"
+PCPE16_AGT,13,INF,Planilhas (Excel/Calc),Excel: compartilhamento de pasta
+PCPE16_AGT,14,INF,"Internet, navegadores e e-mail",Google Chrome
+PCPE16_AGT,15,INF,Windows e sistema operacional,Windows 8.1: contas de usuário
+PCPE16_AGT,16,INF,Windows e sistema operacional,Linux: uso de CPU
+PCPE16_AGT,17,INF,"Internet, navegadores e e-mail",Operadores de busca do Google
+PCPE16_AGT,18,INF,Editores de texto (Word/Writer),BrOffice Writer
+PCPE16_AGT,19,INF,Redes e nuvem,Armazenamento em nuvem
+PCPE16_AGT,20,INF,Windows e sistema operacional,Windows: pastas
+PCPE16_AGT,21,DC,Teoria da Constituição,Poder constituinte
+PCPE16_AGT,22,DC,Direitos e garantias fundamentais e remédios,Direitos e garantias fundamentais
+PCPE16_AGT,23,DC,Princípios fundamentais e outros,Princípios das relações internacionais
+PCPE16_AGT,24,DC,"Poderes, processo legislativo e controle",Responsabilidade do presidente da República
+PCPE16_AGT,25,DC,Teoria da Constituição,Eficácia das normas constitucionais
+PCPE16_AGT,26,DC,Organização do Estado e competências,Organização político-administrativa
+PCPE16_AGT,27,DC,Administração pública (arts. 37 a 41),Administração pública (art. 37)
+PCPE16_AGT,28,DC,"Poderes, processo legislativo e controle",Processo legislativo
+PCPE16_AGT,29,DC,"Poderes, processo legislativo e controle",Conselho Nacional de Justiça
+PCPE16_AGT,30,DC,Organização do Estado e competências,CF e Constituição de Pernambuco
+PCPE16_AGT,31,DA,Princípios e serviços públicos,Fontes do direito administrativo
+PCPE16_AGT,32,DA,Atos e processo administrativo,Ato administrativo: conceito e elementos
+PCPE16_AGT,33,DA,Responsabilidade civil do Estado,Responsabilidade civil e direito de regresso
+PCPE16_AGT,34,DA,Poderes administrativos e abuso de poder,Poder de polícia e uso da força (prisão em flagrante)
+PCPE16_AGT,35,DA,Atos e processo administrativo,Revogação por conveniência (autotutela)
+PCPE16_AGT,36,LI,"Direitos, vantagens e afastamentos",Estatuto da Polícia Civil de Pernambuco
+PCPE16_AGT,37,DA,Licitações e contratos,"Licitações, contratos e convênios"
+PCPE16_AGT,38,DA,Princípios e serviços públicos,Serviços públicos e organização administrativa
+PCPE16_AGT,39,DA,Atos e processo administrativo,Lei 9.784/1999
+PCPE16_AGT,40,DA,Controle da Administração,Controle da administração
+PCPE16_AGT,41,DP,Princípios penais,Princípios do direito penal
+PCPE16_AGT,42,DP,Crimes contra o patrimônio,Estelionato (fraude bancária)
+PCPE16_AGT,43,DP,Teoria do crime,"Tipicidade, ilicitude e culpabilidade"
+PCPE16_AGT,44,DP,Culpabilidade e imputabilidade,Imputabilidade penal
+PCPE16_AGT,45,DP,"Iter criminis, tentativa e desistência",Desistência voluntária e concurso (caso)
+PCPE16_AGT,46,DP,Crimes contra o patrimônio,Crimes contra o patrimônio (caso)
+PCPE16_AGT,47,DP,Crimes contra a pessoa,Crimes contra a pessoa
+PCPE16_AGT,48,DP,Crimes contra a pessoa,Violação de domicílio e lesão (ex-cônjuges)
+PCPE16_AGT,49,DP,Crimes contra a Administração Pública e a Justiça,Crimes contra a administração pública
+PCPE16_AGT,50,LPE,Lei de Tortura,Tortura por policiais militares (confissão)
+PCPE16_AGT,51,DPP,Inquérito policial e investigação,Cadáver e providências da autoridade policial
+PCPE16_AGT,52,DPP,Competência,Competência: homicídio em navio
+PCPE16_AGT,53,DPP,Inquérito policial e investigação,Inquérito policial
+PCPE16_AGT,54,DPP,Ação penal,Ação penal
+PCPE16_AGT,55,DPP,Competência,Competência
+PCPE16_AGT,56,DPP,Provas e busca e apreensão,Produção de provas
+PCPE16_AGT,57,DPP,Lei processual e princípios,Sujeitos processuais
+PCPE16_AGT,58,DPP,"Prisão preventiva, cautelares e liberdade provisória","Prisão, liberdade provisória e cautelares"
+PCPE16_AGT,59,DPP,Habeas corpus e recursos,Habeas corpus
+PCPE16_AGT,60,DPP,Inquérito policial e investigação,Investigação criminal
+PCRO22_AGT,1,LP,Interpretação e compreensão de texto,Posição do autor
+PCRO22_AGT,2,LP,"Coesão, coerência e conectores","Função do termo ""ainda"" na argumentação"
+PCRO22_AGT,3,LP,Interpretação e compreensão de texto,Sentido de trecho do texto
+PCRO22_AGT,4,LP,Verbos e vozes verbais,Tempo e modo de formas verbais
+PCRO22_AGT,5,LP,"Coesão, coerência e conectores",Relações coesivas
+PCRO22_AGT,6,LP,Tipologia e gêneros textuais,Gênero textual pela linguagem
+PCRO22_AGT,7,LP,"Semântica, vocabulário e figuras",Sinônimo de vocábulo
+PCRO22_AGT,8,LP,Reescrita e correção de frases,Substituição de vocábulos e correção
+PCRO22_AGT,9,LP,Interpretação e compreensão de texto,Interdependência entre tempo social e físico
+PCRO22_AGT,10,LP,Interpretação e compreensão de texto,Julgamento de sentidos do texto
+PCRO22_AGT,11,LP,Reescrita e correção de frases,Substituição de termo e correção gramatical
+PCRO22_AGT,12,LP,Reescrita e correção de frases,Proposta de reescrita de trecho
+PCRO22_AGT,13,LP,"Coesão, coerência e conectores","Conector ""porquanto"""
+PCRO22_AGT,14,LP,Pontuação,Emprego de aspas e travessões
+PCRO22_AGT,15,LP,Reescrita e correção de frases,"Reescrita de trecho com ""a despeito de"""
+PCRO22_AGT,16,RLM,Análise combinatória e conjuntos,Relação entre conjuntos
+PCRO22_AGT,17,RLM,Lógica proposicional e argumentação,Proposição que pode ser falsa
+PCRO22_AGT,18,RLM,Lógica proposicional e argumentação,Negação de proposição
+PCRO22_AGT,19,RLM,Probabilidade,Probabilidade de acerto aleatório
+PCRO22_AGT,20,RLM,Sequências e padrões,Padrão de vendas por dia (progressão)
+PCRO22_AGT,21,REG,"História, geografia e economia de Rondônia","História, geografia e economia de Rondônia"
+PCRO22_AGT,22,REG,"História, geografia e economia de Rondônia","História, geografia e economia de Rondônia"
+PCRO22_AGT,23,REG,"História, geografia e economia de Rondônia","História, geografia e economia de Rondônia"
+PCRO22_AGT,24,REG,"História, geografia e economia de Rondônia","História, geografia e economia de Rondônia"
+PCRO22_AGT,25,REG,"História, geografia e economia de Rondônia","História, geografia e economia de Rondônia"
+PCRO22_AGT,26,REG,"História, geografia e economia de Rondônia","História, geografia e economia de Rondônia"
+PCRO22_AGT,27,REG,"História, geografia e economia de Rondônia","História, geografia e economia de Rondônia"
+PCRO22_AGT,28,REG,"História, geografia e economia de Rondônia","História, geografia e economia de Rondônia"
+PCRO22_AGT,29,REG,"História, geografia e economia de Rondônia","História, geografia e economia de Rondônia"
+PCRO22_AGT,30,REG,"História, geografia e economia de Rondônia","História, geografia e economia de Rondônia"
+PCRO22_AGT,31,EST,Medidas de posição,Moda em amostra
+PCRO22_AGT,32,EST,Inferência estatística,Variância do estimador de proporção
+PCRO22_AGT,33,EST,Medidas de posição,Média e mediana em distribuição
+PCRO22_AGT,34,EST,Probabilidade,Análise combinatória/probabilidade (caso)
+PCRO22_AGT,35,EST,Amostragem,Amostragem e proporção
+PCRO22_AGT,36,INF,Redes e protocolos,DMZ e firewall
+PCRO22_AGT,37,INF,Segurança da informação,Malware (ransomware)
+PCRO22_AGT,38,INF,Windows e sistema operacional,Compartilhamento na nuvem no Explorador de Arquivos
+PCRO22_AGT,39,INF,Segurança da informação,Backup incremental
+PCRO22_AGT,40,INF,Editores de texto (Word/Writer),Word: orientação de página
+PCRO22_AGT,41,INF,Editores de texto (Word/Writer),Word: revisão e controle de alterações
+PCRO22_AGT,42,INF,Editores de texto (Word/Writer),Word: botão da barra de ferramentas
+PCRO22_AGT,43,INF,Editores de texto (Word/Writer),Word: recurso da barra de ferramentas
+PCRO22_AGT,44,INF,Windows e sistema operacional,Bloqueio de sessão
+PCRO22_AGT,45,INF,Segurança da informação,Backup de pastas selecionadas no Windows
+PCRO22_AGT,46,ADM,Funções e teoria da administração,Abordagens da administração
+PCRO22_AGT,47,ADM,Administração pública gerencial,Reforma de 1995
+PCRO22_AGT,48,ADM,Funções e teoria da administração,Planejamento
+PCRO22_AGT,49,ADM,Funções e teoria da administração,Planejamento: ferramentas permanentes
+PCRO22_AGT,50,ADM,Estrutura e organização,Estrutura organizacional e níveis de autoridade
+PCRO22_AGT,51,ADM,Gestão de pessoas e cultura organizacional,Captação de pessoas
+PCRO22_AGT,52,ADM,Gestão de pessoas e cultura organizacional,Gestão de talentos e competências
+PCRO22_AGT,53,ADM,Gestão de pessoas e cultura organizacional,Cultura organizacional
+PCRO22_AGT,54,DA,Organização administrativa,Administração direta e indireta (ANCINE e BACEN)
+PCRO22_AGT,55,DA,Licitações (Lei 14.133/2021),Lei 14.133/2021 (itens)
+PCRO22_AGT,56,CONT,Normas e conceitos contábeis,Estrutura conceitual: características qualitativas
+PCRO22_AGT,57,CONT,Balanço patrimonial e patrimônio,Balanço patrimonial
+PCRO22_AGT,58,CONT,Escrituração e regime de competência,Fato administrativo permutativo/modificativo
+PCRO22_AGT,59,CONT,Escrituração e regime de competência,Débitos e créditos
+PCRO22_AGT,60,CONT,Escrituração e regime de competência,Classificação de contas
+PCRO22_AGT,61,CONT,Escrituração e regime de competência,Registro de compra de veículo à vista
+PCRO22_AGT,62,CONT,Escrituração e regime de competência,Conciliação bancária
+PCRO22_AGT,63,CONT,Normas e conceitos contábeis,CPC 26: demonstrações contábeis
+PCRO22_AGT,64,CONT,DRE e DFC,Demonstração do resultado
+PCRO22_AGT,65,DFT,Orçamento público,Estágios da despesa orçamentária
+PCRO22_AGT,66,DPP,"Prisão preventiva, cautelares e liberdade provisória",Prisão preventiva
+PCRO22_AGT,67,DPP,Prisão em flagrante,Prisão em flagrante
+PCRO22_AGT,68,DPP,"Prisão preventiva, cautelares e liberdade provisória",Cautelares diversas da prisão (extorsão)
+PCRO22_AGT,69,DP,Concurso de pessoas,Autoria colateral
+PCRO22_AGT,70,DP,Ilicitude e excludentes,Excludentes de ilicitude
+PCRO22_AGT,71,DPP,Prisão em flagrante,Prisão em flagrante e violência doméstica
+PCRO22_AGT,72,DPP,"Prisão preventiva, cautelares e liberdade provisória",Prisão cautelar
+PCRO22_AGT,73,DPP,Inquérito policial e investigação,Inquérito policial
+PCRO22_AGT,74,DP,Concurso de pessoas,Concurso de pessoas
+PCRO22_AGT,75,DP,Crimes contra a Administração Pública e a Justiça,Crimes contra a administração pública
+PCRO22_AGT,76,DH,Sistema interamericano,Convenção Americana de Direitos Humanos
+PCRO22_AGT,77,DH,Sistema interamericano,Convenção Americana de Direitos Humanos
+PCRO22_AGT,78,DC,Direitos e garantias fundamentais e remédios,Trabalhadores domésticos
+PCRO22_AGT,79,DC,Direitos e garantias fundamentais e remédios,Aplicação imediata dos direitos fundamentais
+PCRO22_AGT,80,DC,Princípios fundamentais e outros,Símbolos da República
+PCRO22_AGT,81,DC,Direitos e garantias fundamentais e remédios,Trabalho do menor
+PCRO22_AGT,82,DC,Ordem social,Ações gratuitas (ordem social)
+PCRO22_AGT,83,DC,Direitos e garantias fundamentais e remédios,Créditos trabalhistas e prescrição
+PCRO22_AGT,84,DC,Ordem social,Ordem social (itens)
+PCRO22_AGT,85,DC,Direitos políticos e partidos,Elegibilidade do militar
+PCRO22_AGT,86,LI,Regime disciplinar,Estatuto da Polícia Civil de Rondônia
+PCRO22_AGT,87,LI,Regime jurídico dos servidores estaduais,Regime jurídico dos servidores civis de Rondônia
+PCRO22_AGT,88,DA,Bens públicos e intervenção na propriedade,Dever de gerir e conservar bens públicos
+PCRO22_AGT,89,DA,Organização administrativa,Descentralização por lei
+PCRO22_AGT,90,DA,Poderes administrativos e abuso de poder,Poder regulamentar (decreto)
+PCRO22_AGT,91,DA,Atos e processo administrativo,Atos normativos gerais
+PCRO22_AGT,92,DA,Agentes públicos e regime disciplinar,Natureza jurídica do cargo de delegado
+PCRO22_AGT,93,DA,Poderes administrativos e abuso de poder,Atributos do poder de polícia
+PCRO22_AGT,94,DA,Organização administrativa,Órgão público
+PCRO22_AGT,95,LI,Regime disciplinar,Estatuto da Polícia Civil de Rondônia: prazos
+PCRO22_AGT,96,ML,Tanatologia,Cronotanatognose e identificação
+PCRO22_AGT,97,ML,Traumatologia e balística,Traumatologia forense
+PCRO22_AGT,98,ML,Sexologia forense,Conjunção carnal e perícia
+PCRO22_AGT,99,ML,Asfixias e causa jurídica da morte,Local de encontro de cadáver
+PCRO22_AGT,100,ML,Infanticídio e aborto,Infanticídio
+PCGO16_AGT,1,LP,Interpretação e compreensão de texto,Poder de polícia no texto
+PCGO16_AGT,2,LP,Gramática – outros,Aspectos linguísticos do texto (vírgula)
+PCGO16_AGT,3,LP,"Coesão, coerência e conectores",Coesão e tempos verbais
+PCGO16_AGT,4,LP,Gramática – outros,"Termos, ideias e ortografia"
+PCGO16_AGT,5,LP,Reescrita e correção de frases,Reescrita de trecho sobre educação e criminalidade
+PCGO16_AGT,6,LP,"Semântica, vocabulário e figuras","Sentido de ""aversão"""
+PCGO16_AGT,7,LP,Sintaxe e orações,"Função da oração introduzida por ""que"""
+PCGO16_AGT,8,LP,Reescrita e correção de frases,"Reescrita de período com ""acredita-se"""
+PCGO16_AGT,9,REG,"História, geografia e economia de Goiás","História, geografia e economia de Goiás"
+PCGO16_AGT,10,REG,"História, geografia e economia de Goiás","História, geografia e economia de Goiás"
+PCGO16_AGT,11,REG,"História, geografia e economia de Goiás","História, geografia e economia de Goiás"
+PCGO16_AGT,12,REG,"História, geografia e economia de Goiás","História, geografia e economia de Goiás"
+PCGO16_AGT,13,REG,"História, geografia e economia de Goiás","História, geografia e economia de Goiás"
+PCGO16_AGT,14,REG,"História, geografia e economia de Goiás","História, geografia e economia de Goiás"
+PCGO16_AGT,15,INF,Windows e sistema operacional,Informática: sistema operacional
+PCGO16_AGT,16,INF,Segurança da informação,Segurança da informação
+PCGO16_AGT,17,INF,Segurança da informação,Backup
+PCGO16_AGT,18,INF,"Internet, navegadores e e-mail",Internet e correio eletrônico
+PCGO16_AGT,19,INF,Editores de texto e planilhas,Editores e planilhas
+PCGO16_AGT,20,INF,Redes e nuvem,Redes e nuvem
+PCGO16_AGT,21,LPE,Outras leis especiais,Retenção de documento
+PCGO16_AGT,22,LPE,ECA – crimes,ECA: infrações penais
+PCGO16_AGT,23,LPE,ECA – crimes,ECA: infrações penais
+PCGO16_AGT,24,LPE,Estatuto do Idoso,Estatuto do Idoso
+PCGO16_AGT,25,LPE,Interceptação telefônica,Lei 9.296/1996
+PCGO16_AGT,26,DPP,"Prisão preventiva, cautelares e liberdade provisória",Fiança
+PCGO16_AGT,27,DEL,Crimes eleitorais,Crimes eleitorais
+PCGO16_AGT,28,LPE,Estatuto do Idoso,Estatuto do Idoso
+PCGO16_AGT,29,LPE,Crimes contra o sistema financeiro,Lei 7.492/1986
+PCGO16_AGT,30,LPE,Crimes contra o sistema financeiro,Lei 7.492/1986
+PCGO16_AGT,31,DEL,Crimes eleitorais,Crimes eleitorais
+PCGO16_AGT,32,LPE,ECA – crimes,ECA: infrações penais
+PCGO16_AGT,33,DH,Sistema global (ONU) e tratados,Declaração Universal dos Direitos Humanos
+PCGO16_AGT,34,LPE,Execução Penal (LEP),Lei de Execução Penal
+PCGO16_AGT,35,LPE,Execução Penal (LEP),Lei de Execução Penal
+PCGO16_AGT,36,LPE,Execução Penal (LEP),Lei de Execução Penal
+PCGO16_AGT,37,LPE,Execução Penal (LEP),Lei de Execução Penal
+PCGO16_AGT,38,LPE,Juizados Especiais Criminais,Lei 9.099/1995
+PCGO16_AGT,39,LPE,Juizados Especiais Criminais,Lei 9.099/1995
+PCGO16_AGT,40,LPE,Juizados Especiais Criminais,Lei 9.099/1995
+PCGO16_AGT,41,LPE,Juizados Especiais Criminais,Lei 9.099/1995
+PCGO16_AGT,42,LPE,Execução Penal (LEP),Lei de Execução Penal
+PCGO16_AGT,43,LPE,Outras leis especiais,Crimes contra a economia popular
+PCGO16_AGT,44,LPE,Outras leis especiais,Crimes contra as relações de consumo (CDC)
+PCGO16_AGT,45,LI,Organização e atribuições,Lei Orgânica da Polícia Civil de Goiás
+PCGO16_AGT,46,LI,Organização e atribuições,Lei Orgânica da Polícia Civil de Goiás
+PCGO16_AGT,47,LI,Organização e atribuições,Lei Orgânica da Polícia Civil de Goiás
+PCGO16_AGT,48,LI,"Carreira, provimento e promoção",Regime jurídico dos servidores de Goiás
+PCGO16_AGT,49,LI,Regime disciplinar,Regime jurídico dos servidores de Goiás
+PCGO16_AGT,50,LI,"Carreira, provimento e promoção",Regime jurídico dos servidores de Goiás
+PCGO16_AGT,51,DC,Direitos e garantias fundamentais e remédios,Inviolabilidade de domicílio
+PCGO16_AGT,52,DC,Administração pública (arts. 37 a 41),Perda do cargo do servidor estável
+PCGO16_AGT,53,DC,Organização do Estado e competências,Competência privativa da União
+PCGO16_AGT,54,DC,"Poderes, processo legislativo e controle",Súmula vinculante
+PCGO16_AGT,55,DC,"Poderes, processo legislativo e controle",Medidas provisórias
+PCGO16_AGT,56,DA,Atos e processo administrativo,Ato de aposentadoria (classificação)
+PCGO16_AGT,57,DA,Organização administrativa,"Estado, governo e administração pública"
+PCGO16_AGT,58,DA,Organização administrativa,Administração direta da União
+PCGO16_AGT,59,DA,Poderes administrativos e abuso de poder,Poderes administrativos e abuso de poder
+PCGO16_AGT,60,DA,Controle da Administração,Controle da administração
+PCGO16_AGT,61,DP,Crimes contra a dignidade sexual,Estupro de vulnerável e cárcere (caso)
+PCGO16_AGT,62,DP,Princípios penais,Legalidade e exclusão da culpabilidade
+PCGO16_AGT,63,DP,Crimes contra a dignidade sexual,Violação sexual de ex-cônjuge (caso)
+PCGO16_AGT,64,LPE,Lei de Tortura,Lei 9.455/1997
+PCGO16_AGT,65,LPE,Lei Maria da Penha,Lei 11.340/2006
+PCGO16_AGT,66,DPP,Inquérito policial e investigação,Inquérito policial: arquivamento
+PCGO16_AGT,67,DPP,Provas e busca e apreensão,Provas no processo penal
+PCGO16_AGT,68,DPP,Provas e busca e apreensão,Inquérito e instrução: livre convencimento
+PCGO16_AGT,69,DPP,Prisão em flagrante,Roubo: flagrante e nota de culpa (caso)
+PCGO16_AGT,70,DPP,"Prisão preventiva, cautelares e liberdade provisória","Extorsão: preventiva, temporária e cautelares"
+PCPB21_ESC,1,LP,Interpretação e compreensão de texto,Ideias do texto sobre a linguagem
+PCPB21_ESC,2,LP,"Coesão, coerência e conectores","Substituição da conjunção ""como"""
+PCPB21_ESC,3,LP,Sintaxe e orações,"Classificação da partícula ""se"""
+PCPB21_ESC,4,LP,Tipologia e gêneros textuais,Tipologia textual predominante
+PCPB21_ESC,5,LP,Interpretação e compreensão de texto,Ideias do texto sobre o herói
+PCPB21_ESC,6,LP,"Semântica, vocabulário e figuras",Significado de advérbio de intensidade
+PCPB21_ESC,7,LP,Redação oficial,"Expediente oficial: forma, finalidade e linguagem"
+PCPB21_ESC,8,LP,Redação oficial,"Expediente oficial: forma, finalidade e linguagem"
+PCPB21_ESC,9,RLM,Razão e proporção,Problema de proporção e preços
+PCPB21_ESC,10,RLM,Lógica proposicional e argumentação,Argumento lógico
+PCPB21_ESC,11,RLM,Lógica proposicional e argumentação,Tabela-verdade
+PCPB21_ESC,12,EST,Probabilidade,Densidade de variável contínua
+PCPB21_ESC,13,EST,Inferência estatística,Estimador não viesado
+PCPB21_ESC,14,EST,Amostragem,Amostragem estratificada
+PCPB21_ESC,15,DC,Nacionalidade,Perda da nacionalidade por fraude
+PCPB21_ESC,16,DC,Direitos e garantias fundamentais e remédios,Presunção de inocência
+PCPB21_ESC,17,DC,Direitos e garantias fundamentais e remédios,"Greve, sindicalização e associação"
+PCPB21_ESC,18,DA,Licitações e contratos,Sociedade de economia mista e contratação
+PCPB21_ESC,19,LI,Regime disciplinar,Regime disciplinar do policial civil (PB): infrações e sanções
+PCPB21_ESC,20,DA,Agentes públicos e regime disciplinar,Invalidação judicial de demissão
+PCPB21_ESC,21,DP,Crimes contra o patrimônio,Roubo e extorsão (simulacro de arma)
+PCPB21_ESC,22,DP,Crimes contra a pessoa,Lesão corporal em violência doméstica
+PCPB21_ESC,23,DP,Crimes contra a dignidade sexual,Estupro de vulnerável (adolescentes)
+PCPB21_ESC,24,DP,Crimes contra o patrimônio,Roubo com arma de fogo
+PCPB21_ESC,25,DP,Crimes contra a Administração Pública e a Justiça,Bem apreendido por mandado cível
+PCPB21_ESC,26,DP,Teoria do crime,"Tipicidade, ilicitude e culpabilidade"
+PCPB21_ESC,27,DP,Concurso de pessoas,Sujeito ativo e concurso de agentes
+PCPB21_ESC,28,DP,Crimes contra a dignidade sexual,Crimes contra a dignidade sexual
+PCPB21_ESC,29,DP,Crimes contra o patrimônio,Crimes contra o patrimônio
+PCPB21_ESC,30,DP,Culpabilidade e imputabilidade,Culpabilidade
+PCPB21_ESC,31,DPP,Inquérito policial e investigação,Inquérito policial
+PCPB21_ESC,32,DPP,Inquérito policial e investigação,Inquérito policial e CPP
+PCPB21_ESC,33,DPP,Inquérito policial e investigação,Arquivamento do inquérito
+PCPB21_ESC,34,DPP,Controle externo da atividade policial,Controle externo da atividade policial
+PCPB21_ESC,35,DPP,Provas e busca e apreensão,Provas em matéria penal
+PCPB21_ESC,36,DPP,Cadeia de custódia,Inovações da Lei 13.964/2019
+PCPB21_ESC,37,DPP,Provas e busca e apreensão,Exame de corpo de delito
+PCPB21_ESC,38,DPP,Provas e busca e apreensão,Busca e apreensão
+PCPB21_ESC,39,DPP,Prisão em flagrante,Prisão em flagrante
+PCPB21_ESC,40,LPE,Prisão temporária,Prisão temporária
+PCPB21_ESC,41,LPE,Lei de Tortura,Tortura por policial civil
+PCPB21_ESC,42,LPE,Interceptação telefônica,Lei 9.296/1996
+PCPB21_ESC,43,LPE,Lei Maria da Penha,Violência doméstica (caso)
+PCPB21_ESC,44,LPE,Estatuto do Desarmamento,Lei 10.826/2003
+PCPB21_ESC,45,LPE,Lei de Drogas,Tráfico e associação (caso)
+PCPB21_ESC,46,LPE,Identificação criminal,Identificação criminal de preso em flagrante
+PCPB21_ESC,47,LPE,Estatuto do Idoso,Crimes contra o idoso (caso)
+PCPB21_ESC,48,LPE,Organizações Criminosas,Lei 12.850/2013
+PCPB21_ESC,49,LPE,Abuso de Autoridade,Lei 13.869/2019 (itens)
+PCPB21_ESC,50,LPE,ECA – crimes,Pornografia infantil (caso)
+PCPB21_ESC,51,LPE,Lei de Drogas,Posse de cocaína (caso)
+PCPB21_ESC,52,LPE,Estatuto do Desarmamento,Posse de arma (caso)
+PCPB21_ESC,53,INF,"Internet, navegadores e e-mail",Sítio institucional (intranet/extranet)
+PCPB21_ESC,54,INF,Programação,Python: tipagem dinâmica
+PCPB21_ESC,55,INF,Redes e protocolos,Camada de aplicação (OSI)
+PCPB21_ESC,56,INF,"Banco de dados, IA e software",Banco de dados: operações CRUD
+PCPB21_ESC,57,INF,"Banco de dados, IA e software",Big data: gestão dos dados
+PCPB21_ESC,58,INF,Redes e nuvem,Modelo de nuvem (SaaS)
+PCPB21_ESC,59,INF,Segurança da informação,Vírus polimórfico
+PCPB21_ESC,60,INF,Redes e protocolos,Camada de transporte (TCP/IP)
+PCPB21_ESC,61,INF,Editores de texto (Word/Writer),Metadados em arquivos de texto
+PCPB21_ESC,62,INF,Planilhas (Excel/Calc),Referência fixa de célula
+PCPB21_ESC,63,INF,"Banco de dados, IA e software",Aprendizado de máquina (agente computacional)
+PCPB21_ESC,64,INF,"Banco de dados, IA e software",Banco relacional: normalização
+PCPB21_ESC,65,INF,"Banco de dados, IA e software",Mineração de dados: coleta
+PCPB21_ESC,66,INF,Redes e protocolos,Intranet/extranet
+PCPB21_ESC,67,ARQ,Gestão documental e ciclo vital,Análise tipológica de documentos
+PCPB21_ESC,68,ARQ,Legislação e preservação,Microfilmagem
+PCPB21_ESC,69,ARQ,Gestão documental e ciclo vital,Diagnóstico da situação arquivística
+PCPB21_ESC,70,ARQ,Gestão documental e ciclo vital,Intervenções arquivísticas
+PCPB21_ESC,71,ARQ,Gestão documental e ciclo vital,Gestão de documentos
+PCPB21_ESC,72,ARQ,Legislação e preservação,NOBRADE
+PCPB21_ESC,73,ARQ,Legislação e preservação,Normas internacionais de arquivo
+PCPB21_ESC,74,ARQ,Gestão documental e ciclo vital,Terminologia arquivística
+PCPB21_ESC,75,ARQ,Gestão documental e ciclo vital,Funções arquivísticas
+PCPB21_ESC,76,ARQ,Gestão documental e ciclo vital,Função de classificação/descrição
+PCPB21_ESC,77,ARQ,Legislação e preservação,Política nacional de arquivos
+PCPB21_ESC,78,ARQ,Legislação e preservação,Sistema de arquivos
+PCPB21_ESC,79,ARQ,Gestão documental e ciclo vital,Protocolo e arquivamento
+PCPB21_ESC,80,ARQ,Legislação e preservação,Acesso à informação
+PCPE16_ESC,1,LP,Interpretação e compreensão de texto,Informações do texto sobre crime
+PCPE16_ESC,2,LP,Reescrita e correção de frases,Reescritura mantendo correção e sentido
+PCPE16_ESC,3,LP,Pontuação,Vírgula de aposto explicativo
+PCPE16_ESC,4,LP,Sintaxe e orações,Oração subordinada completiva nominal
+PCPE16_ESC,5,LP,Interpretação e compreensão de texto,Pacto pela Vida: razão do êxito
+PCPE16_ESC,6,LP,Sintaxe e orações,"Partícula ""se"" como índice de indeterminação"
+PCPE16_ESC,7,LP,"Coesão, coerência e conectores","Locução ""não só... como também"""
+PCPE16_ESC,8,LP,Morfologia e ortografia,Classificação morfossintática de advérbio
+PCPE16_ESC,9,LP,Redação oficial,"Manual de Redação: aviso, ofício, vocativo e fecho"
+PCPE16_ESC,10,LP,Redação oficial,"Manual de Redação: aviso, ofício, vocativo e fecho"
+PCPE16_ESC,11,LP,Redação oficial,"Manual de Redação: aviso, ofício, vocativo e fecho"
+PCPE16_ESC,12,LP,Redação oficial,"Manual de Redação: aviso, ofício, vocativo e fecho"
+PCPE16_ESC,13,INF,Planilhas (Excel/Calc),Excel: compartilhamento de pasta
+PCPE16_ESC,14,INF,"Internet, navegadores e e-mail",Google Chrome
+PCPE16_ESC,15,INF,Windows e sistema operacional,Windows 8.1: contas de usuário
+PCPE16_ESC,16,INF,Windows e sistema operacional,Linux: uso de CPU
+PCPE16_ESC,17,INF,"Internet, navegadores e e-mail",Operadores de busca do Google
+PCPE16_ESC,18,INF,Editores de texto (Word/Writer),BrOffice Writer
+PCPE16_ESC,19,INF,Redes e nuvem,Armazenamento em nuvem
+PCPE16_ESC,20,INF,Windows e sistema operacional,Windows: pastas
+PCPE16_ESC,21,DC,Direitos e garantias fundamentais e remédios,Certidão negada por autoridade (remédio cabível)
+PCPE16_ESC,22,DC,Teoria da Constituição,Aplicabilidade das normas constitucionais
+PCPE16_ESC,23,DC,Funções essenciais à Justiça,Ministério Público: funções institucionais
+PCPE16_ESC,24,DC,Segurança pública (art. 144) e defesa do Estado,Defesa do Estado e segurança pública (CF e CE-PE)
+PCPE16_ESC,25,DC,"Poderes, processo legislativo e controle",Processo legislativo (itens)
+PCPE16_ESC,26,DC,Funções essenciais à Justiça,Defensoria e advocacia pública
+PCPE16_ESC,27,DC,"Poderes, processo legislativo e controle",Poder Judiciário e competências
+PCPE16_ESC,28,DC,Direitos e garantias fundamentais e remédios,Direitos e garantias fundamentais
+PCPE16_ESC,29,DC,Administração pública (arts. 37 a 41),Acumulação de cargos públicos
+PCPE16_ESC,30,DC,"Poderes, processo legislativo e controle",Poder Executivo (presidente da República)
+PCPE16_ESC,31,DA,Princípios e serviços públicos,Conceitos de direito e administração pública
+PCPE16_ESC,32,DA,Atos e processo administrativo,Atos administrativos
+PCPE16_ESC,33,DA,Atos e processo administrativo,Atos administrativos (continuação)
+PCPE16_ESC,34,DA,Princípios e serviços públicos,Administração pública: princípios
+PCPE16_ESC,35,DA,Controle da Administração,Controle dos atos e contratos
+PCPE16_ESC,36,DA,Princípios e serviços públicos,Serviços públicos
+PCPE16_ESC,37,DA,Organização administrativa,Administração direta e indireta
+PCPE16_ESC,38,DA,Licitações e contratos,Licitação e contratos
+PCPE16_ESC,39,DA,Improbidade administrativa,Improbidade administrativa
+PCPE16_ESC,40,DA,Princípios e serviços públicos,Direito administrativo (geral)
+PCPE16_ESC,41,DP,Lei penal no tempo e no espaço,Crime permanente e lei penal no tempo
+PCPE16_ESC,42,DP,"Iter criminis, tentativa e desistência",Consumação e tentativa
+PCPE16_ESC,43,DP,Culpabilidade e imputabilidade,Imputabilidade penal
+PCPE16_ESC,44,DP,Concurso de pessoas,Concurso de pessoas
+PCPE16_ESC,45,DP,Crimes contra a pessoa,Crimes contra a pessoa e imputabilidade
+PCPE16_ESC,46,DP,Crimes contra a pessoa,Crimes contra a pessoa e o patrimônio
+PCPE16_ESC,47,DP,Crimes contra a dignidade sexual,Dignidade sexual e crimes contra a família
+PCPE16_ESC,48,DP,Crimes contra a Administração Pública e a Justiça,Crimes contra a administração pública
+PCPE16_ESC,49,DP,Aplicação da pena,Penas restritivas de direitos
+PCPE16_ESC,50,LPE,Abuso de Autoridade,Lei 4.898/1965 (revogada pela Lei 13.869/2019)
+PCPE16_ESC,51,DPP,Inquérito policial e investigação,Inquérito policial
+PCPE16_ESC,52,DPP,Inquérito policial e investigação,Arquivamento do inquérito
+PCPE16_ESC,53,DPP,Ação penal,Ação penal pública incondicionada
+PCPE16_ESC,54,DPP,Competência,Competência pelo lugar da infração
+PCPE16_ESC,55,DPP,Provas e busca e apreensão,Exame de corpo de delito
+PCPE16_ESC,56,DPP,Provas e busca e apreensão,Confissão
+PCPE16_ESC,57,LPE,Prisão temporária,Prisão temporária
+PCPE16_ESC,58,DPP,"Prisão preventiva, cautelares e liberdade provisória",Prisão preventiva
+PCPE16_ESC,59,DPP,Inquérito policial e investigação,Lei 12.830/2013 (investigação criminal)
+PCPE16_ESC,60,DPP,Provas e busca e apreensão,Interrogatório do acusado
+PCGO16_ESC,1,LP,Interpretação e compreensão de texto,Poder de polícia no texto
+PCGO16_ESC,2,LP,Gramática – outros,Aspectos linguísticos do texto (vírgula)
+PCGO16_ESC,3,LP,"Coesão, coerência e conectores",Coesão e tempos verbais
+PCGO16_ESC,4,LP,Gramática – outros,"Termos, ideias e ortografia"
+PCGO16_ESC,5,LP,Reescrita e correção de frases,Reescrita de trecho sobre educação e criminalidade
+PCGO16_ESC,6,LP,"Semântica, vocabulário e figuras","Sentido de ""aversão"""
+PCGO16_ESC,7,LP,Sintaxe e orações,"Função da oração introduzida por ""que"""
+PCGO16_ESC,8,LP,Reescrita e correção de frases,"Reescrita de período com ""acredita-se"""
+PCGO16_ESC,9,REG,"História, geografia e economia de Goiás","História, geografia e economia de Goiás"
+PCGO16_ESC,10,REG,"História, geografia e economia de Goiás","História, geografia e economia de Goiás"
+PCGO16_ESC,11,REG,"História, geografia e economia de Goiás","História, geografia e economia de Goiás"
+PCGO16_ESC,12,REG,"História, geografia e economia de Goiás","História, geografia e economia de Goiás"
+PCGO16_ESC,13,REG,"História, geografia e economia de Goiás","História, geografia e economia de Goiás"
+PCGO16_ESC,14,REG,"História, geografia e economia de Goiás","História, geografia e economia de Goiás"
+PCGO16_ESC,15,INF,Windows e sistema operacional,Informática: sistema operacional
+PCGO16_ESC,16,INF,Segurança da informação,Segurança da informação
+PCGO16_ESC,17,INF,Segurança da informação,Backup
+PCGO16_ESC,18,INF,"Internet, navegadores e e-mail",Internet e correio eletrônico
+PCGO16_ESC,19,INF,Editores de texto e planilhas,Editores e planilhas
+PCGO16_ESC,20,INF,Redes e nuvem,Redes e nuvem
+PCGO16_ESC,21,LPE,Outras leis especiais,Retenção de documento
+PCGO16_ESC,22,LPE,ECA – crimes,ECA: infrações penais
+PCGO16_ESC,23,LPE,ECA – crimes,ECA: infrações penais
+PCGO16_ESC,24,LPE,Estatuto do Idoso,Estatuto do Idoso
+PCGO16_ESC,25,LPE,Interceptação telefônica,Lei 9.296/1996
+PCGO16_ESC,26,DPP,"Prisão preventiva, cautelares e liberdade provisória",Fiança
+PCGO16_ESC,27,DEL,Crimes eleitorais,Crimes eleitorais
+PCGO16_ESC,28,LPE,Estatuto do Idoso,Estatuto do Idoso
+PCGO16_ESC,29,LPE,Crimes contra o sistema financeiro,Lei 7.492/1986
+PCGO16_ESC,30,LPE,Crimes contra o sistema financeiro,Lei 7.492/1986
+PCGO16_ESC,31,DEL,Crimes eleitorais,Crimes eleitorais
+PCGO16_ESC,32,LPE,ECA – crimes,ECA: infrações penais
+PCGO16_ESC,33,DH,Sistema global (ONU) e tratados,Declaração Universal dos Direitos Humanos
+PCGO16_ESC,34,LPE,Execução Penal (LEP),Lei de Execução Penal
+PCGO16_ESC,35,LPE,Execução Penal (LEP),Lei de Execução Penal
+PCGO16_ESC,36,LPE,Execução Penal (LEP),Lei de Execução Penal
+PCGO16_ESC,37,LPE,Execução Penal (LEP),Lei de Execução Penal
+PCGO16_ESC,38,LPE,Juizados Especiais Criminais,Lei 9.099/1995
+PCGO16_ESC,39,LPE,Juizados Especiais Criminais,Lei 9.099/1995
+PCGO16_ESC,40,LPE,Juizados Especiais Criminais,Lei 9.099/1995
+PCGO16_ESC,41,LPE,Juizados Especiais Criminais,Lei 9.099/1995
+PCGO16_ESC,42,LPE,Execução Penal (LEP),Lei de Execução Penal
+PCGO16_ESC,43,LPE,Outras leis especiais,Crimes contra a economia popular
+PCGO16_ESC,44,LPE,Outras leis especiais,Crimes contra as relações de consumo (CDC)
+PCGO16_ESC,45,LI,Organização e atribuições,Lei Orgânica da Polícia Civil de Goiás
+PCGO16_ESC,46,LI,Organização e atribuições,Lei Orgânica da Polícia Civil de Goiás
+PCGO16_ESC,47,LI,Organização e atribuições,Lei Orgânica da Polícia Civil de Goiás
+PCGO16_ESC,48,LI,"Carreira, provimento e promoção",Regime jurídico dos servidores de Goiás
+PCGO16_ESC,49,LI,Regime disciplinar,Regime jurídico dos servidores de Goiás
+PCGO16_ESC,50,LI,"Carreira, provimento e promoção",Regime jurídico dos servidores de Goiás
+PCGO16_ESC,51,DC,Princípios fundamentais e outros,Fundamentos da República
+PCGO16_ESC,52,DC,Direitos e garantias fundamentais e remédios,Direitos e garantias fundamentais
+PCGO16_ESC,53,DC,Administração pública (arts. 37 a 41),Administração pública (art. 37)
+PCGO16_ESC,54,DC,Funções essenciais à Justiça,Funções essenciais à Justiça e Poder Judiciário
+PCGO16_ESC,55,DC,"Poderes, processo legislativo e controle",Poder Legislativo
+PCGO16_ESC,56,DA,Agentes públicos e regime disciplinar,Investidura sem concurso (caso)
+PCGO16_ESC,57,DA,Atos e processo administrativo,"Invalidação, anulação e revogação de atos"
+PCGO16_ESC,58,DA,Improbidade administrativa,Enriquecimento ilícito (Lei 8.429)
+PCGO16_ESC,59,DA,Controle da Administração,Controle da administração
+PCGO16_ESC,60,DA,Controle da Administração,Controle administrativo
+PCGO16_ESC,61,DP,Princípios penais,Princípios constitucionais da lei penal
+PCGO16_ESC,62,DP,Teoria do crime,"Infração penal, ilicitude e culpabilidade"
+PCGO16_ESC,63,DP,Crimes contra o patrimônio,Tipificação de crimes e processamento
+PCGO16_ESC,64,LPE,Contravenções penais,Lei das Contravenções Penais
+PCGO16_ESC,65,LPE,Organizações Criminosas,Infiltração de agentes
+PCGO16_ESC,66,DPP,Inquérito policial e investigação,Inquérito policial
+PCGO16_ESC,67,DPP,Provas e busca e apreensão,Provas e meios de produção
+PCGO16_ESC,68,DPP,Provas e busca e apreensão,Prova pericial
+PCGO16_ESC,69,LPE,Prisão temporária,Prisão temporária
+PCGO16_ESC,70,DPP,Prisão em flagrante,Espécies de flagrante
+PCAL21_AGT,1,LP,Pontuação,Vírgula após adjunto adverbial
+PCAL21_AGT,2,LP,Tipologia e gêneros textuais,Tipologia dissertativo-expositiva
+PCAL21_AGT,3,LP,Interpretação e compreensão de texto,Consenso e prevenção no policiamento
+PCAL21_AGT,4,LP,Reescrita e correção de frases,Reescrita de período
+PCAL21_AGT,5,LP,Reescrita e correção de frases,Substituição de trecho do texto
+PCAL21_AGT,6,LP,Verbos e vozes verbais,Troca de forma verbal e sentido
+PCAL21_AGT,7,LP,Interpretação e compreensão de texto,Efetivo do programa Ronda no Bairro
+PCAL21_AGT,8,LP,Interpretação e compreensão de texto,Resultados do programa
+PCAL21_AGT,9,LP,"Semântica, vocabulário e figuras",Escolha lexical e realce de característica
+PCAL21_AGT,10,LP,Sintaxe e orações,Função sintática de trechos do primeiro parágrafo
+PCAL21_AGT,11,LP,Reescrita e correção de frases,Inserção de vocábulo e coerência
+PCAL21_AGT,12,LP,Pontuação,Vírgula e alteração de sentido
+PCAL21_AGT,13,LP,Reescrita e correção de frases,"Substituição por oração com ""para que"""
+PCAL21_AGT,14,LP,Interpretação e compreensão de texto,Folclore: caráter histórico
+PCAL21_AGT,15,LP,Argumentação,Recurso argumentativo: citação de autor
+PCAL21_AGT,16,LP,Sintaxe e orações,"Função do termo ""sem motivo"""
+PCAL21_AGT,17,LP,Concordância,"Substituição de ""há"" por ""existe"""
+PCAL21_AGT,18,LP,Pontuação,Supressão de vírgula e sentidos
+PCAL21_AGT,19,LP,Pronomes,"Referente do pronome ""o"""
+PCAL21_AGT,20,LP,Sintaxe e orações,"Função da oração com ""chegar"""
+PCAL21_AGT,21,ETI,Ética no serviço público,Objeto da ética
+PCAL21_AGT,22,ETI,Ética no serviço público,Ética e regras morais
+PCAL21_AGT,23,ETI,Ética no serviço público,Ética e legalidade no serviço público
+PCAL21_AGT,24,ETI,Ética no serviço público,"Ética, democracia e cidadania"
+PCAL21_AGT,25,ETI,Ética no serviço público,Ética e valores pessoais (Código de Ética do servidor de AL)
+PCAL21_AGT,26,ETI,Ética no serviço público,Decoro e princípios morais do servidor
+PCAL21_AGT,27,ETI,Ética no serviço público,Vedações ao servidor (Código de Ética)
+PCAL21_AGT,28,ETI,Ética no serviço público,Serviço excepcional gratuito e conflito de interesses
+PCAL21_AGT,29,ETI,Ética no serviço público,Comissão de Ética: decisões e sigilo
+PCAL21_AGT,30,ETI,Ética no serviço público,Escolha entre opções legais e bem comum
+PCAL21_AGT,31,DH,Sistema interamericano,Convenção Americana: finalidade da pena privativa de liberdade
+PCAL21_AGT,32,DH,Sistema interamericano,Convenção Americana: pena de morte
+PCAL21_AGT,33,DH,Sistema interamericano,Convenção Americana: direitos políticos
+PCAL21_AGT,34,DH,Sistema interamericano,Convenção Americana: liberdade pessoal do réu
+PCAL21_AGT,35,DH,Sistema interamericano,Convenção Americana: proibição da apologia ao ódio
+PCAL21_AGT,36,DH,Teoria geral e incorporação de tratados,Direitos humanos na CF: trabalho noturno do menor
+PCAL21_AGT,37,DH,Teoria geral e incorporação de tratados,Universalidade dos direitos humanos
+PCAL21_AGT,38,DH,Sistema global (ONU) e tratados,Declaração Universal dos Direitos Humanos
+PCAL21_AGT,39,DH,Teoria geral e incorporação de tratados,Mecanismos de garantia dos direitos humanos
+PCAL21_AGT,40,DH,Teoria geral e incorporação de tratados,Conceito de direitos humanos
+PCAL21_AGT,41,DH,Teoria geral e incorporação de tratados,Programa Nacional de Direitos Humanos
+PCAL21_AGT,42,DH,Teoria geral e incorporação de tratados,Direitos fundamentais na CF de 1988 e tratados
+PCAL21_AGT,43,INF,Redes e protocolos,Tipos de rede (MAN)
+PCAL21_AGT,44,INF,Redes e protocolos,Meios de transmissão (cabo coaxial)
+PCAL21_AGT,45,INF,"Internet, navegadores e e-mail",Pesquisa no Google
+PCAL21_AGT,46,INF,Redes e nuvem,Computação em nuvem
+PCAL21_AGT,47,INF,Windows e sistema operacional,Windows 10: nomes de arquivos
+PCAL21_AGT,48,INF,Windows e sistema operacional,Windows 10: criptografia de arquivo
+PCAL21_AGT,49,INF,Segurança da informação,Vírus e worms
+PCAL21_AGT,50,INF,Segurança da informação,Detecção heurística em antimalware
+PCAL21_AGT,51,DC,Segurança pública (art. 144) e defesa do Estado,Funções da polícia civil
+PCAL21_AGT,52,DA,Agentes públicos e regime disciplinar,Funções públicas e concurso
+PCAL21_AGT,53,DA,Poderes administrativos e abuso de poder,Abuso de poder e invalidação
+PCAL21_AGT,54,DA,Poderes administrativos e abuso de poder,Desvio de finalidade
+PCAL21_AGT,55,DA,Poderes administrativos e abuso de poder,Convalidação de conduta abusiva
+PCAL21_AGT,56,DA,Poderes administrativos e abuso de poder,Poder de polícia: discricionariedade
+PCAL21_AGT,57,DA,Poderes administrativos e abuso de poder,Poder disciplinar
+PCAL21_AGT,58,DA,Licitações e contratos,Dispensa de licitação
+PCAL21_AGT,59,DA,Licitações e contratos,Divulgação de aviso de contratação
+PCAL21_AGT,60,DA,Licitações e contratos,Publicidade e sigilo na licitação
+PCAL21_AGT,61,DA,Licitações e contratos,Fiscalização de obra
+PCAL21_AGT,62,DA,Organização administrativa,Desconcentração administrativa
+PCAL21_AGT,63,DA,Organização administrativa,Empresa pública: finalidade
+PCAL21_AGT,64,DA,Responsabilidade civil do Estado,Culpa concorrente da vítima
+PCAL21_AGT,65,DC,Direitos e garantias fundamentais e remédios,Liberdade de manifestação do pensamento
+PCAL21_AGT,66,DC,Direitos e garantias fundamentais e remédios,Inviolabilidade de domicílio
+PCAL21_AGT,67,DC,Direitos e garantias fundamentais e remédios,Garantias do investigado
+PCAL21_AGT,68,DC,Direitos e garantias fundamentais e remédios,Direito contra a autoincriminação
+PCAL21_AGT,69,DC,Direitos e garantias fundamentais e remédios,Prova ilícita
+PCAL21_AGT,70,DC,Nacionalidade,Opção pela nacionalidade brasileira
+PCAL21_AGT,71,DC,Direitos e garantias fundamentais e remédios,Comunicação da prisão
+PCAL21_AGT,72,DC,Administração pública (arts. 37 a 41),Greve de policiais civis
+PCAL21_AGT,73,DC,Segurança pública (art. 144) e defesa do Estado,Finalidades da segurança pública
+PCAL21_AGT,74,DC,Segurança pública (art. 144) e defesa do Estado,Competência da polícia federal e civil
+PCAL21_AGT,75,DC,Segurança pública (art. 144) e defesa do Estado,Competência (caso hipotético com militar)
+PCAL21_AGT,76,DC,Segurança pública (art. 144) e defesa do Estado,Defesa civil e preservação da ordem
+PCAL21_AGT,77,DP,Crimes contra a pessoa,Homicídio qualificado
+PCAL21_AGT,78,DP,Crimes contra a pessoa,Homicídio: conhecimento da idade da vítima
+PCAL21_AGT,79,DP,Crimes contra a pessoa,Infanticídio: coautoria
+PCAL21_AGT,80,DP,Crimes contra a pessoa,Ameaça
+PCAL21_AGT,81,DP,Crimes contra a pessoa,Ameaça em violência doméstica: ação penal
+PCAL21_AGT,82,DP,Crimes contra a pessoa,Induzimento ao suicídio
+PCAL21_AGT,83,DP,Crimes contra a pessoa,Lesão corporal gravíssima
+PCAL21_AGT,84,DP,Crimes contra a Administração Pública e a Justiça,Peculato-desvio
+PCAL21_AGT,85,DP,Crimes contra a Administração Pública e a Justiça,Facilitação de descaminho
+PCAL21_AGT,86,DP,Crimes contra a Administração Pública e a Justiça,Conceito de funcionário público
+PCAL21_AGT,87,DP,Crimes contra a Administração Pública e a Justiça,Funcionário público de alto escalão
+PCAL21_AGT,88,DP,Crimes contra o patrimônio,Furto mediante fraude
+PCAL21_AGT,89,DP,Crimes contra o patrimônio,Subtração de veículo em perseguição
+PCAL21_AGT,90,DP,Crimes contra o patrimônio,Furto de energia elétrica
+PCAL21_AGT,91,DP,Crimes contra o patrimônio,Latrocínio
+PCAL21_AGT,92,LPE,Lei Maria da Penha,Ameaça em contexto doméstico: ação pública
+PCAL21_AGT,93,LPE,Juizados Especiais Criminais,Menor potencial ofensivo e termo circunstanciado
+PCAL21_AGT,94,LPE,Juizados Especiais Criminais,Contravenção e lesão sem materialidade
+PCAL21_AGT,95,DPP,Inquérito policial e investigação,Inquérito instaurado por auto de flagrante
+PCAL21_AGT,96,DPP,Inquérito policial e investigação,Inquérito em município sem comarca
+PCAL21_AGT,97,DPP,Princípios processuais,Maus antecedentes e não culpabilidade
+PCAL21_AGT,98,DPP,Provas e busca e apreensão,Falsa identidade e autodefesa
+PCAL21_AGT,99,DPP,Denúncia,Denúncia sem exposição do fato
+PCAL21_AGT,100,DPP,Procedimentos,Defensor nomeado e prosseguimento do processo
+PCAL21_AGT,101,DPP,Provas e busca e apreensão,Condenação baseada no inquérito
+PCAL21_AGT,102,DPP,Inquérito policial e investigação,Inquérito em ação privada: requisição
+PCAL21_AGT,103,DPP,Inquérito policial e investigação,Inquérito em ação privada: equívoco
+PCAL21_AGT,104,DPP,Inquérito policial e investigação,Dispensa do inquérito
+PCAL21_AGT,105,DPP,Inquérito policial e investigação,Diligências requeridas pelo indiciado
+PCAL21_AGT,106,DPP,Inquérito policial e investigação,Lesão leve: representação e inquérito
+PCAL21_AGT,107,LI,"Carreira, provimento e promoção",Requisitos de ingresso no serviço público
+PCAL21_AGT,108,LI,"Direitos, vantagens e afastamentos",Adicionais de insalubridade e periculosidade
+PCAL21_AGT,109,LI,"Direitos, vantagens e afastamentos",Concessão e interrupção de férias/licenças
+PCAL21_AGT,110,LI,"Carreira, provimento e promoção",Investidura regular em cargo
+PCAL21_AGT,111,LI,"Carreira, provimento e promoção",Remoção de ofício
+PCAL21_AGT,112,REG,Constituição do Estado de Alagoas,Finalidades do Estado
+PCAL21_AGT,113,REG,Constituição do Estado de Alagoas,Iniciativa de leis
+PCAL21_AGT,114,REG,Constituição do Estado de Alagoas,Criação de cargos por lei
+PCAL21_AGT,115,REG,Constituição do Estado de Alagoas,Atribuições indelegáveis do governador
+PCAL21_AGT,116,REG,Constituição do Estado de Alagoas,Subordinação dos municípios
+PCAL21_AGT,117,LI,Regime disciplinar,Acumulação e exercício de outra atividade
+PCAL21_AGT,118,LI,Organização e atribuições,Precedência hierárquica na Polícia Civil
+PCAL21_AGT,119,LI,"Direitos, vantagens e afastamentos",Gratificação por serviço extraordinário
+PCAL21_AGT,120,LI,Organização e atribuições,Conselho Superior de Polícia
+PCAL21_ESC,1,LP,Pontuação,Vírgula após adjunto adverbial
+PCAL21_ESC,2,LP,Tipologia e gêneros textuais,Tipologia dissertativo-expositiva
+PCAL21_ESC,3,LP,Interpretação e compreensão de texto,Consenso e prevenção no policiamento
+PCAL21_ESC,4,LP,Reescrita e correção de frases,Reescrita de período
+PCAL21_ESC,5,LP,Reescrita e correção de frases,Substituição de trecho do texto
+PCAL21_ESC,6,LP,Verbos e vozes verbais,Troca de forma verbal e sentido
+PCAL21_ESC,7,LP,Interpretação e compreensão de texto,Efetivo do programa Ronda no Bairro
+PCAL21_ESC,8,LP,Interpretação e compreensão de texto,Resultados do programa
+PCAL21_ESC,9,LP,"Semântica, vocabulário e figuras",Escolha lexical e realce de característica
+PCAL21_ESC,10,LP,Sintaxe e orações,Função sintática de trechos do primeiro parágrafo
+PCAL21_ESC,11,LP,Reescrita e correção de frases,Inserção de vocábulo e coerência
+PCAL21_ESC,12,LP,Pontuação,Vírgula e alteração de sentido
+PCAL21_ESC,13,LP,Reescrita e correção de frases,"Substituição por oração com ""para que"""
+PCAL21_ESC,14,LP,Interpretação e compreensão de texto,Folclore: caráter histórico
+PCAL21_ESC,15,LP,Argumentação,Recurso argumentativo: citação de autor
+PCAL21_ESC,16,LP,Sintaxe e orações,"Função do termo ""sem motivo"""
+PCAL21_ESC,17,LP,Concordância,"Substituição de ""há"" por ""existe"""
+PCAL21_ESC,18,LP,Pontuação,Supressão de vírgula e sentidos
+PCAL21_ESC,19,LP,Pronomes,"Referente do pronome ""o"""
+PCAL21_ESC,20,LP,Sintaxe e orações,"Função da oração com ""chegar"""
+PCAL21_ESC,21,ETI,Ética no serviço público,Objeto da ética
+PCAL21_ESC,22,ETI,Ética no serviço público,Ética e regras morais
+PCAL21_ESC,23,ETI,Ética no serviço público,Ética e legalidade no serviço público
+PCAL21_ESC,24,ETI,Ética no serviço público,"Ética, democracia e cidadania"
+PCAL21_ESC,25,ETI,Ética no serviço público,Ética e valores pessoais (Código de Ética do servidor de AL)
+PCAL21_ESC,26,ETI,Ética no serviço público,Decoro e princípios morais do servidor
+PCAL21_ESC,27,ETI,Ética no serviço público,Vedações ao servidor (Código de Ética)
+PCAL21_ESC,28,ETI,Ética no serviço público,Serviço excepcional gratuito e conflito de interesses
+PCAL21_ESC,29,ETI,Ética no serviço público,Comissão de Ética: decisões e sigilo
+PCAL21_ESC,30,ETI,Ética no serviço público,Escolha entre opções legais e bem comum
+PCAL21_ESC,31,DH,Sistema interamericano,Convenção Americana: finalidade da pena privativa de liberdade
+PCAL21_ESC,32,DH,Sistema interamericano,Convenção Americana: pena de morte
+PCAL21_ESC,33,DH,Sistema interamericano,Convenção Americana: direitos políticos
+PCAL21_ESC,34,DH,Sistema interamericano,Convenção Americana: liberdade pessoal do réu
+PCAL21_ESC,35,DH,Sistema interamericano,Convenção Americana: proibição da apologia ao ódio
+PCAL21_ESC,36,DH,Teoria geral e incorporação de tratados,Direitos humanos na CF: trabalho noturno do menor
+PCAL21_ESC,37,DH,Teoria geral e incorporação de tratados,Universalidade dos direitos humanos
+PCAL21_ESC,38,DH,Sistema global (ONU) e tratados,Declaração Universal dos Direitos Humanos
+PCAL21_ESC,39,DH,Teoria geral e incorporação de tratados,Mecanismos de garantia dos direitos humanos
+PCAL21_ESC,40,DH,Teoria geral e incorporação de tratados,Conceito de direitos humanos
+PCAL21_ESC,41,DH,Teoria geral e incorporação de tratados,Programa Nacional de Direitos Humanos
+PCAL21_ESC,42,DH,Teoria geral e incorporação de tratados,Direitos fundamentais na CF de 1988 e tratados
+PCAL21_ESC,43,INF,Redes e protocolos,Tipos de rede (MAN)
+PCAL21_ESC,44,INF,Redes e protocolos,Meios de transmissão (cabo coaxial)
+PCAL21_ESC,45,INF,"Internet, navegadores e e-mail",Pesquisa no Google
+PCAL21_ESC,46,INF,Redes e nuvem,Computação em nuvem
+PCAL21_ESC,47,INF,Windows e sistema operacional,Windows 10: nomes de arquivos
+PCAL21_ESC,48,INF,Windows e sistema operacional,Windows 10: criptografia de arquivo
+PCAL21_ESC,49,INF,Segurança da informação,Vírus e worms
+PCAL21_ESC,50,INF,Segurança da informação,Detecção heurística em antimalware
+PCAL21_ESC,51,DA,Licitações e contratos,Contratação direta
+PCAL21_ESC,52,DA,Licitações e contratos,Vinculação ao edital
+PCAL21_ESC,53,DA,Licitações e contratos,Contratação de parente e princípios
+PCAL21_ESC,54,DA,Licitações e contratos,Modalidade leilão
+PCAL21_ESC,55,DA,Organização administrativa,Sociedade de economia mista
+PCAL21_ESC,56,DA,Poderes administrativos e abuso de poder,Poder de polícia
+PCAL21_ESC,57,DA,Poderes administrativos e abuso de poder,Poder hierárquico: ordem ilegal
+PCAL21_ESC,58,DA,Poderes administrativos e abuso de poder,Poder disciplinar
+PCAL21_ESC,59,DA,Controle da Administração,Mandado de segurança contra sanção
+PCAL21_ESC,60,DA,Responsabilidade civil do Estado,Responsabilidade do Estado
+PCAL21_ESC,61,DA,Responsabilidade civil do Estado,Requisitos da responsabilidade civil
+PCAL21_ESC,62,DA,Agentes públicos e regime disciplinar,Cargo em comissão
+PCAL21_ESC,63,DA,Atos e processo administrativo,Classificação dos atos
+PCAL21_ESC,64,DA,Atos e processo administrativo,Presunção de legitimidade
+PCAL21_ESC,65,DC,Direitos e garantias fundamentais e remédios,Interceptação telefônica e reserva de jurisdição
+PCAL21_ESC,66,DC,Direitos e garantias fundamentais e remédios,Inviolabilidade de domicílio
+PCAL21_ESC,67,DC,Direitos e garantias fundamentais e remédios,Prova ilícita
+PCAL21_ESC,68,DC,Direitos e garantias fundamentais e remédios,Direito ao silêncio
+PCAL21_ESC,69,DC,Direitos e garantias fundamentais e remédios,Comunicação da prisão ao juiz
+PCAL21_ESC,70,DC,Direitos e garantias fundamentais e remédios,Habeas corpus x mandado de segurança
+PCAL21_ESC,71,DC,Direitos e garantias fundamentais e remédios,Segurança como direito social
+PCAL21_ESC,72,DC,Nacionalidade,Perda da nacionalidade
+PCAL21_ESC,73,DC,Direitos políticos e partidos,Improbidade e direitos políticos
+PCAL21_ESC,74,DC,Segurança pública (art. 144) e defesa do Estado,Direção das polícias civis
+PCAL21_ESC,75,DC,Segurança pública (art. 144) e defesa do Estado,Competência da polícia civil
+PCAL21_ESC,76,DC,Administração pública (arts. 37 a 41),Remuneração por subsídio
+PCAL21_ESC,77,DP,Crimes contra a pessoa,Qualificadora (tipificação)
+PCAL21_ESC,78,DP,Crimes contra a pessoa,Lesão corporal em violência doméstica
+PCAL21_ESC,79,DP,Crimes contra a pessoa,Maus-tratos
+PCAL21_ESC,80,DP,Crimes contra a pessoa,Ameaça
+PCAL21_ESC,81,DP,Crimes contra a pessoa,Consentimento para o aborto
+PCAL21_ESC,82,DP,Crimes contra a pessoa,Calúnia
+PCAL21_ESC,83,DP,Crimes contra a pessoa,Injúria e retratação
+PCAL21_ESC,84,DP,Extinção da punibilidade e prescrição,Indulto
+PCAL21_ESC,85,DP,Extinção da punibilidade e prescrição,Indulto e crimes comuns
+PCAL21_ESC,86,DP,Crimes contra o patrimônio,Furto e insignificância
+PCAL21_ESC,87,DP,Crimes contra o patrimônio,Furto qualificado (rompimento de obstáculo)
+PCAL21_ESC,88,DP,Crimes contra o patrimônio,Estelionato contra idoso
+PCAL21_ESC,89,DP,Crimes contra a Administração Pública e a Justiça,Corrupção ativa
+PCAL21_ESC,90,DP,Crimes contra a Administração Pública e a Justiça,Corrupção ativa: flagrante
+PCAL21_ESC,91,DP,Crimes contra o patrimônio,Extorsão
+PCAL21_ESC,92,LPE,Juizados Especiais Criminais,Menor potencial ofensivo
+PCAL21_ESC,93,DPP,"Prisão preventiva, cautelares e liberdade provisória",Prisão e pena abstrata
+PCAL21_ESC,94,DPP,Prisão em flagrante,Flagrante forjado
+PCAL21_ESC,95,DPP,Inquérito policial e investigação,Sigilo e interesse público no inquérito
+PCAL21_ESC,96,DPP,"Prisão preventiva, cautelares e liberdade provisória",Relaxamento da prisão ilegal
+PCAL21_ESC,97,DPP,"Prisão preventiva, cautelares e liberdade provisória",Crime hediondo e prisão
+PCAL21_ESC,98,LPE,Identificação criminal,Identificação criminal
+PCAL21_ESC,99,DPP,Provas e busca e apreensão,Confissão e direito ao silêncio
+PCAL21_ESC,100,DPP,Provas e busca e apreensão,Busca domiciliar
+PCAL21_ESC,101,DPP,Inquérito policial e investigação,Prazo do inquérito
+PCAL21_ESC,102,DPP,Lei processual no tempo,Lei processual nova mais benéfica
+PCAL21_ESC,103,DPP,Lei processual e princípios,Interpretação da lei processual
+PCAL21_ESC,104,LPE,Juizados Especiais Criminais,Suspensão condicional do processo
+PCAL21_ESC,105,LPE,Juizados Especiais Criminais,Transação penal
+PCAL21_ESC,106,LPE,Juizados Especiais Criminais,Transação penal: pena restritiva e multa
+PCAL21_ESC,107,LI,"Carreira, provimento e promoção",Requisitos de ingresso no serviço público
+PCAL21_ESC,108,LI,"Direitos, vantagens e afastamentos",Adicionais de insalubridade e periculosidade
+PCAL21_ESC,109,LI,"Direitos, vantagens e afastamentos",Concessão e interrupção de férias/licenças
+PCAL21_ESC,110,LI,"Carreira, provimento e promoção",Investidura regular em cargo
+PCAL21_ESC,111,LI,"Carreira, provimento e promoção",Remoção de ofício
+PCAL21_ESC,112,REG,Constituição do Estado de Alagoas,Finalidades do Estado
+PCAL21_ESC,113,REG,Constituição do Estado de Alagoas,Iniciativa de leis
+PCAL21_ESC,114,REG,Constituição do Estado de Alagoas,Criação de cargos por lei
+PCAL21_ESC,115,REG,Constituição do Estado de Alagoas,Atribuições indelegáveis do governador
+PCAL21_ESC,116,REG,Constituição do Estado de Alagoas,Subordinação dos municípios
+PCAL21_ESC,117,LI,Regime disciplinar,Acumulação e exercício de outra atividade
+PCAL21_ESC,118,LI,Organização e atribuições,Precedência hierárquica na Polícia Civil
+PCAL21_ESC,119,LI,"Direitos, vantagens e afastamentos",Gratificação por serviço extraordinário
+PCAL21_ESC,120,LI,Organização e atribuições,Conselho Superior de Polícia

@@ -64,38 +64,38 @@ Questões fora do lugar em 100, por mistura Cebraspe/FGV (variante principal):
 
 | Prova-alvo | Ano | Formato | Provas Cebraspe usadas | FGV usadas | 100/0 | 90/10 | 75/25 | 60/40 | 50/50 | 25/75 | 0/100 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| PCAL21_AGT | 2021 | ce | 7 | 2 | 9,0 | 9,3 | 10,9 | 12,9 | 14,4 | 18,9 | 24,7 |
+| PCAL21_AGT | 2021 | ce | 7 | 2 | 9,0 | 9,3 | 10,9 | 12,9 | 14,5 | 19,0 | 24,7 |
 | PCAL21_ESC | 2021 | ce | 7 | 2 | 9,4 | 9,8 | 11,5 | 13,7 | 15,3 | 19,6 | 24,9 |
 | PCPB21_AGT | 2022 | mc5 | 10 | 6 | 38,2 | 38,4 | 38,7 | 39,1 | 39,3 | 40,4 | 41,7 |
 | PCPB21_ESC | 2022 | mc5 | 10 | 6 | 39,4 | 39,9 | 40,6 | 41,3 | 41,7 | 43,6 | 45,5 |
 | PCRO22_AGT | 2022 | mc5 | 10 | 6 | 37,4 | 35,9 | 33,9 | 33,0 | 32,5 | 31,6 | 32,0 |
-| **Média** | | | | | **26,68** | **26,65** | **27,13** | **27,98** | **28,64** | **30,83** | **33,76** |
+| **Média** | | | | | **26,68** | **26,65** | **27,13** | **27,98** | **28,65** | **30,85** | **33,76** |
 
 Comparação de variantes (erro médio; mistura atual × melhor mistura de cada variante):
 
 | Variante | Mistura atual | Melhor mistura | Erro na melhor |
 |---|---|---|---|
 | Principal (até o ano do alvo; previsão 50/50; presença; recência deslocada) | 26,65 | 90/10 | 26,65 |
-| Todas as demais provas (seção 5, literal) | 33,86 | 25/75 | 32,50 |
-| Sem a regra de presença | 27,73 | 100/0 | 27,25 |
+| Todas as demais provas (seção 5, literal) | 33,86 | 25/75 | 32,54 |
+| Sem a regra de presença | 27,77 | 100/0 | 27,25 |
 | Lado Cebraspe só pela média ponderada (sem os 50% de recentes) | 29,10 | 80/20 | 28,96 |
 | Sem peso de recência (todas as provas com o mesmo peso) | 26,67 | 100/0 | 26,65 |
 | Recência pelo ano absoluto (sem deslocar para o alvo) | 26,55 | 90/10 | 26,55 |
 
-Para comparar: copiar a última prova Cebraspe anterior ao alvo erra **32,20**; duas provas Cebraspe recentes do cargo diferem entre si, em média, **41,24** (de 2,5 a 55,0). O erro do método (mistura atual) fica abaixo das duas referências.
+Para comparar: copiar a última prova Cebraspe anterior ao alvo erra **32,20**; duas provas Cebraspe recentes do cargo diferem entre si, em média, **41,37** (de 2,5 a 55,0). O erro do método (mistura atual) fica abaixo das duas referências.
 
 Disciplinas com maior erro médio na mistura atual (pontos em 100; positivo = previu mais do que caiu):
 
 | Disciplina | Erro absoluto médio | Viés médio |
 |---|---|---|
-| LPE | 6,71 | +0,51 |
+| LPE | 7,05 | +0,58 |
 | ARQ | 4,79 | -2,21 |
 | CONT | 4,71 | -2,90 |
 | INF | 3,57 | -1,52 |
 | DH | 3,52 | +0,28 |
 | REG | 3,45 | -0,29 |
 | DA | 3,39 | +2,85 |
-| DPP | 3,28 | +0,53 |
+| ETI | 3,14 | +0,61 |
 
 ## Leitura e limites
 
