@@ -420,6 +420,16 @@ def _chrome():
     return None
 
 
+G = "Backtest (4.7)"
+_bt = os.path.join(D, "backtest.json")
+if not os.path.exists(_bt) or not os.path.exists(os.path.join(RAIZ, "docs", "backtest.md")):
+    reg(G, "backtest.json e docs/backtest.md existem", "FALHA", "rode scripts/backtest.py")
+else:
+    _b = ler_json(_bt)
+    ok_ou_falha(G, "recálculo reproduz CEBRASPE_MEDIA (dif. máx. < 0,05 ponto)", [] if _b["reproducao"]["CEBRASPE_MEDIA_max_dif"] < 0.05 else [_b["reproducao"]])
+    ok_ou_falha(G, "backtest usa a mistura atual de config/", [c for c in ("delegado", "oi") if _b["peso_cebraspe_atual"][c] != ler_json(os.path.join(RAIZ, "config", f"cenarios_{c}.json"))["hipotese_pcto"]["peso_cebraspe"]])
+    ok_ou_falha(G, "erro por mistura entre 0 e 100", [c for c in ("delegado", "oi") for v in _b["resultados"][c]["principal"]["media"].values() if not 0 <= v <= 100])
+
 G = "Filtros (10.4)"
 _cr = _chrome()
 _hub = os.path.join(RAIZ, "paineis", "index.html")
