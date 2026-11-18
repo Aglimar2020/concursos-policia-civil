@@ -1,0 +1,3020 @@
+{
+ "_doc": "Vocabulário único de subtemas por disciplina (seção 7). Nomes e blocos das disciplinas ficam em dados/disciplinas.json. Cada subtema: sinonimos (nomes equivalentes a harmonizar), origem (bancas onde aparece) e, se for o caso, provisorio_bloco = true (só existe em prova classificada por bloco; será revisto na classificação item a item, etapa E8). Assunto novo só entra por decisão registrada.",
+ "_decisoes": [
+  "18/11/2026: criada a partir dos 447 pares disciplina-subtema da base (scripts/rodadas/criar_taxonomia_e6_20261118.py).",
+  "18/11/2026 (usuário): ARQ (Arquivologia) mantida como disciplina (histórico; sem presença nos editais Cebraspe de 2026).",
+  "18/11/2026 (usuário): PCPE16_DEL q16 de REG para LI, subtema 'Regime jurídico dos servidores estaduais' (regra de 17/11 estendida ao Delegado)."
+ ],
+ "disciplinas": {
+  "DP": {
+   "assuntos": {
+    "Aplicação da lei penal": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Aplicação da lei penal no espaço": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Aplicação da pena": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Ação penal": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Concurso aparente de normas": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Concurso de crimes": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    },
+    "Concurso de crimes e de pessoas": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Concurso de pessoas": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Contravenções penais": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Crimes contra a administração da Justiça": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Crimes contra a administração pública": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Crimes contra a Administração Pública": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Crimes contra a Administração Pública e a Justiça": {
+     "sinonimos": [],
+     "origem": [
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Crimes contra a dignidade sexual": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Crimes contra a família": {
+     "sinonimos": [],
+     "origem": [
+      "Fundação Aroeira"
+     ]
+    },
+    "Crimes contra a fé e a saúde pública": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Crimes contra a fé pública": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Crimes contra a paz pública": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Crimes contra a pessoa": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Crimes contra o patrimônio": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Crimes contra o respeito aos mortos": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Culpabilidade e imputabilidade": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Direito Penal": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Direito Penal, parte geral e especial": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Erro de tipo e de proibição": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Escolas penais": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Extinção da punibilidade e prescrição": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Ilicitude e culpabilidade": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Ilicitude e excludentes": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Institutos despenalizadores": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Interpretação do Código Penal": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Iter criminis, tentativa e desistência": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    },
+    "Lei de Drogas": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Lei penal e interpretação": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Lei penal no tempo e no espaço": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Omissão penalmente relevante": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Organizações Criminosas": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Parte geral e especial": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Parte geral, parte especial e medida de segurança": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Prescrição penal": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Princípio da ofensividade": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Princípios penais": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    },
+    "Punibilidade e penas": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Relação de causalidade": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Teoria do crime": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    },
+    "Teoria do crime e bem jurídico": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    }
+   }
+  },
+  "LPE": {
+   "assuntos": {
+    "Abuso de Autoridade": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "ANPP e acordos penais": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Contravenções penais": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Crimes ambientais": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Crimes contra a ordem tributária": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Crimes contra o sistema financeiro": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Crimes contra propriedade intelectual (software)": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Crimes de preconceito (Lei 7.716)": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    },
+    "Crimes de trânsito": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Crimes de trânsito (CTB)": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    },
+    "Crimes eleitorais": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Crimes hediondos": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Crimes Hediondos": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    },
+    "ECA": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "ECA – crimes": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    },
+    "Estatuto da Pessoa Idosa": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Estatuto do Desarmamento": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Estatuto do Idoso": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Estelionato eletrônico": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Execução Penal (LEP)": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    },
+    "Identificação criminal": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "Fundação Aroeira"
+     ]
+    },
+    "Interceptação telefônica": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Juizados Especiais": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Juizados Especiais Criminais": {
+     "sinonimos": [],
+     "origem": [
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Lavagem de dinheiro": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    },
+    "Legislação penal e processual penal especial": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Legislação penal especial": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Legislação penal especial, ECA e contravenções": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Legislação penal extravagante": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Lei Antiterrorismo": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Lei de Combate ao Racismo": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Lei de Drogas": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Lei de Tortura": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Lei Henry Borel": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Lei Maria da Penha": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    },
+    "Migração ilegal": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Organização criminosa e infiltração": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Organizações Criminosas": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    },
+    "Outras leis especiais": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    },
+    "Prisão temporária": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Proteção a testemunhas": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Provas digitais": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Provas e busca e apreensão": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Tortura": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Violência contra criança": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    }
+   }
+  },
+  "DPP": {
+   "assuntos": {
+    "Atos processuais, recursos e exceções": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Audiência de custódia": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Ação civil ex delicto": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Ação penal": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Ação penal privada": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Cadeia de custódia": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Colaboração premiada": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Competência": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Controle externo da atividade policial": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Denúncia": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Exceções": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Execução penal e progressão": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Habeas corpus e recursos": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Inquérito policial": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Inquérito policial e investigação": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Inquérito, provas, prisões e competência": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Juizados Especiais Criminais": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Jurisdição e competência": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Lei Maria da Penha": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Lei processual e princípios": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Lei processual no tempo": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Medidas assecuratórias": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Nulidades": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    },
+    "Organizações Criminosas": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Outros temas": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Perícia e assistente técnico": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Princípios processuais": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Prisão em flagrante": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    },
+    "Prisão preventiva, cautelares e liberdade provisória": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Prisão: regras gerais (algemas, BNMP)": {
+     "sinonimos": [],
+     "origem": [
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Prisões e medidas cautelares": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Procedimentos": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Processo penal e investigação": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Processo penal, prisão e investigação": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Provas": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Provas e busca e apreensão": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Tribunal do Júri": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    }
+   }
+  },
+  "DC": {
+   "assuntos": {
+    "Administração pública (arts. 37 a 41)": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    },
+    "Administração pública e servidores": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Competência legislativa": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Competência originária e privativa": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Constituição do Estado do Maranhão": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Defesa do Estado e das instituições": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Direito Constitucional": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Direitos e garantias": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Direitos e garantias fundamentais e remédios": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Direitos e garantias individuais": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Direitos políticos": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Direitos políticos e partidos": {
+     "sinonimos": [],
+     "origem": [
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Direitos políticos, remédios, organização e funções essenciais": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Direitos sociais": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Funções essenciais à Justiça": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Interpretação constitucional": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Nacionalidade": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    },
+    "Nacionalidade e direitos políticos": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Ordem social": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    },
+    "Organização do Estado": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Organização do Estado e competências": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Poderes e processo legislativo": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Poderes, processo legislativo e controle": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Princípios fundamentais e outros": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Princípios fundamentais e teoria da Constituição": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Processo legislativo": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Remédios constitucionais": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Segurança pública (art. 144)": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Segurança pública (art. 144) e defesa do Estado": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    },
+    "Teoria da Constituição": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    },
+    "Teoria da Constituição e controle de constitucionalidade": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    }
+   }
+  },
+  "DA": {
+   "assuntos": {
+    "Abuso de autoridade": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Agentes públicos e regime disciplinar": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Atos administrativos": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Atos e processo administrativo": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Bens públicos": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Bens públicos e intervenção na propriedade": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    },
+    "Concurso público": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Controle da Administração": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Controle da administração": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Direito Administrativo": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Direito Administrativo, PAD e contratação": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Fontes e princípios": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Improbidade administrativa": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    },
+    "Intervenção na propriedade": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Licitações (Lei 14.133/2021)": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    },
+    "Licitações e contratos": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    },
+    "Licitações e contratos, concessões e PPP": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "LINDB e decisão administrativa": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    },
+    "Organização administrativa": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Poderes administrativos e abuso de poder": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    },
+    "Princípios e serviços públicos": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Processo administrativo": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Processo administrativo disciplinar": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Processo administrativo federal": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Responsabilidade civil do Estado": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Servidores públicos (regime jurídico)": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Serviços públicos": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    }
+   }
+  },
+  "DH": {
+   "assuntos": {
+    "Controle externo da atividade policial": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Convenção Americana de Direitos Humanos": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Convenção de Mérida": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Direitos humanos (aplicação da lei no tempo)": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Direitos humanos e atividade policial": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Direitos humanos e não discriminação": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Direitos humanos, tortura e Sistema Interamericano": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Estatuto da Pessoa com Deficiência": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Sistema global (ONU) e tratados": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Sistema interamericano": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Teoria geral e incorporação de tratados": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Uso da força policial": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    }
+   }
+  },
+  "ML": {
+   "assuntos": {
+    "Antropologia e identificação": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Antropologia forense": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Asfixias e causa jurídica da morte": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    },
+    "Asfixiologia": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Crimes digitais": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Criminalística": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Criminologia": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Cronotanatognose": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Divisões da medicina legal": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Documentos médico-legais": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Documentoscopia": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Energia elétrica": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    },
+    "Energias (elétrica e térmica)": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Exame de corpo de delito": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Identificação (dactiloscopia)": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Identificação humana": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Identificação médico-legal": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Infanticídio": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Infanticídio e aborto": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Lesões corporais": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Lesões por arma de fogo": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Lesões por ação química": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Local de crime e cadeia de custódia": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Maus-tratos infantis": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Medicina legal": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    },
+    "Medicina legal e local de crime": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Medicina legal e perícia": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Papiloscopia": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Perícia digital": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Perícia e laudo": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    },
+    "Perícias, laudos e cadeia de custódia": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Primeiros socorros": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Psiquiatria forense": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Química forense e papiloscopia": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Sexologia forense": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    },
+    "Tanatologia": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    },
+    "Tanatologia (cronotanatognose)": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Toxicologia forense": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    },
+    "Traumatologia e balística": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    },
+    "Traumatologia forense": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    },
+    "Traumatologia forense (armas de fogo e brancas)": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Vitimologia": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    }
+   }
+  },
+  "LI": {
+   "assuntos": {
+    "Carreira, provimento e promoção": {
+     "sinonimos": [],
+     "origem": [
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Direitos, vantagens e afastamentos": {
+     "sinonimos": [],
+     "origem": [
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Estatuto da Polícia Civil de Rondônia": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Estatuto dos Policiais Civis do ES e PAD": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Estatuto e organização da Polícia Civil": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Identificação criminal e perfil genético": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Investigação criminal conduzida pelo delegado": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Legislação institucional da Polícia Civil": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Lei Orgânica Nacional das Polícias Civis": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "LGPD e proteção de dados": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Organização e atribuições": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Organização e funções da Polícia Civil de Alagoas": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Regime disciplinar": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Regime jurídico dos servidores estaduais": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    }
+   }
+  },
+  "CRIM": {
+   "assuntos": {
+    "Cifras da criminalidade": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Conceito de delito": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Conceito, objeto e métodos": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    },
+    "Controle social": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Criminologia": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Criminologia crítica": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Criminologias críticas e contemporâneas": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    },
+    "Delinquente": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Escola clássica": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Escola positivista": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Escolas criminológicas": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    },
+    "Política criminal": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    },
+    "Prevenção do delito e teorias da pena": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    },
+    "Seletividade do sistema penal": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Teorias abolicionistas": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Teorias sociológicas do crime": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Vitimologia": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    }
+   }
+  },
+  "DCIV": {
+   "assuntos": {
+    "Bens": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    },
+    "Direito Civil": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Direito Civil e responsabilidade civil": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Direito Civil, consumidor e ECA": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Direito do consumidor": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Estatutos e legislação especial": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Família": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "LINDB": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "LINDB (Decreto 9.830/2019)": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Negócio jurídico": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Obrigações": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Parte geral e pessoas": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    },
+    "Pessoa jurídica": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    },
+    "Pessoa natural": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    },
+    "Prescrição e decadência": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Propriedade": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Responsabilidade civil": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    },
+    "Responsabilidade civil e atos ilícitos": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    }
+   }
+  },
+  "REG": {
+   "assuntos": {
+    "Constituição do Estado de Alagoas": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Constituição do Estado de Pernambuco": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Constituição do Estado de Rondônia": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Constituição do Estado do Ceará": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Cultura e patrimônio": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Geografia, economia e realidade social": {
+     "sinonimos": [],
+     "origem": [
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "História do estado": {
+     "sinonimos": [],
+     "origem": [
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "História, geografia e economia de Goiás": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "História, geografia e economia de Rondônia": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Política de segurança pública do Piauí": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Política distrital para mulheres (II PDPM)": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Regime jurídico dos servidores de Alagoas": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Regime jurídico dos servidores de Rondônia": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "RIDE do Distrito Federal e Entorno": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    }
+   }
+  },
+  "DAMB": {
+   "assuntos": {
+    "Crimes ambientais": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    },
+    "Código Florestal": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Decreto 6.514/2008": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Direito Ambiental": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Direito Ambiental e urbanístico": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Lei 9.605/1998": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Licenciamento e infrações ambientais": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Política ambiental e SISNAMA": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Política urbana": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Princípios ambientais": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Princípios do direito ambiental": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Reparação do dano": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Responsabilidade ambiental": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    },
+    "Sanções ambientais": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Unidades de conservação": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Unidades de conservação e florestas": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    }
+   }
+  },
+  "DFT": {
+   "assuntos": {
+    "Capacidade e domicílio tributário": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Crédito tributário": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Direito financeiro": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Direito Financeiro e Tributário": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Direito tributário": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    },
+    "Direito Tributário": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Fato gerador": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Impostos municipais": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Limitações ao poder de tributar": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Obrigação tributária": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Orçamento público": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    },
+    "Orçamento, despesa e direito tributário": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Prescrição e decadência": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Responsabilidade fiscal e transparência": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Sistema tributário e fiscalização": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    },
+    "Sistema tributário nacional": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    }
+   }
+  },
+  "LP": {
+   "assuntos": {
+    "Argumentação": {
+     "sinonimos": [],
+     "origem": [
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Coesão, coerência e conectores": {
+     "sinonimos": [],
+     "origem": [
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Concordância": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Discurso direto e indireto": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Funções da linguagem": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Gramática – outros": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Interpretação e compreensão de texto": {
+     "sinonimos": [],
+     "origem": [
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Interpretação e gramática": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Interpretação e gramática de textos": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Interpretação e gramática do texto": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Morfologia e ortografia": {
+     "sinonimos": [],
+     "origem": [
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Morfossintaxe": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Pontuação": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Pontuação e ortografia": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Pronomes": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Redação oficial": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Reescrita de frases e trechos": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Reescrita e correção de frases": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Regência e crase": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Semântica, vocabulário e figuras": {
+     "sinonimos": [],
+     "origem": [
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Sintaxe e orações": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Tipologia e gêneros textuais": {
+     "sinonimos": [],
+     "origem": [
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Verbos e vozes verbais": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    }
+   }
+  },
+  "INF": {
+   "assuntos": {
+    "Arquivos e extensões": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Banco de dados, big data e programação": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Banco de dados, IA e software": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Crimes digitais": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Editores de texto (Word/Writer)": {
+     "sinonimos": [],
+     "origem": [
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Editores de texto e planilhas": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Hardware e mídias": {
+     "sinonimos": [],
+     "origem": [
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Internet, navegadores e e-mail": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Memória, malware e edição colaborativa": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Modelos OSI/TCP-IP": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Navegador, hardware, planilha e segurança": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Planilhas (Excel/Calc)": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Programação": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Redes e nuvem": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Redes e protocolos": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Segurança da informação": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Sistemas de informação e teoria da informação": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Windows e Linux": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Windows e sistema operacional": {
+     "sinonimos": [],
+     "origem": [
+      "FGV",
+      "Fundação Aroeira"
+     ]
+    },
+    "Windows, Excel, segurança e hardware": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    }
+   }
+  },
+  "RLM": {
+   "assuntos": {
+    "Análise combinatória e conjuntos": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Aritmética e problemas": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Equações e sistemas": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Estatística básica": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Geometria e trigonometria": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Lógica proposicional e argumentação": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    },
+    "Porcentagem": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Probabilidade": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Raciocínio lógico-matemático": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    },
+    "Razão e proporção": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Sequências e padrões": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    }
+   }
+  },
+  "CONT": {
+   "assuntos": {
+    "Balanço patrimonial e patrimônio": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Contabilidade geral": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Depreciação": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "DRE e DFC": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Escrituração e regime de competência": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Normas e conceitos contábeis": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    }
+   }
+  },
+  "ADM": {
+   "assuntos": {
+    "Administração pública gerencial": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Comportamento, motivação e liderança": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Comunicação organizacional": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Controle e indicadores": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Estrutura e organização": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Funções e teoria da administração": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe",
+      "FGV"
+     ]
+    },
+    "Gestão de pessoas e cultura organizacional": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    }
+   }
+  },
+  "EST": {
+   "assuntos": {
+    "Amostragem": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Estatística": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Inferência estatística": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Medidas de dispersão": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Medidas de posição": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Probabilidade": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Probabilidade e estatística descritiva": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Regressão e correlação": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    }
+   }
+  },
+  "ARQ": {
+   "assuntos": {
+    "Arquivologia e acesso à informação": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Gestão documental e ciclo vital": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    },
+    "Legislação e preservação": {
+     "sinonimos": [],
+     "origem": [
+      "FGV"
+     ]
+    }
+   }
+  },
+  "DDIG": {
+   "assuntos": {
+    "Fraudes bancárias digitais": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Inteligência artificial e prova digital": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "LGPD": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "LGPD e proteção de dados": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Marco Civil da Internet": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    }
+   }
+  },
+  "DPC": {
+   "assuntos": {
+    "Competência": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Competência e sua modificação": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Competência internacional": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Habeas corpus e prisão civil": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Jurisdição": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Normas fundamentais": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Provas": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Provas em espécie": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Tutela de urgência": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Tutela provisória e citação": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Tutelas provisórias": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    }
+   }
+  },
+  "DAGR": {
+   "assuntos": {
+    "Contratos agrários": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Reforma agrária e questão fundiária": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Terras indígenas": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Terras quilombolas": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    }
+   }
+  },
+  "ATU": {
+   "assuntos": {
+    "Atualidades": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    }
+   }
+  },
+  "ETI": {
+   "assuntos": {
+    "Ética no serviço público": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    }
+   }
+  },
+  "DEMP": {
+   "assuntos": {
+    "Direito Empresarial": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    },
+    "Empresário e sociedades empresárias": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Falência": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Liberdade econômica": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Recuperação": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Recuperação judicial e falência": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Sociedade limitada": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Sociedades": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Títulos de crédito": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    }
+   }
+  },
+  "DEL": {
+   "assuntos": {
+    "Crimes eleitorais": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ]
+    },
+    "Direito Eleitoral": {
+     "sinonimos": [],
+     "origem": [
+      "Cebraspe"
+     ],
+     "provisorio_bloco": true
+    }
+   }
+  }
+ },
+ "excecoes_estrutura": [
+  {
+   "prova": "PCPR26_DEL",
+   "questao": 98,
+   "disciplina_base": "CRIM",
+   "disciplina_estrutura": "ML",
+   "motivo": "Item sobre cifras da criminalidade no bloco de Medicina Legal do caderno (questões 96-100; edital: ML 5). Decisão do usuário (18/11/2026): a classificação segue o conteúdo (CRIM, vale para os assuntos); o peso por disciplina segue a estrutura do edital (ML 5)."
+  }
+ ]
+}

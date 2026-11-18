@@ -108,9 +108,17 @@ ok_ou_falha(G, "assunto sem marcadores de alternativa", alt)
 # ---------------------------------------------------------------- 4. mapa de calor = base
 G = "Mapa de calor"
 est = {(r["prova_id"], r["disciplina"]): int(r["n_questoes"]) for r in EST}
+_tax_path = os.path.join(RAIZ, "config", "taxonomia.json")
+EXC = ler_json(_tax_path).get("excecoes_estrutura", []) if os.path.exists(_tax_path) else []
+cont_disc_est = Counter(cont_disc)
+for x in EXC:   # exceção documentada: a base classifica pelo conteúdo, a estrutura segue o edital
+    cont_disc_est[(x["prova"], x["disciplina_base"])] -= 1
+    cont_disc_est[(x["prova"], x["disciplina_estrutura"])] += 1
+cont_disc_est = +cont_disc_est
 div = sorted(f"{k[0]}/{k[1]}: estrutura {est.get(k, 0)} × base {cont_disc.get(k, 0)}"
-             for k in set(est) | set(cont_disc) if est.get(k, 0) != cont_disc.get(k, 0))
-ok_ou_falha(G, "estrutura.csv = contagem do questoes.csv", div)
+             for k in set(est) | set(cont_disc_est) if est.get(k, 0) != cont_disc_est.get(k, 0))
+ok_ou_falha(G, "estrutura.csv = contagem do questoes.csv (com exceções documentadas)", div,
+            ok_msg=f"{len(EXC)} exceção(ões) em config/taxonomia.json")
 
 # ---------------------------------------------------------------- 5. entrada/ = base (trava da E2)
 G = "Entrada"
@@ -258,9 +266,30 @@ if "pg" in (Q[0] if Q else {}):
 else:
     reg(G, "nº de questões com pg = n", "PENDENTE", "coluna pg não existe (E10, mapear_paginas.py)")
 reg(G, "links oficiais respondem e tamanhos conferem", "PENDENTE", "precisa de internet (E10, verificar_links.py)")
-if os.path.exists(os.path.join(RAIZ, "config", "taxonomia.json")):
-    tx = ler_json(RAIZ, "config", "taxonomia.json")
-    reg(G, "taxonomia", "PENDENTE", "arquivo existe; teste a implementar junto com o formato (E6)")
+if os.path.exists(_tax_path):
+    G = "Taxonomia"
+    TX = ler_json(_tax_path)["disciplinas"]
+    nomes = {d: set(v["assuntos"]) | {s for a in v["assuntos"].values() for s in a.get("sinonimos", [])} for d, v in TX.items()}
+    ok_ou_falha(G, "toda disciplina da taxonomia existe em disciplinas.json e vice-versa",
+                sorted(set(TX) ^ DISC))
+    ok_ou_falha(G, "todo subtema da base existe na taxonomia",
+                sorted({f"{r['disciplina']}/{r['subtema']}" for r in Q if r["subtema"] not in nomes.get(r["disciplina"], set())}), amostra=10,
+                ok_msg=f"{sum(len(v['assuntos']) for v in TX.values())} subtemas")
+    falta_rank = []
+    for arq in ("assuntos_delegado.json", "assuntos_policia_civil.json"):
+        falta_rank += [f"{arq}: {a['disciplina']}/{a['assunto']}" for a in ler_json(P, arq) if a["assunto"] not in nomes.get(a["disciplina"], set())]
+    ok_ou_falha(G, "todo assunto dos rankings existe na taxonomia", falta_rank)
+    dup = []
+    for d, v in TX.items():
+        vistos = Counter(list(v["assuntos"]) + [s for a in v["assuntos"].values() for s in a.get("sinonimos", [])])
+        dup += [f"{d}/{k}" for k, n in vistos.items() if n > 1]
+    ok_ou_falha(G, "sem nome repetido entre subtemas e sinônimos", dup)
+    sem_uso = sorted(f"{d}/{a}" for d, v in TX.items() for a in v["assuntos"] if not any(r["disciplina"] == d and r["subtema"] == a for r in Q))
+    ok_ou_falha(G, "todo subtema da taxonomia é usado na base", sem_uso, amostra=10)
+    prov = [f"{d}/{a}" for d, v in TX.items() for a, x in v["assuntos"].items() if x.get("provisorio_bloco")]
+    G = "Pendentes"
+    reg(G, "subtemas sem classificação item a item", "PENDENTE" if prov else "OK",
+        f"{len(prov)} provisórios (6 provas Cebraspe de Delegado por bloco; E8)" if prov else "")
 else:
     reg(G, "todo assunto existe em config/taxonomia.json", "PENDENTE", "config/taxonomia.json não existe (E6)")
 reg(G, "comparativo: % somam 100 por banca; Spearman e Jaccard", "PENDENTE", "comparativo não existe (E9)")

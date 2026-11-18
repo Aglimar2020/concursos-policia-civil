@@ -123,6 +123,16 @@ def main():
         conhecidas = {x["codigo"] for x in json.load(f)}
     linhas = ler_csv(a.csv)
     erros, avisos = validar(linhas, conhecidas, a.total)
+    tax_path = os.path.join(RAIZ, "config", "taxonomia.json")
+    if os.path.exists(tax_path):  # seção 7: subtema novo só entra por decisão registrada
+        with open(tax_path, encoding="utf-8") as f:
+            tx = json.load(f)["disciplinas"]
+        for i, l in enumerate(linhas, start=2):
+            v = tx.get(l["disciplina"], {}).get("assuntos", {})
+            nomes = set(v) | {x for a_ in v.values() for x in a_.get("sinonimos", [])}
+            if l.get("subtema") and l["subtema"] not in nomes:
+                avisos.append(f"linha {i}: subtema fora de config/taxonomia.json: {l['disciplina']}/{l['subtema']!r} "
+                              "(use um existente ou registre a decisão e inclua na taxonomia)")
     for w in avisos:
         print("AVISO:", w)
     if erros:

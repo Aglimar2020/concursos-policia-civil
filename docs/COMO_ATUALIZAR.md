@@ -70,6 +70,7 @@ Nenhum número do modelo fica no código. Para mudar um critério (sempre com au
 | `config/pesos_cargo.json` | peso por grupo de cargo, com exceções por banca |
 | `config/faixas.json` | faixas A/B, suavização, mistura de edital, cortes de Pareto, estrelas, selo de confiança |
 | `config/cenarios_delegado.json`, `config/cenarios_oi.json` | provas do Cebraspe de cada cenário, regra da previsão, hipótese do PC-TO |
+| `config/taxonomia.json` | vocabulário único de subtemas por disciplina, sinônimos e exceções de estrutura; `adicionar_caderno.py` avisa subtema fora dela |
 | `config/filtros.json`, `config/tema.json` | filtros vinculados e identidade visual (ainda não usados pelos painéis) |
 
 Depois de editar, rode `construir_cenarios.py`, `gerar_radar.py`, `gerar_pcto_cebraspe.py` e `testes.py`.

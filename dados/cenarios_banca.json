@@ -1497,6 +1497,13 @@
      "faixa": "B"
     },
     {
+     "codigo": "LI",
+     "nome": "Legislação Institucional",
+     "esp": 4,
+     "esp100": 4.0,
+     "faixa": "B"
+    },
+    {
      "codigo": "DEMP",
      "nome": "Direito Empresarial",
      "esp": 4,
@@ -1504,17 +1511,10 @@
      "faixa": "B"
     },
     {
-     "codigo": "LI",
-     "nome": "Legislação Institucional",
-     "esp": 3,
-     "esp100": 3.0,
-     "faixa": "C"
-    },
-    {
      "codigo": "REG",
      "nome": "Conhecimentos Regionais",
-     "esp": 2,
-     "esp100": 2.0,
+     "esp": 1,
+     "esp100": 1.0,
      "faixa": "C"
     }
    ],
@@ -1618,8 +1618,8 @@
     {
      "codigo": "REG",
      "nome": "Conhecimentos Regionais",
-     "esp": 2.78,
-     "esp100": 2.78,
+     "esp": 2.73,
+     "esp100": 2.73,
      "faixa": "C"
     },
     {
@@ -1639,8 +1639,8 @@
     {
      "codigo": "LI",
      "nome": "Legislação Institucional",
-     "esp": 1.84,
-     "esp100": 1.84,
+     "esp": 1.89,
+     "esp100": 1.89,
      "faixa": "C"
     },
     {
@@ -1889,8 +1889,8 @@
    "prova": "SDS/PE 2016 (prova aplicada)",
    "banca": "Cebraspe",
    "total": 100,
-   "li": 3,
-   "reg": 2,
+   "li": 4,
+   "reg": 1,
    "pct": 5.0,
    "origem": "prova aplicada (2016)"
   }

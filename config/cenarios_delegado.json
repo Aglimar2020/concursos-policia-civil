@@ -25,6 +25,12 @@
   "aplicado": false,
   "peso_cebraspe": 0.75,
   "peso_fgv": 0.25,
-  "janela_presenca": [2025, 2026]
+  "janela_presenca": [2025, 2026],
+  "conteudo_de_outro_estado": {
+   "_doc": "Decisão do usuário (18/11/2026): itens destas disciplinas em provas de outros estados não contam como presença para o TO e não entram no ranking de assuntos; a classificação na base não muda. A disciplina vira ressalva visível até o edital do PC-TO.",
+   "disciplinas": ["REG"],
+   "casos_na_janela": ["PCCE25_DEL itens 1, 3, 5 (Constituição do Ceará)", "PCDF26_DEL itens 112-118 (RIDE e Plano Distrital para Mulheres)"],
+   "ressalva_tela": "Conhecimentos Regionais (História e Geografia do Tocantins): o TR e a lei estadual indicam cobrança, mas nenhuma prova Cebraspe de Delegado traz conteúdo do TO. Aguardando o edital do PC-TO."
+  }
  }
 }
