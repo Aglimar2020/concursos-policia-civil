@@ -1,5 +1,7 @@
 # Como atualizar a base
 
+Documentos do projeto: `metodologia.md` (como os números são calculados), `lacunas.md` (o que falta), `historico.md` (etapas e decisões), `backtest.md` (teste de acerto), `provas_cebraspe_links.md` (links oficiais).
+
 ## 1. Depois de uma prova (exemplo: PC-MA Delegado, 01/11/2026)
 
 1. Baixe do site da banca o **caderno de prova** e o **gabarito** (preliminar ou definitivo).
@@ -21,12 +23,17 @@ py -3 -X utf8 -I scripts/adicionar_caderno.py entrada/pcma26_delegado.csv `
 
 O script valida o arquivo, troca as linhas daquela prova (pode rodar de novo quando sair o gabarito definitivo), refaz a estrutura por disciplina, marca o caderno como "confirmado" no painel e regera o painel de editais.
 
-Para os radares refletirem a nova prova, rode depois:
+Para os radares, o planejador e o teste de acerto refletirem a nova prova, rode **nesta ordem**:
 
 ```
-py -3 -X utf8 -I scripts/construir_cenarios.py
-py -3 -X utf8 -I scripts/gerar_radar.py
-py -3 -X utf8 -I scripts/gerar_radar_multibanca.py
+py -3 -X utf8 -I scripts/baixar_provas.py        # PDFs oficiais (a prova precisa ter os links em provas.json)
+py -3 -X utf8 -I scripts/mapear_paginas.py       # "p. N" de cada questão
+py -3 -X utf8 -I scripts/construir_cenarios.py   # cenários (previsão, hipótese, presença)
+py -3 -X utf8 -I scripts/gerar_radar.py          # radares do PC-TO + página inicial
+py -3 -X utf8 -I scripts/gerar_planejador.py     # planejador (lê os radares)
+py -3 -X utf8 -I scripts/gerar_radar_multibanca.py  # radares antigos com seletor por estado
+py -3 -X utf8 -I scripts/espelhar_drive.py       # cópia dos PDFs no Drive
+py -3 -X utf8 -I scripts/backtest.py             # opcional: refaz docs/backtest.md
 py -3 -X utf8 -I scripts/testes.py
 ```
 
@@ -112,4 +119,4 @@ Nenhum número do modelo fica no código. Para mudar um critério (sempre com au
 | `config/biblioteca.json` | domínios oficiais aceitos, pasta local e do Drive, padrões e teto do mapeamento de páginas |
 | `config/tema.json` | identidade visual: cores (escala do mapa de calor usada pelo radar do PC-TO); fontes na pilha de reserva |
 
-Depois de editar, rode `construir_cenarios.py`, `gerar_radar.py`, `gerar_radar_multibanca.py`, `gerar_pcto_cebraspe.py` e `testes.py`.
+Depois de editar, rode `construir_cenarios.py`, `gerar_radar.py`, `gerar_planejador.py`, `gerar_radar_multibanca.py`, `gerar_pcto_cebraspe.py`, `backtest.py` (se mudou mistura ou recência) e `testes.py`.

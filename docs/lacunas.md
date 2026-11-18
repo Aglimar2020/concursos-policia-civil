@@ -1,0 +1,49 @@
+# Lacunas registradas
+
+O que **não** se sabe ou não foi feito. Lacuna é registrada, nunca preenchida por suposição. Estado em 18/11/2026.
+
+## Sobre o concurso PC-TO 2026
+
+| Lacuna | Efeito | Como fechar |
+|---|---|---|
+| Edital não publicado (sem prazo oficial) | disciplinas, nº de questões, pesos, conteúdo, datas e regras são projeção | ler o edital, preencher `dados/concurso_pcto.json` com `fonte_oficial = true`, ativar o modo `edital_oficial` (CLAUDE.md, seção 13) |
+| Termo de Referência original não conferido (só resumos de imprensa e imagens) | vagas, fases e discursivas estão marcadas "TR (preliminar)" | obter o arquivo ou a URL do TR |
+| URL do extrato do contrato no Diário Oficial | valor e data do contrato vêm de imprensa (`fonte_oficial = false`) | registrar a URL |
+| Lei estadual que exigiria História e Geografia do TO | Conhecimentos Regionais ficam fora do número, com ressalva | ler a lei e o edital |
+| Qual lei vale em Legislação Institucional (Lei 3.461/2019 × Leis 14.735/2023 e 2.314/2010) | referência de conteúdo é a Lei 3.461/2019 (decisão de 17/11/2026) | conferir no edital |
+| Data da prova | o planejador usa hoje + 180 dias, marcado como hipótese | trocar na página quando houver data |
+| Formato Certo/Errado × múltipla escolha | o TR indica 5 alternativas (múltipla escolha) | confirmar no edital |
+| Peso de cargo do escrivão FGV (0,7) × cargo unificado "Oficial Investigador" | afeta só a média FGV da linha OI | revisar com o edital |
+
+## Sobre a base de provas
+
+| Lacuna | Efeito | Como fechar |
+|---|---|---|
+| `ano_edital` sem fonte em 15 provas FGV | só informativo (o cálculo usa o ano de aplicação) | registrar a fonte de cada uma |
+| Provas Aroeira 2014 (Delegado e Agente) sem caderno na base | 140 questões sem "p. N" | colocar o caderno à mão se houver fonte |
+| Gabarito definitivo do PC-MA Delegado 2026 pendente | a base usa o preliminar | reprocessar quando sair |
+| PC-AL 2021 (agente e escrivão): caderno do Cebraspe com fonte ilegível na capa; classificação feita com cópia do QConcursos, conferida só por amostra | itens podem estar fora do lugar | conferir item a item |
+| Cadernos PC-PE 2023/24 (só gabaritos) e PC-GO 2016 Delegado (nada publicado) | provas fora da base | incluir se aparecerem |
+| 8 provas Cebraspe publicadas e fora da base (Delegado: SE 2018, MA 2017, MT 2017; linha OI: DF 2019, DF 2020, SE 2021 agente e escrivão, RO 2022 escrivão) | Delegado iria a 12 provas e a linha OI a 16 | etapa própria: baixar, classificar item a item, recalcular |
+| Provas "aguardando" (PC-MA 2026 OI, PC-AL 2026, PC-PE 2026) | a linha OI não tem prova Cebraspe depois de 2022 | incluir o caderno quando forem aplicadas |
+| Subtemas da linha OI no Cebraspe são largos (ex.: "Interpretação e gramática") | poucos assuntos de ouro no comparativo | reclassificar com o vocabulário fino, como na E8 |
+| Cadernos de tipos diferentes (FGV) | mapeia-se só o tipo 1 / único; as páginas de outros tipos diferem | avisar na tabela (já avisado na biblioteca) |
+
+## Sobre o modelo
+
+| Lacuna | Efeito | Como fechar |
+|---|---|---|
+| Backtest com 8 e 5 provas-alvo; misturas diferem < 0,1 ponto | 70/30 e 90/10 não são conclusivos | refazer com mais provas e com o edital |
+| Recência escolhida por método, não ajustada estatisticamente; sem recência o erro do Delegado é igual ou menor | a recência não melhora o teste de forma mensurável | decisão do usuário sobre manter a recência |
+| Tabelas de recência FGV e Cebraspe separadas | comparabilidade entre bancas | decisão do usuário (CLAUDE.md, 14.2) |
+| Selo de confiança da hipótese limitado a "média" | sem edital oficial | cai o teto quando o edital sair |
+| Disciplinas fora do número com ressalva (Delegado: REG, LP, INF, DEL; OI: ARQ, DEL, DFT) | podem aparecer no edital | revisar com o edital |
+
+## Sobre as páginas
+
+| Lacuna | Como fechar |
+|---|---|
+| Páginas testadas em Chrome sem janela até 500 px; **celular real não testado** | abrir no celular e avisar problemas |
+| "p. N": links `#page=N` são ignorados por navegadores de celular | usar o texto "p. N" (já exibido) |
+| Artefatos publicados no Claude ("Previsão PC-TO" e os radares antigos) estão desatualizados em relação a estes | republicar só se o usuário pedir |
+| Fontes na pilha de reserva (sem WOFF2 embutido), por decisão do usuário | embutir se quiser a tipografia original |
