@@ -332,9 +332,12 @@ function pdfBytes(paginas){
   const catalogo = add(''), arvore = add(''), f1 = add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>'), f2 = add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
   const ids = [];
   paginas.forEach(pg => {
-    const cont = pg.map(l => 'BT /' + (l.b ? 'F2' : 'F1') + ' ' + l.s + ' Tf ' + (l.cor || '0 g') + ' ' + l.x.toFixed(1) + ' ' + l.y.toFixed(1) + ' Td (' + enc(l.t) + ') Tj ET').join('\n');
+    const n1 = v => v.toFixed(1);
+    const cont = pg.map(l => l.r ? 'q ' + (l.f ? l.f + ' ' : '') + (l.k ? l.k + ' ' + (l.lw || 0.5) + ' w ' : '') + l.r.map(n1).join(' ') + ' re ' + (l.f && l.k ? 'B' : l.f ? 'f' : 'S') + ' Q'
+      : l.l ? 'q ' + l.k + ' ' + (l.lw || 0.8) + ' w ' + n1(l.l[0]) + ' ' + n1(l.l[1]) + ' m ' + n1(l.l[2]) + ' ' + n1(l.l[3]) + ' l S Q'
+      : 'BT /' + (l.b ? 'F2' : 'F1') + ' ' + l.s + ' Tf ' + (l.cor || '0 g') + ' ' + l.x.toFixed(1) + ' ' + l.y.toFixed(1) + ' Td (' + enc(l.t) + ') Tj ET').join('\n');
     const cid = add('<< /Length ' + cont.length + ' >>\nstream\n' + cont + '\nendstream');
-    ids.push(add('<< /Type /Page /Parent ' + arvore + ' 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 ' + f1 + ' 0 R /F2 ' + f2 + ' 0 R >> >> /Contents ' + cid + ' 0 R >>'));
+    ids.push(add('<< /Type /Page /Parent ' + arvore + ' 0 R /MediaBox [0 0 ' + (pg.land ? '842 595' : '595 842') + '] /Resources << /Font << /F1 ' + f1 + ' 0 R /F2 ' + f2 + ' 0 R >> >> /Contents ' + cid + ' 0 R >>'));
   });
   objs[catalogo - 1] = '<< /Type /Catalog /Pages ' + arvore + ' 0 R >>';
   objs[arvore - 1] = '<< /Type /Pages /Kids [' + ids.map(i => i + ' 0 R').join(' ') + '] /Count ' + ids.length + ' >>';
@@ -346,46 +349,131 @@ function pdfBytes(paginas){
   return u;
 }
 function montarPDF(P){
-  const cg = D.cargos[E.cargo], cen = cg.cen[E.cen], L = 515, X0 = 40, TOP = 800, BASE = 50;
+  // PDF em formato de planilha (A4 paisagem): resumo, horas por disciplina, calendário semanal, cronograma detalhado e checklist por assunto.
+  const cg = D.cargos[E.cargo], cen = cg.cen[E.cen], PW = 842, PH = 595, M = 36, W = PW - 2 * M, TOP = PH - 38, BASE = 46;
+  const CO = {cab: '0.11 0.23 0.43 rg', zebra: '0.95 0.96 0.98 rg', faixa: '0.85 0.88 0.93 rg', linha: '0.74 0.77 0.82 RG', cinza: '0.4 g', claro: '0.6 g'};
   const cv = document.createElement('canvas').getContext('2d');
   const larg = (t, s, b) => { cv.font = (b ? 'bold ' : '') + s + 'px Arial, Helvetica, sans-serif'; return cv.measureText(t).width; };
-  const paginas = [[]]; let y = TOP;
-  const nova = () => { paginas.push([]); y = TOP; };
-  const linha = (t, o) => { o = o || {}; const s = o.s || 9.5, x = X0 + (o.x || 0), max = L - (o.x || 0);
-    const pal = String(t).split(/\s+/), ls = []; let at = '';
-    pal.forEach(p => { const tent = at ? at + ' ' + p : p; if (larg(tent, s, o.b) > max && at) { ls.push(at); at = p; } else at = tent; }); if (at) ls.push(at);
-    ls.forEach((l, i) => { if (y < BASE) nova(); paginas[paginas.length - 1].push({t: l, s, b: o.b, x: i ? x + (o.rec || 0) : x, y, cor: o.cor}); y -= s + 3.2; }); y -= o.depois || 0; };
-  const faixa = E.faixa ? 'faixa ' + E.faixa : 'todas as faixas', nuc = E.nuc ? (+E.nuc === 4 ? 'cauda' : 'núcleo ' + E.nuc) : 'todos os núcleos', dis = E.disc ? (cg.nomes[E.disc] || E.disc) : 'todas as disciplinas';
-  linha('Cronograma de estudos: ' + cg.titulo.replace(/^Radar /, ''), {s: 16, b: 1, depois: 4});
-  linha('Cenário: ' + cen.nome + ' · assuntos e núcleos da banca ' + E.banca, {depois: 1});
-  linha('Recorte: ' + faixa + ', ' + nuc + ', ' + dis, {depois: 1});
-  linha('Período: ' + fdt(E.inicio) + ' a ' + fdt(E.prova) + (E.prova_hipotese ? ' (data da prova hipotética: o edital ainda não saiu)' : ''), {depois: 1});
-  linha('Horas por dia (seg a dom): ' + E.horas.join(', ') + ' · gerado em ' + fdt(hoje()), {depois: 8});
-  if (P.erro) { linha(P.erro, {b: 1}); return paginas; }
+  const ajusta = (t, w, s, b) => { t = String(t); if (larg(t, s, b) <= w) return t; while (t.length > 1 && larg(t + '...', s, b) > w) t = t.slice(0, -1); return t + '...'; };
+  const paginas = []; let y = TOP, nDet = 0;
+  const nova = () => { const p = []; p.land = true; paginas.push(p); y = TOP; return p; };
+  const cur = () => paginas[paginas.length - 1];
+  const texto = (t, x, yb, s, o) => { o = o || {}; cur().push({t: o.w ? ajusta(t, o.w, s, o.b) : t, s, b: o.b, x, y: yb, cor: o.cor}); };
+  const paragrafo = (t, s, o) => { o = o || {}; const max = o.w || W, ls = []; let at = '';
+    String(t).split(/\s+/).forEach(p => { const tent = at ? at + ' ' + p : p; if (larg(tent, s, o.b) > max && at) { ls.push(at); at = p; } else at = tent; }); if (at) ls.push(at);
+    ls.forEach(l => { if (y - s < BASE) nova(); texto(l, M, y - s, s, o); y -= s + 3; }); y -= o.depois || 0; };
+  const titulo = (t, sub) => { nova(); texto(t, M, y - 15, 15, {b: 1}); y -= 21; cur().push({l: [M, y, M + W, y], k: '0.11 0.23 0.43 RG', lw: 1.2}); y -= 8; if (sub) paragrafo(sub, 8.5, {cor: CO.cinza, depois: 5}); };
+  const tabela = (cols, rows, o) => {
+    o = o || {}; const hl = o.h || 14, s = o.s || 8.5, tw = cols.reduce((a, c) => a + c.w, 0);
+    const celula = (c, v, x, yt, h, b) => {
+      if (v === undefined || v === null || v === '') return;
+      if (v.box !== undefined) { const q = 7, bx = x + c.w / 2 - q / 2, by = yt - h / 2 - q / 2; cur().push({r: [bx, by, q, q], k: '0.3 G', lw: .7});
+        if (v.box) cur().push({l: [bx + 1, by + 1, bx + q - 1, by + q - 1], k: '0.18 0.49 0.31 RG', lw: 1.3}, {l: [bx + 1, by + q - 1, bx + q - 1, by + 1], k: '0.18 0.49 0.31 RG', lw: 1.3}); return; }
+      if (v.na) { texto('-', x + c.w / 2 - 1.5, yt - h + (h - s) / 2 + 2, s, {cor: CO.claro}); return; }
+      if (v.bar !== undefined) { const bw = Math.max(0, (c.w - 8) * v.bar); if (bw > 0) cur().push({r: [x + 4, yt - h + 3, bw, h - 6], f: CO.cab}); return; }
+      if (v.multi) { let yy = yt - 2; v.multi.forEach(m => { yy -= 9; texto(m.t, x + 3, yy + 1.5, m.s || 7.5, {b: m.b, cor: m.cor, w: c.w - 5}); }); return; }
+      const t = String(v), tl = larg(t, s, b || c.b), xx = c.al === 'r' ? x + c.w - 3 - Math.min(tl, c.w - 6) : c.al === 'c' ? x + Math.max(3, (c.w - tl) / 2) : x + 3;
+      texto(t, xx, yt - h + (h - s) / 2 + 2, s, {b: b || c.b, w: c.w - 6});
+    };
+    const cab = () => { cur().push({r: [M, y - 16, tw, 16], f: CO.cab}); let x = M;
+      cols.forEach(c => { const tl = larg(c.t, 8, 1); texto(c.t, c.al === 'r' ? x + c.w - 3 - Math.min(tl, c.w - 6) : c.al === 'c' ? x + Math.max(3, (c.w - tl) / 2) : x + 3, y - 11.5, 8, {b: 1, cor: '1 g', w: c.w - 6}); x += c.w; }); y -= 16; };
+    const linha = (r, i) => {
+      const band = r.band !== undefined, cells = band ? null : (Array.isArray(r) ? r : r.c), h = band ? hl + 1 : (r.h || hl);
+      if (y - h - (band ? hl : 0) < BASE) { nova(); cab(); }
+      const p = cur();
+      if (band) { p.push({r: [M, y - h, tw, h], f: CO.faixa, k: CO.linha, lw: .4}); texto(r.band, M + 4, y - h + 3.8, s, {b: 1, w: tw - 8}); y -= h; return; }
+      const fill = (Array.isArray(r) ? null : r.fill) || (i % 2 ? CO.zebra : null);
+      if (fill) p.push({r: [M, y - h, tw, h], f: fill});
+      let x = M;
+      cols.forEach((c, k) => { p.push({r: [x, y - h, c.w, h], k: CO.linha, lw: .4}); celula(c, cells[k], x, y, h, r.b); x += c.w; });
+      y -= h;
+    };
+    if (y - 16 - 2 * hl < BASE) nova();
+    cab(); rows.forEach(linha); y -= o.depois === undefined ? 8 : o.depois;
+  };
+  const dd = d => d.slice(8, 10) + '/' + d.slice(5, 7), nome = c => cg.nomes[c] || c;
+  const faixa = E.faixa ? 'faixa ' + E.faixa : 'todas as faixas', nuc = E.nuc ? (+E.nuc === 4 ? 'cauda' : 'núcleo ' + E.nuc) : 'todos os núcleos', dis = E.disc ? nome(E.disc) : 'todas as disciplinas';
+  const rodape = () => { paginas.forEach((pg, i) => {
+    pg.push({t: 'Estimativa organizada pelos pesos do radar, não garantia. Serviço independente de preparação, sem vínculo com a FGV, o Cebraspe, a Fundação Aroeira, a SES-TO ou a Polícia Civil.', s: 6.5, x: M, y: 25, cor: CO.cinza});
+    pg.push({t: 'Cronograma de estudos · ' + cg.titulo.replace(/^Radar /, '') + ' · página ' + (i + 1) + ' de ' + paginas.length, s: 7.5, x: M, y: 15, cor: CO.cinza}); });
+    paginas.nDet = nDet; return paginas; };
+
+  // ---- 1. resumo
+  titulo('Cronograma de estudos: ' + cg.titulo.replace(/^Radar /, ''), 'Cenário: ' + cen.nome + ' · assuntos e núcleos da banca ' + E.banca + ' · gerado em ' + fdt(hoje()));
+  if (P.erro) { paragrafo(P.erro, 10, {b: 1}); return rodape(); }
   const tot = t => P.blocos.filter(b => b.tipo === t).reduce((s, b) => s + b.q, 0);
-  linha('Resumo', {s: 12, b: 1, depois: 2});
-  linha('Horas disponíveis ' + fh(P.capTot) + ' · teoria e questões ' + fh(tot('teoria') + tot('questoes')) + ' · revisões ' + fh(tot('revisao')) + ' · simulados ' + fh(tot('simulado')) + ' · discursiva ' + fh(tot('discursiva')) + ' · folga ' + fh(P.folga), {depois: 2});
-  if (P.naoCoube.length) linha('Não couberam ' + P.naoCoube.length + ' assuntos (' + fh(P.naoCoube.reduce((s, t) => s + t.q, 0)) + '): aumente as horas ou reduza o recorte.', {depois: 2});
+  tabela([{t: 'Item', w: 190, b: 1}, {t: 'Valor', w: 190}, {t: 'Observação', w: W - 380}], [
+    ['Recorte do plano', faixa + ', ' + nuc, dis],
+    ['Período', fdt(E.inicio) + ' a ' + fdt(E.prova), P.dias.length + ' dias' + (E.prova_hipotese ? ' · data da prova hipotética (o edital ainda não saiu)' : '')],
+    ['Horas por dia (seg a dom)', E.horas.join(' / '), 'conforme informado no planejador'],
+    ['Horas disponíveis', fh(P.capTot), 'soma das horas de todos os dias do período'],
+    ['Teoria e questões', fh(tot('teoria') + tot('questoes')), 'ordem: núcleo 1 de todas as disciplinas, depois 2, 3 e cauda'],
+    ['Revisões', fh(tot('revisao')), 'espaçadas em +' + PR.revisoes_dias.join(', +') + ' dias após a teoria'],
+    ['Simulados', fh(tot('simulado')), 'semanas finais, prova inteira cronometrada'],
+    ['Discursiva / redação', fh(tot('discursiva')), E.cargo === 'delegado' ? 'discursivas e peça prático-profissional' : 'redação sobre conhecimentos específicos'],
+    ['Folga', fh(P.folga), 'margem para atrasos'],
+    ['Assuntos no plano', String(P.tarefas.length), 'sem tempo: ' + P.semTempo.length + ' · não couberam: ' + P.naoCoube.length]
+  ], {h: 15});
+  if (P.naoCoube.length) paragrafo('Não couberam ' + P.naoCoube.length + ' assuntos (' + fh(P.naoCoube.reduce((s, t) => s + t.q, 0)) + '): aumente as horas, adie a data ou reduza o recorte.', 9, {b: 1, depois: 3});
+  P.avisos.forEach(a => paragrafo(a, 8.5, {depois: 2}));
+  paragrafo('Neste arquivo: horas por disciplina; calendário semanal em grade; cronograma detalhado (uma linha por bloco, com caixa de feito); checklist por assunto (teoria, questões, revisões e campo de acerto).', 8.5, {cor: CO.cinza});
+
+  // ---- 2. horas por disciplina
+  titulo('Horas por disciplina', 'Questões esperadas do cenário e horas efetivamente alocadas no plano. Assuntos por núcleo: 1 / 2 / 3 / cauda.');
   const tq = {}; P.blocos.forEach(b => { if (b.disc) tq[b.disc] = (tq[b.disc] || 0) + b.q; });
-  linha('Horas no plano por disciplina', {b: 1, depois: 1});
-  cen.itens.filter(i => P.discs.includes(i[0])).sort((a, b) => b[1] - a[1]).forEach(i => linha((cg.nomes[i[0]] || i[0]) + ' (faixa ' + i[2] + ', ' + i[1].toLocaleString('pt-BR', {maximumFractionDigits: 1}) + ' questões esperadas): ' + fh(tq[i[0]] || 0), {x: 8}));
-  y -= 8;
-  linha('Cronograma semana a semana', {s: 12, b: 1, depois: 2});
+  const cnt = {}; P.tarefas.forEach(t => { (cnt[t.disc] = cnt[t.disc] || [0, 0, 0, 0])[Math.min(4, Math.max(1, t.nuc)) - 1]++; });
+  const its = cen.itens.filter(i => P.discs.includes(i[0])).sort((a, b) => b[1] - a[1]);
+  const somaE = its.reduce((s, i) => s + i[1], 0) || 1, maxH = Math.max.apply(null, its.map(i => tq[i[0]] || 0).concat([1])), somaH = its.reduce((s, i) => s + (tq[i[0]] || 0), 0);
+  tabela([{t: 'Disciplina', w: 200}, {t: 'Faixa', w: 45, al: 'c'}, {t: 'Questões esp.', w: 75, al: 'r'}, {t: '% no recorte', w: 70, al: 'r'}, {t: 'Horas no plano', w: 75, al: 'r'}, {t: 'Assuntos (N1/N2/N3/cauda)', w: 125, al: 'c'}, {t: 'Proporção das horas', w: W - 590}],
+    its.map(i => [nome(i[0]), i[2], i[1].toLocaleString('pt-BR', {maximumFractionDigits: 1}), (100 * i[1] / somaE).toLocaleString('pt-BR', {maximumFractionDigits: 1}) + '%', fh(tq[i[0]] || 0), (cnt[i[0]] || [0, 0, 0, 0]).join(' / '), {bar: (tq[i[0]] || 0) / maxH}])
+      .concat([{c: ['Total', '', somaE.toLocaleString('pt-BR', {maximumFractionDigits: 1}), '100%', fh(somaH), '', ''], b: 1, fill: CO.faixa}]), {h: 15});
+  if (E.faixa || E.nuc || E.disc) paragrafo('Recorte ativo: as horas das disciplinas fora do recorte não aparecem aqui nem no cronograma.', 8, {cor: CO.cinza});
+
+  // ---- 3. calendário semanal em grade
+  titulo('Calendário semanal', 'T teoria · Q questões · R revisão · SIM simulado · DISC discursiva · [x] feito. Código da disciplina depois da letra.');
   const sem = []; P.dias.forEach((d, i) => { const w = Math.floor(i / 7); (sem[w] = sem[w] || []).push(d); });
+  const wd0 = wd(P.dias[0].data), LET = {teoria: 'T', questoes: 'Q', revisao: 'R', simulado: 'SIM', discursiva: 'DISC'}, cw = Math.floor((W - 78 - 44) / 7);
+  const colsC = [{t: 'Semana', w: 78}]; for (let k = 0; k < 7; k++) colsC.push({t: DIAS[(wd0 + k) % 7], w: cw}); colsC.push({t: 'Horas', w: W - 78 - 7 * cw, al: 'r'});
+  tabela(colsC, sem.map((ds, w) => {
+    const q = ds.reduce((s, d) => s + d.blocos.reduce((a, b) => a + b.q, 0), 0), cel = [{multi: [{t: 'Semana ' + (w + 1), b: 1, s: 8}, {t: dd(ds[0].data) + ' a ' + dd(ds[ds.length - 1].data), cor: CO.cinza}]}];
+    for (let k = 0; k < 7; k++) { const d = ds[k]; if (!d) { cel.push(''); continue; }
+      const dq = d.blocos.reduce((a, b) => a + b.q, 0), m = [{t: dd(d.data) + (dq ? ' · ' + fh(dq) : ''), b: 1, cor: CO.cinza, s: 7}];
+      d.blocos.slice(0, 8).forEach(b => m.push({t: (E.feitos[b.id] ? '[x] ' : '') + LET[b.tipo] + (b.disc ? ' ' + b.disc : '') + ' ' + fh(b.q)}));
+      if (d.blocos.length > 8) m.push({t: '+' + (d.blocos.length - 8) + ' blocos', cor: CO.cinza});
+      cel.push({multi: m}); }
+    cel.push(fh(q));
+    return {c: cel, h: 9 * Math.max.apply(null, cel.filter(c => c && c.multi).map(c => c.multi.length).concat([2])) + 5};
+  }), {depois: 6});
+  const usados = []; P.blocos.forEach(b => { if (b.disc && !usados.includes(b.disc)) usados.push(b.disc); });
+  paragrafo('Disciplinas: ' + usados.map(c => c + ' = ' + nome(c)).join(' · '), 8, {cor: CO.cinza});
+
+  // ---- 4. cronograma detalhado
+  titulo('Cronograma detalhado', 'Uma linha por bloco de estudo. Marque a caixa quando concluir (o planejador também registra no navegador).');
+  const rowsD = [];
   sem.forEach((ds, w) => {
-    if (y < BASE + 60) nova();
     const q = ds.reduce((s, d) => s + d.blocos.reduce((a, b) => a + b.q, 0), 0);
-    linha('Semana ' + (w + 1) + ': ' + fdt(ds[0].data) + ' a ' + fdt(ds[ds.length - 1].data) + ' · ' + fh(q), {b: 1, s: 10.5, depois: 1});
-    ds.filter(d => d.blocos.length).forEach(d => {
-      linha(DIAS[wd(d.data)] + ' ' + fdt(d.data) + ' · ' + fh(d.blocos.reduce((a, b) => a + b.q, 0)), {b: 1, x: 6});
-      d.blocos.forEach(b => linha('[' + (E.feitos[b.id] ? 'x' : ' ') + '] ' + fh(b.q) + ' ' + TIPO[b.tipo] + (b.n ? ' ' + b.n : '') + ': ' + (b.key ? b.sub + ' (' + (cg.nomes[b.disc] || b.disc) + ', ' + NUCT(b.nuc) + ')' : b.rot), {x: 16, rec: 14, s: 9}));
-    });
-    y -= 5;
+    rowsD.push({band: 'Semana ' + (w + 1) + ': ' + fdt(ds[0].data) + ' a ' + fdt(ds[ds.length - 1].data) + ' · ' + fh(q)});
+    ds.forEach(d => d.blocos.forEach(b => { nDet++;
+      rowsD.push([dd(d.data), DIAS[wd(d.data)], b.key ? nome(b.disc) : '', b.key ? b.sub : b.rot, b.key ? NUCT(b.nuc) : '', TIPO[b.tipo] + (b.n ? ' ' + b.n : ''), fh(b.q), {box: !!E.feitos[b.id]}]); }));
   });
-  y -= 6;
-  linha('Estimativa organizada pelos pesos do radar, não garantia. Serviço independente de preparação, sem vínculo com a FGV, o Cebraspe, a Fundação Aroeira, a SES-TO ou a Polícia Civil.', {s: 8, cor: '0.4 g'});
-  paginas.forEach((pg, i) => pg.push({t: 'Cronograma de estudos · ' + cg.titulo.replace(/^Radar /, '') + ' · página ' + (i + 1) + ' de ' + paginas.length, s: 8, x: X0, y: 28, cor: '0.4 g'}));
-  return paginas;
+  tabela([{t: 'Data', w: 40}, {t: 'Dia', w: 32}, {t: 'Disciplina', w: 125}, {t: 'Assunto / atividade', w: W - 40 - 32 - 125 - 56 - 78 - 42 - 38}, {t: 'Núcleo', w: 56}, {t: 'Tipo', w: 78}, {t: 'Horas', w: 42, al: 'r'}, {t: 'Feito', w: 38, al: 'c'}], rowsD, {h: 13, s: 8});
+
+  // ---- 5. checklist por assunto
+  titulo('Checklist por assunto', 'Teoria, questões e revisões de cada assunto; caixas marcadas = blocos já feitos. Anote o percentual de acerto no campo em branco (use também no planejador: abaixo de 60% reforça o assunto).');
+  const nr = PR.revisoes_dias.length, wr = 46, fixo = 56 + 44 + 46 + 52 + 56 + nr * wr;
+  const colsK = [{t: 'Assunto', w: W - fixo}, {t: 'Núcleo', w: 56}, {t: 'Horas', w: 44, al: 'r'}, {t: 'Teoria', w: 46, al: 'c'}, {t: 'Questões', w: 52, al: 'c'}]
+    .concat(PR.revisoes_dias.map(d => ({t: 'Rev. +' + d, w: wr, al: 'c'}))).concat([{t: 'Acerto %', w: 56, al: 'c'}]);
+  const ph = (key, tipo, n) => { const bl = P.blocos.filter(b => b.key === key && b.tipo === tipo && (n === undefined || b.n === n)); return bl.length ? {box: bl.every(b => E.feitos[b.id])} : {na: 1}; };
+  const rowsK = [];
+  its.forEach(i => { const ts = P.tarefas.filter(t => t.disc === i[0]); if (!ts.length) return;
+    rowsK.push({band: nome(i[0]) + ' · faixa ' + i[2] + ' · ' + fh(tq[i[0]] || 0) + ' no plano · ' + ts.length + ' assuntos'});
+    ts.forEach(t => { const hk = P.blocos.filter(b => b.key === t.key).reduce((s, b) => s + b.q, 0), ac = E.acertos[t.key];
+      rowsK.push([t.sub, NUCT(t.nuc), fh(hk), ph(t.key, 'teoria'), ph(t.key, 'questoes')].concat(PR.revisoes_dias.map((d, k) => ph(t.key, 'revisao', k + 1))).concat([ac !== undefined && ac !== '' ? ac + '%' : ''])); }); });
+  const fora = P.semTempo.map(t => [t, 'sem tempo']).concat(P.naoCoube.map(t => [t, 'não coube']));
+  if (fora.length) { rowsK.push({band: 'Fora do plano (aumente as horas, adie a data ou reduza o recorte)'});
+    fora.forEach(([t, m]) => rowsK.push([t.sub + ' (' + nome(t.disc) + ', ' + m + ')', NUCT(t.nuc), '', {na: 1}, {na: 1}].concat(PR.revisoes_dias.map(() => ({na: 1}))).concat(['']))); }
+  tabela(colsK, rowsK, {h: 14, s: 8});
+  return rodape();
 }
 function exportarPDF(){
   const msg = t => { document.getElementById('salvo').textContent = t; };

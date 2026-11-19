@@ -47,3 +47,4 @@ Resumo das etapas que levaram a pasta do projeto "radares multibanca" ao projeto
 | Testes automáticos | 0 | 168 (166 OK, 2 pendentes por lacuna de dado) |
 | Páginas | 2 radares antigos, previsão, painel de editais | + radares PC-TO, planejador, página inicial |
 | – | (este commit) | vistas de outros estados escondidas em "Outras referências"; Aroeira 2014 fora das vistas (só ressalva de Conhecimentos Regionais) |
+| – | (este commit) | PDF do planejador em formato de planilha (A4 paisagem: resumo, horas por disciplina, calendário semanal, cronograma detalhado, checklist por assunto) |
