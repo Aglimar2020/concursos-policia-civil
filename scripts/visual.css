@@ -1,0 +1,90 @@
+/* Cronograma visual (seção 10.3): usa só os tokens da seção 10.0 (var(--...)); escopo .vis. Mesmo arquivo na aba do planejador e no HTML exportado. */
+.vis{display:grid;gap:14px;min-width:0;font-family:var(--f-body)}
+.vis *{box-sizing:border-box}
+.vis h2,.vis h3{font-family:var(--f-display);margin:0}
+.vis .v-top{display:grid;gap:4px;border-bottom:2px solid var(--ink);padding-bottom:10px}
+.vis .v-top h2{font-size:clamp(20px,3.5vw,28px);font-weight:700}
+.vis .v-barra{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+.vis .v-barra label{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+.vis select,.vis input[type=search],.vis input[type=number]{font:inherit;font-size:13px;padding:5px 8px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--ink);max-width:100%}
+.vis input[type=number]{width:64px}
+.vis .v-btn{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer}
+.vis .v-btn:hover{border-color:var(--ink)}
+.vis .v-btn.on{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.vis button:focus-visible,.vis select:focus-visible,.vis input:focus-visible,.vis summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.vis .v-cont{margin-left:auto;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.vis .v-tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line)}
+.vis .v-tabs button{font:inherit;font-size:14px;font-weight:600;border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);padding:8px 12px;cursor:pointer;white-space:nowrap}
+.vis .v-tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
+.vis .v-box{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px;display:grid;gap:12px;min-width:0}
+.vis .eyebrow{font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.vis .note{font-size:13px;color:var(--muted)} .vis .num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.vis .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.vis .kpi{border:1px solid var(--line);border-radius:6px;padding:10px 12px;display:grid;gap:2px;background:var(--panel)}
+.vis .kpi b{font-family:var(--f-display);font-size:26px;line-height:1.1}
+.vis .kpi.warn b{color:var(--warn)}
+.vis .anel{display:flex;align-items:center;gap:10px}
+.vis .anel svg{flex:none} .vis .anel>div{display:grid;gap:2px}
+.vis .alerta{border-left:4px solid var(--warn);padding:8px 12px;background:var(--chip);font-size:14px;border-radius:0 4px 4px 0}
+.vis .alerta.ok{border-left-color:var(--good)}
+.vis .comp{display:flex;height:22px;border-radius:4px;overflow:hidden;background:var(--chip);border:1px solid var(--line)}
+.vis .comp span{display:block;height:100%}
+.vis .leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);align-items:center}
+.vis .leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.vis .t-teoria{background:var(--a)} .vis .t-questoes{background:var(--accent)} .vis .t-revisao{background:var(--good)} .vis .t-simulado{background:var(--ceb)} .vis .t-discursiva{background:var(--fgv)} .vis .t-folga{background:var(--c)}
+.vis .carga{display:flex;align-items:flex-end;gap:3px;height:150px;border-bottom:1px solid var(--line);padding-top:6px}
+.vis .carga button{flex:1 1 0;min-width:6px;height:100%;display:flex;flex-direction:column-reverse;border:0;background:none;padding:0;cursor:pointer;position:relative;border-radius:2px 2px 0 0}
+.vis .carga button.hoje::after{content:"";position:absolute;left:-1px;right:-1px;bottom:-6px;height:3px;background:var(--accent)}
+.vis .carga button span{display:block;width:100%}
+.vis .carga-eixo{display:flex;gap:3px;font-family:var(--f-mono);font-size:10px;color:var(--muted)}
+.vis .carga-eixo span{flex:1 1 0;min-width:6px;text-align:center;overflow:visible;white-space:nowrap}
+.vis .sim-mk{display:inline-block;width:8px;height:8px;background:var(--ceb);transform:rotate(45deg);margin:0 auto}
+.vis .disc-lin{display:grid;grid-template-columns:minmax(120px,210px) 44px minmax(0,1fr) 205px;gap:8px;align-items:center;padding:6px 8px;border:1px solid transparent;border-radius:6px;background:none;font:inherit;color:inherit;text-align:left;width:100%;cursor:pointer}
+.vis .disc-lin:hover{background:var(--chip)} .vis .disc-lin.sel{border-color:var(--accent);background:var(--chip)}
+.vis .barra{height:16px;background:var(--chip);border-radius:3px;overflow:hidden;position:relative;border:1px solid var(--line)}
+.vis .barra .alvo{position:absolute;top:0;bottom:0;border-right:2px solid var(--ink);opacity:.5}
+.vis .barra i{display:block;height:100%;background:var(--b)} .vis .barra i.f{background:var(--a);position:absolute;left:0;top:0}
+.vis .fx{display:inline-block;font-family:var(--f-mono);font-size:11px;min-width:24px;text-align:center;padding:1px 6px;border-radius:999px;border:1px solid var(--line)}
+.vis .fx.A{background:var(--a);color:#fff;border-color:var(--a)} .vis .fx.B{background:var(--b);color:var(--ink)} .vis .fx.C{background:var(--c);color:var(--ink)}
+.vis .nuc{display:inline-block;font-family:var(--f-mono);font-size:10px;padding:0 6px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.vis .nuc.n1{background:var(--a);color:#fff;border-color:var(--a)} .vis .nuc.n2{background:var(--b);color:var(--ink)} .vis .nuc.n3{background:var(--chip)} .vis .nuc.n4{color:var(--muted)}
+.vis .pill{display:inline-block;font-family:var(--f-mono);font-size:10px;padding:1px 6px;border-radius:999px;color:#fff;white-space:nowrap;vertical-align:middle}
+.vis .sem-h{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;justify-content:space-between}
+.vis .sem-h b{font-family:var(--f-display);font-size:16px}
+.vis .grade{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.vis .cel{font:inherit;color:inherit;text-align:left;display:grid;align-content:start;gap:3px;min-height:92px;padding:5px;border:1px solid var(--line);border-radius:5px;cursor:pointer;background:linear-gradient(var(--hc,transparent),var(--hc,transparent)),var(--panel);min-width:0}
+.vis .cel:hover{border-color:var(--ink)} .vis .cel.hoje{outline:2px solid var(--accent);outline-offset:-2px} .vis .cel.sel{border-color:var(--accent);border-width:2px}
+.vis .cel .dt{font-family:var(--f-mono);font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:4px}
+.vis .chip{display:block;font-family:var(--f-mono);font-size:10.5px;line-height:1.35;padding:1px 5px;border-radius:3px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vis .chip.feito{opacity:.45;text-decoration:line-through} .vis .chip.dim{opacity:.18} .vis .chip.atr{box-shadow:inset 0 0 0 2px var(--warn)}
+.vis .livre{font-size:11px;color:var(--muted)}
+.vis .detalhe{border:2px solid var(--accent);border-radius:6px;padding:12px;display:grid;gap:8px;background:var(--panel)}
+.vis .lin{display:grid;grid-template-columns:26px 54px 40px 88px minmax(0,1fr) 52px 52px;gap:8px;align-items:center;padding:5px 6px;border-top:1px solid var(--line);font-size:13px}
+.vis .lin.feito .tx{text-decoration:line-through;color:var(--muted)} .vis .lin.atr .tx b{color:var(--warn)}
+.vis .lin input[type=checkbox],.vis .step{width:18px;height:18px}
+.vis details.vsem{border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+.vis details.vsem>summary{cursor:pointer;padding:8px 10px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-family:var(--f-display);font-weight:600;font-size:15px}
+.vis details.vsem>summary .barra{width:110px;height:10px;margin-left:auto}
+.vis .ck{display:grid;grid-template-columns:minmax(0,1fr) 54px repeat(5,48px) 70px;gap:6px;align-items:center;padding:5px 6px;border-top:1px solid var(--line);font-size:13px}
+.vis .ck.cab{font-family:var(--f-mono);font-size:10.5px;text-transform:uppercase;color:var(--muted);border-top:0}
+.vis .st{font:inherit;width:34px;height:26px;border-radius:5px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer;justify-self:center;font-size:14px;line-height:1}
+.vis .st.on{background:var(--good);border-color:var(--good);color:#fff} .vis .st.na{border-style:dashed;cursor:default;opacity:.45}
+.vis .ac-b{border-color:var(--warn)!important;background:var(--chip)} .vis .ac-ok{border-color:var(--good)!important}
+.vis .tip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:var(--panel);font-size:12px;line-height:1.35;padding:5px 8px;border-radius:4px;max-width:260px;white-space:pre-line}
+.vis .v-rod{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
+@media (max-width:760px){
+  .vis .grade{grid-template-columns:1fr}
+  .vis .cel{min-height:0;grid-template-columns:78px minmax(0,1fr);align-items:start}
+  .vis .cel .dt{display:grid;gap:2px;align-content:start}
+  .vis .disc-lin{grid-template-columns:1fr 44px;grid-template-areas:"n f" "b b" "t t"}
+  .vis .disc-lin .d-n{grid-area:n} .vis .disc-lin .d-f{grid-area:f} .vis .disc-lin .d-b{grid-area:b} .vis .disc-lin .d-t{grid-area:t}
+  .vis .lin{grid-template-columns:26px minmax(0,1fr) auto;grid-template-areas:"c x h" "c m m"}
+  .vis .lin .l-c{grid-area:c} .vis .lin .l-x{grid-area:x} .vis .lin .l-h{grid-area:h} .vis .lin .l-m{grid-area:m;display:flex;flex-wrap:wrap;gap:6px;font-size:12px;color:var(--muted)} .vis .lin .l-d,.vis .lin .l-w,.vis .lin .l-n{display:none}
+  .vis .ck{grid-template-columns:repeat(5,minmax(0,1fr))} .vis .ck>span:first-child,.vis .ck .k-h,.vis .ck .k-a{grid-column:1/-1} .vis .ck.cab .k-h,.vis .ck.cab .k-a,.vis .ck.cab>span:first-child{display:none}
+  .vis .ck .k-h::before{content:'Horas no plano: '} .vis .ck .k-a{display:flex;gap:6px;align-items:center} .vis .ck .k-a::before{content:'Acerto %';font-size:12px;color:var(--muted)}
+  .vis .st{width:30px}
+}
+@media (prefers-reduced-motion:no-preference){.vis .cel,.vis .disc-lin,.vis .st{transition:border-color .15s,background .15s}}
+/* contraste no tema escuro: texto escuro sobre as cores claras */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .vis :is(.chip,.pill,.fx.A,.nuc.n1,.st.on){color:#0f171b}}
+:root[data-theme="dark"] .vis :is(.chip,.pill,.fx.A,.nuc.n1,.st.on){color:#0f171b}

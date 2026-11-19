@@ -88,6 +88,9 @@ def main():
     carga = json.dumps(dados, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     with open(os.path.join(AQUI, "planejador_modelo.html"), encoding="utf-8") as f:
         html = f.read().replace("__DADOS__", carga)
+    for marca, arq in (("__VISUAL_CSS__", "visual.css"), ("__VISUAL_JS__", "visual.js")):
+        with open(os.path.join(AQUI, arq), encoding="utf-8") as fv:
+            html = html.replace(marca, fv.read())
     saida = os.path.join(RAIZ, "paineis", "planejador.html")
     with open(saida, "w", encoding="utf-8", newline="\n") as f:
         f.write(html)

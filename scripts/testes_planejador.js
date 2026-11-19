@@ -80,7 +80,34 @@
     location.hash = '#cargo=oi&faixa=A&nucleo=1';
     PL.lerHash(); PL.render();
     add('hash: cargo, faixa e núcleo restaurados', PL.E.cargo === 'oi' && PL.E.faixa === 'A' && PL.E.nuc === '1', JSON.stringify({c: PL.E.cargo, f: PL.E.faixa, n: PL.E.nuc}));
-    add('tela: cronograma e resumo renderizados', document.querySelectorAll('#crono details.sem').length > 0 && !!document.querySelector('#resumo .stats'), document.querySelectorAll('#crono details.sem').length + ' semanas');
+    PL.vista('lista');
+    add('tela (lista clássica): cronograma e resumo renderizados', document.querySelectorAll('#crono details.sem').length > 0 && !!document.querySelector('#resumo .stats') && !document.getElementById('classica').hidden && document.getElementById('visual-p').hidden, document.querySelectorAll('#crono details.sem').length + ' semanas');
+    // ---- cronograma visual (aba "Visual" e HTML exportado)
+    PL.vista('visual');
+    const R = document.getElementById('vis-root'), PV = PL.ultimo(), tab = n => R.querySelector('#tb-' + n).click();
+    add('visual: aba padrão com 5 seções e indicadores', R.querySelectorAll('[role=tab]').length === 5 && R.querySelectorAll('.kpi').length >= 4 && !document.getElementById('visual-p').hidden && document.getElementById('classica').hidden, R.querySelectorAll('.kpi').length + ' indicadores');
+    add('visual: gráfico de carga com uma coluna por semana', R.querySelectorAll('.carga button').length === Math.ceil(PV.dias.length / 7), R.querySelectorAll('.carga button').length + ' colunas');
+    tab('disc'); add('visual: uma linha por disciplina do plano', R.querySelectorAll('.disc-lin').length === PV.discs.length, R.querySelectorAll('.disc-lin').length + ' linhas');
+    tab('cal'); add('visual: calendário com um bloco por item do cronograma', R.querySelectorAll('.cel .chip').length === PV.blocos.length && R.querySelectorAll('.cel').length === PV.dias.length, R.querySelectorAll('.cel .chip').length + ' de ' + PV.blocos.length);
+    tab('crono'); add('visual: cronograma com uma linha por bloco', R.querySelectorAll('.lin').length === PV.blocos.length, R.querySelectorAll('.lin').length + ' de ' + PV.blocos.length);
+    const cod = PV.blocos.find(b => b.disc).disc, sel = R.querySelector('#f-disc'); sel.value = cod; sel.dispatchEvent(new Event('change', {bubbles: true}));
+    add('visual: filtro de disciplina vale para o cronograma', R.querySelectorAll('.lin').length === PV.blocos.filter(b => b.disc === cod).length && R.querySelector('#v-cont').textContent.startsWith(String(PV.blocos.filter(b => b.disc === cod).length)), R.querySelector('#v-cont').textContent);
+    R.querySelector('[data-act=limpar]').click();
+    const ck0 = R.querySelector('.lin input[type=checkbox]'), id0 = ck0.dataset.v; ck0.click();
+    const marcou = !!PL.E.feitos[id0]; R.querySelector('.lin input[type=checkbox]').click();
+    add('visual: caixa de feito grava e desfaz no progresso', marcou && !PL.E.feitos[id0], id0);
+    tab('check'); const sf0 = '.st[data-act=fase][data-f="0"]', fb = R.querySelector(sf0), nb = PV.blocos.filter(b => b.key === fb.dataset.k && b.tipo === 'teoria').length;
+    fb.click(); const nf = PV.blocos.filter(b => b.key === fb.dataset.k && b.tipo === 'teoria' && PL.E.feitos[b.id]).length; R.querySelector(sf0).click();
+    add('visual: checklist marca a fase inteira do assunto', nb > 0 && nf === nb && !PV.blocos.some(b => PL.E.feitos[b.id]), nf + ' de ' + nb + ' | k=' + fb.dataset.k + ' f=' + fb.dataset.f + ' feitos=' + Object.keys(PL.E.feitos).length);
+    // exportação em HTML: arquivo único, sem dados pessoais, que abre e renderiza sozinho
+    const doc = PL.docHTML(PL.ultimo()), m = doc.match(/id="v-dados">([^<]*)</);
+    let V2 = null; try { V2 = JSON.parse(m[1]); } catch (e) {}
+    add('exportar HTML: documento completo com dados embutidos', doc.startsWith('<!doctype html>') && doc.trimEnd().endsWith('</html>') && !!V2 && V2.blocos.length === PV.blocos.length && !doc.includes('__VISUAL') && !/https?:/.test(doc), 'blocos ' + (V2 && V2.blocos.length));
+    add('exportar HTML: sem progresso, acertos nem estados pessoais', !!V2 && !('feitos' in V2) && !('acertos' in V2) && !('estados' in V2), Object.keys(V2 || {}).join(','));
+    const dv = document.createElement('div'); document.body.appendChild(dv); window.VIS.montarExportado(dv, V2, 'teste_vis_' + Date.now());
+    add('exportar HTML: o módulo exportado renderiza as 5 seções', dv.querySelectorAll('[role=tab]').length === 5 && dv.querySelectorAll('.kpi').length >= 4 && !!dv.querySelector('.v-rod') && dv.querySelector('.v-rod').textContent.includes('sem vínculo com a FGV'), dv.querySelectorAll('[role=tab]').length + ' abas');
+    dv.remove();
+    add('exportar HTML: botão disponível ao lado do PDF', !document.getElementById('b-html').hidden && !document.getElementById('b-pdf').hidden, '');
   } catch (e) { add('execução dos testes', false, 'EXC ' + e.message + ' ' + (e.stack || '').split('\n')[1]); }
   fim();
 })();

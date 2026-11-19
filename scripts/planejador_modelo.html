@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Planejador PC-TO 2026</title>
-<style>
+<style id="base-css">
 /* Planejador (seção 10.3). Mesmos tokens dos radares (seção 10.0); fontes na pilha de reserva, sem CDN. */
 :root{
   --bg:#f4f5f7;--panel:#ffffff;--ink:#141b2b;--muted:#566070;--line:#dde1e7;
@@ -77,6 +77,9 @@ footer{font-size:12px;color:var(--muted);display:grid;gap:6px}
 }
 [hidden]{display:none !important}
 </style>
+<style id="vis-css">
+__VISUAL_CSS__
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -107,6 +110,7 @@ footer{font-size:12px;color:var(--muted);display:grid;gap:6px}
   <div class="acoes noprint">
     <button class="f prim" id="b-replan" title="Recomeça hoje: tira o que já foi feito e redistribui o resto até a prova">Replanejar a partir de hoje</button>
     <button class="f prim" id="b-pdf" title="Gera o cronograma de acordo com as seleções acima">Exportar cronograma (PDF)</button>
+    <button class="f prim" id="b-html" title="Gera um arquivo HTML interativo (abre offline) com o cronograma visual">Exportar cronograma (HTML)</button>
     <button class="f" id="b-ics" hidden>.ics</button><button class="f" id="b-print" hidden>Imprimir</button><button class="f" id="b-exp" hidden>JSON</button>
     <label class="f" style="display:inline-block;cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px">Importar progresso<input id="b-imp" type="file" accept="application/json,.json" hidden></label>
     <label class="f" hidden style="display:inline-block;cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px">Importar materiais (materiais/indice.json)<input id="b-mat" type="file" accept="application/json,.json" hidden></label>
@@ -116,6 +120,11 @@ footer{font-size:12px;color:var(--muted);display:grid;gap:6px}
   <div id="saida-txt" class="panel" hidden><h3 id="saida-tit"></h3><div class="note">Este ambiente não permite baixar arquivos: copie o texto e salve num arquivo com o nome indicado.</div><textarea id="saida-area" rows="8" readonly style="width:100%;font-family:var(--f-mono);font-size:12px"></textarea><div class="acoes"><button class="f prim" id="saida-copiar">Copiar texto</button><button class="f" id="saida-fechar">Fechar</button></div></div>
 </section>
 
+<section class="panel noprint" id="vista-p" aria-label="Forma de exibição"><div class="acoes"><span class="eyebrow" style="align-self:center">Exibição</span><button class="f prim" id="v-vis" aria-pressed="true">Visual interativo</button><button class="f" id="v-lista" aria-pressed="false">Lista clássica</button></div></section>
+
+<section id="visual-p" aria-label="Cronograma visual"><div id="vis-root"></div></section>
+
+<div id="classica" hidden style="display:grid;gap:20px">
 <section class="panel" id="resumo" aria-live="polite"></section>
 
 <section class="panel" id="crono-p">
@@ -130,6 +139,7 @@ footer{font-size:12px;color:var(--muted);display:grid;gap:6px}
   <input id="a-busca" type="search" placeholder="Buscar assunto" aria-label="Buscar assunto" style="width:100%">
   <div class="scroll"><table id="ass"></table></div>
 </section>
+</div>
 
 <footer>
   <div><b>Serviço independente de preparação, sem vínculo com a FGV, o Cebraspe, a Fundação Aroeira, a SES-TO ou a Polícia Civil. Estimativa probabilística, nunca garantia.</b> Seu progresso, acertos e materiais ficam só neste navegador (e nos arquivos que você exportar); nada é enviado. Em janela privada o navegador pode não guardar: exporte o JSON. Gerado em <span id="gerado"></span>.</div>
@@ -137,6 +147,9 @@ footer{font-size:12px;color:var(--muted);display:grid;gap:6px}
 </div>
 
 <script type="application/json" id="dados">__DADOS__</script>
+<script id="vis-js">
+__VISUAL_JS__
+</script>
 <script>
 const D = JSON.parse(document.getElementById('dados').textContent), PR = D.params;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -611,11 +624,75 @@ function renderAss(P){
   document.querySelectorAll('#ass select').forEach(x => x.addEventListener('change', e => { if (e.target.value) E.estados[e.target.dataset.k] = e.target.value; else delete E.estados[e.target.dataset.k]; render(); }));
   document.querySelectorAll('#ass input').forEach(x => x.addEventListener('change', e => { if (e.target.value === '') delete E.acertos[e.target.dataset.a]; else E.acertos[e.target.dataset.a] = Math.max(0, Math.min(100, +e.target.value)); render(); }));
 }
+
+// ---------- cronograma visual (mesmo módulo da aba e do HTML exportado: scripts/visual.js) ----------
+const AVISO_VIS = 'Estimativa organizada pelos pesos do radar, não garantia. Serviço independente de preparação, sem vínculo com a FGV, o Cebraspe, a Fundação Aroeira, a SES-TO ou a Polícia Civil. Marcações e acertos ficam só no navegador de quem usa este arquivo.';
+function snapshotVisual(P){
+  const cg = D.cargos[E.cargo], cen = cg.cen[E.cen];
+  const tq = {}; P.blocos.forEach(b => { if (b.disc) tq[b.disc] = (tq[b.disc] || 0) + b.q; });
+  const cnt = {}; P.tarefas.forEach(t => { (cnt[t.disc] = cnt[t.disc] || [0, 0, 0, 0])[Math.min(4, Math.max(1, t.nuc)) - 1]++; });
+  const comBloco = new Set(P.blocos.map(b => b.key).filter(Boolean));
+  const faixa = E.faixa ? 'faixa ' + E.faixa : 'todas as faixas', nuc = E.nuc ? (+E.nuc === 4 ? 'cauda' : 'núcleo ' + E.nuc) : 'todos os núcleos', dis = E.disc ? (cg.nomes[E.disc] || E.disc) : 'todas as disciplinas';
+  return {
+    titulo: cg.titulo.replace(/^Radar /, ''), banca: E.banca, cenario: cen.nome, inicio: E.inicio, prova: E.prova, hip: !!E.prova_hipotese,
+    recorte: faixa + ', ' + nuc + ', ' + dis, gerado: 'gerado em ' + fdt(hoje()), limite: PR.reforco_fraco.acerto_limite, revDias: PR.revisoes_dias.slice(),
+    cap: P.capTot, folga: P.folga, aviso: AVISO_VIS, avisos: P.avisos.slice(),
+    discs: cen.itens.filter(i => P.discs.includes(i[0])).sort((a, b) => b[1] - a[1]).map(i => ({c: i[0], n: cg.nomes[i[0]] || i[0], f: i[2], e: i[1], h: tq[i[0]] || 0, k: cnt[i[0]] || [0, 0, 0, 0]})),
+    dias: P.dias.map(d => ({d: d.data, cap: d.cap, fo: d.folga})),
+    blocos: P.blocos.map(b => ({id: b.id, t: b.tipo, q: b.q, d: b.data, c: b.disc || '', s: b.sub || '', u: b.nuc || 0, n: b.n || 0, r: b.rot || '', k: b.key || '', a: b.atraso || 0})),
+    tarefas: P.tarefas.filter(t => comBloco.has(t.key)).map(t => ({k: t.key, c: t.disc, s: t.sub, u: t.nuc})),
+    fora: P.semTempo.map(t => ({s: t.sub, c: t.disc, u: t.nuc, m: 'sem tempo'})).concat(P.naoCoube.filter(t => !comBloco.has(t.key)).map(t => ({s: t.sub, c: t.disc, u: t.nuc, m: 'não coube'})))
+  };
+}
+let VST = {}, VISTA = 'visual';
+const HK_VIS = {
+  getFeito: id => !!E.feitos[id], setFeito: (id, v) => { if (v) E.feitos[id] = 1; else delete E.feitos[id]; salvar(); },
+  getAcerto: k => E.acertos[k] === undefined ? '' : E.acertos[k],
+  setAcerto: (k, v) => { if (v === '') delete E.acertos[k]; else E.acertos[k] = v; render(); },
+  acertoReplana: true, estado: VST
+};
+function renderVis(P){
+  const root = document.getElementById('vis-root');
+  if (P.erro) { root.className = ''; root.innerHTML = '<div class="alert">' + esc(P.erro) + '</div>'; return; }
+  window.VIS.render(root, snapshotVisual(P), HK_VIS);
+}
+function docHTML(P){
+  const V = snapshotVisual(P), key = 'pcto_cron_vis_' + E.cargo + '_' + V.inicio + '_' + V.prova, S1 = '<scr' + 'ipt', S2 = '</scr' + 'ipt>';
+  const json = JSON.stringify(V).replace(/</g, '\\u003c');
+  const css = document.getElementById('base-css').textContent + '\n' + document.getElementById('vis-css').textContent;
+  return '<!doctype html>\n<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(V.titulo) + ' · cronograma visual</title>'
+    + '<style>' + css + '</style><style>body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45}.xwrap{max-width:1180px;margin:0 auto;padding:20px 16px 48px}</style></head>'
+    + '<body><div class="xwrap"><div id="app"></div></div>' + S1 + ' type="application/json" id="v-dados">' + json + S2
+    + S1 + '>' + document.getElementById('vis-js').textContent + S2
+    + S1 + '>VIS.montarExportado(document.getElementById("app"),JSON.parse(document.getElementById("v-dados").textContent),' + JSON.stringify(key) + ');' + S2 + '</bo' + 'dy></html>\n';
+}
+function exportarHTML(){
+  const msg = t => { document.getElementById('salvo').textContent = t; };
+  const P = ULT; if (!P || P.erro) return;
+  const txt = docHTML(P), nome = 'cronograma_visual_' + E.cargo + '_' + hoje() + '.html';
+  if (window.claude && window.claude.use) {
+    window.claude.use('downloads').then(dl => {
+      if (!dl) { baixar(nome, txt, 'text/html'); return; }
+      return dl.save({filename: nome, data: new Blob([txt], {type: 'text/html'})}).then(() => msg('HTML salvo: ' + nome), e => { if (e && e.code === 'declined') msg('Download cancelado.'); else baixar(nome, txt, 'text/html'); });
+    });
+    return;
+  }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], {type: 'text/html'})); a.download = nome;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); msg('HTML gerado: ' + nome);
+}
+function aplicarVista(){
+  const v = VISTA === 'visual';
+  document.getElementById('visual-p').hidden = !v; document.getElementById('classica').hidden = v;
+  const bv = document.getElementById('v-vis'), bl = document.getElementById('v-lista');
+  bv.classList.toggle('prim', v); bl.classList.toggle('prim', !v); bv.setAttribute('aria-pressed', v); bl.setAttribute('aria-pressed', !v);
+}
+
 function render(){
   if (D.cargos[E.cargo].cen[E.cen] && D.cargos[E.cargo].vistas.find(v => v.id === E.cen).cor === 'to') E.cen = D.cargos[E.cargo].padrao;
   gravarHash(); sincEntradas(); salvar();
   ULT = planejar(E);
-  renderResumo(ULT); renderCrono(ULT); renderAss(ULT);
+  aplicarVista();
+  if (VISTA === 'visual') renderVis(ULT); else { renderResumo(ULT); renderCrono(ULT); renderAss(ULT); }
 }
 
 // ---------- eventos ----------
@@ -633,6 +710,9 @@ on('i-disc', 'change', e => { E.disc = e.target.value; render(); });
 on('a-busca', 'input', () => renderAss(ULT));
 on('b-replan', 'click', () => { replanejar(ULT); render(); });
 on('b-pdf', 'click', exportarPDF);
+on('b-html', 'click', exportarHTML);
+on('v-vis', 'click', () => { VISTA = 'visual'; render(); });
+on('v-lista', 'click', () => { VISTA = 'lista'; render(); });
 on('b-ics', 'click', () => baixar('planejador_' + E.cargo + '.ics', ics(ULT), 'text/calendar'));
 if (NO_VISUALIZADOR) document.getElementById('b-print').hidden = true;
 on('saida-fechar', 'click', () => { document.getElementById('saida-txt').hidden = true; });
@@ -647,7 +727,7 @@ window.addEventListener('hashchange', () => { if (location.hash !== HASH_PROPRIO
 document.getElementById('lim').textContent = PR.reforco_fraco.acerto_limite;
 document.getElementById('gerado').textContent = D.gerado_em;
 lerHash(); render();
-window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ics, pdfBytes, montarPDF, replanejar, render, padrao, carregarCargo, lerHash, ultimo: () => ULT, hoje, addD};
+window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ics, pdfBytes, montarPDF, snapshotVisual, docHTML, renderVis, vista: v => { VISTA = v; render(); }, replanejar, render, padrao, carregarCargo, lerHash, ultimo: () => ULT, hoje, addD};
 </script>
 </body>
 </html>
