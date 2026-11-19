@@ -105,7 +105,15 @@
    "edital_oficial": {
     "confirmado": true,
     "url": "https://cdn.cebraspe.org.br/concursos/PC_MA_26_DELEGADO/arquivos/EFDB82F2BC4D85E2890C408FAC97465CE87CEF1B7F0808613C328BCE48FE8782.pdf",
-    "nota": "Edital nº 1 (13/07/2026) aberto no site do Cebraspe: 58 vagas imediatas (40 ampla, 6 PcD, 12 pretos e pardos) e 174 de cadastro de reserva."
+    "nota": "Edital nº 1 (13/07/2026) aberto no site do Cebraspe: 58 vagas imediatas (40 ampla, 6 PcD, 12 pretos e pardos) e 174 de cadastro de reserva.",
+    "arquivo": {
+     "caminho": "editais/cebraspe/pc_ma_26_delegado/edital.pdf",
+     "bytes": 766006,
+     "sha256": "e71d8847ce921ee631e37bfd5999c87fa2263ea356b4dcf291ea8f7c59bad962",
+     "baixado_em": "2026-11-19",
+     "status_link": "ok",
+     "copia_drive": "G:/Meu Drive/concursos-policia-civil/editais/cebraspe/pc_ma_26_delegado/edital.pdf"
+    }
    },
    "caderno": {
     "status": "disponivel_confirmado",
@@ -181,7 +189,15 @@
    "edital_oficial": {
     "confirmado": true,
     "url": "https://cdn.cebraspe.org.br/concursos/pc_ma_26_investigador/arquivos/9EE70E72CE79EB274C5319BEEB5B9B7D8519FF48DA21986A0830B5DB02C4F8B0.pdf",
-    "nota": "Edital nº 1 – PCMA – Investigador (13/07/2026), aberto e lido no site do Cebraspe em 17/11/2026."
+    "nota": "Edital nº 1 – PCMA – Investigador (13/07/2026), aberto e lido no site do Cebraspe em 17/11/2026.",
+    "arquivo": {
+     "caminho": "editais/cebraspe/pc_ma_26_investigador/edital.pdf",
+     "bytes": 706823,
+     "sha256": "4a5bb8bae4ba36778303ff7028acb4c7b6ec39b7012eac473ce703237fbae94a",
+     "baixado_em": "2026-11-19",
+     "status_link": "ok",
+     "copia_drive": "G:/Meu Drive/concursos-policia-civil/editais/cebraspe/pc_ma_26_investigador/edital.pdf"
+    }
    },
    "caderno": {
     "status": "nao_aplicada",
@@ -308,7 +324,15 @@
    "edital_oficial": {
     "confirmado": true,
     "url": "https://cdn.cebraspe.org.br/concursos/PC_PE_26/arquivos/19E649EFD47D414D072E0EBB585FDBE3E315F1A3D8F6C94626FB29E70ECB66FB.pdf",
-    "nota": "Edital nº 1 (02/10/2026), versão atualizada até o Edital nº 3 (09/11/2026, publicado em 11/11), aberto no site do Cebraspe em 12/11/2026."
+    "nota": "Edital nº 1 (02/10/2026), versão atualizada até o Edital nº 3 (09/11/2026, publicado em 11/11), aberto no site do Cebraspe em 12/11/2026.",
+    "arquivo": {
+     "caminho": "editais/cebraspe/pc_pe_26/edital.pdf",
+     "bytes": 1048977,
+     "sha256": "15bad6a9f4dea325902e36cdf3d85337736fcd249509aa6f6234fd3feaff88fb",
+     "baixado_em": "2026-11-19",
+     "status_link": "ok",
+     "copia_drive": "G:/Meu Drive/concursos-policia-civil/editais/cebraspe/pc_pe_26/edital.pdf"
+    }
    },
    "caderno": {
     "status": "nao_aplicada",
@@ -570,7 +594,15 @@
    "edital_oficial": {
     "confirmado": true,
     "url": "https://arquivos-site.institutoaocp.org.br/publicacoes/b4ede8b8-2d46-453f-bd62-8db933257439.pdf",
-    "nota": "Edital SAEB nº 02/2026 (29/07/2026, retificado em 16/09/2026) aberto no site do Instituto AOCP em 12/11/2026. Página: https://www.institutoaocp.org.br/concursos/706"
+    "nota": "Edital SAEB nº 02/2026 (29/07/2026, retificado em 16/09/2026) aberto no site do Instituto AOCP em 12/11/2026. Página: https://www.institutoaocp.org.br/concursos/706",
+    "arquivo": {
+     "caminho": "editais/aocp/pc_ba_26/edital.pdf",
+     "bytes": 1012883,
+     "sha256": "d84ebfaf23d144424a24865ce112ce99342ac04eed060b39d18737f885d11bf7",
+     "baixado_em": "2026-11-19",
+     "status_link": "ok",
+     "copia_drive": "G:/Meu Drive/concursos-policia-civil/editais/aocp/pc_ba_26/edital.pdf"
+    }
    },
    "caderno": {
     "status": "nao_aplicada",
@@ -616,7 +648,15 @@
    "edital_oficial": {
     "confirmado": true,
     "url": "https://cdn.cebraspe.org.br/concursos/PC_AL_26/arquivos/5D5AD5B60F3E7BDD8865B1E3FB9965D652ADB351313D202E409B68BE1CEEFCC5.pdf",
-    "nota": "Edital nº 1 – PC/AL (02/07/2026), aberto e lido no site do Cebraspe em 17/11/2026."
+    "nota": "Edital nº 1 – PC/AL (02/07/2026), aberto e lido no site do Cebraspe em 17/11/2026.",
+    "arquivo": {
+     "caminho": "editais/cebraspe/pc_al_26/edital.pdf",
+     "bytes": 632581,
+     "sha256": "a06e7020f275a9ac90f117a1c31e9e1fe29d30735c9f388ef13241993ed8f7d2",
+     "baixado_em": "2026-11-19",
+     "status_link": "ok",
+     "copia_drive": "G:/Meu Drive/concursos-policia-civil/editais/cebraspe/pc_al_26/edital.pdf"
+    }
    },
    "caderno": {
     "status": "nao_aplicada",
@@ -701,7 +741,15 @@
    "edital_oficial": {
     "confirmado": true,
     "url": "https://cdn.cebraspe.org.br/concursos/pc_df_26_delegado/arquivos/AD7E2F4CE08CDF71156479BBBCF986508ECB955DFD0F9E252B4DA78101D40793.pdf",
-    "nota": "Edital nº 4 (09/04/2026), do site do Cebraspe, lido nesta sessão; os PDFs lidos trazem só edital e cronograma."
+    "nota": "Edital nº 4 (09/04/2026), do site do Cebraspe, lido nesta sessão; os PDFs lidos trazem só edital e cronograma.",
+    "arquivo": {
+     "caminho": "editais/cebraspe/pc_df_26_delegado/edital.pdf",
+     "bytes": 315040,
+     "sha256": "f42e9b4f9ab264ad57a08a1a2c8197b8c480d316da1e0d85f63c493961a17bc6",
+     "baixado_em": "2026-11-19",
+     "status_link": "ok",
+     "copia_drive": "G:/Meu Drive/concursos-policia-civil/editais/cebraspe/pc_df_26_delegado/edital.pdf"
+    }
    },
    "caderno": {
     "status": "disponivel_confirmado",
@@ -737,8 +785,16 @@
    ],
    "edital_oficial": {
     "confirmado": true,
-    "url": "https://conhecimento.fgv.br/sites/default/files/concursos/cns101-delegado-de-policia-cns101-tipo-1.pdf",
-    "nota": "Endereço do caderno registrado no Radar PC-TO Delegado."
+    "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-01-2026-pcpr-publicacao-2.pdf",
+    "nota": "Edital nº 01/2026 (publicação 2) no site da FGV (página do concurso: https://conhecimento.fgv.br/concursos/pcpr26); publicado no DOE-PR em 06/07/2026 segundo imprensa. Baixado em 19/11/2026; conteúdo ainda não lido nesta base.",
+    "arquivo": {
+     "caminho": "editais/fgv/pc_pr_26/edital.pdf",
+     "bytes": 1383777,
+     "sha256": "b76f5c47b68ec32b45529bc6460002e9f51df73766e2e5818d77c918e0e2d64f",
+     "baixado_em": "2026-11-19",
+     "status_link": "ok",
+     "copia_drive": "G:/Meu Drive/concursos-policia-civil/editais/fgv/pc_pr_26/edital.pdf"
+    }
    },
    "caderno": {
     "status": "disponivel_confirmado",
