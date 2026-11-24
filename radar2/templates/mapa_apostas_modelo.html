@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{CARGO_TXT}}</title>
+<style>
+/* Radar 2.0 — Mapa de Apostas (Trilha B): círculos proporcionais por disciplina */
+:root{
+ --bg:#f4f5f7;--panel:#ffffff;--ink:#141b2b;--muted:#566070;--line:#dde1e7;
+ --garantia:#2e7d4f;--aposta:#a8541a;--loteria:#566070;
+ --f-display:"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;
+ --f-body:"Source Sans 3","Segoe UI",Arial,sans-serif;
+ --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+ color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --bg:#0f171b;--panel:#162228;--ink:#e4ecef;--muted:#93a4ac;--line:#26353c;
+ --garantia:#5cc489;--aposta:#f0a066;--loteria:#4a5058;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 48px;display:grid;gap:20px}
+h1,h2{font-family:var(--f-display);margin:0;text-wrap:balance}
+h1{font-size:clamp(22px,4vw,30px);font-weight:700}
+.eyebrow{font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+header{border-bottom:2px solid var(--ink);padding-bottom:12px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:8px}
+header a{color:var(--muted);text-decoration:none;font-size:13px}
+header a:hover{color:var(--accent)}
+
+/* Legenda */
+.legenda{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:12px;font-size:13px}
+.legenda-item{display:flex;gap:6px;align-items:center}
+.legenda-dot{width:14px;height:14px;border-radius:50%}
+.legenda-dot.garantia{background:var(--garantia)}
+.legenda-dot.aposta{background:var(--aposta)}
+.legenda-dot.loteria{background:var(--loteria)}
+
+/* Container dos círculos */
+#mapa-container{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;padding:20px 0}
+.circulo-wrap{display:grid;place-items:center;text-align:center;width:140px}
+.circulo-svg{width:120px;height:120px}
+.circulo{fill-opacity:0.85;stroke-width:2}
+.circulo.garantia{fill:var(--garantia);stroke:var(--garantia)}
+.circulo.aposta{fill:var(--aposta);stroke:var(--aposta)}
+.circulo.loteria{fill:var(--loteria);stroke:var(--loteria)}
+.circulo-label{font-family:var(--f-mono);font-size:11px;margin-top:6px;color:var(--ink);line-height:1.3}
+.circulo-label b{display:block;font-size:13px;font-family:var(--f-display)}
+.circulo-horas{font-size:12px;color:var(--muted)}
+
+/* Tooltip simples */
+.tooltip{position:absolute;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:8px 10px;font-size:12px;pointer-events:none;z-index:10;max-width:200px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+
+footer{font-size:12px;color:var(--muted);text-align:center;padding:8px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+ <header>
+ <div>
+ <div class="eyebrow">Radar 2.0 · Mapa de Apostas</div>
+ <h1>{{TITULO}}</h1>
+ </div>
+ <a href="{{LINK_BUSCOLA}}">← Voltar à Bússola</a>
+ </header>
+
+ <!-- Legenda -->
+ <div class="legenda" role="group" aria-label="Legenda de camadas">
+ <div class="legenda-item"><span class="legenda-dot garantia"></span>Garantia (≥80% presença)</div>
+ <div class="legenda-item"><span class="legenda-dot aposta"></span>Aposta (40–79%)</div>
+ <div class="legenda-item"><span class="legenda-dot loteria"></span>Loteria (<40%)</div>
+ </div>
+
+ <!-- Círculos -->
+ <div id="mapa-container"></div>
+
+ <!-- Navegação cruzada -->
+ <section class="nav-links" style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;font-size:13px;margin-top:8px">
+ <a href="{{LINK_BUSCOLA}}" style="color:var(--muted);text-decoration:none">Bússola</a>
+ <span style="color:var(--line)">·</span>
+ <a href="{{LINK_FILA_SEMANA}}" style="color:var(--muted);text-decoration:none">Fila da Semana</a>
+ <span style="color:var(--line)">·</span>
+ <a href="{{LINK_LINHA_TEMPO}}" style="color:var(--muted);text-decoration:none">Linha do Tempo</a>
+ <span style="color:var(--line)">·</span>
+ <a href="{{LINK_RADAR_ANTIGO}}" style="color:var(--muted);text-decoration:none">Radar completo</a>
+ </section>
+
+ <footer>
+ <div>Serviço independente de preparação · sem vínculo com FGV, Cebraspe, Fundação Aroeira, SES-TO ou Polícia Civil.</div>
+ <div>Estimativa probabilística, nunca garantia.</div>
+ </footer>
+
+</div>
+
+<script>
+const D = /*{{JSON_DATA}}*/{};
+
+const container = document.getElementById('mapa-container');
+if (container && D.mapa_apostas) {
+ // Calcular raio máximo para normalização
+ const maxHoras = Math.max(...D.mapa_apostas.map(d => d.horas_totais));
+ const raioMax = 50; // px no SVG
+
+ // Contraste acessível: calcular luminância relativa da cor de fundo
+ const cores = {garantia: [46,125,79], aposta: [168,84,26], loteria: [86,96,112]};
+
+ // Tooltip element
+ let tooltip = document.getElementById('mapa-tooltip');
+ if (!tooltip) {
+   tooltip = document.createElement('div');
+   tooltip.id = 'mapa-tooltip';
+   tooltip.className = 'tooltip';
+   tooltip.style.display = 'none';
+   document.body.appendChild(tooltip);
+ }
+
+ // Escala logarítmica: comprime diferenças extremas e amplia disciplinas pequenas
+ const minH = Math.min(...D.mapa_apostas.map(d => d.horas_totais));
+ const logMin = Math.log(minH + 1);
+ const logMax = Math.log(maxHoras + 1);
+ const logRange = logMax - logMin || 1;
+
+ const html = D.mapa_apostas.map((disc, idx) => {
+ const t = (Math.log(disc.horas_totais + 1) - logMin) / logRange;
+ const raio = 12 + t * (raioMax - 12);
+ const cx = 60, cy = 60;
+ const rgb = cores[disc.camada_dominante] || cores.loteria;
+ const lum = (0.299*rgb[0] + 0.587*rgb[1] + 0.114*rgb[2]) / 255;
+ const isDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+ const txtColor = (isDark || lum <= 0.4) ? '#ffffff' : '#141b2b';
+
+ return `<div class="circulo-wrap" data-idx="${idx}"
+   onmouseenter="showTip(event,${idx})" onmouseleave="hideTip()" ontouchstart="showTip(event,${idx})">
+ <svg class="circulo-svg" viewBox="0 0 120 120">
+ <circle class="circulo ${disc.camada_dominante}" cx="${cx}" cy="${cy}" r="${raio}"/>
+ <text x="${cx}" y="${cy - 4}" text-anchor="middle" fill="${txtColor}" font-size="14" font-weight="bold" font-family="var(--f-display)">${disc.disc}</text>
+ <text x="${cx}" y="${cy + 14}" text-anchor="middle" fill="${txtColor}" font-size="10" font-family="var(--f-mono)">${disc.horas_totais}h</text>
+ </svg>
+ <div class="circulo-label">
+ <b>${disc.n_assuntos} assuntos</b>
+ <span class="circulo-horas">${disc.horas_totais}h estimadas</span>
+ </div>
+ </div>`;
+ }).join('');
+
+ container.innerHTML = html;
+
+ window.showTip = function(e, idx) {
+   const d = D.mapa_apostas[idx];
+   const top = d.assuntos.slice(0,5).map(a => a.sub+' ('+a.horas+'h)').join('<br>');
+   tooltip.innerHTML = '<strong>'+d.disc+'</strong> · '+d.camada_dominante+'<br>'+d.horas_totais+'h · '+d.n_assuntos+' assuntos<br><br><em>Top:</em><br>'+top;
+   tooltip.style.display = 'block';
+   const r = e.currentTarget.getBoundingClientRect();
+   tooltip.style.left = Math.max(8, r.left + r.width/2 - 100) + 'px';
+   tooltip.style.top = (r.top - tooltip.offsetHeight - 8 + window.scrollY) + 'px';
+ };
+ window.hideTip = function() { tooltip.style.display = 'none'; };
+}
+</script>
+</body>
+</html>

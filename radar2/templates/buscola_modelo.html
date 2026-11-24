@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{CARGO_TXT}}</title>
+<style>
+/* Radar 2.0 — Bússola (Camada 1)
+   Identidade: dossiê de investigação, tokens herdados dos radares (seção 10.0 do CLAUDE.md).
+   Fontes: pilha de reserva (sem CDN). Tema claro/escuro respeita prefers-color-scheme. */
+:root{
+  --bg:#f4f5f7;--panel:#ffffff;--ink:#141b2b;--muted:#566070;--line:#dde1e7;
+  --a:#1d3a6e;--b:#9db4d8;--c:#c9cdd3;--accent:#a8541a;--warn:#b5541c;--good:#2e7d4f;--chip:#eaeef5;--star:#b8860b;
+  --to:#1f7a52;--to-b:#9fd3b6;--to-c:#cfd8d2;--to-chip:#e7f3ec;
+  --garantia:#2e7d4f;--aposta:#a8541a;--loteria:#566070;
+  --f-display:"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;
+  --f-body:"Source Sans 3","Segoe UI",Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f171b;--panel:#162228;--ink:#e4ecef;--muted:#93a4ac;--line:#26353c;
+  --a:#6f9be8;--b:#34507c;--c:#4a5058;--accent:#f0a066;--warn:#f08a4b;--good:#5cc489;--chip:#1d2d34;--star:#d4a72c;
+  --to:#5cc489;--to-b:#2f6b4c;--to-c:#47524c;--to-chip:#18302a;
+  --garantia:#5cc489;--aposta:#f0a066;--loteria:#4a5058;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f171b;--panel:#162228;--ink:#e4ecef;--muted:#93a4ac;--line:#26353c;
+  --a:#6f9be8;--b:#34507c;--c:#4a5058;--accent:#f0a066;--warn:#f08a4b;--good:#5cc489;--chip:#1d2d34;--star:#d4a72c;
+  --to:#5cc489;--to-b:#2f6b4c;--to-c:#47524c;--to-chip:#18302a;
+  --garantia:#5cc489;--aposta:#f0a066;--loteria:#4a5058;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45;min-height:100vh;display:grid;place-items:center;padding:16px}
+.wrap{max-width:760px;width:100%;display:grid;gap:20px}
+h1,h2,h3{font-family:var(--f-display);margin:0;text-wrap:balance;letter-spacing:.01em}
+h1{font-size:clamp(22px,4vw,30px);font-weight:700}
+.eyebrow{font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.muted{color:var(--muted)} .note{font-size:13px;color:var(--muted)}
+.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+header{text-align:center;border-bottom:2px solid var(--ink);padding-bottom:12px}
+header a{color:var(--muted);text-decoration:none}
+header a:hover{color:var(--accent)}
+
+/* Cartão central: risco nº 1 */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:20px;display:grid;gap:12px}
+.risco{background:var(--panel);border-left:4px solid var(--warn);padding:16px 18px;border-radius:0 6px 6px 0;display:grid;gap:8px}
+.risco .titulo{font-family:var(--f-display);font-size:14px;color:var(--warn);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.risco .assunto{font-family:var(--f-display);font-size:22px;font-weight:700;color:var(--ink)}
+.risco .acao{font-size:15px;color:var(--ink);line-height:1.5}
+.risco .meta{font-size:13px;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap}
+.risco .meta b{font-family:var(--f-mono);color:var(--ink)}
+
+/* Anel de confiança */
+.anel-wrap{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+@media (max-width:560px){.anel-wrap{grid-template-columns:1fr;text-align:center}}
+.anel{width:140px;height:140px;position:relative}
+.anel svg{width:100%;height:100%;transform:rotate(-90deg)}
+.anel .track{fill:none;stroke:var(--line);stroke-width:12}
+.anel .fill{fill:none;stroke:var(--good);stroke-width:12;stroke-linecap:round;transition:stroke-dasharray .6s ease}
+.anel .pct{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-display);font-size:32px;font-weight:700;color:var(--ink)}
+.anel .pct small{font-size:16px;color:var(--muted);font-weight:500}
+.anel-info{display:grid;gap:8px}
+.anel-info h2{font-size:18px}
+.anel-info .label{font-size:15px;font-weight:600}
+.anel-info .detalhe{font-size:13px;color:var(--muted);margin-top:4px}
+.componentes{display:grid;gap:4px;margin-top:8px;font-size:13px}
+.componentes .linha{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+.componentes .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;grid-column:1/-1}
+.componentes .bar i{display:block;height:100%;background:var(--good);border-radius:3px}
+.componentes .bar[data-v="0"]{display:flex;align-items:center;font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.componentes .bar[data-v="0"] i{display:none}
+.componentes .bar[data-v="0"]::after{content:"—"}
+
+/* Linha do tempo */
+.timeline{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px 20px}
+.timeline h2{font-size:14px;margin-bottom:12px}
+.tl-track{position:relative;height:48px;display:flex;align-items:center}
+.tl-line{position:absolute;top:50%;left:0;right:0;height:2px;background:var(--line)}
+.tl-node{position:absolute;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;gap:4px;z-index:1}
+.tl-node .dot{width:14px;height:14px;border-radius:50%;background:var(--panel);border:3px solid var(--a)}
+.tl-node.atual .dot{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 4px rgba(168,84,26,.2)}
+.tl-node.futuro .dot{border-color:var(--muted);border-style:dashed}
+.tl-node .lbl{position:absolute;top:22px;left:50%;transform:translateX(-50%);font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);white-space:nowrap;text-align:center}
+.tl-node .lbl b{display:block;color:var(--ink);font-size:12px;text-transform:none;letter-spacing:0;margin-top:2px}
+.tl-dias{margin-top:12px;text-align:center;font-size:14px;color:var(--muted)}
+.tl-dias b{font-family:var(--f-display);font-size:20px;color:var(--accent);font-weight:700;margin:0 2px}
+
+/* Botão de ação */
+.cta{display:grid;gap:8px}
+.cta button,.cta a.btn{font:inherit;font-size:16px;font-weight:600;font-family:var(--f-display);letter-spacing:.02em;background:var(--accent);color:#fff;border:0;border-radius:6px;padding:14px 20px;cursor:pointer;text-decoration:none;text-align:center;transition:transform .1s}
+.cta button:hover,.cta a.btn:hover{filter:brightness(1.08)}
+.cta button:active,.cta a.btn:active{transform:scale(.98)}
+.cta button:focus-visible,.cta a.btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.cta .sub{font-size:12px;color:var(--muted);text-align:center}
+
+/* Painel de incerteza */
+.incertezas{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 16px;display:grid;gap:6px}
+.incertezas summary{cursor:pointer;font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+.incertezas summary b{color:var(--warn);font-family:var(--f-body);font-size:13px;text-transform:none;letter-spacing:0;font-weight:600}
+.incertezas[open]{padding-bottom:14px}
+.inc-lista{display:grid;gap:6px;margin-top:8px}
+.inc{display:grid;grid-template-columns:20px 1fr;gap:8px;padding:6px 8px;border-radius:4px;font-size:13px;align-items:start}
+.inc.warn{background:rgba(181,84,28,.08);color:var(--warn)}
+.inc.warn .ico{color:var(--warn)}
+.inc.ok{background:rgba(46,125,79,.08);color:var(--good)}
+.inc.ok .ico{color:var(--good)}
+.inc.info{background:rgba(29,58,110,.06);color:var(--a)}
+.inc.info .ico{color:var(--a)}
+.inc .ico{font-weight:700;font-family:var(--f-mono)}
+.inc a{color:inherit;text-decoration:underline;text-decoration-style:dotted}
+.inc .discs{font-family:var(--f-mono);font-size:11px;color:var(--muted);margin-top:2px}
+
+footer{font-size:12px;color:var(--muted);text-align:center;padding:8px 0}
+footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">Radar 2.0 · Bússola</div>
+    <h1>{{TITULO}}</h1>
+    <div class="muted">{{EYEBROW}}</div>
+  </header>
+
+  <!-- Cartão de risco nº 1 -->
+  <section class="risco" aria-label="Seu risco número 1">
+    <div class="titulo">Hoje, seu risco número 1 é</div>
+    <div class="assunto" id="risco-assunto">{{RISCO_DISC}} · {{RISCO_SUB}}</div>
+    <div class="acao" id="risco-acao">{{RISCO_ACAO}}</div>
+    <div class="meta">
+      <span>Questões esperadas: <b class="num">{{RISCO_INTERVALO}}</b></span>
+      <span>Presença: <b class="num">{{RISCO_PCT}}%</b> das provas</span>
+      <span>Camada: <b>{{RISCO_CAMADA}}</b></span>
+    </div>
+  </section>
+
+  <!-- Anel de confiança + linha do tempo -->
+  <section class="card">
+    <div class="anel-wrap">
+      <div class="anel" role="img" aria-label="Confiança do cenário: {{ANEL_PCT}}%">
+        <svg viewBox="0 0 120 120">
+          <circle class="track" cx="60" cy="60" r="52"/>
+          <circle class="fill" cx="60" cy="60" r="52"
+                  stroke-dasharray="{{ANEL_DASH}} 326.7"
+                  stroke-dashoffset="0"/>
+        </svg>
+        <div class="pct"><span>{{ANEL_PCT}}<small>%</small></span></div>
+      </div>
+      <div class="anel-info">
+        <div class="eyebrow">Confiança do cenário</div>
+        <div class="label">{{ANEL_LABEL}}</div>
+        <div class="detalhe">{{ANEL_DETALHE}}</div>
+        <div class="componentes">
+          <div class="linha">
+            <span>Edital oficial</span><span class="num">{{ANEL_EDT}}%</span>
+            <div class="bar" data-v="{{ANEL_EDT}}"><i style="width:{{ANEL_EDT}}%"></i></div>
+          </div>
+          <div class="linha">
+            <span>Provas recentes</span><span class="num">{{ANEL_PROV}}%</span>
+            <div class="bar" data-v="{{ANEL_PROV}}"><i style="width:{{ANEL_PROV}}%"></i></div>
+          </div>
+          <div class="linha">
+            <span>Base classificada</span><span class="num">{{ANEL_BASE}}%</span>
+            <div class="bar" data-v="{{ANEL_BASE}}"><i style="width:{{ANEL_BASE}}%"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Linha do tempo -->
+  <section class="timeline" aria-label="Linha do tempo do concurso">
+    <h2>Linha do tempo</h2>
+    <div class="tl-track">
+      <div class="tl-line"></div>
+      <div class="tl-node atual" style="left:0%">
+        <div class="dot"></div>
+        <div class="lbl">Hoje<b>{{DATA_HOJE}}</b></div>
+      </div>
+      <div class="tl-node futuro" style="left:40%">
+        <div class="dot"></div>
+        <div class="lbl">Edital previsto<b>{{DATA_EDITAL}}</b></div>
+      </div>
+      <div class="tl-node futuro" style="left:100%">
+        <div class="dot"></div>
+        <div class="lbl">Prova<b>{{DATA_PROVA}}</b></div>
+      </div>
+    </div>
+    <div class="tl-dias">
+      Faltam <b class="num">{{DIAS_PROVA}}</b> dias para a prova <span class="note">(hipótese: hoje + 180 dias)</span>
+    </div>
+  </section>
+
+  <!-- CTA principal -->
+  <section class="cta">
+    <a href="{{LINK_FILA_SEMANA}}" class="btn" id="cta-proximos-7-dias">Ver meus próximos 7 dias →</a>
+    <div class="sub">Plano de estudo vivo, recalculado a cada dia</div>
+  </section>
+
+  <!-- Navegação cruzada -->
+  <section class="nav-links" style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;font-size:13px;margin-top:8px">
+    <a href="{{LINK_MAPA_APOSTAS}}" style="color:var(--muted);text-decoration:none">Mapa de Apostas</a>
+    <span style="color:var(--line)">·</span>
+    <a href="{{LINK_LINHA_TEMPO}}" style="color:var(--muted);text-decoration:none">Linha do Tempo</a>
+    <span style="color:var(--line)">·</span>
+    <a href="{{LINK_RADAR_ANTIGO}}" style="color:var(--muted);text-decoration:none">Radar completo</a>
+  </section>
+
+  <!-- Painel de incerteza -->
+  <details class="incertezas" id="painel-incertezas">
+    <summary>
+      <span>Painel de incerteza</span>
+      <b>{{CONTAGEM_WARN}} avisos</b>
+    </summary>
+    <div class="inc-lista" id="lista-incertezas">
+      <!-- Itens injetados pelo gerador -->
+    </div>
+  </details>
+
+  <footer>
+    <div>Serviço independente de preparação · sem vínculo com FGV, Cebraspe, Fundação Aroeira, SES-TO ou Polícia Civil.</div>
+    <div>Estimativa probabilística, nunca garantia. <a href="{{LINK_RADAR_ANTIGO}}">Ver radar completo (versão atual)</a> · <a href="../docs/lacunas.md">Lacunas</a></div>
+  </footer>
+
+</div>
+
+<script>
+// Dados embutidos pelo gerador Python
+const D = /*{{JSON_DATA}}*/{};
+
+// Renderizar lista de incertezas
+const lista = document.getElementById('lista-incertezas');
+if (lista && D.incertezas) {
+  const icones = {warn: '⚠', ok: '✓', info: 'i'};
+  const html = D.incertezas.map(i => {
+    const discs = (i.disciplinas_afetadas && i.disciplinas_afetadas.length)
+      ? `<div class="discs">Afeta: ${i.disciplinas_afetadas.join(', ')}</div>` : '';
+    const link = i.link ? ` · <a href="${i.link.startsWith('http') ? i.link : i.link}" target="_blank" rel="noopener">detalhes</a>` : '';
+    return `<div class="inc ${i.tipo}">
+      <span class="ico">${icones[i.tipo] || '·'}</span>
+      <div>${i.texto}${discs}${link}</div>
+    </div>`;
+  }).join('');
+  lista.innerHTML = html;
+}
+
+// Atalho: tecla Enter no CTA
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target === document.body) {
+    document.getElementById('cta-proximos-7-dias').click();
+  }
+});
+</script>
+</body>
+</html>

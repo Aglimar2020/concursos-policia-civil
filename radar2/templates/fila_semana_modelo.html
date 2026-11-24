@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{CARGO_TXT}}</title>
+<style>
+/* Radar 2.0 — Fila da Semana (Camada 2)
+   Tokens herdados dos radares (seção 10.0 do CLAUDE.md). */
+:root{
+  --bg:#f4f5f7;--panel:#ffffff;--ink:#141b2b;--muted:#566070;--line:#dde1e7;
+  --a:#1d3a6e;--b:#9db4d8;--c:#c9cdd3;--accent:#a8541a;--warn:#b5541c;--good:#2e7d4f;--chip:#eaeef5;
+  --garantia:#2e7d4f;--aposta:#a8541a;--loteria:#566070;
+  --f-display:"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;
+  --f-body:"Source Sans 3","Segoe UI",Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f171b;--panel:#162228;--ink:#e4ecef;--muted:#93a4ac;--line:#26353c;
+  --a:#6f9be8;--b:#34507c;--c:#4a5058;--accent:#f0a066;--warn:#f08a4b;--good:#5cc489;--chip:#1d2d34;
+  --garantia:#5cc489;--aposta:#f0a066;--loteria:#4a5058;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f171b;--panel:#162228;--ink:#e4ecef;--muted:#93a4ac;--line:#26353c;
+  --a:#6f9be8;--b:#34507c;--c:#4a5058;--accent:#f0a066;--warn:#f08a4b;--good:#5cc489;--chip:#1d2d34;
+  --garantia:#5cc489;--aposta:#f0a066;--loteria:#4a5058;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 48px;display:grid;gap:20px}
+h1,h2,h3{font-family:var(--f-display);margin:0;text-wrap:balance;letter-spacing:.01em}
+h1{font-size:clamp(22px,4vw,30px);font-weight:700}
+.eyebrow{font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.muted{color:var(--muted)} .note{font-size:13px;color:var(--muted)}
+.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+header{border-bottom:2px solid var(--ink);padding-bottom:12px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:8px}
+header a{color:var(--muted);text-decoration:none;font-size:13px}
+header a:hover{color:var(--accent)}
+
+/* Resumo da semana */
+.resumo{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.resumo-card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px;display:grid;gap:4px}
+.resumo-card b{font-family:var(--f-display);font-size:24px;color:var(--accent)}
+.resumo-card .label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+
+/* Dias */
+.dia{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;display:grid;gap:10px}
+.dia-header{display:flex;justify-content:space-between;align-items:center}
+.dia-header h2{font-size:18px}
+.dia-header .horas{font-family:var(--f-mono);font-size:14px;color:var(--muted)}
+.blocos{display:grid;gap:6px}
+.bloco{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;padding:10px 12px;border-radius:4px;background:var(--chip);font-size:14px}
+.bloco .tipo{font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;padding:2px 8px;border-radius:999px;color:#fff;white-space:nowrap;align-self:start;margin-top:2px}
+.bloco .tipo.teoria{background:var(--a)}
+.bloco .tipo.questoes{background:var(--accent)}
+.bloco .tipo.revisao{background:var(--good)}
+.bloco .tipo.revisao_curta{background:var(--good);opacity:.7}
+.bloco .tipo.revisao_media{background:#2e7d4f;border:1px dashed var(--ink)}
+.bloco .tipo.discursiva{background:#6a1b9a}
+.bloco .conteudo{display:grid;gap:2px}
+.bloco .disc{font-weight:600;font-family:var(--f-display);font-size:15px}
+.bloco .sub{color:var(--muted);font-size:13px}
+.bloco .acao{font-size:12px;color:var(--muted);margin-top:4px;font-style:italic}
+.bloco .camada-tag{font-family:var(--f-mono);font-size:10px;text-transform:uppercase;letter-spacing:.05em;padding:1px 6px;border-radius:3px;align-self:start;margin-top:2px}
+.bloco .camada-tag.garantia{background:rgba(46,125,79,.12);color:var(--garantia)}
+.bloco .camada-tag.aposta{background:rgba(168,84,26,.12);color:var(--aposta)}
+.bloco .h-bloco{font-family:var(--f-mono);font-size:13px;color:var(--muted);white-space:nowrap;align-self:start;margin-top:2px}
+.dia-vazio{text-align:center;padding:20px;color:var(--muted);font-size:14px}
+
+/* Navegação */
+.nav-links{display:flex;gap:12px;flex-wrap:wrap}
+.nav-links a{font:inherit;font-size:14px;color:var(--accent);text-decoration:none;padding:8px 16px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+.nav-links a:hover{border-color:var(--accent)}
+
+footer{font-size:12px;color:var(--muted);text-align:center;padding:8px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div>
+      <div class="eyebrow">Radar 2.0 · Fila da Semana</div>
+      <h1>{{TITULO}}</h1>
+    </div>
+    <a href="{{LINK_BUSCOLA}}">← Voltar à Bússola</a>
+  </header>
+
+  <!-- Resumo -->
+  <section class="resumo" aria-label="Resumo da semana">
+    <div class="resumo-card">
+      <span class="label">Dias ativos</span>
+      <b class="num">{{DIAS_ATIVOS}}</b>
+    </div>
+    <div class="resumo-card">
+      <span class="label">Total de horas</span>
+      <b class="num">{{TOTAL_HORAS}}</b>
+    </div>
+    <div class="resumo-card">
+      <span class="label">Blocos</span>
+      <b class="num">{{TOTAL_BLOCOS}}</b>
+    </div>
+    <div class="resumo-card">
+      <span class="label">Disciplinas</span>
+      <b class="num">{{TOTAL_DISCIPLINAS}}</b>
+    </div>
+  </section>
+
+  <!-- Dias da semana -->
+  <div id="fila-container">
+    <!-- Injetado pelo gerador -->
+  </div>
+
+  <!-- Navegação cruzada -->
+  <section class="nav-links" style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;font-size:13px">
+    <a href="{{LINK_BUSCOLA}}" style="color:var(--muted);text-decoration:none">Bússola</a>
+    <span style="color:var(--line)">·</span>
+    <a href="{{LINK_MAPA_APOSTAS}}" style="color:var(--muted);text-decoration:none">Mapa de Apostas</a>
+    <span style="color:var(--line)">·</span>
+    <a href="{{LINK_LINHA_TEMPO}}" style="color:var(--muted);text-decoration:none">Linha do Tempo</a>
+    <span style="color:var(--line)">·</span>
+    <a href="{{LINK_RADAR_ANTIGO}}" style="color:var(--muted);text-decoration:none">Radar completo</a>
+  </section>
+
+  <footer>
+    <div>Serviço independente de preparação · sem vínculo com FGV, Cebraspe, Fundação Aroeira, SES-TO ou Polícia Civil.</div>
+    <div>Estimativa probabilística, nunca garantia.</div>
+  </footer>
+
+</div>
+
+<script>
+const D = /*{{JSON_DATA}}*/{};
+
+const container = document.getElementById('fila-container');
+if (container && D.fila_semana) {
+  const tipoLabel = {teoria: 'Teoria', questoes: 'Questões', revisao: 'Revisão', revisao_curta: 'Rev. +1d', revisao_media: 'Rev. +7d', discursiva: 'Discursiva'};
+  const html = D.fila_semana.map(dia => {
+    if (!dia.blocos || dia.blocos.length === 0) {
+      const folgaProgramada = dia.horas <= 0;
+      const msg = folgaProgramada ? 'Folga programada' : 'Sem blocos disponíveis nesta semana';
+      const label = folgaProgramada ? 'Folga' : 'Livre';
+      return `<section class="dia">
+        <div class="dia-header"><h2>${dia.dia}</h2><span class="horas">${label}</span></div>
+        <div class="dia-vazio">${msg}</div>
+      </section>`;
+    }
+    const blocosHtml = dia.blocos.map(b => `
+      <div class="bloco">
+        <span class="tipo ${b.tipo}">${tipoLabel[b.tipo] || b.tipo}</span>
+        <div class="conteudo">
+          <span class="disc">${b.disc}</span>
+          <span class="sub">${b.sub}</span>
+          <span class="acao">${b.acao}</span>
+        </div>
+        <div style="display:grid;gap:4px;align-items:start">
+          <span class="camada-tag ${b.camada}">${b.camada}</span>
+          <span class="h-bloco">${b.horas.toFixed(2).replace('.', ',')}h</span>
+        </div>
+      </div>
+    `).join('');
+    return `<section class="dia">
+      <div class="dia-header">
+        <h2>${dia.dia}</h2>
+        <span class="horas">${dia.horas}h planejadas</span>
+      </div>
+      <div class="blocos">${blocosHtml}</div>
+    </section>`;
+  }).join('');
+  container.innerHTML = html;
+}
+</script>
+</body>
+</html>

@@ -460,16 +460,23 @@ function montarPDF(P){
   const usados = []; P.blocos.forEach(b => { if (b.disc && !usados.includes(b.disc)) usados.push(b.disc); });
   paragrafo('Disciplinas: ' + usados.map(c => c + ' = ' + nome(c)).join(' · '), 8, {cor: CO.cinza});
 
-  // ---- 4. cronograma detalhado
-  titulo('Cronograma detalhado', 'Uma linha por bloco de estudo. Marque a caixa quando concluir (o planejador também registra no navegador).');
-  const rowsD = [];
+  // ---- 4. cronograma detalhado (uma página por semana)
+  titulo('Cronograma detalhado', 'Uma linha por bloco de estudo. Cada semana começa em nova página. Marque a caixa quando concluir.');
+  const COR_TIPO = {teoria: '0.18 0.49 0.31 rg', questoes: '0.11 0.23 0.43 rg', revisao: '0.65 0.45 0.15 rg', simulado: '0.55 0.15 0.15 rg', discursiva: '0.45 0.25 0.55 rg'};
   sem.forEach((ds, w) => {
+    if (w > 0) nova();
     const q = ds.reduce((s, d) => s + d.blocos.reduce((a, b) => a + b.q, 0), 0);
-    rowsD.push({band: 'Semana ' + (w + 1) + ': ' + fdt(ds[0].data) + ' a ' + fdt(ds[ds.length - 1].data) + ' · ' + fh(q)});
+    const nBlocos = ds.reduce((s, d) => s + d.blocos.length, 0);
+    const diasAtivos = ds.filter(d => d.blocos.length > 0).length;
+    texto('Semana ' + (w + 1) + ': ' + fdt(ds[0].data) + ' a ' + fdt(ds[ds.length - 1].data), M, y - 13, 12, {b: 1});
+    y -= 17;
+    texto(fh(q) + ' · ' + nBlocos + ' blocos · ' + diasAtivos + ' dias ativos', M, y - 9, 8.5, {cor: CO.cinza});
+    y -= 14;
+    const rowsD = [];
     ds.forEach(d => d.blocos.forEach(b => { nDet++;
       rowsD.push([dd(d.data), DIAS[wd(d.data)], b.key ? nome(b.disc) : '', b.key ? b.sub : b.rot, b.key ? NUCT(b.nuc) : '', TIPO[b.tipo] + (b.n ? ' ' + b.n : ''), fh(b.q), {box: !!E.feitos[b.id]}]); }));
+    tabela([{t: 'Data', w: 40}, {t: 'Dia', w: 32}, {t: 'Disciplina', w: 125}, {t: 'Assunto / atividade', w: W - 40 - 32 - 125 - 56 - 78 - 42 - 38}, {t: 'Núcleo', w: 56}, {t: 'Tipo', w: 78}, {t: 'Horas', w: 42, al: 'r'}, {t: 'Feito', w: 38, al: 'c'}], rowsD, {h: 13, s: 8});
   });
-  tabela([{t: 'Data', w: 40}, {t: 'Dia', w: 32}, {t: 'Disciplina', w: 125}, {t: 'Assunto / atividade', w: W - 40 - 32 - 125 - 56 - 78 - 42 - 38}, {t: 'Núcleo', w: 56}, {t: 'Tipo', w: 78}, {t: 'Horas', w: 42, al: 'r'}, {t: 'Feito', w: 38, al: 'c'}], rowsD, {h: 13, s: 8});
 
   // ---- 5. checklist por assunto
   titulo('Checklist por assunto', 'Teoria, questões e revisões de cada assunto; caixas marcadas = blocos já feitos. Anote o percentual de acerto no campo em branco (use também no planejador: abaixo de 60% reforça o assunto).');

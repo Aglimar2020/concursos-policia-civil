@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{CARGO_TXT}}</title>
+<style>
+/* Radar 2.0 — Linha do Tempo por Assunto (Trilha B) */
+:root{
+ --bg:#f4f5f7;--panel:#ffffff;--ink:#141b2b;--muted:#566070;--line:#dde1e7;
+ --a:#1d3a6e;--accent:#a8541a;--good:#2e7d4f;--chip:#eaeef5;
+ --garantia:#2e7d4f;--aposta:#a8541a;--loteria:#566070;
+ --f-display:"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;
+ --f-body:"Source Sans 3","Segoe UI",Arial,sans-serif;
+ --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+ color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --bg:#0f171b;--panel:#162228;--ink:#e4ecef;--muted:#93a4ac;--line:#26353c;
+ --a:#6f9be8;--accent:#f0a066;--good:#5cc489;--chip:#1d2d34;
+ --garantia:#5cc489;--aposta:#f0a066;--loteria:#4a5058;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 48px;display:grid;gap:20px}
+h1,h2{font-family:var(--f-display);margin:0;text-wrap:balance}
+h1{font-size:clamp(22px,4vw,30px);font-weight:700}
+.eyebrow{font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+header{border-bottom:2px solid var(--ink);padding-bottom:12px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:8px}
+header a{color:var(--muted);text-decoration:none;font-size:13px}
+header a:hover{color:var(--accent)}
+
+/* Filtros */
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.filtro{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:4px 12px;cursor:pointer}
+.filtro[aria-pressed="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+
+/* Lista de assuntos com timeline */
+.assunto-card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin-bottom:10px;display:grid;gap:8px}
+.assunto-header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.assunto-nome{font-weight:600;font-family:var(--f-display);font-size:16px}
+.assunto-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.camada-tag{font-family:var(--f-mono);font-size:10px;text-transform:uppercase;letter-spacing:.05em;padding:2px 8px;border-radius:999px;color:#fff}
+.camada-tag.garantia{background:var(--garantia)}
+.camada-tag.aposta{background:var(--aposta)}
+.camada-tag.loteria{background:var(--loteria)}
+.tendencia{font-size:18px;font-weight:700;color:var(--accent)}
+.intervalo{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+
+/* Timeline SVG */
+.timeline-svg{width:100%;height:32px;position:relative;margin-top:4px}
+.timeline-track{stroke:var(--line);stroke-width:2;fill:none}
+.timeline-dot{r:5;stroke:var(--a);stroke-width:2;fill:var(--panel)}
+.timeline-labels{display:flex;justify-content:space-between;margin-top:4px;font-family:var(--f-mono);font-size:10px;color:var(--muted)}
+@media (max-width:400px){.timeline-labels{font-size:9px;gap:4px}.timeline-labels span:nth-child(n+2):nth-last-child(n+2){display:none}}
+
+/* Ação */
+.acao-text{font-size:13px;color:var(--muted);font-style:italic;margin-top:4px}
+
+footer{font-size:12px;color:var(--muted);text-align:center;padding:8px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+ <header>
+ <div>
+ <div class="eyebrow">Radar 2.0 · Linha do Tempo</div>
+ <h1>{{TITULO}}</h1>
+ </div>
+ <a href="{{LINK_BUSCOLA}}">← Voltar à Bússola</a>
+ </header>
+
+ <!-- Filtros -->
+ <div class="filtros" role="group" aria-label="Filtrar camada">
+ <button class="filtro" data-camada="todas" aria-pressed="true">Todas</button>
+ <button class="filtro" data-camada="garantia" aria-pressed="false">Garantia</button>
+ <button class="filtro" data-camada="aposta" aria-pressed="false">Aposta</button>
+ <button class="filtro" data-camada="loteria" aria-pressed="false">Loteria</button>
+ </div>
+
+ <!-- Lista de assuntos -->
+ <div id="timeline-container"></div>
+
+ <!-- Navegação cruzada -->
+ <section class="nav-links" style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;font-size:13px;margin-top:8px">
+ <a href="{{LINK_BUSCOLA}}" style="color:var(--muted);text-decoration:none">Bússola</a>
+ <span style="color:var(--line)">·</span>
+ <a href="{{LINK_FILA_SEMANA}}" style="color:var(--muted);text-decoration:none">Fila da Semana</a>
+ <span style="color:var(--line)">·</span>
+ <a href="{{LINK_MAPA_APOSTAS}}" style="color:var(--muted);text-decoration:none">Mapa de Apostas</a>
+ <span style="color:var(--line)">·</span>
+ <a href="{{LINK_RADAR_ANTIGO}}" style="color:var(--muted);text-decoration:none">Radar completo</a>
+ </section>
+
+ <footer>
+ <div>Serviço independente de preparação · sem vínculo com FGV, Cebraspe, Fundação Aroeira, SES-TO ou Polícia Civil.</div>
+ <div>Estimativa probabilística, nunca garantia.</div>
+ </footer>
+
+</div>
+
+<script>
+const D = /*{{JSON_DATA}}*/{};
+
+const container = document.getElementById('timeline-container');
+const filtros = document.querySelectorAll('.filtro');
+let camadaAtiva = 'todas';
+
+// Escala GLOBAL fixa: calculada uma vez sobre TODOS os assuntos, não por filtro
+const _todosAnosGlobal = (D.assuntos || []).flatMap(a => (a.timeline && Array.isArray(a.timeline.anos)) ? a.timeline.anos : []);
+const ANOS_MIN_GLOBAL = _todosAnosGlobal.length > 0 ? Math.min(..._todosAnosGlobal) : 2016;
+const ANOS_MAX_GLOBAL = _todosAnosGlobal.length > 0 ? Math.max(..._todosAnosGlobal) : 2026;
+const RANGE_GLOBAL = ANOS_MAX_GLOBAL - ANOS_MIN_GLOBAL || 1;
+
+function renderizar() {
+ if (!container || !D.assuntos) return;
+
+ const filtrados = camadaAtiva === 'todas'
+ ? D.assuntos
+ : D.assuntos.filter(a => a.camada === camadaAtiva);
+
+ // Usar escala global fixa para que os pontos sejam comparáveis entre filtros
+ const anosMin = ANOS_MIN_GLOBAL;
+ const anosMax = ANOS_MAX_GLOBAL;
+ const range = RANGE_GLOBAL;
+
+ if (filtrados.length === 0) {
+   container.innerHTML = '<p style="text-align:center;padding:20px;color:var(--muted)">Nenhum assunto com dados de timeline nesta camada.</p>';
+   return;
+ }
+
+ const html = filtrados.map(a => {
+ const tl = a.timeline || {anos: [], tendencia: '—'};
+ const ivStr = a.intervalo && a.intervalo[0] !== null
+ ? `${a.intervalo[0].toFixed(1).replace('.', ',')}–${a.intervalo[1].toFixed(1).replace('.', ',')}`
+ : '—';
+
+ // Calcular posições dos pontos na timeline
+ const dots = tl.anos.map(ano => {
+ const pct = ((ano - anosMin) / range) * 100;
+ return `<circle cx="${pct}%" cy="16" r="5" class="timeline-dot"/>`;
+ }).join('');
+
+ return `<div class="assunto-card" data-camada="${a.camada}">
+ <div class="assunto-header">
+ <span class="assunto-nome">${a.disc} · ${a.sub}</span>
+ <div class="assunto-meta">
+ <span class="camada-tag ${a.camada}">${a.camada}</span>
+ <span class="tendencia">${tl.tendencia}</span>
+ <span class="intervalo">${ivStr} q/100</span>
+ </div>
+ </div>
+ <div class="timeline-svg">
+ <svg width="100%" height="32" viewBox="0 0 100 32" preserveAspectRatio="none">
+ <line x1="0" y1="16" x2="100" y2="16" class="timeline-track"/>
+ ${dots}
+ </svg>
+ <div class="timeline-labels">
+ <span>${anosMin}</span>
+ <span>${anosMax}</span>
+ </div>
+ </div>
+ <div class="acao-text">${a.acao}</div>
+ </div>`;
+ }).join('');
+
+ container.innerHTML = html || '<p style="text-align:center;padding:20px;color:var(--muted)">Nenhum assunto nesta camada.</p>';
+}
+
+// Event listeners para filtros
+filtros.forEach(btn => {
+ btn.addEventListener('click', () => {
+ filtros.forEach(b => b.setAttribute('aria-pressed', 'false'));
+ btn.setAttribute('aria-pressed', 'true');
+ camadaAtiva = btn.dataset.camada;
+ renderizar();
+ });
+});
+
+renderizar();
+</script>
+</body>
+</html>

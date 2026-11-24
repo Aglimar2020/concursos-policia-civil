@@ -1,0 +1,64 @@
+{
+  "_doc": "Itens do Painel de Incerteza (Radar 2.0, camada 2). Cada item tem tipo (warn|ok|info), texto curto, disciplinas afetadas (se houver) e link opcional para docs/lacunas.md.",
+  "_decisoes": [
+    "23/11/2026: criado na Fase 1 do Radar 2.0; itens extraídos de docs/lacunas.md e CLAUDE.md seção 3."
+  ],
+  "itens": [
+    {
+      "id": "edital_nao_publicado",
+      "tipo": "warn",
+      "texto": "Edital não publicado — disciplinas, pesos e datas são projeção",
+      "disciplinas_afetadas": ["REG", "LP", "INF", "DEL"],
+      "link": "docs/lacunas.md#sobre-o-concurso-pc-to-2026"
+    },
+    {
+      "id": "tr_preliminar",
+      "tipo": "warn",
+      "texto": "Termo de Referência lido por resumos de imprensa; original não conferido",
+      "disciplinas_afetadas": [],
+      "link": "docs/lacunas.md#sobre-o-concurso-pc-to-2026"
+    },
+    {
+      "id": "formato_indefinido",
+      "tipo": "warn",
+      "texto": "Formato Certo/Errado × múltipla escolha indefinido (TR indica 5 alternativas)",
+      "disciplinas_afetadas": [],
+      "link": "docs/lacunas.md#sobre-o-concurso-pc-to-2026"
+    },
+    {
+      "id": "lei_estatuto",
+      "tipo": "info",
+      "texto": "Legislação Institucional: Lei 3.461/2019 como referência; leis do TR pendentes de confirmação",
+      "disciplinas_afetadas": ["LI"],
+      "link": "docs/lacunas.md#sobre-o-concurso-pc-to-2026"
+    },
+    {
+      "id": "base_classificada",
+      "tipo": "ok",
+      "texto": "8 provas Cebraspe de Delegado desde 2021 classificadas item a item",
+      "disciplinas_afetadas": [],
+      "link": null
+    },
+    {
+      "id": "backtest_delegado",
+      "tipo": "ok",
+      "texto": "Backtest Delegado: método erra 26,9 questões em 100 (cópia da última prova erra 37,3)",
+      "disciplinas_afetadas": [],
+      "link": "docs/backtest.md#delegado"
+    },
+    {
+      "id": "backtest_oi_limitado",
+      "tipo": "warn",
+      "texto": "Backtest OI: método supera cópia da última prova por apenas 0,3 ponto (nenhuma prova Cebraspe após 2022)",
+      "disciplinas_afetadas": [],
+      "link": "docs/backtest.md#oficial-investigador-linha-agenteinvestigadorescrivão"
+    },
+    {
+      "id": "reg_fora_do_numero",
+      "tipo": "warn",
+      "texto": "Conhecimentos Regionais do TO fora do cálculo numérico (sem presença Cebraspe 2025–26); pode aparecer no edital",
+      "disciplinas_afetadas": ["REG"],
+      "link": "docs/lacunas.md#sobre-o-modelo"
+    }
+  ]
+}
