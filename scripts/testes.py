@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# -*- coding: utf-8 -*-
 """Testes de qualidade da base e dos painéis (seção 11 do CLAUDE.md). Só lê; nunca grava.
 
 Uso:
@@ -14,7 +15,13 @@ import csv
 import json
 import os
 import sys
+import io
 from collections import Counter, defaultdict
+
+# Force UTF-8 output on Windows to avoid UnicodeEncodeError with special chars
+if sys.platform == 'win32':
+    sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
+    sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding='utf-8')
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = os.path.join(RAIZ, "dados")

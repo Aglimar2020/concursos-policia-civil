@@ -16,9 +16,10 @@
       // capacidade diária
       const estouro = P.dias.filter(d => d.blocos.reduce((s,b) => s + b.q, 0) > d.cap).map(d => d.data);
       add(tag + 'nenhum dia passa das horas disponíveis', !estouro.length, estouro.slice(0,3).join(', '));
-      // máx. 2 disciplinas por dia (teoria e questões)
-      const mais = P.dias.filter(d => new Set(d.blocos.filter(b => b.tipo === 'teoria' || b.tipo === 'questoes').map(b => b.disc)).size > P0.max_disciplinas_dia).map(d => d.data);
-      add(tag + 'no máximo ' + P0.max_disciplinas_dia + ' disciplinas por dia', !mais.length, mais.slice(0,3).join(', '));
+      // máx. disciplinas por dia derivado das horas (ciclo intercalado: maxDiscDia = round(horas), min 1, max 4)
+      const maxDiscDia = cap => Math.max(1, Math.min(4, Math.round(cap / 4)));
+      const mais = P.dias.filter(d => { const n = new Set(d.blocos.filter(b => b.tipo === 'teoria' || b.tipo === 'questoes').map(b => b.disc)).size; return n > maxDiscDia(d.cap); }).map(d => d.data);
+      add(tag + 'disciplinas por dia dentro do limite derivado das horas', !mais.length, mais.slice(0,3).join(', '));
       // tamanho dos blocos
       const ruins = P.blocos.filter(b => (b.tipo === 'teoria' || b.tipo === 'questoes') && (b.q < minQ || b.q > maxQ));
       add(tag + 'blocos de teoria/questões entre o mínimo e o máximo', !ruins.length, ruins.slice(0,3).map(b => b.id + ' ' + b.q/4 + 'h').join('; '));
@@ -30,11 +31,11 @@
         if (b.dia < alvo) cedo.push(b.id); if (b.dia === alvo) exatas++; maxAtr = Math.max(maxAtr, b.dia - alvo); });
       add(tag + 'revisões nunca antes de +1/+7/+30 dias da teoria', nrev > 0 && !cedo.length, nrev + ' revisões, ' + exatas + ' no dia exato' + (cedo.length ? '; cedo: ' + cedo.slice(0,3).join(', ') : ''));
       add(tag + 'revisões com atraso de no máximo 3 dias (dia sem horas ou cheio)', nrev > 0 && maxAtr <= 3, 'atraso máximo ' + maxAtr + ' d; ' + (exatas / Math.max(nrev,1) * 100).toFixed(0) + '% no dia exato');
-      // ordem dos núcleos: núcleo k+1 só começa depois que o núcleo k terminou (teoria e questões)
-      const ultimo = {}, primeiro = {};
-      P.blocos.filter(b => b.tipo === 'teoria' || b.tipo === 'questoes').forEach(b => { ultimo[b.nuc] = Math.max(ultimo[b.nuc] ?? -1, b.dia); primeiro[b.nuc] = Math.min(primeiro[b.nuc] ?? 1e9, b.dia); });
-      const ord = [1,2,3].filter(k => ultimo[k] !== undefined && primeiro[k+1] !== undefined && primeiro[k+1] < ultimo[k]);
-      add(tag + 'ordem Núcleo 1 de todas → 2 → 3 → cauda', !ord.length, JSON.stringify({primeiro, ultimo}));
+      // ciclo intercalado: núcleo 1 deve começar antes ou junto com os demais (prioridade preservada dentro de cada disciplina)
+      const primeiro = {};
+      P.blocos.filter(b => b.tipo === 'teoria' || b.tipo === 'questoes').forEach(b => { primeiro[b.nuc] = Math.min(primeiro[b.nuc] ?? 1e9, b.dia); });
+      const n1ComecaPrimeiro = primeiro[1] === undefined || [2,3,4].every(k => primeiro[k] === undefined || primeiro[1] <= primeiro[k]);
+      add(tag + 'núcleo 1 começa antes ou junto com os demais (ciclo intercalado)', n1ComecaPrimeiro, JSON.stringify({primeiro}));
       // horas por disciplina proporcionais às questões esperadas
       const cg = JSON.parse(document.getElementById('dados').textContent).cargos[cargo], cen = cg.cen[P.dias.length ? PL.padrao(cargo).cen : ''];
       const soma = cen.itens.filter(i => i[1] > 0).reduce((s,i) => s + i[1], 0);

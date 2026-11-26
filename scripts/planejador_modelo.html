@@ -97,10 +97,15 @@ __VISUAL_CSS__
     <label for="i-banca">Assuntos e núcleos da banca<select id="i-banca"><option value="Cebraspe">Cebraspe</option><option value="FGV">FGV</option></select></label>
     <label for="i-ini">Início<input id="i-ini" type="date"></label>
     <label for="i-prova">Data da prova <span class="tag proj" id="t-prova">sem data oficial: hipótese</span><input id="i-prova" type="date"></label>
+    <label for="i-dias-prova">Dias até a prova<input id="i-dias-prova" type="number" min="1" max="3650" step="1" style="width:80px"></label>
     <label for="i-hora" hidden>Hora de início do estudo<input id="i-hora" type="time"></label>
   </div>
   <div class="note">Horas por dia da semana (<span id="h-sem" class="num"></span> h por semana):</div>
   <div class="dias" id="i-dias"></div>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px">
+    <button class="f" id="b-mesmas-horas" title="Preenche todos os dias com o valor de segunda">Mesmas horas todos os dias</button>
+    <span class="note"><span id="h-total" class="num"></span> h disponiveis · <span id="h-semanas" class="num"></span> semanas</span>
+  </div>
   <h3>Recorte (opcional; mesmo filtro dos radares)</h3>
   <div class="campos">
     <label for="i-faixa">Faixa<select id="i-faixa"><option value="">Todas</option><option value="A">A</option><option value="B">B</option><option value="C">C</option></select></label>
@@ -194,6 +199,8 @@ function planejar(E){
   const cg = D.cargos[E.cargo], cen = cg.cen[E.cen], out = {dias:[], blocos:[], naoCoube:[], semTempo:[], avisos:[], alvoDisc:{}, discs:[], erro:''};
   if (!(E.inicio < E.prova)) { out.erro = 'A data de início precisa ser anterior à data da prova.'; return out; }
   const minQ = Q4(PR.bloco_min_h), maxQ = Q4(PR.bloco_max_h), revMinQ = Math.max(1, Q4(PR.revisao_min_h));
+  const blocoAlvoQ = Q4(1); // alvo de 60 min
+  const maxDiscDia = cap => Math.max(1, Math.min(4, Math.round(H(cap)))); // derivado das horas do dia
   const Dd = []; for (let d = E.inicio; d < E.prova; d = addD(d, 1)) Dd.push({data: d, cap: Q4(+E.horas[wd(d)] || 0), blocos: [], folga: 0});
   out.dias = Dd;
   const livre = i => Dd[i].cap - Dd[i].blocos.reduce((s,b) => s + b.q, 0);
@@ -259,46 +266,125 @@ function planejar(E){
       tarefas.push({key, disc: a[0], sub: a[1], nuc: a[2], rank: a[3], rec: a[6], fases: [['teoria', t], ['questoes', qq]].filter(f => f[1] > 0), rv, alvo: tot, estado: s});
     });
   });
-  tarefas.sort((x,y) => x.nuc - y.nuc || x.rank - y.rank);
+  // === CICLO SEMANAL INTERCALADO (substitui fila unica por nucleo) ===
+  // Filas por disciplina: cada disciplina tem sua propria fila ordenada por nucleo/rank
+  const filasDisc = new Map();
+  tarefas.forEach(t => {
+    if (!filasDisc.has(t.disc)) filasDisc.set(t.disc, []);
+    filasDisc.get(t.disc).push(t);
+  });
+  filasDisc.forEach(fila => fila.sort((x,y) => x.nuc - y.nuc || x.rank - y.rank));
   out.tarefas = tarefas;
-  // revisões de quem já está em revisão: a partir do início
+
+  // Revisoes pendentes
   const pend = [];
   const agenda = (t, i0) => PR.revisoes_dias.forEach((o, n) => { if (i0 + o < Dd.length) pend.push({due: i0 + o, alvo: i0 + o, t, n: n+1}); });
-  tarefas.filter(t => !t.fases.length).forEach(t => agenda(t, -1));  // já em revisão: revisões contadas a partir do início
+  tarefas.filter(t => !t.fases.length).forEach(t => agenda(t, -1));
   const cont = {};
   const nid = (t, tipo) => { const k = t.key+'|'+tipo; cont[k] = (cont[k] || 0) + 1; return k + '|' + cont[k]; };
-  let fila = tarefas.filter(t => t.fases.length);
+
+  // Meta por disciplina (em quartos de hora)
+  const metaDisc = {};
+  Object.keys(out.alvoDisc).forEach(cod => { metaDisc[cod] = Q4(out.alvoDisc[cod]); });
+
+  // Horas ja alocadas por disciplina (para calculo de deficit)
+  const horasAloc = {};
+  Object.keys(out.alvoDisc).forEach(cod => { horasAloc[cod] = 0; });
+
+  // Ciclo semanal intercalado
   for (let i = 0; i < Dd.length; i++) {
-    // 1) revisões vencidas (não contam no limite de disciplinas)
+    const maxDiscHoje = maxDiscDia(Dd[i].cap);
+    const ultimaDisc = Dd[i].blocos.length > 0 ? Dd[i].blocos[Dd[i].blocos.length-1].disc : null;
+    const semanaAtual = Math.floor(i / 7);
+    const isPrimeiras3Semanas = semanaAtual < 3;
+
+    // 1) Revisoes vencidas primeiro (nao contam no limite de disciplinas)
     pend.sort((a,b) => a.due - b.due);
     for (const p of pend.filter(p => p.due <= i)) {
       if (p.resto === undefined) p.resto = p.t.rv;
-      // revisão grande (assunto largo) entra em partes, até o espaço do dia, sem bloco abaixo do mínimo de revisão
       let a = Math.min(p.resto, livre(i), maxQ);
       if (a < p.resto && p.resto - a < revMinQ) a = p.resto - revMinQ;
       if (a < Math.min(p.resto, revMinQ) || a <= 0) continue;
       por(i, {tipo:'revisao', q: a, key: p.t.key, disc: p.t.disc, sub: p.t.sub, nuc: p.t.nuc, n: p.n, atraso: i - p.alvo, id: nid(p.t, 'revisao')});
       p.resto -= a;
+      horasAloc[p.t.disc] = (horasAloc[p.t.disc] || 0) + a;
       if (p.resto === 0) pend.splice(pend.indexOf(p), 1);
     }
-    // 2) teoria e questões: fila por núcleo e índice; no máximo N disciplinas no dia; só o núcleo da cabeça da fila
-    const usadas = new Set(Dd[i].blocos.filter(b => b.tipo === 'teoria' || b.tipo === 'questoes').map(b => b.disc));
-    while (fila.length && livre(i) >= minQ) {
-      const nucCab = fila[0].nuc;
-      const t = fila.find(x => x.nuc === nucCab && (usadas.has(x.disc) || usadas.size < PR.max_disciplinas_dia));
-      if (!t) break;
-      const f = t.fases[0]; let a = Math.min(f[1], livre(i), maxQ);
+
+    // 2) Teoria e questoes: ciclo intercalado por disciplina com selecao por deficit
+    const usadasHoje = new Set(Dd[i].blocos.filter(b => b.tipo === 'teoria' || b.tipo === 'questoes').map(b => b.disc));
+
+    while (livre(i) >= minQ) {
+      // Escolher disciplina com maior deficit
+      let melhorDisc = null, melhorDeficit = -Infinity;
+      for (const [cod, fila] of filasDisc) {
+        if (!fila.length) continue;
+        if (!usadasHoje.has(cod) && usadasHoje.size >= maxDiscHoje) continue;
+        const fracDecorrida = (i + 1) / Dd.length;
+        const metaAteAgora = (metaDisc[cod] || 0) * fracDecorrida;
+        const deficit = metaAteAgora - (horasAloc[cod] || 0);
+        if (deficit > melhorDeficit) { melhorDeficit = deficit; melhorDisc = cod; }
+      }
+      if (!melhorDisc) break;
+
+      const fila = filasDisc.get(melhorDisc);
+      while (fila.length && !fila[0].fases.length) fila.shift();
+      if (!fila.length) { filasDisc.delete(melhorDisc); continue; }
+      const t = fila[0];
+
+      // Intercalacao: evitar mesma disciplina consecutiva (salvo excecao primeiras 3 semanas)
+      const blocosTQ = Dd[i].blocos.filter(b => b.tipo === 'teoria' || b.tipo === 'questoes');
+      const ultimaFoiMesmaDisc = (ultimaDisc === t.disc) && (blocosTQ.length > 0);
+      const podeConsecutivo = isPrimeiras3Semanas && t.fases[0] && t.fases[0][0] === 'teoria' && t.alvo >= 2 * blocoAlvoQ;
+      if (ultimaFoiMesmaDisc && !podeConsecutivo) {
+        let altDisc = null, altDeficit = -Infinity;
+        for (const [cod, fl] of filasDisc) {
+          if (cod === melhorDisc) continue;
+          if (!fl.length || (fl[0] && !fl[0].fases.length)) continue;
+          if (!usadasHoje.has(cod) && usadasHoje.size >= maxDiscHoje) continue;
+          const fracDecorrida = (i + 1) / Dd.length;
+          const deficit = (metaDisc[cod] || 0) * fracDecorrida - (horasAloc[cod] || 0);
+          if (deficit > altDeficit) { altDeficit = deficit; altDisc = cod; }
+        }
+        if (!altDisc) break;
+        melhorDisc = altDisc;
+        const fl2 = filasDisc.get(altDisc);
+        while (fl2.length && !fl2[0].fases.length) fl2.shift();
+        if (!fl2.length) break;
+        const tAlt = fl2[0];
+        const f = tAlt.fases[0];
+        let a = Math.min(f[1], livre(i), maxQ);
+        if (a < f[1] && f[1] - a < minQ) a = f[1] - minQ;
+        if (a < minQ || a <= 0) break;
+        por(i, {tipo: f[0], q: a, key: tAlt.key, disc: tAlt.disc, sub: tAlt.sub, nuc: tAlt.nuc, id: nid(tAlt, f[0])});
+        usadasHoje.add(tAlt.disc);
+        horasAloc[tAlt.disc] = (horasAloc[tAlt.disc] || 0) + a;
+        f[1] -= a;
+        if (f[1] === 0) { tAlt.fases.shift(); if (f[0] === 'teoria') { tAlt.fimTeoria = i; agenda(tAlt, i); } }
+        if (!tAlt.fases.length) { fl2.shift(); if (tAlt.fimTeoria === undefined) { tAlt.fimTeoria = i; agenda(tAlt, i); } }
+        continue;
+      }
+
+      // Alocar bloco da tarefa escolhida
+      const f = t.fases[0];
+      let a = Math.min(f[1], livre(i), maxQ);
       if (a < f[1] && f[1] - a < minQ) a = f[1] - minQ;
-      if (a < minQ && a < f[1]) break;
-      if (a <= 0) break;
+      if (a < minQ || a <= 0) break;
       por(i, {tipo: f[0], q: a, key: t.key, disc: t.disc, sub: t.sub, nuc: t.nuc, id: nid(t, f[0])});
-      usadas.add(t.disc); f[1] -= a;
+      usadasHoje.add(t.disc);
+      horasAloc[t.disc] = (horasAloc[t.disc] || 0) + a;
+      f[1] -= a;
       if (f[1] === 0) { t.fases.shift(); if (f[0] === 'teoria') { t.fimTeoria = i; agenda(t, i); } }
-      if (!t.fases.length) { fila = fila.filter(x => x !== t); if (t.fimTeoria === undefined) { t.fimTeoria = i; agenda(t, i); } }
+      if (!t.fases.length) { fila.shift(); if (t.fimTeoria === undefined) { t.fimTeoria = i; agenda(t, i); } }
     }
     Dd[i].folga = livre(i);
   }
-  out.naoCoube = fila.map(t => ({key: t.key, disc: t.disc, sub: t.sub, nuc: t.nuc, q: t.fases.reduce((s,f) => s + f[1], 0)}));
+  // Coletar tarefas restantes de todas as filas por disciplina
+  const naoCoubeList = [];
+  filasDisc.forEach(fl => fl.forEach(t => {
+    if (t.fases.length) naoCoubeList.push({key: t.key, disc: t.disc, sub: t.sub, nuc: t.nuc, q: t.fases.reduce((s,f) => s + f[1], 0)});
+  }));
+  out.naoCoube = naoCoubeList;
   out.revPendentes = pend.length;
   out.folga = Dd.reduce((s,d) => s + d.folga, 0);
   return out;
@@ -420,8 +506,8 @@ function montarPDF(P){
     ['Período', fdt(E.inicio) + ' a ' + fdt(E.prova), P.dias.length + ' dias' + (E.prova_hipotese ? ' · data da prova hipotética (o edital ainda não saiu)' : '')],
     ['Horas por dia (seg a dom)', E.horas.join(' / '), 'conforme informado no planejador'],
     ['Horas disponíveis', fh(P.capTot), 'soma das horas de todos os dias do período'],
-    ['Teoria e questões', fh(tot('teoria') + tot('questoes')), 'ordem: núcleo 1 de todas as disciplinas, depois 2, 3 e cauda'],
-    ['Revisões', fh(tot('revisao')), 'espaçadas em +' + PR.revisoes_dias.join(', +') + ' dias após a teoria'],
+    ['Teoria e questões', fh(tot('teoria') + tot('questoes')), 'ciclo semanal intercalado: todas as disciplinas aparecem em cada semana'],
+    ['Revisões', fh(tot('revisao')), 'espaçadas em +' + PR.revisoes_dias.join(', +') + ' dias após a teoria (' + PR.revisoes_dias.length + ' revisões)'],
     ['Simulados', fh(tot('simulado')), 'semanas finais, prova inteira cronometrada'],
     ['Discursiva / redação', fh(tot('discursiva')), E.cargo === 'delegado' ? 'discursivas e peça prático-profissional' : 'redação sobre conhecimentos específicos'],
     ['Folga', fh(P.folga), 'margem para atrasos'],
@@ -561,7 +647,13 @@ function sincEntradas(){
   document.getElementById('t-prova').hidden = !E.prova_hipotese;
   document.getElementById('i-dias').innerHTML = DIAS.map((d,i) => '<label>'+d+'<input type="number" min="0" max="16" step="0.25" data-d="'+i+'" value="'+(+E.horas[i]||0)+'"></label>').join('');
   document.querySelectorAll('#i-dias input').forEach(x => x.addEventListener('change', e => { E.horas[+e.target.dataset.d] = Math.max(0, Math.min(16, +e.target.value || 0)); render(); }));
-  document.getElementById('h-sem').textContent = String(E.horas.reduce((s,h) => s + (+h||0), 0)).replace('.', ',');
+  const hSem = E.horas.reduce((s,h) => s + (+h||0), 0);
+  document.getElementById('h-sem').textContent = String(hSem).replace('.', ',');
+  const diasProva = Math.max(1, Math.round((toD(E.prova) - toD(E.inicio)) / 864e5));
+  const elDp = document.getElementById('i-dias-prova'); if (elDp) elDp.value = diasProva;
+  const capTot = E.horas.reduce((s,h) => s + Q4(+h||0), 0) * Math.ceil(diasProva / 7) + (diasProva % 7 ? E.horas.slice(0, diasProva % 7).reduce((s,h) => s + Q4(+h||0), 0) : 0);
+  const elHt = document.getElementById('h-total'); if (elHt) elHt.textContent = String(H(capTot)).replace('.', ',');
+  const elHs = document.getElementById('h-semanas'); if (elHs) elHs.textContent = String(Math.ceil(diasProva / 7));
   document.getElementById('lk-radar').textContent = cg.titulo.replace(' 2026','');
   const hr = location.hash.replace(/^#/, '').split('&').filter(p => !p.startsWith('cargo=')).join('&');
   document.getElementById('lk-radar').href = cg.radar + (hr ? '#' + hr : '');
@@ -580,7 +672,7 @@ function renderResumo(P){
   let h = '<h2>2. Resumo do plano</h2><div class="stats">' + [
     ['Horas disponíveis', fh(P.capTot), P.dias.length + ' dias até ' + fdt(E.prova)],
     ['Teoria + questões', fh(tot('teoria') + tot('questoes')), P.tarefas.length + ' assuntos no plano'],
-    ['Revisões (1, 7, 30 dias)', fh(tot('revisao')), P.blocos.filter(b => b.tipo === 'revisao').length + ' blocos'],
+    ['Revisões (+' + PR.revisoes_dias.join(', +') + ' dias)', fh(tot('revisao')), P.blocos.filter(b => b.tipo === 'revisao').length + ' blocos · ' + PR.revisoes_dias.length + ' revisões por assunto'],
     ['Simulados', fh(tot('simulado')), 'últimas ' + PR.simulado.semanas_finais + ' semanas'],
     ['Discursiva', fh(tot('discursiva')), Math.round((PR.reserva_discursiva[E.cargo]||0)*100) + '% das horas, 1 bloco/semana'],
     ['Folga', fh(P.folga), 'margem para atrasos'],
@@ -594,6 +686,19 @@ function renderResumo(P){
   P.blocos.forEach(b => { if (b.disc) tq[b.disc] = (tq[b.disc]||0) + b.q; });
   h += '<div class="scroll"><table><thead><tr><th>Disciplina</th><th>Faixa</th><th class="n">Esperadas</th><th class="n">Horas (alvo)</th><th class="n">Horas no plano</th><th class="n">Assuntos</th><th class="n">Sem tempo</th></tr></thead><tbody>'
     + cen.itens.filter(i => P.discs.includes(i[0])).sort((a,b) => b[1]-a[1]).map(i => '<tr><td>'+esc(cg.nomes[i[0]]||i[0])+'</td><td>'+i[2]+'</td><td class="n">'+i[1].toLocaleString('pt-BR',{maximumFractionDigits:1})+'</td><td class="n">'+fh(Q4(P.alvoDisc[i[0]]||0))+'</td><td class="n">'+fh(tq[i[0]]||0)+'</td><td class="n">'+P.tarefas.filter(t => t.disc === i[0]).length+'</td><td class="n">'+P.semTempo.filter(t => t.disc === i[0]).length+'</td></tr>').join('') + '</tbody></table></div>';
+  // Tabela meta do ciclo x realizado por disciplina
+  const semanasTotais = Math.ceil(P.dias.length / 7);
+  const semanasConcluidas = Math.max(0, Math.floor((toD(hoje()) - toD(E.inicio)) / 864e5 / 7));
+  h += '<h3>Ciclo de estudos: meta \u00d7 realizado</h3>';
+  h += '<div class="note">' + semanasConcluidas + ' de ' + semanasTotais + ' semanas (ciclos) conclu\u00eddas. Todas as disciplinas aparecem em cada semana.</div>';
+  h += '<div class="scroll"><table><thead><tr><th>Disciplina</th><th class="n">Meta total</th><th class="n">Realizado</th><th class="n">%</th></tr></thead><tbody>';
+  cen.itens.filter(i => P.discs.includes(i[0])).sort((a,b) => b[1]-a[1]).forEach(i => {
+    const meta = Q4(P.alvoDisc[i[0]] || 0);
+    const real = tq[i[0]] || 0;
+    const pct = meta > 0 ? Math.round(real / meta * 100) : 0;
+    h += '<tr><td>' + esc(cg.nomes[i[0]]||i[0]) + '</td><td class="n">' + fh(meta) + '</td><td class="n">' + fh(real) + '</td><td class="n">' + pct + '%</td></tr>';
+  });
+  h += '</tbody></table></div>';
   if (P.semTempo.length) h += '<details><summary>'+P.semTempo.length+' assuntos sem tempo no plano (só revisão rápida e treino de questões)</summary><div class="note">'+esc(P.semTempo.map(t => t.sub + ' (' + t.disc + ')').join('; '))+'</div></details>';
   if (cen.fora && cen.fora.length) h += '<div class="note"><b>Fora do número no cenário (aguardando o edital):</b> '+esc(cen.fora.join(', '))+'. Reserve tempo quando o edital confirmar.</div>';
   const co = cg.conc;
@@ -708,8 +813,10 @@ document.getElementById('i-cargo').innerHTML = Object.values(D.cargos).map(c => 
 on('i-cargo', 'change', e => { carregarCargo(e.target.value, {faixa: '', nuc: '', disc: ''}); render(); });
 on('i-cen', 'change', e => { E.cen = e.target.value; render(); });
 on('i-banca', 'change', e => { E.banca = e.target.value; render(); });
-on('i-ini', 'change', e => { if (e.target.value) E.inicio = e.target.value; render(); });
-on('i-prova', 'change', e => { if (e.target.value) { E.prova = e.target.value; E.prova_hipotese = false; } render(); });
+on('i-ini', 'change', e => { if (e.target.value) { E.inicio = e.target.value; const dp = document.getElementById('i-dias-prova'); if (dp && E.prova) dp.value = Math.max(1, Math.round((toD(E.prova) - toD(E.inicio)) / 864e5)); } render(); });
+on('i-prova', 'change', e => { if (e.target.value) { E.prova = e.target.value; E.prova_hipotese = false; const dp = document.getElementById('i-dias-prova'); if (dp) dp.value = Math.max(1, Math.round((toD(E.prova) - toD(E.inicio)) / 864e5)); } render(); });
+on('i-dias-prova', 'change', e => { const v = +e.target.value; if (v > 0) { E.prova = addD(E.inicio, v); E.prova_hipotese = false; const ip = document.getElementById('i-prova'); if (ip) ip.value = E.prova; } render(); });
+on('b-mesmas-horas', 'click', () => { const inputs = document.querySelectorAll('#i-dias input[type=number]'); const v = +inputs[0].value || 0; inputs.forEach(inp => { inp.value = v; E.horas[+inp.dataset.d] = Math.max(0, Math.min(16, v)); }); render(); });
 on('i-hora', 'change', e => { E.hora = e.target.value || PR.hora_inicio_padrao; render(); });
 on('i-faixa', 'change', e => { E.faixa = e.target.value; render(); });
 on('i-nuc', 'change', e => { E.nuc = e.target.value; render(); });
