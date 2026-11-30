@@ -12,4 +12,6 @@ __pycache__/
 /editais/
 # Artefatos temporários do Claude (backup Drive)
 .tmp.driveupload/
+# Metadados do Windows
 desktop.ini
+**/desktop.ini
