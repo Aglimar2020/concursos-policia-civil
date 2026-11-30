@@ -1,0 +1,183 @@
+<title>Raio-X Cebraspe Policial</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root{--bg:#f6f4ef;--fg:#1b2230;--mut:#5d6677;--card:#fffdf8;--line:#dcd7ca;--ink:#14213d;--brass:#a8741a;--brass-soft:#f1e3c6;--pos:#2f6f4f;--neg:#a63d40;--bar:#14213d;--bar-bg:#e8e3d6;--warn-bg:#fbefd5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1420;--fg:#e6e8ee;--mut:#9aa3b5;--card:#171e2d;--line:#2a3347;--ink:#e6e8ee;--brass:#e0b05a;--brass-soft:#2c2616;--pos:#6fc79a;--neg:#e58487;--bar:#e0b05a;--bar-bg:#222b3e;--warn-bg:#2c2616;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1420;--fg:#e6e8ee;--mut:#9aa3b5;--card:#171e2d;--line:#2a3347;--ink:#e6e8ee;--brass:#e0b05a;--brass-soft:#2c2616;--pos:#6fc79a;--neg:#e58487;--bar:#e0b05a;--bar-bg:#222b3e;--warn-bg:#2c2616;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,sans-serif;margin:0;padding-block:0 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.w{max-width:880px;margin:0 auto}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;color:var(--ink);text-wrap:balance;line-height:1.2;margin:0}
+header{padding:40px 0 20px;border-bottom:2px solid var(--ink)}
+.eyebrow{font:600 12px/1 Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);margin-bottom:14px}
+h1{font-size:clamp(30px,6vw,46px);font-weight:700;letter-spacing:-.02em}
+.lede{color:var(--mut);max-width:62ch;margin:14px 0 0;font-size:17px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+nav a{font:500 13px Inter;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px}
+nav a:hover{border-color:var(--brass)}
+section{padding:36px 0 4px}
+h2{font-size:clamp(22px,4vw,28px);font-weight:600;margin-bottom:6px}
+h2 small{display:block;font:600 12px/1 Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--brass);margin-bottom:8px}
+h3{font-size:17px;font-weight:600;margin:22px 0 8px}
+p{margin:10px 0;max-width:68ch}
+.sub{color:var(--mut)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0 0}
+.k{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.k b{display:block;font:700 28px/1.1 "Space Grotesk";color:var(--ink)}
+.k span{font-size:13px;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0;min-width:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.grid2>*{min-width:0}
+.tw{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 12px Inter;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);background:var(--bar-bg);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.bars{display:grid;gap:7px;margin:8px 0}
+.b{display:grid;grid-template-columns:minmax(96px,150px) 1fr 62px;gap:10px;align-items:center;font-size:13.5px}
+.bl{color:var(--fg)}
+.bt{height:12px;background:var(--bar-bg);border-radius:6px;overflow:hidden;display:block}
+.bt i{display:block;height:100%;background:var(--bar);border-radius:6px}
+.bt.pos i{background:var(--pos)}.bt.neg i{background:var(--neg)}
+.bv{text-align:right;font-variant-numeric:tabular-nums;color:var(--mut)}
+.tag{display:inline-block;font:600 11px Inter;letter-spacing:.06em;text-transform:uppercase;border-radius:4px;padding:2px 7px;margin-right:6px;vertical-align:1px}
+.t-f{background:var(--bar-bg);color:var(--ink)}.t-i{background:var(--brass-soft);color:var(--brass)}
+.rules{list-style:none;padding:0;margin:12px 0;display:grid;gap:10px}
+.rules li{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--brass);border-radius:8px;padding:12px 14px}
+.rules strong{color:var(--ink)}
+.note{background:var(--warn-bg);border-radius:10px;padding:12px 14px;font-size:14px;margin:14px 0}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);color:var(--mut);font-size:13px}
+@media(max-width:520px){.b{grid-template-columns:96px 1fr 54px}}
+</style>
+<div class="w">
+<header>
+<div class="eyebrow">Banca Cebraspe · Concursos policiais</div>
+<h1>Raio-X e engenharia reversa da Cebraspe</h1>
+<p class="lede">Como a banca monta a nota, filtra os candidatos, distribui as disciplinas e repete os assuntos, lido em 23 editais e em 2.970 questões classificadas, com o perfil de cobrança (lei, jurisprudência, doutrina, caso concreto) (Delegado e linha Oficial Investigador). O que é fato e o que é inferência vem marcado em cada ponto.</p>
+<div class="kpis">
+<div class="k"><b>32</b><span>provas na base (14 Delegado, 18 Agente/Escrivão)</span></div>
+<div class="k"><b>2.970</b><span>questões com classificação e gabarito</span></div>
+<div class="k"><b>28</b><span>editais com vagas e CR levantados</span></div>
+<div class="k"><b>5,5%</b><span>de questões anuladas (162)</span></div>
+</div>
+<nav><a href="#nota">Nota</a><a href="#funil">Funil e CR</a><a href="#peso">Peso das disciplinas</a><a href="#cobranca">Perfil de cobrança</a><a href="#gabarito">Gabarito</a><a href="#recorrencia">Recorrência</a><a href="#regras">Engenharia reversa</a><a href="#limites">Limites</a></nav>
+</header>
+
+<section id="nota">
+<h2><small>1 · Como a nota é feita</small>Quatro modelos de pontuação</h2>
+<p>A banca não tem uma regra única. O modelo muda por concurso e por época, e é a primeira coisa a conferir no edital, porque decide se chutar compensa.</p>
+<div class="tw"><table class=""><thead><tr><th>Modelo</th><th>Como pontua</th><th>Concursos</th></tr></thead><tbody><tr><td>Certo/errado líquido</td><td>Cada item errado desconta um acerto (+1 / −1)</td><td>DF 2026 (120 itens; mínimo de 36 no conjunto)</td></tr><tr><td>Certo/errado normalizado</td><td>Nota líquida convertida por 50÷(50−n)</td><td>AL 2021, DF 2019, DF 2020, AL 2022, AL 2026</td></tr><tr><td>Múltipla escolha com desconto</td><td>Erro desconta 0,25</td><td>SE 2016, GO 2016, GO 2016 Delegado, MT 2017</td></tr><tr><td>Múltipla escolha sem desconto</td><td>Acerto +1, erro 0</td><td>MA 2017, RO 2022, ES 2022, PE 2023, CE 2025, MA 2026, PE 2026</td></tr></tbody></table></div>
+<p><span class="tag t-f">Fato</span>Os mínimos aparecem por bloco (conhecimentos básicos e específicos) e no conjunto, entre 30% e 50%. No DF 2026 (120 itens, certo/errado líquido) o mínimo no conjunto é de 36 pontos.</p>
+<p><span class="tag t-i">Inferência</span>O desconto em múltipla escolha aparece só nos editais de 2016–17 que li; de 2017 em diante, os de múltipla escolha não descontam. Nos editais certo/errado (DF e AL) o erro continua custando pontos.</p>
+</section>
+
+<section id="funil">
+<h2><small>2 · Funil, cláusula de barreira e cadastro de reserva</small>Quantos passam e quantos esperam</h2>
+<p>A barreira da objetiva é um múltiplo do número de vagas. Quem fica abaixo do corte na classificação é eliminado mesmo com a nota mínima.</p>
+<div class="grid2">
+<div class="card"><h3 style="margin-top:0">Sem cadastro de reserva</h3><p>Aprovados na objetiva (e na correção da discursiva) = <strong>3 a 6 × as vagas</strong>.</p></div>
+<div class="card"><h3 style="margin-top:0">Com cadastro de reserva</h3><p>Aprovados = <strong>2 a 4 × (vagas + CR)</strong>.</p></div>
+</div>
+<p>Os quantitativos são calculados por lista: ampla concorrência, PcD, pessoas pretas e pardas, indígenas, quilombolas e hipossuficientes, conforme o edital.</p>
+<h3>Fases típicas</h3>
+<p>Objetiva (certo/errado ou múltipla escolha) → discursiva (peça e questões; redação até 30 linhas, 20 pontos no MA 2026) → prova oral (Delegado) → exames, TAF, psicológica e investigação social (eliminatórios) → títulos (só onde o edital prevê) → curso de formação.</p>
+<h3>Cadastro de reserva nos 28 editais</h3>
+<div class="tw"><table class=""><thead><tr><th>Situação do CR</th><th>Delegado (15 editais)</th><th>Linha OI (13 editais)</th></tr></thead><tbody><tr><td>Com quantitativo</td><td>MA 2017 (80), AL 2022, CE 2025 (200), MA 2026 (174), DF 2026 (100)</td><td>MA 2017 (Inv. 140, Esc. 60), DF 2020 (1.200), MA 2026 (714), AL 2026 (Agente 65, Esc. 85)</td></tr><tr><td>Sim, sem número fixo</td><td>PE 2016 (até 4× as vagas)</td><td>PE 2016 (até 4× as vagas)</td></tr><tr><td>Só no nome do concurso</td><td>PB 2021, RO 2022, MT 2017 (só CR)</td><td>DF 2019, PB 2021, RO 2022</td></tr><tr><td>Exclui expressamente</td><td>GO 2016</td><td>GO 2016, AL 2021</td></tr><tr><td>Não menciona</td><td>SE 2018, RJ 2021, ES 2022, PE 2023, PE 2026</td><td>SE 2021, PE 2023, PE 2026</td></tr></tbody></table></div>
+<p><span class="tag t-f">Fato</span>Nos editais de 2025 e 2026 que li, o CR numérico aparece em CE, MA, DF e AL. PE 2026 não menciona CR. PC-GO 2016 e PC-AL 2021 excluem expressamente.</p>
+<p><span class="tag t-i">Inferência</span>Quando existe CR numérico, a razão CR÷vagas fica entre 1 e 4, e na maioria dos casos recentes é 2 ou 3. Retificações podem alterar os quadros; só conferi AL 2022 e DF 2026.</p>
+</section>
+
+<section id="peso">
+<h2><small>3 · Peso das disciplinas</small>Onde a banca concentra questões</h2>
+<div class="grid2">
+<div class="card"><h3 style="margin-top:0">Delegado · 1430 questões</h3><div class="bars"><div class="b"><span class="bl">Direito Penal</span><span class="bt"><i style="width:100.0%"></i></span><span class="bv">12.2%</span></div><div class="b"><span class="bl">Legislação Penal Especial</span><span class="bt"><i style="width:94.3%"></i></span><span class="bv">11.5%</span></div><div class="b"><span class="bl">Direito Administrativo</span><span class="bt"><i style="width:89.1%"></i></span><span class="bv">10.8%</span></div><div class="b"><span class="bl">Direito Processual Penal</span><span class="bt"><i style="width:83.3%"></i></span><span class="bv">10.1%</span></div><div class="b"><span class="bl">Direito Constitucional</span><span class="bt"><i style="width:77.6%"></i></span><span class="bv">9.4%</span></div><div class="b"><span class="bl">Medicina Legal e Ciências Forenses</span><span class="bt"><i style="width:58.6%"></i></span><span class="bv">7.1%</span></div><div class="b"><span class="bl">Direito Civil e do Consumidor</span><span class="bt"><i style="width:50.0%"></i></span><span class="bv">6.1%</span></div><div class="b"><span class="bl">Língua Portuguesa</span><span class="bt"><i style="width:43.7%"></i></span><span class="bv">5.3%</span></div><div class="b"><span class="bl">Criminologia</span><span class="bt"><i style="width:42.0%"></i></span><span class="bv">5.1%</span></div><div class="b"><span class="bl">Conhecimentos Regionais</span><span class="bt"><i style="width:31.0%"></i></span><span class="bv">3.8%</span></div></div></div>
+<div class="card"><h3 style="margin-top:0">Linha OI · 1540 questões</h3><div class="bars"><div class="b"><span class="bl">Língua Portuguesa</span><span class="bt"><i style="width:100.0%"></i></span><span class="bv">14.5%</span></div><div class="b"><span class="bl">Informática e Tecnologia</span><span class="bt"><i style="width:70.4%"></i></span><span class="bv">10.2%</span></div><div class="b"><span class="bl">Direito Processual Penal</span><span class="bt"><i style="width:65.5%"></i></span><span class="bv">9.5%</span></div><div class="b"><span class="bl">Direito Penal</span><span class="bt"><i style="width:58.7%"></i></span><span class="bv">8.5%</span></div><div class="b"><span class="bl">Direito Constitucional</span><span class="bt"><i style="width:57.4%"></i></span><span class="bv">8.3%</span></div><div class="b"><span class="bl">Legislação Penal Especial</span><span class="bt"><i style="width:52.5%"></i></span><span class="bv">7.6%</span></div><div class="b"><span class="bl">Direito Administrativo</span><span class="bt"><i style="width:51.6%"></i></span><span class="bv">7.5%</span></div><div class="b"><span class="bl">Conhecimentos Regionais</span><span class="bt"><i style="width:33.2%"></i></span><span class="bv">4.8%</span></div><div class="b"><span class="bl">Legislação Institucional</span><span class="bt"><i style="width:32.3%"></i></span><span class="bv">4.7%</span></div><div class="b"><span class="bl">Contabilidade</span><span class="bt"><i style="width:30.0%"></i></span><span class="bv">4.4%</span></div></div></div>
+</div>
+<h3>Delegado por período</h3>
+<div class="grid2">
+<div class="card"><b>2016–18</b><br><span class="sub">530 questões</span><div class="bars"><div class="b"><span class="bl">Legislação Penal Especial</span><span class="bt"><i style="width:100.0%"></i></span><span class="bv">12.6%</span></div><div class="b"><span class="bl">Direito Penal</span><span class="bt"><i style="width:88.1%"></i></span><span class="bv">11.1%</span></div><div class="b"><span class="bl">Direito Administrativo</span><span class="bt"><i style="width:80.6%"></i></span><span class="bv">10.2%</span></div><div class="b"><span class="bl">Direito Processual Penal</span><span class="bt"><i style="width:67.2%"></i></span><span class="bv">8.5%</span></div><div class="b"><span class="bl">Direito Constitucional</span><span class="bt"><i style="width:62.7%"></i></span><span class="bv">7.9%</span></div><div class="b"><span class="bl">Língua Portuguesa</span><span class="bt"><i style="width:61.2%"></i></span><span class="bv">7.7%</span></div><div class="b"><span class="bl">Criminologia</span><span class="bt"><i style="width:44.8%"></i></span><span class="bv">5.7%</span></div><div class="b"><span class="bl">Direito Civil e do Consumidor</span><span class="bt"><i style="width:41.8%"></i></span><span class="bv">5.3%</span></div></div></div>
+<div class="card"><b>2021–24</b><br><span class="sub">580 questões</span><div class="bars"><div class="b"><span class="bl">Direito Penal</span><span class="bt"><i style="width:100.0%"></i></span><span class="bv">14.0%</span></div><div class="b"><span class="bl">Direito Processual Penal</span><span class="bt"><i style="width:86.4%"></i></span><span class="bv">12.1%</span></div><div class="b"><span class="bl">Direito Administrativo</span><span class="bt"><i style="width:82.7%"></i></span><span class="bv">11.6%</span></div><div class="b"><span class="bl">Direito Constitucional</span><span class="bt"><i style="width:81.5%"></i></span><span class="bv">11.4%</span></div><div class="b"><span class="bl">Legislação Penal Especial</span><span class="bt"><i style="width:71.6%"></i></span><span class="bv">10.0%</span></div><div class="b"><span class="bl">Medicina Legal e Ciências Forenses</span><span class="bt"><i style="width:60.5%"></i></span><span class="bv">8.4%</span></div><div class="b"><span class="bl">Direito Civil e do Consumidor</span><span class="bt"><i style="width:49.4%"></i></span><span class="bv">6.9%</span></div><div class="b"><span class="bl">Língua Portuguesa</span><span class="bt"><i style="width:43.2%"></i></span><span class="bv">6.0%</span></div></div></div>
+<div class="card"><b>2025–26</b><br><span class="sub">320 questões</span><div class="bars"><div class="b"><span class="bl">Legislação Penal Especial</span><span class="bt"><i style="width:100.0%"></i></span><span class="bv">12.2%</span></div><div class="b"><span class="bl">Direito Administrativo</span><span class="bt"><i style="width:87.2%"></i></span><span class="bv">10.6%</span></div><div class="b"><span class="bl">Direito Penal</span><span class="bt"><i style="width:87.2%"></i></span><span class="bv">10.6%</span></div><div class="b"><span class="bl">Direito Processual Penal</span><span class="bt"><i style="width:76.9%"></i></span><span class="bv">9.4%</span></div><div class="b"><span class="bl">Direito Constitucional</span><span class="bt"><i style="width:69.2%"></i></span><span class="bv">8.4%</span></div><div class="b"><span class="bl">Medicina Legal e Ciências Forenses</span><span class="bt"><i style="width:66.7%"></i></span><span class="bv">8.1%</span></div><div class="b"><span class="bl">Criminologia</span><span class="bt"><i style="width:53.8%"></i></span><span class="bv">6.6%</span></div><div class="b"><span class="bl">Direito Ambiental</span><span class="bt"><i style="width:51.3%"></i></span><span class="bv">6.2%</span></div></div></div>
+</div>
+<h3>O que mudou de 2021–24 para 2025–26 (Delegado)</h3>
+<div class="card"><div class="bars"><div class="b"><span class="bl">Direito Ambiental</span><span class="bt pos"><i style="width:75.0%"></i></span><span class="bv">+4.5 pp</span></div><div class="b"><span class="bl">Direito Empresarial</span><span class="bt pos"><i style="width:58.8%"></i></span><span class="bv">+3.5 pp</span></div><div class="b"><span class="bl">Direito Processual Civil</span><span class="bt pos"><i style="width:50.2%"></i></span><span class="bv">+3.0 pp</span></div><div class="b"><span class="bl">Criminologia</span><span class="bt pos"><i style="width:45.9%"></i></span><span class="bv">+2.8 pp</span></div><div class="b"><span class="bl">Direito Constitucional</span><span class="bt neg"><i style="width:48.7%"></i></span><span class="bv">-2.9 pp</span></div><div class="b"><span class="bl">Informática e Tecnologia</span><span class="bt neg"><i style="width:51.4%"></i></span><span class="bv">-3.1 pp</span></div><div class="b"><span class="bl">Direito Penal</span><span class="bt neg"><i style="width:55.4%"></i></span><span class="bv">-3.3 pp</span></div><div class="b"><span class="bl">Língua Portuguesa</span><span class="bt neg"><i style="width:100.0%"></i></span><span class="bv">-6.0 pp</span></div></div></div>
+<p><span class="tag t-f">Fato</span>No Delegado, Direito Penal, Administrativo, Processo Penal, Constitucional e Legislação Penal Especial somam cerca de 54% do total (51% em 2025–26). De 2021–24 para 2025–26 ganharam espaço Ambiental, Empresarial, Processo Civil e Criminologia; saíram Língua Portuguesa, Penal, Informática e Constitucional. O período 2016–18 reúne cinco provas (PE 2016, GO 2016, MT 2017, MA 2018 e SE 2018), com 530 questões.</p>
+<p><span class="tag t-f">Fato</span>Na linha OI, Língua Portuguesa e Informática pesam 25% em conjunto, e o bloco jurídico (Processo Penal, Penal, Leg. Penal Especial, Constitucional, Administrativo) responde por ~41%.</p>
+</section>
+
+<section id="cobranca">
+<h2><small>4 · Perfil de cobrança</small>O que a banca cobra: lei, jurisprudência, doutrina ou caso concreto</h2>
+<p>Classifiquei 2656 questões (89% da base) pelo que o próprio texto da questão traz: citação de STF, STJ ou súmula, de doutrina ou teoria, de lei (artigo, lei, código, constituição), e se parte de uma situação hipotética. A classificação é automática, por palavras-chave, e conferi por amostra. "Sem marcador" quer dizer que o texto não cita fonte nenhuma; na prática é lei seca ou conceito cobrado sem citar o artigo, e não dá para separar os dois por esse método.</p>
+<h3>Disciplinas jurídicas e institucionais</h3>
+<div class="tw"><table class=""><thead><tr><th>Disciplina</th><th>Questões</th><th>Jurisprudência</th><th>Doutrina/teoria</th><th>Lei citada</th><th>Sem marcador</th><th>Caso hipotético</th></tr></thead><tbody><tr><td>Direito Penal</td><td>275</td><td>15%</td><td>9%</td><td>21%</td><td>56%</td><td>45%</td></tr><tr><td>Legislação Penal Especial</td><td>272</td><td>14%</td><td>1%</td><td>42%</td><td>43%</td><td>31%</td></tr><tr><td>Direito Processual Penal</td><td>269</td><td>14%</td><td>3%</td><td>18%</td><td>65%</td><td>26%</td></tr><tr><td>Direito Administrativo</td><td>242</td><td>11%</td><td>6%</td><td>26%</td><td>57%</td><td>25%</td></tr><tr><td>Direito Constitucional</td><td>238</td><td>21%</td><td>3%</td><td>42%</td><td>35%</td><td>16%</td></tr><tr><td>Conhecimentos Regionais</td><td>113</td><td>0%</td><td>1%</td><td>24%</td><td>75%</td><td>2%</td></tr><tr><td>Direito Civil e do Consumidor</td><td>87</td><td>7%</td><td>6%</td><td>26%</td><td>61%</td><td>22%</td></tr><tr><td>Legislação Institucional</td><td>84</td><td>0%</td><td>1%</td><td>43%</td><td>56%</td><td>19%</td></tr><tr><td>Direito Ambiental</td><td>55</td><td>7%</td><td>5%</td><td>45%</td><td>42%</td><td>20%</td></tr><tr><td>Direitos Humanos</td><td>50</td><td>14%</td><td>2%</td><td>54%</td><td>30%</td><td>10%</td></tr><tr><td>Direito Financeiro e Tributário</td><td>45</td><td>16%</td><td>2%</td><td>31%</td><td>51%</td><td>22%</td></tr><tr><td>Direito Empresarial</td><td>33</td><td>3%</td><td>3%</td><td>21%</td><td>73%</td><td>24%</td></tr><tr><td>Direito Processual Civil</td><td>24</td><td>25%</td><td>4%</td><td>54%</td><td>17%</td><td>29%</td></tr></tbody></table></div>
+<p><span class="tag t-f">Fato</span>A jurisprudência explícita aparece em 21% das questões de Constitucional, 15% de Penal e 14% de Legislação Penal Especial, Processo Penal e Direitos Humanos. Doutrina explícita é rara (até 10%) nas disciplinas jurídicas.</p>
+<p><span class="tag t-f">Fato</span>A situação hipotética é a marca da banca em Penal: 45% das questões. Em Processo Penal são 26% e em Legislação Penal Especial 31%.</p>
+<p><span class="tag t-f">Fato</span>Direitos Humanos (54%), Ambiental (45%), Legislação Institucional (43%), Legislação Penal Especial (42%) e Constitucional (42%) são as que mais citam a lei expressamente.</p>
+<h3>Delegado, linha OI e evolução</h3>
+<div class="tw"><table class=""><thead><tr><th>Recorte (disciplinas jurídicas)</th><th>Questões</th><th>Jurisprudência</th><th>Doutrina/teoria</th><th>Lei citada</th><th>Sem marcador</th><th>Caso hipotético</th></tr></thead><tbody><tr><td>Delegado</td><td>1036</td><td>18%</td><td>5%</td><td>33%</td><td>45%</td><td>28%</td></tr><tr><td>Agente, Investigador e Escrivão</td><td>554</td><td>6%</td><td>4%</td><td>28%</td><td>62%</td><td>27%</td></tr><tr><td>Delegado 2016–18</td><td>360</td><td>17%</td><td>6%</td><td>25%</td><td>52%</td><td>32%</td></tr><tr><td>Delegado 2021–24</td><td>426</td><td>21%</td><td>3%</td><td>37%</td><td>39%</td><td>27%</td></tr><tr><td>Delegado 2025–26</td><td>250</td><td>15%</td><td>5%</td><td>37%</td><td>43%</td><td>23%</td></tr></tbody></table></div>
+<p><span class="tag t-f">Fato</span>O Delegado cobra jurisprudência explícita em 18% das questões jurídicas, contra 6% na linha OI. Nas provas recentes (2025–26), a jurisprudência caiu para 15% e a lei citada subiu para 37%.</p>
+<p><span class="tag t-i">Inferência</span>A prova de Delegado exige acompanhar os informativos do STF e do STJ, mas o grosso continua sendo texto de lei e casos concretos. Para o OI, a lei seca atualizada resolve a maior parte.</p>
+<h3>Língua Portuguesa (239 questões)</h3>
+<div class="card"><div class="bars"><div class="b"><span class="bl">Gramática (morfossintaxe, pontuação, reescrita)</span><span class="bt"><i style="width:50.2%"></i></span><span class="bv">50.2%</span></div><div class="b"><span class="bl">Interpretação e tipologia</span><span class="bt"><i style="width:33.9%"></i></span><span class="bv">33.9%</span></div><div class="b"><span class="bl">Redação oficial</span><span class="bt"><i style="width:10.9%"></i></span><span class="bv">10.9%</span></div><div class="b"><span class="bl">Coesão e vocabulário</span><span class="bt"><i style="width:5.0%"></i></span><span class="bv">5.0%</span></div></div></div>
+<p><span class="tag t-f">Fato</span>A cobrança é predominantemente gramatical. Redação oficial (ofício, endereçamento, pronomes de tratamento) aparece em 11%.</p>
+<p><span class="tag t-i">Inferência</span>Como o critério é por palavras-chave, a gramática pode estar um pouco superestimada, porque questões de interpretação que citam "termo" ou "oração" caem nela.</p>
+<h3>Demais disciplinas</h3>
+<div class="tw"><table class=""><thead><tr><th>Disciplina</th><th>Questões</th><th>Jurisprudência</th><th>Doutrina/teoria</th><th>Lei citada</th><th>Sem marcador</th><th>Caso hipotético</th></tr></thead><tbody><tr><td>Informática e Tecnologia</td><td>159</td><td>0%</td><td>1%</td><td>10%</td><td>89%</td><td>13%</td></tr><tr><td>Medicina Legal e Ciências Forenses</td><td>124</td><td>0%</td><td>0%</td><td>4%</td><td>96%</td><td>31%</td></tr><tr><td>Criminologia</td><td>73</td><td>1%</td><td>29%</td><td>8%</td><td>62%</td><td>10%</td></tr><tr><td>Contabilidade</td><td>67</td><td>0%</td><td>3%</td><td>15%</td><td>82%</td><td>13%</td></tr><tr><td>Arquivologia</td><td>35</td><td>0%</td><td>0%</td><td>11%</td><td>89%</td><td>3%</td></tr></tbody></table></div>
+<p><span class="tag t-f">Fato</span>Em Informática, 74% das 159 questões citam ferramentas ou ambientes concretos (Windows, Excel, navegador, nuvem, antivírus) e o restante cobra conceito. Em Criminologia, 29% citam doutrina ou teoria explicitamente, a maior taxa de todas.</p>
+<p class="sub" style="font-size:13px">Cobertura: Delegado e linha OI de 30 provas. Ficaram de fora o PC-AL 2021 (caderno com fonte ilegível; são as 40 questões de Português que faltam), os itens 1 a 50 do PC-DF 2020 Agente (caderno escaneado, lido só por OCR para classificar o tema), Língua Inglesa (disciplina nova, só em DF 2019 e DF 2020) e a maior parte de Ética e Atualidades. Em questões certo/errado do DF e do AL, a instrução que antecede um bloco de itens pode ter sido atribuída ao item anterior.</p>
+</section>
+
+<section id="gabarito">
+<h2><small>5 · Gabarito e anulações</small>Padrões estatísticos</h2>
+<div class="grid2">
+<div class="card"><h3 style="margin-top:0">Certo/Errado</h3><p>493 C × 518 E (48,8% × 51,2%), sem contar anuladas. Quase equilibrado no total.</p></div>
+<div class="card"><h3 style="margin-top:0">Múltipla escolha</h3><p>B 383 · A 371 · C 365 · D 360 · E 318. O qui-quadrado (6,8; limite de 9,5 a 5%) não rejeita distribuição uniforme.</p></div>
+</div>
+<p><span class="tag t-f">Fato</span>Não há letra nem sinal dominante que sirva de chute informado.</p>
+<h3>Anulação por disciplina</h3>
+<div class="card"><div class="bars"><div class="b"><span class="bl">Estatística</span><span class="bt"><i style="width:106.1%"></i></span><span class="bv">12.7%</span></div><div class="b"><span class="bl">Direitos Humanos</span><span class="bt"><i style="width:78.8%"></i></span><span class="bv">9.5%</span></div><div class="b"><span class="bl">Contabilidade</span><span class="bt"><i style="width:62.2%"></i></span><span class="bv">7.5%</span></div><div class="b"><span class="bl">Informática e Tecnologia</span><span class="bt"><i style="width:61.9%"></i></span><span class="bv">7.4%</span></div><div class="b"><span class="bl">Direito Financeiro e Tributário</span><span class="bt"><i style="width:55.6%"></i></span><span class="bv">6.7%</span></div><div class="b"><span class="bl">Raciocínio Lógico e Matemática</span><span class="bt"><i style="width:53.8%"></i></span><span class="bv">6.5%</span></div><div class="b"><span class="bl">Legislação Penal Especial</span><span class="bt"><i style="width:53.4%"></i></span><span class="bv">6.4%</span></div><div class="b"><span class="bl">Conhecimentos Regionais</span><span class="bt"><i style="width:52.1%"></i></span><span class="bv">6.2%</span></div></div><p class="sub" style="font-size:13px">Disciplinas com 40 ou mais questões na base. Total: 162 anuladas em 2.970 (5,5%).</p></div>
+<p><span class="tag t-i">Inferência</span>Estatística, Direitos Humanos, Contabilidade e Informática lideram as anulações; Legislação Penal Especial aparece em sétimo (6,4%). Em legislação especial, estude o texto legal atualizado.</p>
+</section>
+
+<section id="recorrencia">
+<h2><small>6 · Recorrência de temas</small>O que a banca repete</h2>
+<p>Medi quantas questões caem em subtemas que apareceram em pelo menos 2, 3, 4 ou 5 provas diferentes do mesmo grupo. No Delegado, 20% das questões têm subtema genérico (por exemplo "Direito Penal"), porque algumas provas foram classificadas só por disciplina; elas ficam fora da conta e da tabela.</p>
+<div class="grid2">
+<div class="card"><h3 style="margin-top:0">Delegado (14 provas)</h3><div class="bars"><div class="b"><span class="bl">em ≥2 provas</span><span class="bt"><i style="width:64.8%"></i></span><span class="bv">64.8%</span></div><div class="b"><span class="bl">em ≥3 provas</span><span class="bt"><i style="width:51.0%"></i></span><span class="bv">51.0%</span></div><div class="b"><span class="bl">em ≥4 provas</span><span class="bt"><i style="width:36.4%"></i></span><span class="bv">36.4%</span></div><div class="b"><span class="bl">em ≥5 provas</span><span class="bt"><i style="width:22.2%"></i></span><span class="bv">22.2%</span></div></div></div>
+<div class="card"><h3 style="margin-top:0">Linha OI (18 provas)</h3><div class="bars"><div class="b"><span class="bl">em ≥2 provas</span><span class="bt"><i style="width:96.8%"></i></span><span class="bv">96.8%</span></div><div class="b"><span class="bl">em ≥3 provas</span><span class="bt"><i style="width:84.1%"></i></span><span class="bv">84.1%</span></div><div class="b"><span class="bl">em ≥4 provas</span><span class="bt"><i style="width:75.6%"></i></span><span class="bv">75.6%</span></div><div class="b"><span class="bl">em ≥5 provas</span><span class="bt"><i style="width:66.2%"></i></span><span class="bv">66.2%</span></div></div></div>
+</div>
+<p><span class="tag t-f">Fato</span>Na linha OI, 84,1% das questões estão em subtemas que aparecem em 3 ou mais provas; no Delegado, 51,0%. A comparação não é exata, porque a classificação do Delegado usa subtemas mais finos. Mesmo assim, o OI é muito mais previsível e o Delegado exige cobertura ampla.</p>
+<h3>Subtemas mais recorrentes</h3>
+<p><strong>Delegado</strong></p><div class="tw"><table class=""><thead><tr><th>Disciplina</th><th>Subtema</th><th>Provas</th><th>Questões</th></tr></thead><tbody><tr><td>Legislação Penal Especial</td><td>Lei de Drogas</td><td>9</td><td>14</td></tr><tr><td>Direito Administrativo</td><td>Poderes administrativos e abuso de poder</td><td>7</td><td>11</td></tr><tr><td>Legislação Penal Especial</td><td>Lei Maria da Penha</td><td>7</td><td>11</td></tr><tr><td>Direito Administrativo</td><td>Improbidade administrativa</td><td>7</td><td>10</td></tr><tr><td>Direito Civil e do Consumidor</td><td>Responsabilidade civil</td><td>7</td><td>9</td></tr><tr><td>Direito Processual Penal</td><td>Inquérito policial</td><td>6</td><td>15</td></tr><tr><td>Direito Penal</td><td>Crimes contra a pessoa</td><td>6</td><td>14</td></tr><tr><td>Direito Administrativo</td><td>Organização administrativa</td><td>6</td><td>10</td></tr><tr><td>Direito Administrativo</td><td>Agentes públicos e regime disciplinar</td><td>6</td><td>6</td></tr><tr><td>Direito Financeiro e Tributário</td><td>Direito Tributário</td><td>5</td><td>18</td></tr><tr><td>Direito Ambiental</td><td>Crimes ambientais</td><td>5</td><td>10</td></tr><tr><td>Direito Penal</td><td>Crimes contra o patrimônio</td><td>5</td><td>10</td></tr></tbody></table></div>
+<p><strong>Linha OI</strong></p><div class="tw"><table class=""><thead><tr><th>Disciplina</th><th>Subtema</th><th>Provas</th><th>Questões</th></tr></thead><tbody><tr><td>Direito Processual Penal</td><td>Inquérito policial</td><td>18</td><td>43</td></tr><tr><td>Direito Constitucional</td><td>Direitos e garantias individuais</td><td>16</td><td>36</td></tr><tr><td>Direito Processual Penal</td><td>Provas</td><td>16</td><td>28</td></tr><tr><td>Direito Processual Penal</td><td>Prisões e medidas cautelares</td><td>15</td><td>41</td></tr><tr><td>Informática e Tecnologia</td><td>Windows e Linux</td><td>13</td><td>23</td></tr><tr><td>Informática e Tecnologia</td><td>Segurança da informação</td><td>12</td><td>24</td></tr><tr><td>Direito Constitucional</td><td>Segurança pública (art. 144)</td><td>12</td><td>21</td></tr><tr><td>Informática e Tecnologia</td><td>Editores de texto e planilhas</td><td>12</td><td>18</td></tr><tr><td>Informática e Tecnologia</td><td>Redes e nuvem</td><td>12</td><td>18</td></tr><tr><td>Direito Penal</td><td>Crimes contra o patrimônio</td><td>11</td><td>23</td></tr><tr><td>Raciocínio Lógico e Matemática</td><td>Lógica proposicional e argumentação</td><td>10</td><td>26</td></tr><tr><td>Direito Penal</td><td>Crimes contra a pessoa</td><td>10</td><td>25</td></tr></tbody></table></div>
+</section>
+
+<section id="regras">
+<h2><small>7 · Engenharia reversa</small>Regras de decisão para a preparação</h2>
+<ul class="rules">
+<li><strong>1. Leia o modelo de nota antes de tudo.</strong> Com certo/errado líquido, só arrisque o item com mais de 50% de chance de acerto; com múltipla escolha sem desconto, responda tudo. <span class="tag t-f">Fato</span></li>
+<li><strong>2. Mire o corte da barreira, não só a nota mínima.</strong> A barreira é de 2 a 6 vezes as vagas; com CR, o múltiplo é sobre vagas + CR. <span class="tag t-f">Fato</span></li>
+<li><strong>3. Priorize o núcleo penal e de processo.</strong> Penal, Processo Penal, Constitucional, Administrativo e Leg. Penal Especial ocupam cerca de 54% do Delegado no total (51% em 2025–26). <span class="tag t-f">Fato</span></li>
+<li><strong>4. No OI, Português e Informática são pontos de baixo risco.</strong> Respondem por 25% da prova e os subtemas se repetem. <span class="tag t-f">Fato</span></li>
+<li><strong>5. Atualize a legislação especial.</strong> Lei de Drogas (9 das 14 provas de Delegado), Maria da Penha (7) e Lavagem de dinheiro (5) voltam em várias provas, e Legislação Penal Especial está entre as disciplinas com mais anulações (6,4%). <span class="tag t-i">Inferência</span></li>
+<li><strong>6. Treine caso concreto e lei atualizada.</strong> Em Penal, 45% das questões partem de situação hipotética; em Constitucional, Legislação Penal Especial e Processo Penal, a jurisprudência explícita fica entre 14% e 21%. <span class="tag t-f">Fato</span></li>
+<li><strong>6b. Não pesquise padrão de gabarito.</strong> C/E e letras são estatisticamente neutros. <span class="tag t-f">Fato</span></li>
+<li><strong>7. A discursiva pede treino à parte.</strong> A redação é limitada a 30 linhas, valendo 20 pontos no MA 2026. <span class="tag t-f">Fato</span></li>
+<li><strong>8. Para PC-TO 2026, assuma o padrão recente do MA/DF/CE.</strong> Hipótese de trabalho: certo/errado ou MC sem desconto, CR de 1 a 3 vezes as vagas, barreira de 2 a 4 vezes (vagas + CR). A previsão tem Delegado com 100 questões e OI com 80, e o total de 452 vagas, que vem do estudo de previsão anterior. <span class="tag t-i">Inferência</span></li>
+</ul>
+</section>
+
+<section id="limites">
+<h2><small>8 · Limites do levantamento</small>O que ainda falta</h2>
+<div class="note">
+<p>• A base tem 32 provas Cebraspe. As 12 incluídas em 29/11/2026 (Delegado SE 2018, MA 2017/18, MT 2017 e GO 2016; PE 2023/24 nos três cargos; DF 2019 Escrivão; DF 2020 Agente; SE 2021 Agente e Escrivão; RO 2022 Escrivão) foram classificadas item a item pelo modelo, com gabarito definitivo. Nas provas certo/errado e nas de Agente/Escrivão, parte dos subtemas é aproximada. No PC-DF 2020 Agente, os itens 1 a 50 vêm de OCR de um caderno escaneado (leitura menos segura).</p>
+<p>• PC-MA 2026 (OI), PC-AL 2026 e PC-PE 2026 ainda não têm prova na base, e o gabarito definitivo do Delegado MA 2026 está pendente.</p>
+<p>• A classificação por subtema é minha e as medidas de recorrência dependem dela. A base guarda classificação e gabarito, nunca enunciados.</p>
+<p>• O perfil de cobrança vem de uma classificação automática por palavras-chave sobre o texto dos cadernos (que não é guardado), conferida por amostra de cerca de 30 questões. Trate os percentuais como estimativa com margem de alguns pontos.</p>
+<p>• Editais de abertura podem ter sido retificados depois do que li.</p>
+</div>
+</section>
+<footer>Fontes: editais e cadernos oficiais em cdn.cebraspe.org.br; base própria em dados/provas (questoes.csv, estrutura.csv). Atualizado em 29/11/2026.</footer>
+</div>

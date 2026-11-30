@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Approval OS · PC-TO 2026</title>
+<style>__BASE_CSS__
+#app{display:grid;gap:20px}
+.topbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.topbar a{font-size:13px}
+.filters{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
+.kpi b{font-size:25px}
+.bar{height:9px;background:var(--chip);border-radius:8px;overflow:hidden;min-width:80px}
+.bar i{display:block;height:100%;background:var(--a)}
+.subject{font-weight:600}
+.badge{display:inline-block;padding:1px 7px;border-radius:999px;background:var(--chip);font-size:11px}
+.badge.warn{color:var(--warn);border:1px solid var(--warn)}
+.badge.good{color:var(--good);border:1px solid var(--good)}
+.day-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.day{border:1px solid var(--line);border-radius:6px;padding:10px;display:grid;gap:6px;align-content:start}
+.task{border-left:3px solid var(--a);padding:5px 8px;background:var(--chip);display:grid;gap:2px}
+.task.review{border-left-color:var(--good)}
+.empty{color:var(--muted);font-style:italic}
+.nowrap{white-space:nowrap}
+@media(max-width:640px){.filters{position:static}.scroll table{min-width:720px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="topbar eyebrow"><a href="index.html">Início</a> · <a id="radar-link" href="#">Radar do cargo</a> · <a id="planner-link" href="planejador.html">Planejador</a></div>
+  <h1>Approval OS · PC-TO 2026</h1>
+  <div class="note">Diagnóstico genérico de início e organização de estudos a partir dos assuntos selecionados no Radar e das datas, horas e filtros do Planejador. Acertos e estados salvos não influenciam o diagnóstico.</div>
+</header>
+
+<main id="app">
+  <section class="panel filters" aria-label="Filtros do Approval OS">
+    <h2>Seleção</h2>
+    <div class="campos">
+      <label for="cargo">Cargo<select id="cargo"></select></label>
+      <label for="cenario">Cenário<select id="cenario"></select></label>
+      <label for="banca">Banca dos assuntos<select id="banca"><option>Cebraspe</option><option>FGV</option></select></label>
+      <label for="faixa">Faixa<select id="faixa"><option value="">Todas</option><option>A</option><option>B</option><option>C</option></select></label>
+      <label for="nucleo">Núcleo<select id="nucleo"><option value="">Todos</option><option value="1">Núcleo 1</option><option value="2">Núcleo 2</option><option value="3">Núcleo 3</option><option value="4">Cauda</option></select></label>
+      <label for="disciplina">Disciplina<select id="disciplina"></select></label>
+      <label for="busca">Buscar assunto<input id="busca" type="search" placeholder="Disciplina ou assunto"></label>
+    </div>
+    <div id="storage-status" class="note" role="status" aria-live="polite"></div>
+  </section>
+
+  <section class="panel" id="diagnostico">
+    <h2>1. Dashboard de diagnóstico</h2>
+    <div id="kpis" class="stats"></div>
+    <div id="diagnostic-note" class="alert"></div>
+    <div id="top-priorities"></div>
+  </section>
+
+  <section class="panel" id="techniques">
+    <h2>2. Técnicas recomendadas por assunto</h2>
+    <p class="note">Recomendações para início do zero, derivadas do conteúdo e dos pesos do Radar. Estados e acertos salvos no Planejador não são usados.</p>
+    <div class="scroll"><table><thead><tr><th>Ordem</th><th>Assunto</th><th>Prioridade Radar</th><th>Núcleo</th><th>Técnicas sugeridas</th></tr></thead><tbody id="technique-rows"></tbody></table></div>
+  </section>
+
+  <section class="panel" id="time">
+    <h2>3. Distribuição automática do tempo</h2>
+    <div id="time-summary" class="note"></div>
+    <div class="scroll"><table><thead><tr><th>#</th><th>Assunto</th><th>Disciplina</th><th>Peso do Approval OS</th><th>Tempo no período</th><th>Participação</th></tr></thead><tbody id="time-rows"></tbody></table></div>
+  </section>
+
+  <section class="panel" id="protocols">
+    <h2>4. Protocolos associados</h2>
+    <div class="scroll"><table><thead><tr><th>Protocolo</th><th>Quando usar</th><th>Assuntos associados</th></tr></thead><tbody id="protocol-rows"></tbody></table></div>
+  </section>
+
+  <section class="panel" id="reviews">
+    <h2>5. Agenda de revisões</h2>
+    <div id="review-note" class="note"></div>
+    <div class="scroll"><table><thead><tr><th>Data sugerida</th><th>Intervalo</th><th>Assunto</th><th>Núcleo</th><th>Protocolo</th></tr></thead><tbody id="review-rows"></tbody></table></div>
+  </section>
+
+  <section class="panel" id="weekly">
+    <h2>6. Plano semanal</h2>
+    <div id="weekly-note" class="note"></div>
+    <div id="weekly-days" class="day-grid"></div>
+  </section>
+</main>
+
+<footer>
+  <div><b>Approval OS é um serviço independente de preparação, sem vínculo com a FGV, o Cebraspe, a Fundação Aroeira, a SES-TO ou a Polícia Civil. Estimativas e recomendações não garantem aprovação.</b></div>
+  <div id="generated" class="note"></div>
+</footer>
+</div>
+<script type="application/json" id="dados">__DATA__</script>
+<script>
+__APPROVAL_SCHEMA__
+</script>
+<script>
+__APPROVAL_TECHNIQUES__
+</script>
+<script>
+__APPROVAL_ENGINE__
+</script>
+<script>
+'use strict';
+const D = JSON.parse(document.getElementById('dados').textContent);
+const PR = D.params;
+const esc = value => String(value == null ? '' : value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today = () => {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+};
+const addDays = (iso, amount) => {
+  const d = new Date(iso + 'T12:00:00');
+  d.setDate(d.getDate() + amount);
+  return d.toISOString().slice(0, 10);
+};
+const fmtHours = n => (Math.round((Number(n) || 0) * 100) / 100).toLocaleString('pt-BR', {minimumFractionDigits: 0, maximumFractionDigits: 2}) + ' h';
+const fmtDate = s => {
+  const d = new Date(s + 'T12:00:00');
+  return Number.isNaN(d.getTime()) ? s : d.toLocaleDateString('pt-BR');
+};
+const cargos = D.cargos;
+let storage = null, storageFailure = '';
+try { storage = window.localStorage; } catch (error) { storageFailure = error.message; }
+const stored = {};
+function defaultsFor(id) {
+  const c = cargos[id];
+  const start = today();
+  return {
+    cen: c.padrao, banca: PR.banca_padrao, faixa: '', nuc: '', disc: '',
+    inicio: start, prova: addDays(start, PR.data_prova_padrao_dias), prova_hipotese: true,
+    horas: PR.horas_por_dia_padrao.slice(), hora: PR.hora_inicio_padrao,
+    estados: {}, acertos: {}, feitos: {}
+  };
+}
+function loadProgress(id) {
+  stored[id] = ApprovalSchema.readProgress(storage, id, defaultsFor(id));
+  if (storageFailure) stored[id].error = 'localStorage indisponível: ' + storageFailure;
+}
+Object.keys(cargos).forEach(loadProgress);
+
+const cargoEl = document.getElementById('cargo');
+const scenarioEl = document.getElementById('cenario');
+const bankEl = document.getElementById('banca');
+const faixaEl = document.getElementById('faixa');
+const nucleoEl = document.getElementById('nucleo');
+const disciplinaEl = document.getElementById('disciplina');
+const searchEl = document.getElementById('busca');
+const hashAtStart = new URLSearchParams(location.hash.replace(/^#/, ''));
+function activeCargo() {
+  if (!storage) return '';
+  try { return JSON.parse(storage.getItem('pcto_planejador_ativo') || '""'); } catch (error) { return ''; }
+}
+function contextFromStored(cargo) {
+  const d = stored[cargo].data;
+  return {
+    cargo, cen: d.cen, banca: d.banca, faixa: d.faixa || '',
+    nuc: d.nuc == null ? '' : String(d.nuc), disc: d.disc || '',
+    inicio: d.inicio, prova: d.prova, prova_hipotese: d.prova_hipotese !== false,
+    horas: d.horas.slice()
+  };
+}
+function applyHash(context, params) {
+  const c = cargos[context.cargo];
+  if (params.has('cenario') && c.cen[params.get('cenario')]) context.cen = params.get('cenario');
+  if (params.has('banca') && ['FGV', 'Cebraspe'].includes(params.get('banca'))) context.banca = params.get('banca');
+  if (params.has('faixa') && ['', 'A', 'B', 'C'].includes(params.get('faixa'))) context.faixa = params.get('faixa');
+  if (params.has('nucleo') && ['', '1', '2', '3', '4'].includes(params.get('nucleo'))) context.nuc = params.get('nucleo');
+  if (params.has('disciplina')) context.disc = c.nomes[params.get('disciplina')] ? params.get('disciplina') : '';
+  if (params.has('inicio') && /^\d{4}-\d{2}-\d{2}$/.test(params.get('inicio'))) context.inicio = params.get('inicio');
+  if (params.has('prova') && /^\d{4}-\d{2}-\d{2}$/.test(params.get('prova'))) context.prova = params.get('prova');
+  if (params.has('prova_hipotese')) context.prova_hipotese = params.get('prova_hipotese') === '1';
+  if (params.has('horas')) {
+    const values = params.get('horas').split(',').map(Number);
+    if (values.length === 7 && values.every(value => Number.isFinite(value) && value >= 0 && value <= 16)) context.horas = values;
+  }
+  return context;
+}
+const initialCargo = cargos[hashAtStart.get('cargo')] ? hashAtStart.get('cargo')
+  : cargos[activeCargo()] ? activeCargo() : Object.keys(cargos)[0];
+let selection = applyHash(contextFromStored(initialCargo), hashAtStart);
+cargoEl.innerHTML = Object.keys(cargos).map(id => '<option value="' + esc(id) + '">' + esc(cargos[id].titulo.replace(/^Radar /, '')) + '</option>').join('');
+
+function currentProgress() { return stored[selection.cargo]; }
+function hashForSelection() {
+  const params = new URLSearchParams();
+  params.set('cargo', selection.cargo); params.set('cenario', selection.cen); params.set('banca', selection.banca);
+  params.set('faixa', selection.faixa); params.set('nucleo', selection.nuc); params.set('disciplina', selection.disc);
+  params.set('inicio', selection.inicio); params.set('prova', selection.prova);
+  params.set('prova_hipotese', selection.prova_hipotese ? '1' : '0'); params.set('horas', selection.horas.join(','));
+  return '#' + params.toString();
+}
+function syncControls() {
+  const cargo = cargos[selection.cargo];
+  const scenarios = cargo.vistas.filter(v => cargo.cen[v.id] && v.cor !== 'to');
+  scenarioEl.innerHTML = scenarios.map(v => '<option value="' + esc(v.id) + '">' + esc(v.rotulo) + '</option>').join('');
+  if (!cargo.cen[selection.cen] || !scenarios.some(v => v.id === selection.cen)) selection.cen = cargo.padrao;
+  const scenario = cargo.cen[selection.cen];
+  const availableDisciplines = [...new Set(scenario.itens.filter(row => Number(row[1]) > 0).map(row => row[0]))]
+    .sort((a, b) => (cargo.nomes[a] || a).localeCompare(cargo.nomes[b] || b, 'pt-BR'));
+  disciplinaEl.innerHTML = '<option value="">Todas</option>' + availableDisciplines.map(code =>
+    '<option value="' + esc(code) + '">' + esc(cargo.nomes[code] || code) + '</option>').join('');
+  if (!availableDisciplines.includes(selection.disc)) selection.disc = '';
+  cargoEl.value = selection.cargo; scenarioEl.value = selection.cen; bankEl.value = selection.banca;
+  faixaEl.value = selection.faixa; nucleoEl.value = selection.nuc; disciplinaEl.value = selection.disc;
+  const sharedHash = hashForSelection();
+  document.getElementById('radar-link').href = cargo.radar + '#cenario=' + encodeURIComponent(selection.cen) +
+    '&banca=' + encodeURIComponent(selection.banca) + (selection.faixa ? '&faixa=' + selection.faixa : '') +
+    (selection.nuc ? '&nucleo=' + selection.nuc : '') + (selection.disc ? '&disciplina=' + encodeURIComponent(selection.disc) : '');
+  document.getElementById('planner-link').href = 'planejador.html' + sharedHash;
+  try { history.replaceState(null, '', sharedHash); } catch (error) {}
+}
+
+function render() {
+  const cargo = cargos[selection.cargo];
+  const progress = currentProgress();
+  const scenario = cargo.cen[selection.cen] || cargo.cen[cargo.padrao];
+  const bandByDiscipline = new Map(scenario.itens.map(row => [row[0], row[2]]));
+  const all = ApprovalSchema.subjectsFor(cargo, selection.banca, scenario)
+    .filter(subject => (!selection.faixa || bandByDiscipline.get(subject.disc) === selection.faixa) &&
+      (!selection.nuc || subject.nucleo === Number(selection.nuc)) &&
+      (!selection.disc || subject.disc === selection.disc));
+  const query = searchEl.value.trim().toLocaleLowerCase('pt-BR');
+  const filtered = all.filter(subject => !query ||
+    (subject.sub + ' ' + (cargo.nomes[subject.disc] || subject.disc)).toLocaleLowerCase('pt-BR').includes(query));
+  const enriched = ApprovalEngine.enrich(filtered);
+  const totals = ApprovalEngine.diagnosis(enriched);
+  const examDate = selection.prova;
+  const startDate = selection.inicio;
+  const capacityUnits = ApprovalEngine.capacityUnits(selection.horas, startDate, examDate);
+  const totalHours = capacityUnits / 4;
+  const allocation = ApprovalEngine.allocate(enriched, totalHours);
+  const plan = ApprovalEngine.weeklyPlan(allocation, selection.horas, startDate, examDate, {
+    maxDisciplines: PR.max_disciplinas_dia,
+    maxSessionHours: PR.bloco_max_h,
+    division: PR.divisao
+  });
+
+  document.getElementById('storage-status').textContent = progress.error
+    ? progress.error + ' Exibindo valores padrão; nenhuma gravação foi feita.'
+    : progress.found
+      ? 'Seleção carregada de ' + progress.key + '; sincronizada com o Planejador. Diagnóstico de início: estados e acertos são ignorados.'
+      : 'Nenhuma seleção salva em ' + progress.key + '; usando os valores padrão.';
+
+  document.getElementById('kpis').innerHTML = [
+    ['Assuntos no recorte', totals.total],
+    ['Disciplinas', totals.disciplines],
+    ['Prioridade alta (★★★)', totals.priority],
+    ['Núcleos 1 e 2', totals.core],
+    ['Semanas até a prova', plan.weeks.length],
+    ['Horas disponíveis no período', fmtHours(totalHours)]
+  ].map(([label, value]) => '<div class="stat"><span class="eyebrow">' + esc(label) + '</span><b>' + esc(value) + '</b></div>').join('');
+
+  const diag = document.getElementById('diagnostic-note');
+  diag.textContent = 'Diagnóstico genérico para quem está começando do zero, calculado apenas pelo conteúdo e pelos pesos do Radar no recorte selecionado. Acertos e estados salvos no Planejador não entram no diagnóstico, nas técnicas nem na distribuição.';
+  diag.classList.toggle('ok', totals.total > 0);
+
+  document.getElementById('top-priorities').innerHTML = '<h3>Foco sugerido pelo Radar</h3>' +
+    (enriched.length ? '<ol>' + enriched.slice(0, 5).map(subject =>
+      '<li><span class="subject">' + esc(subject.sub) + '</span> · ' + esc(cargo.nomes[subject.disc] || subject.disc) +
+      ' · ' + esc(subject.prio) + ' · N' + subject.nucleo + ' · índice ' + subject.indice.toFixed(2) + '</li>').join('') + '</ol>'
+      : '<p class="empty">Sem assuntos para priorizar neste recorte.</p>');
+
+  document.getElementById('technique-rows').innerHTML = enriched.map(subject =>
+    '<tr><td class="n">' + subject.prioridadeEngine + '</td><td><span class="subject">' + esc(subject.sub) +
+    '</span><br><span class="note">' + esc(cargo.nomes[subject.disc] || subject.disc) + ' · ' + esc(subject.prio) + ' · N' + subject.nucleo + '</span></td>' +
+    '<td>' + esc(subject.prio) + '</td><td>N' + subject.nucleo + '</td><td>' +
+    subject.protocolos.map(protocol => '<div><b>' + esc(protocol.nome) + ':</b> ' + esc(protocol.tecnica) + '</div>').join('') +
+    '</td></tr>').join('') || '<tr><td colspan="5" class="empty">Nenhum assunto.</td></tr>';
+
+  const allocated = allocation.filter(subject => subject.unidades > 0);
+  const plannedHours = plan.plannedUnits / 4;
+  document.getElementById('time-summary').textContent = fmtHours(totalHours) + ' disponíveis entre ' +
+    fmtDate(startDate) + ' e ' + fmtDate(addDays(examDate, -1)) + ' (véspera da prova); ' +
+    fmtHours(plannedHours) + ' alocadas no cronograma. A distribuição usa índice × prioridade do Radar × núcleo, sem acertos ou estados, arredondada em blocos de 15 minutos.';
+  document.getElementById('time-rows').innerHTML = allocated.map((subject, i) => {
+    const pct = Math.round(subject.participacao * 100);
+    return '<tr><td class="n">' + (i + 1) + '</td><td class="subject">' + esc(subject.sub) + '</td><td>' +
+      esc(cargo.nomes[subject.disc] || subject.disc) + '</td><td class="n">' + subject.score.toFixed(2) +
+      '</td><td class="n">' + fmtHours(subject.horas) + '</td><td><div class="bar" aria-label="' + pct +
+      '%"><i style="width:' + pct + '%"></i></div><span class="note">' + pct + '%</span></td></tr>';
+  }).join('') || '<tr><td colspan="6" class="empty">Sem horas disponíveis ou sem assuntos no recorte.</td></tr>';
+
+  const protocols = new Map();
+  enriched.forEach(subject => subject.protocolos.forEach(protocol => {
+    if (!protocols.has(protocol.codigo)) protocols.set(protocol.codigo, {protocol, subjects: []});
+    protocols.get(protocol.codigo).subjects.push(subject);
+  }));
+  document.getElementById('protocol-rows').innerHTML = [...protocols.values()].map(({protocol, subjects}) =>
+    '<tr><td><b>' + esc(protocol.nome) + '</b><br><span class="tag">' + esc(protocol.codigo) + '</span></td><td>' +
+    esc(protocol.para) + '<br>' + esc(protocol.tecnica) + '</td><td>' +
+    subjects.slice(0, 20).map(subject => esc(subject.sub)).join('; ') +
+    (subjects.length > 20 ? '; +' + (subjects.length - 20) + ' assunto(s)' : '') + '</td></tr>').join('') ||
+    '<tr><td colspan="3" class="empty">Nenhum protocolo aplicável.</td></tr>';
+
+  const agenda = ApprovalEngine.reviewAgenda(plan.sessions, PR.revisoes_dias, examDate);
+  document.getElementById('review-note').textContent = 'Revisões sugeridas após o primeiro bloco de cada assunto, contado a partir da data planejada de estudo. Cadência: ' +
+    PR.revisoes_dias.map(days => '+' + days + ' dias').join(', ') +
+    '. Revisões posteriores à véspera da prova foram omitidas; estas datas são lembretes e não acrescentam horas ao plano semanal.';
+  document.getElementById('review-rows').innerHTML = agenda.map(item =>
+    '<tr><td class="nowrap">' + fmtDate(item.date) + '</td><td>+' + item.day + ' dias</td><td class="subject">' +
+    esc(item.subject.sub) + '<br><span class="note">' + esc(cargo.nomes[item.subject.disc] || item.subject.disc) +
+    '</span></td><td>N' + item.subject.nucleo + '</td><td>' +
+    (item.subject.protocolos.find(protocol => protocol.codigo === 'espacada') || {}).nome + '</td></tr>').join('') ||
+    '<tr><td colspan="5" class="empty">Nenhuma revisão cabe no período selecionado.</td></tr>';
+
+  const weeklyDays = document.getElementById('weekly-days');
+  const activityLabels = {teoria: 'Estudo guiado', questoes: 'Prática por questões', revisao: 'Recuperação ativa'};
+  document.getElementById('weekly-note').textContent = plan.error
+    ? plan.error
+    : 'Período completo do início (' + fmtDate(startDate) + ') à véspera da prova (' + fmtDate(addDays(examDate, -1)) +
+      '), em ' + plan.weeks.length + ' semana(s). Limite de ' + PR.max_disciplinas_dia +
+      ' disciplinas por dia e sessões de até ' + fmtHours(PR.bloco_max_h) + '. Do tempo alocado: ' +
+      Math.round(PR.divisao.teoria * 100) + '% estudo guiado, ' + Math.round(PR.divisao.questoes * 100) +
+      '% questões e ' + Math.round(PR.divisao.revisao * 100) +
+      '% recuperação ativa. Acertos e estados salvos não alteram este diagnóstico inicial.';
+  weeklyDays.innerHTML = plan.weeks.map((week, index) => {
+    const first = week.days[0].date, last = week.days[week.days.length - 1].date;
+    const days = week.days.map(day =>
+      '<article class="day"><b>' + fmtDate(day.date) + '</b><span class="note">' + fmtHours(day.available / 4) +
+      ' disponíveis</span>' + (day.tasks.length ? day.tasks.map(task =>
+        '<div class="task" data-activity="' + esc(task.activity) + '" data-disc="' + esc(task.subject.disc) +
+        '" data-hours="' + task.horas + '"><b>' + esc(task.subject.sub) + '</b><span class="note">' +
+        esc(cargo.nomes[task.subject.disc] || task.subject.disc) + ' · N' + task.subject.nucleo + ' · ' +
+        fmtHours(task.horas) + '</span><span class="note">' + esc(activityLabels[task.activity]) +
+        '</span></div>').join('') : '<span class="empty">Sem bloco planejado.</span>') + '</article>'
+    ).join('');
+    return '<details class="sem week"' + (index === 0 ? ' open' : '') + '><summary>Semana ' + (index + 1) +
+      ' · ' + fmtDate(first) + ' a ' + fmtDate(last) + ' · ' + fmtHours(week.plannedUnits / 4) +
+      ' / ' + fmtHours(week.capacityUnits / 4) + '</summary><div class="day-grid">' + days + '</div></details>';
+  }).join('') || '<p class="empty">Nenhuma semana de estudo no intervalo selecionado.</p>';
+
+  try { history.replaceState(null, '', hashForSelection()); } catch (error) {}
+}
+
+function refreshCargo(cargo, fromStorage) {
+  if (!cargos[cargo]) return;
+  if (fromStorage) loadProgress(cargo);
+  selection = contextFromStored(cargo);
+  syncControls();
+  render();
+}
+cargoEl.addEventListener('change', () => refreshCargo(cargoEl.value, false));
+scenarioEl.addEventListener('change', () => { selection.cen = scenarioEl.value; syncControls(); render(); });
+bankEl.addEventListener('change', () => { selection.banca = bankEl.value; render(); });
+faixaEl.addEventListener('change', () => { selection.faixa = faixaEl.value; render(); });
+nucleoEl.addEventListener('change', () => { selection.nuc = nucleoEl.value; render(); });
+disciplinaEl.addEventListener('change', () => { selection.disc = disciplinaEl.value; render(); });
+searchEl.addEventListener('input', render);
+window.addEventListener('storage', event => {
+  if (event.key === 'pcto_planejador_ativo') {
+    let active = '';
+    try { active = JSON.parse(event.newValue || '""'); } catch (error) {}
+    if (cargos[active]) refreshCargo(active, true);
+  } else if (event.key === 'pcto_planejador_v1_' + selection.cargo) {
+    refreshCargo(selection.cargo, true);
+  }
+});
+syncControls();
+render();
+document.getElementById('generated').textContent = 'Dados dos radares gerados em ' + D.gerado_em +
+  '. Diagnóstico de início e cronograma são estimativas locais; nenhum acerto ou estado de estudo é utilizado.';
+</script>
+</body>
+</html>

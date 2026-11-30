@@ -1,172 +1,172 @@
 [
- {
-  "codigo": "DP",
-  "nome": "Direito Penal",
-  "bloco": "Jurídicas",
-  "nomes_alternativos": []
- },
- {
-  "codigo": "LPE",
-  "nome": "Legislação Penal Especial",
-  "bloco": "Jurídicas",
-  "nomes_alternativos": []
- },
- {
-  "codigo": "DPP",
-  "nome": "Direito Processual Penal",
-  "bloco": "Jurídicas",
-  "nomes_alternativos": []
- },
- {
-  "codigo": "DC",
-  "nome": "Direito Constitucional",
-  "bloco": "Jurídicas",
-  "nomes_alternativos": []
- },
- {
-  "codigo": "DA",
-  "nome": "Direito Administrativo",
-  "bloco": "Jurídicas",
-  "nomes_alternativos": []
- },
- {
-  "codigo": "DH",
-  "nome": "Direitos Humanos",
-  "bloco": "Jurídicas",
-  "nomes_alternativos": []
- },
- {
-  "codigo": "ML",
-  "nome": "Medicina Legal e Ciências Forenses",
-  "bloco": "Técnicas",
-  "nomes_alternativos": [
-   "Medicina Legal e Criminalística"
-  ]
- },
- {
-  "codigo": "LI",
-  "nome": "Legislação Institucional",
-  "bloco": "Institucionais",
-  "nomes_alternativos": []
- },
- {
-  "codigo": "CRIM",
-  "nome": "Criminologia",
-  "bloco": "Técnicas",
-  "nomes_alternativos": []
- },
- {
-  "codigo": "DCIV",
-  "nome": "Direito Civil e do Consumidor",
-  "bloco": "Jurídicas",
-  "nomes_alternativos": []
- },
- {
-  "codigo": "REG",
-  "nome": "Conhecimentos Regionais",
-  "bloco": "Institucionais",
-  "nomes_alternativos": []
- },
- {
-  "codigo": "DAMB",
-  "nome": "Direito Ambiental",
-  "bloco": "Jurídicas",
-  "nomes_alternativos": []
- },
- {
-  "codigo": "DFT",
-  "nome": "Direito Financeiro e Tributário",
-  "bloco": "Jurídicas",
-  "nomes_alternativos": []
- },
- {
-  "codigo": "LP",
-  "nome": "Língua Portuguesa",
-  "bloco": "Gerais",
-  "nomes_alternativos": []
- },
- {
-  "codigo": "INF",
-  "nome": "Informática e Tecnologia",
-  "bloco": "Gerais",
-  "nomes_alternativos": []
- },
- {
-  "codigo": "RLM",
-  "nome": "Raciocínio Lógico e Matemática",
-  "bloco": "Gerais",
-  "nomes_alternativos": []
- },
- {
-  "codigo": "CONT",
-  "nome": "Contabilidade",
-  "bloco": "Específicas",
-  "nomes_alternativos": []
- },
- {
-  "codigo": "ADM",
-  "nome": "Noções de Administração",
-  "bloco": "Específicas",
-  "nomes_alternativos": []
- },
- {
-  "codigo": "EST",
-  "nome": "Estatística",
-  "bloco": "Específicas",
-  "nomes_alternativos": []
- },
- {
-  "codigo": "ARQ",
-  "nome": "Arquivologia",
-  "bloco": "Específicas",
-  "nomes_alternativos": []
- },
- {
-  "codigo": "DDIG",
-  "nome": "Direito Digital",
-  "bloco": "Jurídicas",
-  "nomes_alternativos": []
- },
- {
-  "codigo": "DPC",
-  "nome": "Direito Processual Civil",
-  "bloco": "Jurídicas",
-  "nomes_alternativos": []
- },
- {
-  "codigo": "DAGR",
-  "nome": "Direito Agrário",
-  "bloco": "Jurídicas",
-  "nomes_alternativos": []
- },
- {
-  "codigo": "ATU",
-  "nome": "Atualidades",
-  "bloco": "Conhecimentos gerais",
-  "nomes_alternativos": []
- },
- {
-  "codigo": "ETI",
-  "nome": "Ética no Serviço Público",
-  "bloco": "Conhecimentos gerais",
-  "nomes_alternativos": []
- },
- {
-  "codigo": "DEMP",
-  "nome": "Direito Empresarial",
-  "bloco": "Jurídicas",
-  "nomes_alternativos": []
- },
- {
-  "codigo": "DEL",
-  "nome": "Direito Eleitoral",
-  "bloco": "Jurídicas",
-  "nomes_alternativos": []
- },
- {
-  "codigo": "ING",
-  "nome": "Língua Inglesa",
-  "bloco": "Gerais",
-  "nomes_alternativos": []
- }
+  {
+    "codigo": "DP",
+    "nome": "Direito Penal",
+    "bloco": "Jurídicas",
+    "nomes_alternativos": []
+  },
+  {
+    "codigo": "LPE",
+    "nome": "Legislação Penal Especial",
+    "bloco": "Jurídicas",
+    "nomes_alternativos": []
+  },
+  {
+    "codigo": "DPP",
+    "nome": "Direito Processual Penal",
+    "bloco": "Jurídicas",
+    "nomes_alternativos": []
+  },
+  {
+    "codigo": "DC",
+    "nome": "Direito Constitucional",
+    "bloco": "Jurídicas",
+    "nomes_alternativos": []
+  },
+  {
+    "codigo": "DA",
+    "nome": "Direito Administrativo",
+    "bloco": "Jurídicas",
+    "nomes_alternativos": []
+  },
+  {
+    "codigo": "DH",
+    "nome": "Direitos Humanos",
+    "bloco": "Jurídicas",
+    "nomes_alternativos": []
+  },
+  {
+    "codigo": "ML",
+    "nome": "Medicina Legal e Ciências Forenses",
+    "bloco": "Técnicas",
+    "nomes_alternativos": [
+      "Medicina Legal e Criminalística"
+    ]
+  },
+  {
+    "codigo": "LI",
+    "nome": "Legislação Institucional",
+    "bloco": "Institucionais",
+    "nomes_alternativos": []
+  },
+  {
+    "codigo": "CRIM",
+    "nome": "Criminologia",
+    "bloco": "Técnicas",
+    "nomes_alternativos": []
+  },
+  {
+    "codigo": "DCIV",
+    "nome": "Direito Civil e do Consumidor",
+    "bloco": "Jurídicas",
+    "nomes_alternativos": []
+  },
+  {
+    "codigo": "REG",
+    "nome": "Conhecimentos Regionais",
+    "bloco": "Institucionais",
+    "nomes_alternativos": []
+  },
+  {
+    "codigo": "DAMB",
+    "nome": "Direito Ambiental",
+    "bloco": "Jurídicas",
+    "nomes_alternativos": []
+  },
+  {
+    "codigo": "DFT",
+    "nome": "Direito Financeiro e Tributário",
+    "bloco": "Jurídicas",
+    "nomes_alternativos": []
+  },
+  {
+    "codigo": "LP",
+    "nome": "Língua Portuguesa",
+    "bloco": "Gerais",
+    "nomes_alternativos": []
+  },
+  {
+    "codigo": "INF",
+    "nome": "Informática e Tecnologia",
+    "bloco": "Gerais",
+    "nomes_alternativos": []
+  },
+  {
+    "codigo": "RLM",
+    "nome": "Raciocínio Lógico e Matemática",
+    "bloco": "Gerais",
+    "nomes_alternativos": []
+  },
+  {
+    "codigo": "CONT",
+    "nome": "Contabilidade",
+    "bloco": "Específicas",
+    "nomes_alternativos": []
+  },
+  {
+    "codigo": "ADM",
+    "nome": "Noções de Administração",
+    "bloco": "Específicas",
+    "nomes_alternativos": []
+  },
+  {
+    "codigo": "EST",
+    "nome": "Estatística",
+    "bloco": "Específicas",
+    "nomes_alternativos": []
+  },
+  {
+    "codigo": "ARQ",
+    "nome": "Arquivologia",
+    "bloco": "Específicas",
+    "nomes_alternativos": []
+  },
+  {
+    "codigo": "DDIG",
+    "nome": "Direito Digital",
+    "bloco": "Jurídicas",
+    "nomes_alternativos": []
+  },
+  {
+    "codigo": "DPC",
+    "nome": "Direito Processual Civil",
+    "bloco": "Jurídicas",
+    "nomes_alternativos": []
+  },
+  {
+    "codigo": "DAGR",
+    "nome": "Direito Agrário",
+    "bloco": "Jurídicas",
+    "nomes_alternativos": []
+  },
+  {
+    "codigo": "ATU",
+    "nome": "Atualidades",
+    "bloco": "Conhecimentos gerais",
+    "nomes_alternativos": []
+  },
+  {
+    "codigo": "ETI",
+    "nome": "Ética no Serviço Público",
+    "bloco": "Conhecimentos gerais",
+    "nomes_alternativos": []
+  },
+  {
+    "codigo": "DEMP",
+    "nome": "Direito Empresarial",
+    "bloco": "Jurídicas",
+    "nomes_alternativos": []
+  },
+  {
+    "codigo": "DEL",
+    "nome": "Direito Eleitoral",
+    "bloco": "Jurídicas",
+    "nomes_alternativos": []
+  },
+  {
+    "codigo": "ING",
+    "nome": "Língua Inglesa",
+    "bloco": "Gerais",
+    "nomes_alternativos": []
+  }
 ]

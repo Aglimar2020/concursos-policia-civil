@@ -15,7 +15,8 @@
  "_data_prova": "sem data oficial do PC-TO: a página propõe hoje + 100 dias, marcada como hipótese e trocável",
  "banca_padrao": "Cebraspe",
  "bloco_min_h": 0.5,
- "bloco_max_h": 2,
+ "bloco_max_h": 1.5,
+ "_bloco_max": "duração máxima de uma sessão contínua; o Approval OS usa o mesmo limite",
  "assunto_min_h": 1,
  "_assunto_min": "assunto que receberia menos que isso fica em 'sem tempo: só revisão rápida e treino' e as horas voltam para a disciplina",
  "divisao": {

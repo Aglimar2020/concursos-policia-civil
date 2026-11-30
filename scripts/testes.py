@@ -518,6 +518,39 @@ else:
             for _nome, _ok, _det in _r["res"]:
                 reg(G, _nome, "OK" if _ok else "FALHA", "" if _ok else _det)
 
+# Approval OS: testa sincronização com o Planejador, diagnóstico inicial e período completo
+G = "Approval OS"
+_ao = os.path.join(RAIZ, "paineis", "approval_os.html")
+if not os.path.exists(_ao):
+    reg(G, "approval_os.html existe", "FALHA", "rode scripts/gerar_approval_os.py")
+elif not _cr:
+    reg(G, "integração com o Planejador", "PENDENTE", "Chrome não encontrado (defina CHROME=<caminho>)")
+else:
+    import html as _html
+    import subprocess
+    import tempfile
+    _t = open(_ao, encoding="utf-8").read()
+    _js = open(os.path.join(RAIZ, "scripts", "testes_approval.js"), encoding="utf-8").read()
+    _t = _t.replace("<head>", "<head><script>window.__err=[];addEventListener('error',e=>__err.push(String(e.message)));</script>", 1)
+    _t = _t.replace("</body>", "<script>" + _js + "</script></body>", 1)
+    with tempfile.TemporaryDirectory() as _tmp:
+        _c = os.path.join(_tmp, "approval_os.html")
+        open(_c, "w", encoding="utf-8").write(_t)
+        try:
+            _out = subprocess.run([_cr, "--headless=new", "--disable-gpu", "--dump-dom", "--virtual-time-budget=10000",
+                                   "--user-data-dir=" + os.path.join(_tmp, "perfil"), "file:///" + _c.replace("\\", "/")],
+                                  capture_output=True, timeout=240).stdout.decode("utf-8", "replace")
+            _m = _re2.search(r'<pre id="teste-approval">(.*?)</pre>', _out, _re2.S)
+        except Exception as _e:  # noqa: BLE001
+            _m = None
+        if not _m:
+            reg(G, "execução no Chrome", "FALHA", "o teste não produziu resultado")
+        else:
+            _r = json.loads(_html.unescape(_m.group(1)))
+            ok_ou_falha(G, "sem erro de JavaScript", _r["erros"])
+            for _nome, _ok, _det in _r["res"]:
+                reg(G, _nome, "OK" if _ok else "FALHA", "" if _ok else _det)
+
 # ---------------------------------------------------------------- relatório
 largura = max(len(n) for _, n, _, _ in resultados)
 grupo_atual = None

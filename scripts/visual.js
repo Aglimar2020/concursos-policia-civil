@@ -56,7 +56,7 @@ function render(root, V, hk){
     if (ativo === 'f-disc') el.querySelector('#f-disc').focus();
   }
   function tabs(){
-    const T = [['resumo', 'Resumo'], ['disc', 'Disciplinas'], ['cal', 'Calendário'], ['crono', 'Cronograma'], ['check', 'Checklist']];
+    const T = [['resumo', 'Resumo'], ['disc', 'Disciplinas'], ['cal', 'Calendário'], ['crono', 'Cronograma'], ['protocolos', 'Protocolos'], ['check', 'Checklist']];
     root.querySelector('.v-tabs').innerHTML = T.map(t => '<button role="tab" id="tb-' + t[0] + '" aria-selected="' + (S.aba === t[0]) + '" data-act="aba" data-v="' + t[0] + '">' + t[1] + '</button>').join('');
   }
   const cont = (n, m, rot) => { const e = root.querySelector('#v-cont'); if (e) e.textContent = n + ' de ' + m + ' ' + rot; };
@@ -97,7 +97,9 @@ function render(root, V, hk){
 
   // ---------- calendário ----------
   const chip = b => '<span class="chip t-' + b.t + (fe(b.id) ? ' feito' : '') + (okD(b) ? '' : ' dim') + (atrasado(b) ? ' atr' : '') + '" data-tip="' + esc(tipB(b)) + '">' + LET[b.t] + (b.c ? ' ' + esc(b.c) : '') + ' ' + fh(b.q) + '</span>';
-  const tipB = b => TIPO[b.t] + (b.n ? ' ' + b.n : '') + ' · ' + fh(b.q) + '\n' + (b.k ? b.s + ' (' + nomeD(b.c) + ', ' + NUCT(b.u) + ')' : b.r) + (fe(b.id) ? '\nfeito' : atrasado(b) ? '\natrasado' : '');
+  const tipB = b => TIPO[b.t] + (b.n ? ' ' + b.n : '') + ' · ' + fh(b.q) + '\n' + (b.k ? b.s + ' (' + nomeD(b.c) + ', ' + NUCT(b.u) + ')' : b.r)
+    + ((b.p || []).length ? '\nComo estudar:\n' + b.p.map(p => p.nome + ': ' + p.tecnica).join('\n') : '')
+    + (fe(b.id) ? '\nfeito' : atrasado(b) ? '\natrasado' : '');
   function vCal(){
     let h = '';
     if (S.dia) { const bs = (diaBl[S.dia] || []), dia = V.dias.find(d => d.d === S.dia) || {cap: 0, fo: 0};
@@ -115,9 +117,10 @@ function render(root, V, hk){
   // ---------- cronograma ----------
   function linha(b){
     const f = fe(b.id), a = atrasado(b);
+    const metodo = (b.p || []).length ? '<details class="metodo"><summary>Como estudar: ' + b.p.map(p => esc(p.nome)).join(' + ') + '</summary><div class="instrucao">' + b.p.map(p => '<div><b>' + esc(p.nome) + ':</b> ' + esc(p.tecnica) + '</div>').join('') + '</div></details>' : '';
     return '<div class="lin' + (f ? ' feito' : '') + (a ? ' atr' : '') + '"><span class="l-c"><input type="checkbox" data-act="feito" data-v="' + esc(b.id) + '" ' + (f ? 'checked' : '') + ' aria-label="Concluído: ' + esc(b.k ? b.s : b.r) + '"></span>'
       + '<span class="l-d num">' + dd(b.d) + '</span><span class="l-w note">' + DIAS[wd(b.d)] + '</span><span class="l-t"><span class="pill t-' + b.t + '">' + TIPO[b.t] + (b.n ? ' ' + b.n : '') + '</span></span>'
-      + '<span class="l-x tx">' + (b.k ? '<b>' + esc(b.s) + '</b> <span class="note">' + esc(nomeD(b.c)) + '</span>' : esc(b.r)) + (b.a ? ' <span class="note">(+' + b.a + ' d)</span>' : '') + '</span>'
+      + '<div class="l-x tx">' + (b.k ? '<b>' + esc(b.s) + '</b> <span class="note">' + esc(nomeD(b.c)) + '</span>' : esc(b.r)) + (b.a ? ' <span class="note">(+' + b.a + ' d)</span>' : '') + metodo + '</div>'
       + '<span class="l-n">' + (b.k ? '<span class="nuc n' + b.u + '">' + NUCT(b.u) + '</span>' : '') + '</span><span class="l-h num note">' + fh(b.q) + '</span></div>';
   }
   function vCrono(){
@@ -137,6 +140,18 @@ function render(root, V, hk){
     return h + '</div>';
   }
 
+  function vProtocolos(){
+    const grupos = V.protocolos || [];
+    let h = '<div class="v-box"><div><h3>Protocolos associados</h3><div class="note">Protocolos usados nos blocos deste cronograma, agrupados pelos assuntos em que serão aplicados.</div></div>';
+    if (!grupos.length) return h + '<div class="note">Nenhum protocolo associado: não há blocos de assunto neste recorte.</div></div>';
+    h += grupos.map(g => '<details class="vsem"><summary><b>' + esc(g.nome) + '</b><span class="note">' + g.assuntos.length + ' assuntos</span></summary>'
+      + '<div class="protocol-info"><div><b>Quando usar:</b> ' + esc(g.para) + '</div><div><b>Orientação:</b> ' + esc(g.tecnica) + '</div></div>'
+      + '<div class="note"><b>Assuntos associados</b></div><ul class="protocol-list">'
+      + g.assuntos.map(t => '<li><b>' + esc(t.sub) + '</b> <span class="nuc n' + t.nuc + '">' + NUCT(t.nuc) + '</span><span class="note">' + esc(nomeD(t.c)) + ' · blocos: ' + esc(t.fases.map(f => TIPO[f]).join(', ')) + '</span></li>').join('')
+      + '</ul></details>').join('');
+    return h + '</div>';
+  }
+
   // ---------- checklist ----------
   function vCheck(){
     const fases = [['teoria', 'T', undefined, 'Teoria'], ['questoes', 'Q', undefined, 'Questões']].concat((V.revDias || [1, 7, 30]).map((d, k) => ['revisao', '+' + d, k + 1, 'Revisão +' + d + ' dias']));
@@ -152,7 +167,18 @@ function render(root, V, hk){
               + fases.map((f, i) => { const bl = ph(t.k, f); if (!bl.length) return '<button class="st na" disabled aria-label="' + f[3] + ': sem bloco">-</button>'; const ok = bl.every(b => fe(b.id));
                   return '<button class="st' + (ok ? ' on' : '') + '" data-act="fase" data-k="' + esc(t.k) + '" data-f="' + i + '" aria-pressed="' + ok + '" aria-label="' + f[3] + ': ' + esc(t.s) + '" data-tip="' + esc(f[3] + ' · ' + bl.length + ' bloco(s) · ' + fh(sum(bl, b => b.q))) + '">' + (ok ? '✓' : '') + '</button>'; }).join('')
               + '<span class="k-a"><input type="number" min="0" max="100" step="1" data-act="acerto" data-v="' + esc(t.k) + '" value="' + esc(ac == null ? '' : ac) + '" class="' + cl.trim() + '" aria-label="Acerto em % de ' + esc(t.s) + '"></span></div>'; }).join('') + '</details>'; });
-    if (V.fora.length) h += '<details class="vsem"><summary>Fora do plano <span class="note">' + V.fora.length + ' assuntos (sem tempo ou não couberam)</span></summary>' + V.fora.map(t => '<div class="ck" style="grid-template-columns:minmax(0,1fr) auto"><span>' + esc(t.s) + ' <span class="note">' + esc(nomeD(t.c)) + '</span> <span class="nuc n' + t.u + '">' + NUCT(t.u) + '</span></span><span class="note">' + esc(t.m) + '</span></div>').join('') + '</details>';
+    if (V.fora.length) {
+      const grupos = [1, 2, 3, 4].map(nuc => ({
+        nuc,
+        assuntos: V.fora.filter(t => t.u === nuc).sort((a, b) =>
+          nomeD(a.c).localeCompare(nomeD(b.c), 'pt-BR') || (a.r || Number.MAX_SAFE_INTEGER) - (b.r || Number.MAX_SAFE_INTEGER) ||
+          a.s.localeCompare(b.s, 'pt-BR'))
+      })).filter(g => g.assuntos.length);
+      h += '<details class="vsem"><summary>Fora do plano <span class="note">' + V.fora.length + ' assuntos (sem tempo ou não couberam)</span></summary>'
+        + grupos.map(g => '<details class="vsem"><summary><span class="nuc n' + g.nuc + '">' + NUCT(g.nuc) + '</span> <span class="note">' + g.assuntos.length + ' assuntos</span></summary>'
+          + g.assuntos.map(t => '<div class="ck" style="grid-template-columns:minmax(0,1fr) auto"><span><b>' + esc(t.s) + '</b> <span class="note">' + esc(nomeD(t.c)) + '</span></span><span class="note">' + esc(t.m) + '</span></div>').join('') + '</details>').join('')
+        + '</details>';
+    }
     cont(n, V.tarefas.length, 'assuntos');
     return h + '</div>';
   }
@@ -161,7 +187,7 @@ function render(root, V, hk){
     const ativo = document.activeElement, id = ativo && ativo.id, pos = ativo && ativo.selectionStart;
     const el = root.querySelector('#v-corpo');
     el.setAttribute('role', 'tabpanel'); el.setAttribute('aria-labelledby', 'tb-' + S.aba);
-    el.innerHTML = ({resumo: vResumo, disc: vDisc, cal: vCal, crono: vCrono, check: vCheck})[S.aba]();
+    el.innerHTML = ({resumo: vResumo, disc: vDisc, cal: vCal, crono: vCrono, protocolos: vProtocolos, check: vCheck})[S.aba]();
     if (S.aba === 'resumo' || S.aba === 'disc' || S.aba === 'cal') cont(B.filter(okD).length, B.length, 'blocos');
     if (id) { const e = root.querySelector('#' + id); if (e && e.focus) { e.focus(); try { if (pos != null) e.setSelectionRange(pos, pos); } catch (x) {} } }
   }
