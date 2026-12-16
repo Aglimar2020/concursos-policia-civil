@@ -30,7 +30,13 @@ RE_RUIDO_LINHA = re.compile(
     r"\.{5,}|Ol[áa],\s*Coruja!?|Índice$)",
     re.I,
 )
-RE_Q_INICIO = re.compile(r"^(\d{1,3})\.\s*(\([^)]+\).*)$")
+RE_Q_INICIO = re.compile(r"^(\d{1,3})\.\s*((?:\([^)]+\)|[A-Z]{2,12}\s*[-–/]).*)$")
+RE_FIM_TEORIA = re.compile(
+    r"^(?:\d+\)\s*)?(?:quest[õo]es\s*comentadas|lista\s+de\s+quest[õo]es|exerc[íi]cios\s+de\s+fixa[çc][ãa]o|hora\s+de\s+praticar)\b",
+    re.I,
+)
+RE_LEI_LINHA = re.compile(r"^(?:Art\.?\s*\d+|§\s*\d+|Parágrafo único)\b", re.I)
+RE_DESTAQUE_LINHA = re.compile(r"^(?:Atenção|Importante|Cuidado|Súmula|Jurisprudência|STF|STJ|Resumo|Esquema)\b[:\s-]*", re.I)
 RE_COMENTARIO = re.compile(r"^Coment[áa]rios?\s*:\s*(.*)$", re.I)
 RE_GABARITO = re.compile(r"^Gabarito\s*:\s*(Certo|Errado|Letra\s*([A-E])|([A-E]))\.?$", re.I)
 RE_ALT_A = re.compile(r"^(?:\(([A-E])\)|([a-e])\))\s+(.+)$")
@@ -134,44 +140,62 @@ def extrair_teoria_simplificada(pdf_path: str) -> tuple[str, int]:
         if lns:
             cab = lns[0][:40]
 
+    parar = False
     for pno in range(len(doc)):
-        if pno in (0, 1):  # Capa e Indice
+        if pno in (0, 1) or parar:  # Capa e Indice
             continue
         txt = limpar_bidi(doc[pno].get_text())
-        low = txt.lower()
-        if pno > 2 and ("questões comentadas" in low or "lista de questões" in low) and len(txt) < 400:
-            break
-        if pno > 2 and re.search(r"^\s*\d+\)\s*quest[õo]es\s+comentadas", txt, re.M | re.I):
-            break
-        linhas = limpar_linhas_pagina(txt, cab)
+        linhas_raw = limpar_linhas_pagina(txt, cab)
+        linhas: list[str] = []
+        for ln in linhas_raw:
+            if pno >= 2 and RE_FIM_TEORIA.match(ln):
+                parar = True
+                break
+            linhas.append(ln)
         if not linhas:
             continue
         parags: list[str] = []
         buf = ""
+        tipo_buf = "p"  # p | lei | dest
+
+        def flush_buf():
+            nonlocal buf, tipo_buf
+            if not buf:
+                return
+            if tipo_buf == "lei":
+                parags.append(f'<div class="teo-lei">{html.escape(buf)}</div>')
+            elif tipo_buf == "dest":
+                parags.append(f'<div class="teo-destaque">{html.escape(buf)}</div>')
+            else:
+                parags.append(f"<p>{html.escape(buf)}</p>")
+            buf = ""
+            tipo_buf = "p"
+
         for ln in linhas:
             eh_titulo = (
                 (ln.isupper() and len(ln) > 4)
-                or bool(re.match(r"^(Art\.|§|Parágrafo único|Título|Capítulo|Seção|\d+\)\s+)", ln))
+                or bool(re.match(r"^(?:Título|Capítulo|Seção|\d+\)\s+)", ln, re.I))
             )
             if eh_titulo:
-                if buf:
-                    parags.append(f"<p>{html.escape(buf)}</p>")
-                    buf = ""
-                tag = "h3" if (ln.isupper() or re.match(r"^(Título|Capítulo|\d+\))", ln)) else "p"
-                if tag == "p":
-                    parags.append(f"<p><strong>{html.escape(ln)}</strong></p>")
-                else:
-                    parags.append(f"<h3>{html.escape(ln)}</h3>")
+                flush_buf()
+                parags.append(f"<h3>{html.escape(ln)}</h3>")
+                continue
+
+            novo_tipo = "lei" if RE_LEI_LINHA.match(ln) else ("dest" if RE_DESTAQUE_LINHA.match(ln) else None)
+            if novo_tipo:
+                flush_buf()
+                tipo_buf = novo_tipo
+                buf = ln
+                continue
+
+            if buf.endswith("-") and len(buf) > 2 and buf[-2].isalpha():
+                buf = buf[:-1] + ln
             else:
-                if buf.endswith("-") and len(buf) > 2 and buf[-2].isalpha():
-                    buf = buf[:-1] + ln
-                else:
-                    buf = (buf + " " + ln).strip() if buf else ln
-                if buf.endswith((".", "!", "?", ":")) and len(buf) > 120:
-                    parags.append(f"<p>{html.escape(buf)}</p>")
-                    buf = ""
-        if buf:
-            parags.append(f"<p>{html.escape(buf)}</p>")
+                buf = (buf + " " + ln).strip() if buf else ln
+
+            if buf.endswith((".", "!", "?", ":")) and len(buf) > 140:
+                flush_buf()
+        flush_buf()
         pags_html.extend(parags)
     return "\n".join(pags_html), len(doc)
 

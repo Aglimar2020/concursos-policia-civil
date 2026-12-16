@@ -130,9 +130,16 @@ footer{font-size:12px;color:var(--muted);display:grid;gap:6px}
 .cad-letra{flex:0 0 auto;width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;background:var(--chip);border:1px solid var(--line)}
 .cad-opt.prim .cad-letra{background:var(--accent);color:#fff;border-color:var(--accent)}
 .teo-body{font-size:15.5px;line-height:1.72;color:var(--ink);max-width:74ch;display:grid;gap:12px}
-.teo-body h3{font-size:16px;font-weight:600;color:var(--a);margin:10px 0 2px;padding-top:8px;border-top:1px dashed var(--line)}
+.teo-body h3{font-size:16.5px;font-weight:600;color:var(--a);margin:14px 0 4px;padding:6px 0 4px 10px;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--chip) 55%,transparent);border-radius:0 6px 6px 0}
 .teo-body p{margin:0}
 .teo-body strong{color:var(--ink);font-weight:600}
+.teo-lei{padding:12px 14px;border-radius:8px;border:1px solid var(--line);border-left:4px solid var(--a);background:color-mix(in srgb,var(--a) 7%,var(--panel));font-size:14.5px;line-height:1.65}
+.teo-destaque{padding:12px 14px;border-radius:8px;border:1px solid var(--line);border-left:4px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--panel));font-size:14.5px;line-height:1.65}
+mark.teo-hl-y{background:rgba(250,204,21,.42);color:inherit;padding:1px 3px;border-radius:3px}
+mark.teo-hl-g{background:rgba(45,212,191,.32);color:inherit;padding:1px 3px;border-radius:3px}
+mark.teo-hl-p{background:rgba(244,114,182,.32);color:inherit;padding:1px 3px;border-radius:3px}
+.teo-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.teo-swatch{width:22px;height:22px;border-radius:999px;border:1px solid var(--line);cursor:pointer;padding:0}
 [hidden]{display:none !important}
 /* App Shell responsivo (NEWSEG + Estrategia + DESIGN.md) */
 .app-shell{display:grid;grid-template-columns:244px minmax(0,1fr);min-height:100vh}
@@ -511,6 +518,13 @@ body[data-view="config"] #estudar-hoje,body[data-view="config"] #vista-p,body[da
         <button type="button" class="f" id="teo-fechar">✕ Fechar</button>
       </div>
       <div id="teo-tabs" class="acoes" hidden></div>
+      <div class="teo-tools" id="teo-tools" hidden>
+        <span class="note" style="font-size:12px">Selecione um trecho para grifar:</span>
+        <button type="button" class="f teo-hl-btn" data-hl="y" style="padding:3px 10px;font-size:12px;background:rgba(250,204,21,.32)">Amarelo</button>
+        <button type="button" class="f teo-hl-btn" data-hl="g" style="padding:3px 10px;font-size:12px;background:rgba(45,212,191,.24)">Verde</button>
+        <button type="button" class="f teo-hl-btn" data-hl="p" style="padding:3px 10px;font-size:12px;background:rgba(244,114,182,.24)">Rosa</button>
+        <button type="button" class="f" id="teo-hl-limpar" style="padding:3px 10px;font-size:12px">Limpar grifos</button>
+      </div>
     </div>
     <div id="teo-msg" class="note"></div>
     <div id="teo-body" class="teo-body"></div>
@@ -2418,21 +2432,84 @@ window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ordenarFora, 
   if (!modal) return;
   const tit = document.getElementById('teo-tit'), msg = document.getElementById('teo-msg');
   const tabs = document.getElementById('teo-tabs'), body = document.getElementById('teo-body');
+  const tools = document.getElementById('teo-tools');
   const info = document.getElementById('teo-rodape-info'), btnConcluir = document.getElementById('teo-concluir');
   const cache = {};
-  let atualKey = '', atualBid = '';
+  let atualKey = '', atualBid = '', atualAulaId = '';
   const fechar = () => { modal.hidden = true; body.innerHTML = ''; };
   document.getElementById('teo-fechar').addEventListener('click', fechar);
   modal.addEventListener('click', e => { if (e.target === modal) fechar(); });
 
+  function aplicarGrifosSalvos(){
+    if (!E.grifos) return;
+    const arr = E.grifos[atualKey + '|' + atualAulaId];
+    if (!Array.isArray(arr) || !arr.length) return;
+    arr.forEach(item => {
+      if (!item || !item.t) return;
+      const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = walker.nextNode())) {
+        const idx = node.nodeValue.indexOf(item.t);
+        if (idx !== -1 && (!node.parentElement || !node.parentElement.closest('mark'))) {
+          const r = document.createRange();
+          r.setStart(node, idx);
+          r.setEnd(node, idx + item.t.length);
+          const mk = document.createElement('mark');
+          mk.className = 'teo-hl-' + (item.c || 'y');
+          try { r.surroundContents(mk); } catch(_) {}
+          break;
+        }
+      }
+    });
+  }
+
   function renderAula(aulas, idx){
     const a = aulas[idx];
     if (!a) return;
+    atualAulaId = a.aula_origem || ('part_' + idx);
     body.innerHTML = a.conteudo_html || '<div class="note">Conteúdo vazio.</div>';
+    aplicarGrifosSalvos();
     info.textContent = (a.aula_origem ? a.aula_origem + ' · ' : '') + (a.n_paginas ? a.n_paginas + ' págs. originais' : '');
     if (tabs) {
       tabs.querySelectorAll('button').forEach((b, i) => b.classList.toggle('prim', i === idx));
     }
+  }
+
+  if (tools) {
+    tools.addEventListener('click', e => {
+      const hb = e.target.closest('.teo-hl-btn');
+      if (hb) {
+        const sel = window.getSelection();
+        const txt = sel ? sel.toString().trim() : '';
+        if (!txt || txt.length < 3 || !sel.rangeCount || !body.contains(sel.anchorNode)) {
+          msg.textContent = 'Selecione um trecho dentro do texto da teoria antes de escolher a cor.';
+          return;
+        }
+        msg.textContent = '';
+        const cor = hb.dataset.hl || 'y';
+        const mk = document.createElement('mark');
+        mk.className = 'teo-hl-' + cor;
+        try {
+          sel.getRangeAt(0).surroundContents(mk);
+          sel.removeAllRanges();
+          if (!E.grifos) E.grifos = {};
+          const gk = atualKey + '|' + atualAulaId;
+          if (!Array.isArray(E.grifos[gk])) E.grifos[gk] = [];
+          E.grifos[gk].push({t: txt, c: cor});
+          salvarEstado();
+          if (window.CLOUD_SYNC && window.CLOUD_SYNC.agora) window.CLOUD_SYNC.agora();
+        } catch(_) {
+          msg.textContent = 'Selecione um trecho dentro de um mesmo parágrafo para grifar.';
+        }
+      }
+    });
+    const limp = document.getElementById('teo-hl-limpar');
+    if (limp) limp.addEventListener('click', () => {
+      if (E.grifos) delete E.grifos[atualKey + '|' + atualAulaId];
+      body.querySelectorAll('mark[class^="teo-hl-"]').forEach(m => m.replaceWith(document.createTextNode(m.textContent)));
+      salvarEstado();
+      if (window.CLOUD_SYNC && window.CLOUD_SYNC.agora) window.CLOUD_SYNC.agora();
+    });
   }
 
   document.addEventListener('click', async e => {
@@ -2443,6 +2520,7 @@ window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ordenarFora, 
     const cg = D.cargos[E.cargo], [disc, sub] = atualKey.split('|');
     tit.textContent = (cg.nomes[disc] || disc) + ' · ' + (sub || atualKey);
     tabs.hidden = true; tabs.innerHTML = '';
+    if (tools) tools.hidden = true;
     body.innerHTML = ''; info.textContent = '';
     msg.textContent = 'Carregando material de estudo...';
     btnConcluir.hidden = !atualBid;
@@ -2473,6 +2551,7 @@ window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ordenarFora, 
       return;
     }
     msg.textContent = '';
+    if (tools) tools.hidden = false;
     if (aulas.length > 1) {
       tabs.innerHTML = aulas.map((a, i) => '<button type="button" class="f'+(i===0?' prim':'')+'" data-ti="'+i+'">'+esc(a.aula_origem || ('Parte '+(i+1)))+'</button>').join('');
       tabs.hidden = false;
