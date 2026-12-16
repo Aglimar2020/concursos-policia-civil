@@ -2350,6 +2350,487 @@
     "Inscritos para Delegado: 10.049 deferidos para 100 vagas, segundo o Estratégia (fonte não oficial).",
     "O edital não publica número de questões por disciplina (confirmado na Tabela 7.1), por isso não entra na comparação nem no cenário misto. Específicos: Administrativo, Civil e Empresarial, Constitucional, Penal, Processual Penal, Processual Civil, Tributário, Ambiental, Legislação Extravagante, Criminologia."
    ]
+  },
+  {
+   "id": "CEBRASPE_RECENTE",
+   "nome": "Cebraspe, média dos editais e provas de 2025–26",
+   "banca": "Cebraspe",
+   "tipo": "historico_provas",
+   "total": 100,
+   "tipo_itens": "disciplinas",
+   "completo": true,
+   "confianca": "media",
+   "resumo_confianca": "Média simples de CEBRASPE_MA26, CEBRASPE_PE26, CEBRASPE_DF26, CEBRASPE_CE25 (provas aplicadas e edital), sem peso de recência. Variação do cenário Cebraspe.",
+   "itens": [
+    {
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 11.79,
+     "esp100": 11.79,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 11.5,
+     "esp100": 11.5,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 10.92,
+     "esp100": 10.92,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DA",
+     "nome": "Direito Administrativo",
+     "esp": 10.79,
+     "esp100": 10.79,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DC",
+     "nome": "Direito Constitucional",
+     "esp": 9.17,
+     "esp100": 9.17,
+     "faixa": "A"
+    },
+    {
+     "codigo": "ML",
+     "nome": "Medicina Legal e Ciências Forenses",
+     "esp": 7.33,
+     "esp100": 7.33,
+     "faixa": "A"
+    },
+    {
+     "codigo": "CRIM",
+     "nome": "Criminologia",
+     "esp": 6.5,
+     "esp100": 6.5,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DAMB",
+     "nome": "Direito Ambiental",
+     "esp": 5.92,
+     "esp100": 5.92,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DCIV",
+     "nome": "Direito Civil e do Consumidor",
+     "esp": 5.79,
+     "esp100": 5.79,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DFT",
+     "nome": "Direito Financeiro e Tributário",
+     "esp": 4.08,
+     "esp100": 4.08,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DH",
+     "nome": "Direitos Humanos",
+     "esp": 3.5,
+     "esp100": 3.5,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DPC",
+     "nome": "Direito Processual Civil",
+     "esp": 3.25,
+     "esp100": 3.25,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DEMP",
+     "nome": "Direito Empresarial",
+     "esp": 2.92,
+     "esp100": 2.92,
+     "faixa": "C"
+    },
+    {
+     "codigo": "LI",
+     "nome": "Legislação Institucional",
+     "esp": 2.33,
+     "esp100": 2.33,
+     "faixa": "C"
+    },
+    {
+     "codigo": "REG",
+     "nome": "Conhecimentos Regionais",
+     "esp": 2.21,
+     "esp100": 2.21,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DAGR",
+     "nome": "Direito Agrário",
+     "esp": 1.0,
+     "esp100": 1.0,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DDIG",
+     "nome": "Direito Digital",
+     "esp": 1.0,
+     "esp100": 1.0,
+     "faixa": "C"
+    }
+   ],
+   "fontes": [],
+   "ressalvas": [
+    "Mistura prova aplicada e edital; formatos diferentes (DF 2026 em certo/errado)."
+   ]
+  },
+  {
+   "id": "CEBRASPE",
+   "nome": "Cebraspe, previsão do quadro para o PC-TO (100 questões)",
+   "banca": "Cebraspe",
+   "tipo": "hipotese",
+   "total": 100,
+   "tipo_itens": "disciplinas",
+   "completo": true,
+   "confianca": "media",
+   "resumo_confianca": "Previsão herdada: 50% da média dos editais/provas recentes (CEBRASPE_MA26, CEBRASPE_PE26, CEBRASPE_DF26, CEBRASPE_CE25) + 50% da média ponderada por recência (CEBRASPE_MEDIA); regra de presença 2025–2026 (só entram disciplinas cobradas pelo Cebraspe no cargo nessa janela). Selo 4.6: 8 provas Cebraspe do cargo desde 2021; limitado a 'media' enquanto o edital do PC-TO não sai.",
+   "itens": [
+    {
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 12.89,
+     "esp100": 12.89,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 12.17,
+     "esp100": 12.17,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DA",
+     "nome": "Direito Administrativo",
+     "esp": 11.56,
+     "esp100": 11.56,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 11.51,
+     "esp100": 11.51,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DC",
+     "nome": "Direito Constitucional",
+     "esp": 10.03,
+     "esp100": 10.03,
+     "faixa": "A"
+    },
+    {
+     "codigo": "ML",
+     "nome": "Medicina Legal e Ciências Forenses",
+     "esp": 7.96,
+     "esp100": 7.96,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DCIV",
+     "nome": "Direito Civil e do Consumidor",
+     "esp": 6.3,
+     "esp100": 6.3,
+     "faixa": "B"
+    },
+    {
+     "codigo": "CRIM",
+     "nome": "Criminologia",
+     "esp": 6.29,
+     "esp100": 6.29,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DAMB",
+     "nome": "Direito Ambiental",
+     "esp": 5.04,
+     "esp100": 5.04,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DFT",
+     "nome": "Direito Financeiro e Tributário",
+     "esp": 3.83,
+     "esp100": 3.83,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DH",
+     "nome": "Direitos Humanos",
+     "esp": 2.94,
+     "esp100": 2.94,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DPC",
+     "nome": "Direito Processual Civil",
+     "esp": 2.84,
+     "esp100": 2.84,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DEMP",
+     "nome": "Direito Empresarial",
+     "esp": 2.67,
+     "esp100": 2.67,
+     "faixa": "C"
+    },
+    {
+     "codigo": "LI",
+     "nome": "Legislação Institucional",
+     "esp": 2.42,
+     "esp100": 2.42,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DDIG",
+     "nome": "Direito Digital",
+     "esp": 0.79,
+     "esp100": 0.79,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DAGR",
+     "nome": "Direito Agrário",
+     "esp": 0.78,
+     "esp100": 0.78,
+     "faixa": "C"
+    }
+   ],
+   "fontes": [
+    "PC-MA 2026 (prova)",
+    "PC-DF 2026 (prova)",
+    "PC-CE 2025 (prova)",
+    "CEBRASPE_PE26 (edital)"
+   ],
+   "ressalvas": [
+    "Hipótese, não é edital.",
+    "Conhecimentos Regionais (História e Geografia do Tocantins): o TR e a lei estadual indicam cobrança, mas nenhuma prova Cebraspe de Delegado traz conteúdo do TO. Aguardando o edital do PC-TO.",
+    "Língua Portuguesa: nenhuma prova ou edital Cebraspe de Delegado de 2025–26 a traz (CE 2025, MA 2026, DF 2026, PE 2026). Fica fora do número; a discursiva avalia a língua portuguesa e a expressão escrita (TR). Aguardando o edital do PC-TO.",
+    "Informática: nenhuma prova ou edital Cebraspe de Delegado de 2025–26 a traz. Fica fora do número até o edital do PC-TO.",
+    "Direito Eleitoral: sem presença Cebraspe do cargo em 2025–2026. Aguardando o edital do PC-TO.",
+    "Ética no Serviço Público: sem presença Cebraspe do cargo em 2025–2026. Aguardando o edital do PC-TO.",
+    "Legislação Institucional, se o edital cobrar: referência de conteúdo do TO = Lei 3.461/2019 (estatuto da PC-TO); o TR cita para Delegado a Lei federal 14.735/2023 e a Lei estadual 2.314/2010 (red. Lei 4.948/2025). Conferir no edital. O peso vem do histórico Cebraspe, sem peso inventado."
+   ],
+   "fora_do_numero": [
+    {
+     "codigo": "REG",
+     "nome": "Conhecimentos Regionais",
+     "esp100_retirado": 2.78,
+     "ressalva": "Conhecimentos Regionais (História e Geografia do Tocantins): o TR e a lei estadual indicam cobrança, mas nenhuma prova Cebraspe de Delegado traz conteúdo do TO. Aguardando o edital do PC-TO."
+    },
+    {
+     "codigo": "LP",
+     "nome": "Língua Portuguesa",
+     "esp100_retirado": 2.29,
+     "ressalva": "Língua Portuguesa: nenhuma prova ou edital Cebraspe de Delegado de 2025–26 a traz (CE 2025, MA 2026, DF 2026, PE 2026). Fica fora do número; a discursiva avalia a língua portuguesa e a expressão escrita (TR). Aguardando o edital do PC-TO."
+    },
+    {
+     "codigo": "INF",
+     "nome": "Informática e Tecnologia",
+     "esp100_retirado": 0.74,
+     "ressalva": "Informática: nenhuma prova ou edital Cebraspe de Delegado de 2025–26 a traz. Fica fora do número até o edital do PC-TO."
+    },
+    {
+     "codigo": "DEL",
+     "nome": "Direito Eleitoral",
+     "esp100_retirado": 0.34,
+     "ressalva": "Direito Eleitoral: sem presença Cebraspe do cargo em 2025–2026. Aguardando o edital do PC-TO."
+    },
+    {
+     "codigo": "ETI",
+     "nome": "Ética no Serviço Público",
+     "esp100_retirado": 0.15,
+     "ressalva": "Ética no Serviço Público: sem presença Cebraspe do cargo em 2025–2026. Aguardando o edital do PC-TO."
+    }
+   ]
+  },
+  {
+   "id": "PCTO_HIPOTESE",
+   "nome": "PC-TO 2026: hipótese Cebraspe 70% + FGV 30% (100 questões)",
+   "banca": "Cebraspe",
+   "tipo": "hipotese",
+   "total": 100,
+   "tipo_itens": "disciplinas",
+   "completo": true,
+   "confianca": "media",
+   "resumo_confianca": "Cenário-hipótese do PC-TO (seção 5): 70% da previsão Cebraspe + 30% de FGV_GERAL, com a regra de presença 2025–2026 e renormalização para 100 questões. Mistura adotada pelo usuário em 18/11/2026 após o backtest (docs/backtest.md). Selo 4.6: 'media' (8 provas Cebraspe do cargo desde 2021; edital do PC-TO não publicado).",
+   "itens": [
+    {
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 13.52,
+     "esp100": 13.52,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 12.94,
+     "esp100": 12.94,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 12.32,
+     "esp100": 12.32,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DA",
+     "nome": "Direito Administrativo",
+     "esp": 11.34,
+     "esp100": 11.34,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DC",
+     "nome": "Direito Constitucional",
+     "esp": 10.81,
+     "esp100": 10.81,
+     "faixa": "A"
+    },
+    {
+     "codigo": "ML",
+     "nome": "Medicina Legal e Ciências Forenses",
+     "esp": 7.66,
+     "esp100": 7.66,
+     "faixa": "A"
+    },
+    {
+     "codigo": "CRIM",
+     "nome": "Criminologia",
+     "esp": 5.78,
+     "esp100": 5.78,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DCIV",
+     "nome": "Direito Civil e do Consumidor",
+     "esp": 5.5,
+     "esp100": 5.5,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DH",
+     "nome": "Direitos Humanos",
+     "esp": 4.5,
+     "esp100": 4.5,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DAMB",
+     "nome": "Direito Ambiental",
+     "esp": 4.01,
+     "esp100": 4.01,
+     "faixa": "B"
+    },
+    {
+     "codigo": "LI",
+     "nome": "Legislação Institucional",
+     "esp": 3.59,
+     "esp100": 3.59,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DFT",
+     "nome": "Direito Financeiro e Tributário",
+     "esp": 3.14,
+     "esp100": 3.14,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DPC",
+     "nome": "Direito Processual Civil",
+     "esp": 1.96,
+     "esp100": 1.96,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DEMP",
+     "nome": "Direito Empresarial",
+     "esp": 1.84,
+     "esp100": 1.84,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DDIG",
+     "nome": "Direito Digital",
+     "esp": 0.55,
+     "esp100": 0.55,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DAGR",
+     "nome": "Direito Agrário",
+     "esp": 0.54,
+     "esp100": 0.54,
+     "faixa": "C"
+    }
+   ],
+   "fontes": [
+    "PC-MA 2026 (prova)",
+    "PC-DF 2026 (prova)",
+    "PC-CE 2025 (prova)",
+    "CEBRASPE_PE26 (edital)",
+    "FGV_GERAL"
+   ],
+   "ressalvas": [
+    "Hipótese, não é edital: disciplinas e pesos reais só com o edital do PC-TO.",
+    "Conhecimentos Regionais (História e Geografia do Tocantins): o TR e a lei estadual indicam cobrança, mas nenhuma prova Cebraspe de Delegado traz conteúdo do TO. Aguardando o edital do PC-TO.",
+    "Língua Portuguesa: nenhuma prova ou edital Cebraspe de Delegado de 2025–26 a traz (CE 2025, MA 2026, DF 2026, PE 2026). Fica fora do número; a discursiva avalia a língua portuguesa e a expressão escrita (TR). Aguardando o edital do PC-TO.",
+    "Informática: nenhuma prova ou edital Cebraspe de Delegado de 2025–26 a traz. Fica fora do número até o edital do PC-TO.",
+    "Direito Eleitoral: sem presença Cebraspe do cargo em 2025–2026. Aguardando o edital do PC-TO.",
+    "Ética no Serviço Público: sem presença Cebraspe do cargo em 2025–2026. Aguardando o edital do PC-TO.",
+    "Legislação Institucional, se o edital cobrar: referência de conteúdo do TO = Lei 3.461/2019 (estatuto da PC-TO); o TR cita para Delegado a Lei federal 14.735/2023 e a Lei estadual 2.314/2010 (red. Lei 4.948/2025). Conferir no edital. O peso vem do histórico Cebraspe, sem peso inventado."
+   ],
+   "fora_do_numero": [
+    {
+     "codigo": "REG",
+     "nome": "Conhecimentos Regionais",
+     "esp100_retirado": 2.68,
+     "ressalva": "Conhecimentos Regionais (História e Geografia do Tocantins): o TR e a lei estadual indicam cobrança, mas nenhuma prova Cebraspe de Delegado traz conteúdo do TO. Aguardando o edital do PC-TO."
+    },
+    {
+     "codigo": "LP",
+     "nome": "Língua Portuguesa",
+     "esp100_retirado": 1.61,
+     "ressalva": "Língua Portuguesa: nenhuma prova ou edital Cebraspe de Delegado de 2025–26 a traz (CE 2025, MA 2026, DF 2026, PE 2026). Fica fora do número; a discursiva avalia a língua portuguesa e a expressão escrita (TR). Aguardando o edital do PC-TO."
+    },
+    {
+     "codigo": "INF",
+     "nome": "Informática e Tecnologia",
+     "esp100_retirado": 0.52,
+     "ressalva": "Informática: nenhuma prova ou edital Cebraspe de Delegado de 2025–26 a traz. Fica fora do número até o edital do PC-TO."
+    },
+    {
+     "codigo": "DEL",
+     "nome": "Direito Eleitoral",
+     "esp100_retirado": 0.24,
+     "ressalva": "Direito Eleitoral: sem presença Cebraspe do cargo em 2025–2026. Aguardando o edital do PC-TO."
+    },
+    {
+     "codigo": "ETI",
+     "nome": "Ética no Serviço Público",
+     "esp100_retirado": 0.1,
+     "ressalva": "Ética no Serviço Público: sem presença Cebraspe do cargo em 2025–2026. Aguardando o edital do PC-TO."
+    }
+   ]
   }
  ],
  "locais": [
