@@ -82,16 +82,13 @@ Para publicar online: `py -3 -X utf8 -I scripts/deploy_web.py`.
 
 ## 4. Pendências / Próximos Passos
 
-1. **Restaurar campo `partes` em `dados/provas/provas.json` (divergência detectada na auditoria):**
-   - `scripts/radar_pcto_modelo.html` já contém a correção em `bibDrive(p)`, mas na working tree atual `dados/provas/provas.json` está com `0` provas contendo o campo `partes` (as 20 provas multi-caderno do Cebraspe precisam desse campo para que questões de Conhecimentos Gerais/Básicos não abram o caderno de Específicos).
-2. **Suíte de Testes (`scripts/testes.py` — atualmente `170 OK, 36 FALHA, 2 PENDENTE de 208`):**
+1. **Suíte de Testes (`scripts/testes.py` — atualmente `170 OK, 36 FALHA, 2 PENDENTE de 208`):**
    - **4 falhas do Planejador no próprio script de teste:** atualizar asserts para os cenários/seletores atuais (`CEBRASPE`/`CEBRASPE_OI`, gráfico de carga semanal e aba de protocolos).
-   - **32 falhas de metadados, biblioteca e painéis legados:** padronização de `provas.json` (`formato`, `ano_prova`, `gabarito_situacao`, `status`), alinhamento `estrutura.csv`/`entrada/*.csv` × `questoes.csv`, taxonomia (subtemas novos/sem uso), link `PCMA26_DEL`, cópias no Drive, `radar_pcto_oi.html` e 4 painéis legados.
+   - **32 falhas de metadados, biblioteca e painéis legados:** padronização de `questoes.csv` (`status`, `obs` — necessários também para `scripts/gerar_radar.py`) e `provas.json` (`formato`, `ano_prova`, `gabarito_situacao`), alinhamento `estrutura.csv`/`entrada/*.csv` × `questoes.csv`, taxonomia (subtemas novos/sem uso), 45 registros de `_CG1_`/`_CB1_` em `biblioteca.json`, link `PCMA26_DEL`, cópias no Drive, `radar_pcto_oi.html` e 4 painéis legados.
    - **2 pendências documentadas:** 53 provas sem fonte formal de `ano_edital` e 3 lacunas de caderno (`PCTO14_DEL`, `PCTO14_AGT`, `PCMA26_OI`).
-3. **Ações manuais e Deploy:**
+2. **Ações manuais e Deploy:**
    - Confirmar se `scripts/supabase_mestre_usuarios.sql` já foi executado no SQL Editor do Supabase.
-   - Executar `py -3 -X utf8 -I scripts/deploy_web.py` após regenerar os painéis atualizados (último build local de `paineis/web/` em `15/12/2026`).
-   - Remover o arquivo temporário `if` da raiz do repositório (resíduo de comando shell).
-4. **Evoluções futuras:**
+   - Executar `py -3 -X utf8 -I scripts/deploy_web.py` para publicar online os painéis atualizados em `paineis/web/`.
+3. **Evoluções futuras:**
    - Envio automático/em massa de notificações no WhatsApp (via WhatsApp Cloud API, n8n ou Edge Function agendada).
    - Atualizar raio-X geral da Cebraspe e artefatos publicados com `PCMA26_OI` e gabarito definitivo de `PCMA26_DEL`.
