@@ -35,6 +35,10 @@ RE_FIM_TEORIA = re.compile(
     r"^(?:\d+\)\s*)?(?:quest[õo]es\s*comentadas|lista\s+de\s+quest[õo]es|exerc[íi]cios\s+de\s+fixa[çc][ãa]o|hora\s+de\s+praticar)\b",
     re.I,
 )
+RE_TITULO_ESTRUTURA = re.compile(
+    r"^(?:(?:T[ÍI]TULO|CAP[ÍI]TULO|SE[ÇC][ÃA]O|SUBSE[ÇC][ÃA]O)\s+(?:[IVXLCDM]+|\d+)\b|\d+\)\s+[A-ZÁÉÍÓÚÂÊÔÃÕÇ])"
+)
+RE_INCISO_INLINE = re.compile(r"(?:(?<=^)|(?<=[:;.\s]))([IVXLCDM]{1,5}\s*[-–—]\s+)")
 RE_LEI_LINHA = re.compile(r"^(?:Art\.?\s*\d+|§\s*\d+|Parágrafo único)\b", re.I)
 RE_DESTAQUE_LINHA = re.compile(r"^(?:Atenção|Importante|Cuidado|Súmula|Jurisprudência|STF|STJ|Resumo|Esquema)\b[:\s-]*", re.I)
 RE_COMENTARIO = re.compile(r"^Coment[áa]rios?\s*:\s*(.*)$", re.I)
@@ -49,6 +53,9 @@ def limpar_bidi(txt: str) -> str:
     t = RE_BIDI.sub("", t)
     # Junta inicial maiuscula isolada (small-caps): "Q UESTÕES" -> "QUESTÕES"
     t = re.sub(r"\b([A-ZÁÉÍÓÚÂÊÔÃÕÇ])\s+([A-ZÁÉÍÓÚÂÊÔÃÕÇ]{2,})\b", r"\1\2", t)
+    # Remove espacos indevidos antes de pontuacao e apos parentese de abertura
+    t = re.sub(r"\s+([.,;:!?)])", r"\1", t)
+    t = re.sub(r"([(])\s+", r"\1", t)
     return t
 
 
@@ -131,10 +138,25 @@ def limpar_linhas_pagina(txt: str, cabecalho_curso: str) -> list[str]:
     return out
 
 
+def _formatar_incisos(texto: str) -> str:
+    # Se houver >= 2 incisos romanos ("I - ... II - ..."), transforma em lista limpa
+    partes = RE_INCISO_INLINE.split(texto)
+    if len(partes) >= 5:
+        intro = partes[0].strip()
+        itens = []
+        for i in range(1, len(partes), 2):
+            marc = partes[i].strip()
+            corpo = partes[i + 1].strip() if i + 1 < len(partes) else ""
+            if marc or corpo:
+                itens.append(f"<li><strong>{html.escape(marc)}</strong> {html.escape(corpo)}</li>")
+        pre = f"<p>{html.escape(intro)}</p>" if intro else ""
+        return pre + "<ul>" + "".join(itens) + "</ul>"
+    return f"<p>{html.escape(texto)}</p>"
+
+
 def extrair_teoria_simplificada(pdf_path: str) -> tuple[str, int]:
     doc = pymupdf.open(pdf_path)
     pags_html: list[str] = []
-    # Detecta linha de cabecalho repetida nas paginas 3..5
     cab = ""
     if len(doc) >= 4:
         lns = [x.strip() for x in limpar_bidi(doc[3].get_text()).splitlines() if x.strip()]
@@ -143,21 +165,14 @@ def extrair_teoria_simplificada(pdf_path: str) -> tuple[str, int]:
 
     parar = False
     for pno in range(len(doc)):
-        if pno in (0, 1) or parar:  # Capa e Indice
+        if pno in (0, 1) or parar:
             continue
-        txt = limpar_bidi(doc[pno].get_text())
-        linhas_raw = limpar_linhas_pagina(txt, cab)
-        linhas: list[str] = []
-        for ln in linhas_raw:
-            if pno >= 2 and RE_FIM_TEORIA.match(ln):
-                parar = True
-                break
-            linhas.append(ln)
-        if not linhas:
-            continue
+        page = doc[pno]
+        h_pag = page.rect.height
+        blocks = sorted(page.get_text("blocks"), key=lambda b: (b[1], b[0]))
         parags: list[str] = []
         buf = ""
-        tipo_buf = "p"  # p | lei | dest
+        tipo_buf = "p"
 
         def flush_buf():
             nonlocal buf, tipo_buf
@@ -168,34 +183,48 @@ def extrair_teoria_simplificada(pdf_path: str) -> tuple[str, int]:
             elif tipo_buf == "dest":
                 parags.append(f'<div class="teo-destaque">{html.escape(buf)}</div>')
             else:
-                parags.append(f"<p>{html.escape(buf)}</p>")
+                parags.append(_formatar_incisos(buf))
             buf = ""
             tipo_buf = "p"
 
-        for ln in linhas:
-            eh_titulo = (
-                (ln.isupper() and len(ln) > 4)
-                or bool(re.match(r"^(?:Título|Capítulo|Seção|\d+\)\s+)", ln, re.I))
-            )
-            if eh_titulo:
-                flush_buf()
-                parags.append(f"<h3>{html.escape(ln)}</h3>")
+        for b in blocks:
+            if parar:
+                break
+            x0, y0, x1, y1, btxt, *_ = b
+            if y0 < h_pag * 0.04 or y0 > h_pag * 0.94:
                 continue
-
-            novo_tipo = "lei" if RE_LEI_LINHA.match(ln) else ("dest" if RE_DESTAQUE_LINHA.match(ln) else None)
-            if novo_tipo:
-                flush_buf()
-                tipo_buf = novo_tipo
-                buf = ln
+            linhas = limpar_linhas_pagina(btxt, cab)
+            if not linhas:
                 continue
+            for ln in linhas:
+                if pno >= 2 and RE_FIM_TEORIA.match(ln):
+                    parar = True
+                    break
+                eh_titulo = (
+                    (ln.isupper() and len(ln) > 4)
+                    or bool(RE_TITULO_ESTRUTURA.match(ln))
+                )
+                if eh_titulo:
+                    flush_buf()
+                    parags.append(f"<h3>{html.escape(ln)}</h3>")
+                    continue
 
-            if buf.endswith("-") and len(buf) > 2 and buf[-2].isalpha():
-                buf = buf[:-1] + ln
-            else:
-                buf = (buf + " " + ln).strip() if buf else ln
+                novo_tipo = "lei" if RE_LEI_LINHA.match(ln) else ("dest" if RE_DESTAQUE_LINHA.match(ln) else None)
+                if novo_tipo:
+                    flush_buf()
+                    tipo_buf = novo_tipo
+                    buf = ln
+                    continue
 
-            if buf.endswith((".", "!", "?", ":")) and len(buf) > 140:
+                if buf.endswith("-") and len(buf) > 2 and buf[-2].isalpha():
+                    buf = buf[:-1] + ln
+                else:
+                    buf = (buf + " " + ln).strip() if buf else ln
+
+            # Fecha o bloco ao final do paragrafo real do PDF se terminar com pontuacao
+            if buf and buf.endswith((".", "!", "?", ":")):
                 flush_buf()
+
         flush_buf()
         pags_html.extend(parags)
     return "\n".join(pags_html), len(doc)

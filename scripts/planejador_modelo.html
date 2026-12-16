@@ -129,12 +129,13 @@ footer{font-size:12px;color:var(--muted);display:grid;gap:6px}
 .cad-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:12px}
 .cad-letra{flex:0 0 auto;width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;background:var(--chip);border:1px solid var(--line)}
 .cad-opt.prim .cad-letra{background:var(--accent);color:#fff;border-color:var(--accent)}
-.teo-body{font-size:15.5px;line-height:1.72;color:var(--ink);max-width:74ch;display:grid;gap:12px}
-.teo-body h3{font-size:16.5px;font-weight:600;color:var(--a);margin:14px 0 4px;padding:6px 0 4px 10px;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--chip) 55%,transparent);border-radius:0 6px 6px 0}
-.teo-body p{margin:0}
+.teo-body{font-size:15.5px;line-height:1.72;color:var(--ink);max-width:74ch;width:100%;margin:0 auto;display:grid;gap:12px}
+.teo-body h3{font-size:16.5px;font-weight:600;color:var(--a);margin:14px 0 4px;padding:6px 10px;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--chip) 55%,transparent);border-radius:0 6px 6px 0;text-align:left}
+.teo-body p,.teo-body li{margin:0;text-align:justify;hyphens:auto}
+.teo-body ul{margin:0;padding-left:20px;display:grid;gap:6px}
 .teo-body strong{color:var(--ink);font-weight:600}
-.teo-lei{padding:12px 14px;border-radius:8px;border:1px solid var(--line);border-left:4px solid var(--a);background:color-mix(in srgb,var(--a) 7%,var(--panel));font-size:14.5px;line-height:1.65}
-.teo-destaque{padding:12px 14px;border-radius:8px;border:1px solid var(--line);border-left:4px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--panel));font-size:14.5px;line-height:1.65}
+.teo-lei{padding:12px 14px;border-radius:8px;border:1px solid var(--line);border-left:4px solid var(--a);background:color-mix(in srgb,var(--a) 7%,var(--panel));font-size:14.5px;line-height:1.65;text-align:justify;hyphens:auto}
+.teo-destaque{padding:12px 14px;border-radius:8px;border:1px solid var(--line);border-left:4px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--panel));font-size:14.5px;line-height:1.65;text-align:justify;hyphens:auto}
 mark.teo-hl-y{background:rgba(250,204,21,.42);color:inherit;padding:1px 3px;border-radius:3px}
 mark.teo-hl-g{background:rgba(45,212,191,.32);color:inherit;padding:1px 3px;border-radius:3px}
 mark.teo-hl-p{background:rgba(244,114,182,.32);color:inherit;padding:1px 3px;border-radius:3px}
@@ -407,11 +408,18 @@ __VISUAL_CSS__
       </div>
       <div id="teo-tabs" class="acoes" hidden></div>
       <div class="teo-tools" id="teo-tools" hidden>
-        <span class="note" style="font-size:12px">Selecione um trecho para grifar:</span>
+        <span class="note" style="font-size:12px">Grifar:</span>
         <button type="button" class="f teo-hl-btn" data-hl="y" style="padding:3px 10px;font-size:12px;background:rgba(250,204,21,.32)">Amarelo</button>
         <button type="button" class="f teo-hl-btn" data-hl="g" style="padding:3px 10px;font-size:12px;background:rgba(45,212,191,.24)">Verde</button>
         <button type="button" class="f teo-hl-btn" data-hl="p" style="padding:3px 10px;font-size:12px;background:rgba(244,114,182,.24)">Rosa</button>
-        <button type="button" class="f" id="teo-hl-limpar" style="padding:3px 10px;font-size:12px">Limpar grifos</button>
+        <button type="button" class="f" id="teo-hl-limpar" style="padding:3px 10px;font-size:12px">Limpar</button>
+        <span style="margin-left:auto;display:inline-flex;gap:4px;align-items:center">
+          <button type="button" class="f teo-modo on prim" data-tm="tudo" style="padding:3px 9px;font-size:11.5px">Tudo</button>
+          <button type="button" class="f teo-modo" data-tm="lei" style="padding:3px 9px;font-size:11.5px">Lei e Destaques</button>
+          <button type="button" class="f teo-modo" data-tm="grifos" style="padding:3px 9px;font-size:11.5px">Meus grifos</button>
+          <button type="button" class="f" id="teo-f-menos" title="Diminuir fonte" style="padding:3px 8px;font-size:11.5px">A-</button>
+          <button type="button" class="f" id="teo-f-mais" title="Aumentar fonte" style="padding:3px 8px;font-size:11.5px">A+</button>
+        </span>
       </div>
     </div>
     <div id="teo-msg" class="note"></div>
@@ -1918,10 +1926,21 @@ window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ordenarFora, 
   const tools = document.getElementById('teo-tools');
   const info = document.getElementById('teo-rodape-info'), btnConcluir = document.getElementById('teo-concluir');
   const cache = {};
-  let atualKey = '', atualBid = '', atualAulaId = '';
+  let atualKey = '', atualBid = '', atualAulaId = '', fontPx = 15.5, modoTeo = 'tudo';
   const fechar = () => { modal.hidden = true; body.innerHTML = ''; };
   document.getElementById('teo-fechar').addEventListener('click', fechar);
   modal.addEventListener('click', e => { if (e.target === modal) fechar(); });
+
+  function aplicarFiltroTeo(){
+    Array.from(body.children).forEach(el => {
+      if (modoTeo === 'tudo') { el.hidden = false; return; }
+      if (modoTeo === 'lei') {
+        el.hidden = !(el.classList.contains('teo-lei') || el.classList.contains('teo-destaque') || el.tagName === 'H3');
+      } else if (modoTeo === 'grifos') {
+        el.hidden = !(el.querySelector('mark[class^="teo-hl-"]') || el.tagName === 'H3');
+      }
+    });
+  }
 
   function aplicarGrifosSalvos(){
     if (!E.grifos) return;
@@ -1952,6 +1971,8 @@ window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ordenarFora, 
     atualAulaId = a.aula_origem || ('part_' + idx);
     body.innerHTML = a.conteudo_html || '<div class="note">Conteúdo vazio.</div>';
     aplicarGrifosSalvos();
+    aplicarFiltroTeo();
+    body.style.fontSize = fontPx + 'px';
     info.textContent = (a.aula_origem ? a.aula_origem + ' · ' : '') + (a.n_paginas ? a.n_paginas + ' págs. originais' : '');
     if (tabs) {
       tabs.querySelectorAll('button').forEach((b, i) => b.classList.toggle('prim', i === idx));
@@ -1993,6 +2014,14 @@ window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ordenarFora, 
       salvarEstado();
       if (window.CLOUD_SYNC && window.CLOUD_SYNC.agora) window.CLOUD_SYNC.agora();
     });
+    tools.querySelectorAll('.teo-modo').forEach(b => b.addEventListener('click', () => {
+      modoTeo = b.dataset.tm || 'tudo';
+      tools.querySelectorAll('.teo-modo').forEach(x => x.classList.toggle('prim', x === b));
+      aplicarFiltroTeo();
+    }));
+    const fm = document.getElementById('teo-f-menos'), fp = document.getElementById('teo-f-mais');
+    if (fm) fm.addEventListener('click', () => { fontPx = Math.max(13, fontPx - 1); body.style.fontSize = fontPx + 'px'; });
+    if (fp) fp.addEventListener('click', () => { fontPx = Math.min(21, fontPx + 1); body.style.fontSize = fontPx + 'px'; });
   }
 
   document.addEventListener('click', async e => {
