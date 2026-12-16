@@ -21,5 +21,6 @@ description: Extrai texto, tabelas e realiza OCR de PDFs de provas e editais (ad
      ```
 3. **PDFs escaneados / sem camada de texto (OCR):**
    - Quando `extract_text()` retornar vazio ou caracteres ilegíveis (como ocorreu em partes do `PCDF20_AGT`), converter páginas em imagem (`pdf2image` / `pymupdf`) e aplicar OCR (`pytesseract` ou `tesseract.js` no navegador).
-4. **Regra do projeto:**
-   - Ao classificar provas a partir de PDFs, **nunca** copiar enunciados ou alternativas para `dados/provas/questoes.csv` (apenas `prova_id`, `disciplina`, `subtema`, `assunto` curto, `numero`, `gabarito` e `gabarito_situacao`).
+4. **Regra do projeto (dois fluxos separados):**
+   - **Fluxo A — Base de Classificação (`dados/provas/questoes.csv` e `entrada/*.csv`, versionado no Git):** **nunca** copiar enunciados ou alternativas (apenas `prova_id`, `disciplina`, `subtema`, `assunto` curto, `numero`, `gabarito` e `gabarito_situacao`).
+   - **Fluxo B — Caderno de Questões (Supabase privado, fora do Git):** usar `scripts/extrair_textos_questoes.py` (com segmentação por `hlines`, detecção geométrica de 2 colunas e separação de justificativas `||A|| ... */`) para gerar `questoes_img/questoes_texto.json`, e subir com `scripts/subir_textos_supabase.py`.

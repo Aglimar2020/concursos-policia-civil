@@ -28,8 +28,16 @@ RE_ALT_PAREN = re.compile(r"(?m)^\(([A-E])\)\s*")
 RE_ALT_SOLO = re.compile(r"(?m)^([A-E])\s*\n")
 RE_ALT_1SP = re.compile(r"(?m)^([A-E])\s+(?=\S)")
 RE_FIGURA = re.compile(r"\b(figura|imagem|tabela|gr[aá]fico|quadro|charge|mapa|ilustra[cç][aã]o|print)\b", re.I)
-RE_JUST_HDR = re.compile(r"^JUSTIFICATIVA\s*(?:[-–:.]|$)")
-RE_CMD_FIM = re.compile(r"(?:julgue os (?:itens|próximos itens)|itens (?:a seguir|subsequentes|seguintes|abaixo))\b[^.!?]*[.!?:]?$", re.I)
+RE_JUST_HDR = re.compile(r"^(?:JUSTIFICATIVA\s*(?:[-–:.]|$)|\|\|[A-E]\|\|)")
+RE_JUST_INLINE = re.compile(r"\s*(\|\|[A-E]\|\|.*|[^\n]*_(?:IN)?CORRETA\b.*)", re.S)
+RE_SECAO_HDR = re.compile(r"^--\s*.*\s*--$")
+RE_CAPA_RUIDO = re.compile(
+    r"(?:poderão ser utilizados para rascunho|folha de respostas|caderno de provas|"
+    r"não se identifique|tempo de duração|fiscais de sala|transcreva a frase|"
+    r"assinatura do candidato|espaço reservado)",
+    re.I,
+)
+RE_CMD_FIM = re.compile(r"(?:julgue os (?:itens|próximos itens)|itens (?:a seguir|subsequentes|seguintes|abaixo)|julgue o próximo item)\b[^.!?]*[.!?:]?$", re.I)
 
 
 def carregar_csv() -> tuple[dict[str, list[int]], dict[tuple[str, int], dict]]:
@@ -69,20 +77,25 @@ def localizar_pdfs(pids: set[str]) -> dict[str, list[str]]:
     return achados
 
 
-def detectar_duas_colunas(blocks: list, width: float, height: float) -> bool:
+def detectar_duas_colunas(blocks: list, width: float, height: float, hlines: list | None = None) -> bool:
     mid = width / 2.0
     esq, dir_, cruz = 0, 0, 0
     for b in blocks:
         x0, y0, x1, y1, txt, *_ = b
-        if y0 < height * 0.08 or y1 > height * 0.92 or not txt.strip():
+        if y0 < height * 0.055 or y0 > height * 0.94 or not txt.strip():
             continue
-        if x1 <= mid + 4:
+        if x1 <= mid + 6:
             esq += 1
-        elif x0 >= mid - 4:
+        elif x0 >= mid - 6:
             dir_ += 1
         else:
             cruz += 1
-    return esq >= 1 and dir_ >= 1 and cruz <= max(2, (esq + dir_) // 8)
+    if hlines:
+        hl_esq = any(r.x1 <= mid + 6 and (r.x1 - r.x0) > 80 for r in hlines)
+        hl_dir = any(r.x0 >= mid - 6 and (r.x1 - r.x0) > 80 for r in hlines)
+        if hl_esq or hl_dir:
+            return True
+    return esq >= 1 and dir_ >= 1 and cruz <= max(2, (esq + dir_) // 4)
 
 
 def _reagrupar_paragrafos(txt: str) -> str:
@@ -96,8 +109,9 @@ def _reagrupar_paragrafos(txt: str) -> str:
         novo_parag = (
             not out
             or out[-1] == ""
-            or bool(re.match(r"^([IVX]+(\s+[–—.-]|\s+[A-ZÁÉÍÓÚ])|[0-9]+[.)]|•|-|Assinale|Julgue|Acerca|Com base|Considerando|No que|Diante|Em relação)\b", s))
-            or (out[-1].endswith((":", "?", "!")) and len(out[-1]) < 95)
+            or bool(re.match(r"^([IVX]+(\s+[–—.-]|\s+[A-ZÁÉÍÓÚ])|[0-9]+[.)]|•|-|Assinale|Julgue|Acerca|Com base|Considerando|No que|Diante|Em relação|Tendo como|A respeito)\b", s))
+            or (out[-1].endswith((":", "?", "!")) and len(out[-1]) < 130)
+            or (out[-1].endswith(".") and len(out[-1]) > 140 and bool(re.match(r"^[A-ZÁÉÍÓÚÂÊÔÃÕÇ]", s)))
         )
         if novo_parag:
             out.append(s)
@@ -106,7 +120,11 @@ def _reagrupar_paragrafos(txt: str) -> str:
                 out[-1] = out[-1][:-1] + s
             else:
                 out[-1] = out[-1] + " " + s
-    return "\n".join(out).strip()
+    res = "\n".join(out).strip()
+    # Melhora leitura de comandos finais antes de alternativas/itens
+    res = re.sub(r"\b(assinale a (?:opção|alternativa) (?:correta|incorreta|certa|errada))\.", r"\1:", res, flags=re.I)
+    res = re.sub(r"\b(julgue os (?:itens|próximos itens)|itens (?:a seguir|subsequentes|seguintes|abaixo)|julgue o próximo item)\.", r"\1:", res, flags=re.I)
+    return res
 
 
 def limpar_texto(txt: str) -> str:
@@ -119,10 +137,25 @@ def limpar_texto(txt: str) -> str:
             continue
         if s.startswith("||") and s.endswith("||"):
             continue
-        if re.match(r"^(CESPE|CEBRASPE|FGV Conhecimento|Tipo \d+\s*[–-])", s, re.I):
+        if RE_SECAO_HDR.match(s):
+            continue
+        if RE_CAPA_RUIDO.search(s):
+            continue
+        if re.match(r"^(CESPE|CEBRASPE|FGV Conhecimento|Tipo \d+\s*[–-]|Espaço livre$)", s, re.I):
+            continue
+        if s.endswith("*/") and len(s) < 120:
             continue
         linhas.append(s)
     return "\n".join(linhas).strip()
+
+
+def limpar_justificativa(txt: str) -> str:
+    if not txt:
+        return ""
+    t = re.sub(r"\|\|([A-E])\|\|\s*-?\s*", r"\n[\1] ", txt)
+    t = t.replace("*/", "\n")
+    t = re.sub(r"_(INCORRETA|CORRETA)\b", r" (\1)", t)
+    return _reagrupar_paragrafos(limpar_texto(t))
 
 
 def _achar_sequencia_abcd(matches: list) -> list:
@@ -172,7 +205,13 @@ def extrair_prova(pid: str, pdf_paths: list[str], esperadas: list[int]) -> dict[
             page = doc[pno]
             w, h = page.rect.width, page.rect.height
             blocks = page.get_text("blocks")
-            duas_col = detectar_duas_colunas(blocks, w, h)
+            hlines = [
+                d["rect"] for d in page.get_drawings()
+                if abs(d["rect"].y1 - d["rect"].y0) < 2.5
+                and (d["rect"].x1 - d["rect"].x0) > 60
+                and h * 0.065 < d["rect"].y0 < h * 0.94
+            ]
+            duas_col = detectar_duas_colunas(blocks, w, h, hlines)
             mid = w / 2.0
             n_imgs_pag = len(page.get_images()) > 0
 
@@ -181,15 +220,30 @@ def extrair_prova(pid: str, pdf_paths: list[str], esperadas: list[int]) -> dict[
                     return 0
                 return 1 if b[0] >= mid - 8 else 0
 
-            ordenados = sorted(blocks, key=lambda b: (col_idx(b), b[1], b[0]))
-            for b in ordenados:
+            eventos = []
+            for b in blocks:
                 x0, y0, x1, y1, txt, *_ = b
                 if y0 < h * 0.045 or y0 > h * 0.95:
                     continue
                 s = txt.strip()
                 if not s:
                     continue
-                seq_blocos.append((pno, col_idx(b), x0, y0, x1, y1, s, duas_col, mid, n_imgs_pag))
+                eventos.append((col_idx(b), y0, x0, "TEXT", x1, y1, s))
+
+            min_w_hl = (w * 0.25) if duas_col else (w * 0.45)
+            for r in hlines:
+                if (r.x1 - r.x0) < min_w_hl:
+                    continue
+                if duas_col and r.x0 < mid - 20 and r.x1 > mid + 20:
+                    eventos.append((0, r.y0, r.x0, "HLINE", r.x1, r.y1, ""))
+                    eventos.append((1, r.y0, r.x0, "HLINE", r.x1, r.y1, ""))
+                else:
+                    c = 1 if (duas_col and r.x0 >= mid - 8) else 0
+                    eventos.append((c, r.y0, r.x0, "HLINE", r.x1, r.y1, ""))
+
+            eventos.sort(key=lambda e: (e[0], e[1], e[2]))
+            for c, y0, x0, tipo, x1, y1, s in eventos:
+                seq_blocos.append((pno, c, x0, y0, x1, y1, tipo, s, duas_col, mid, n_imgs_pag))
 
         q_atual = None
         buf: list[str] = []
@@ -203,16 +257,22 @@ def extrair_prova(pid: str, pdf_paths: list[str], esperadas: list[int]) -> dict[
         def fechar_atual():
             nonlocal q_atual, buf, just_buf, coletando_just, active_cmd, cmd_count
             if q_atual is not None and q_atual not in extraidas:
-                bruto = limpar_texto("\n".join(buf))
+                bruto_raw = "\n".join(buf)
+                # Rede de seguranca: separa qualquer justificativa inline ||A|| ... */ que tenha sobrado
+                m_ji = RE_JUST_INLINE.search(bruto_raw)
+                if m_ji:
+                    just_buf.insert(0, m_ji.group(1))
+                    bruto_raw = bruto_raw[:m_ji.start()]
+                bruto = limpar_texto(bruto_raw)
                 enun, alts = separar_enunciado_alternativas(bruto)
                 enun = _reagrupar_paragrafos(enun)
                 if active_cmd and not alts and not enun.startswith(active_cmd[:25]):
                     enun = active_cmd + "\n\n" + enun
                     cmd_count += 1
-                    if cmd_count >= 10:
+                    if cmd_count >= 12:
                         active_cmd = ""
                         cmd_count = 0
-                just = _reagrupar_paragrafos(limpar_texto("\n".join(just_buf))) if just_buf else ""
+                just = limpar_justificativa("\n".join(just_buf)) if just_buf else ""
                 tem_fig = bool(RE_FIGURA.search(enun))
                 if enun:
                     extraidas[q_atual] = {
@@ -226,7 +286,14 @@ def extrair_prova(pid: str, pdf_paths: list[str], esperadas: list[int]) -> dict[
             just_buf = []
             coletando_just = False
 
-        for pno, col, x0, y0, x1, y1, s, duas_col, mid, pag_img in seq_blocos:
+        for pno, col, x0, y0, x1, y1, tipo, s, duas_col, mid, pag_img in seq_blocos:
+            if tipo == "HLINE":
+                if q_atual is not None:
+                    fechar_atual()
+                pending_cmd = []
+                active_cmd = ""
+                cmd_count = 0
+                continue
             linhas = [ln.strip() for ln in s.splitlines() if ln.strip()]
             if not linhas:
                 continue
@@ -264,7 +331,9 @@ def extrair_prova(pid: str, pdf_paths: list[str], esperadas: list[int]) -> dict[
                 if novo_q is not None:
                     fechar_atual()
                     if pending_cmd:
-                        active_cmd = _reagrupar_paragrafos(limpar_texto("\n".join(pending_cmd)))
+                        cand_cmd = _reagrupar_paragrafos(limpar_texto("\n".join(pending_cmd)))
+                        if cand_cmd and not RE_SECAO_HDR.match(cand_cmd) and not RE_CAPA_RUIDO.search(cand_cmd):
+                            active_cmd = cand_cmd
                         pending_cmd = []
                         cmd_count = 0
                     q_atual = novo_q
@@ -280,6 +349,15 @@ def extrair_prova(pid: str, pdf_paths: list[str], esperadas: list[int]) -> dict[
                         just_buf.append(ln)
                     continue
 
+                m_ji_ln = RE_JUST_INLINE.search(ln)
+                if m_ji_ln and q_atual is not None and not coletando_just:
+                    pref = ln[:m_ji_ln.start()].strip()
+                    if pref:
+                        buf.append(pref)
+                    coletando_just = True
+                    just_buf.append(m_ji_ln.group(1))
+                    continue
+
                 if q_atual is not None and coletando_just:
                     if RE_CMD_FIM.search(ln) and len(ln) < 220:
                         pending_cmd = [ln]
@@ -289,11 +367,13 @@ def extrair_prova(pid: str, pdf_paths: list[str], esperadas: list[int]) -> dict[
                     continue
 
                 if q_atual is None:
+                    if RE_SECAO_HDR.match(ln) or RE_CAPA_RUIDO.search(ln):
+                        continue
                     pending_cmd.append(ln)
-                    if len(pending_cmd) > 3:
+                    if len(pending_cmd) > 40:
                         pending_cmd.pop(0)
                 elif RE_CMD_FIM.search(ln) and len(ln) < 220 and not re.match(r"^(I|II|III)\b", ln):
-                    pending_cmd = [ln]
+                    pending_cmd.append(ln)
                 else:
                     buf.append(ln)
 
