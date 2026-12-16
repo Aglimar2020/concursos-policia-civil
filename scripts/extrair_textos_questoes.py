@@ -402,13 +402,14 @@ def main():
         for qnum, item in sorted(ext.items()):
             row = qmap[(pid, qnum)]
             gab = (row["gabarito"] or "").strip().upper()
+            st = (row.get("status") or "").strip().lower()
+            if st == "anulada" or gab in ("", "X", "ANULADA"):
+                continue
             alts = item["alternativas"]
             # Audita gabarito vs formato
-            if not gab:
-                conflitos_gab.append((pid, qnum, "GABARITO_VAZIO"))
-            elif gab in ("A", "B", "D") and not alts:
+            if gab in ("A", "B", "D") and not alts:
                 conflitos_gab.append((pid, qnum, f"GAB_{gab}_SEM_ALTERNATIVAS"))
-            elif gab not in ("A", "B", "C", "D", "E", "X"):
+            elif gab not in ("A", "B", "C", "D", "E"):
                 conflitos_gab.append((pid, qnum, f"GAB_INVALIDO_{gab}"))
             if len(item["enunciado"]) < 15:
                 curtas.append((pid, qnum, item["enunciado"][:40]))
