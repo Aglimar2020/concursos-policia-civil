@@ -7,21 +7,23 @@
 <style id="base-css">
 /* Planejador (seção 10.3). Mesmos tokens dos radares (seção 10.0); fontes na pilha de reserva, sem CDN. */
 :root{
-  --bg:#f4f5f7;--panel:#ffffff;--ink:#141b2b;--muted:#566070;--line:#dde1e7;
-  --a:#1d3a6e;--b:#9db4d8;--c:#c9cdd3;--accent:#a8541a;--warn:#b5541c;--good:#2e7d4f;--chip:#eaeef5;--star:#b8860b;
-  --to:#1f7a52;--fgv:#6b3fa0;--ceb:#a3245e;
-  --f-display:"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;
-  --f-body:"Source Sans 3","Segoe UI",Arial,sans-serif;
-  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --bg:#F4F6F9;--panel:#FFFFFF;--ink:#0F1B2D;--muted:#52637A;--line:#DCE3EC;
+  --a:#1E3A5F;--b:#64748B;--c:#94A3B8;--accent:#C27803;--warn:#B91C1C;--good:#0F766E;--chip:#EEF2F7;--star:#D97706;
+  --to:#0F766E;--fgv:#5B4B8A;--ceb:#9D174D;
+  --shadow-xs:0 1px 2px 0 rgba(15,27,45,0.06);
+  --shadow-sm:0 2px 6px -1px rgba(15,27,45,0.08),0 1px 2px -1px rgba(15,27,45,0.05);
+  --f-display:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --f-body:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"JetBrains Mono","Fira Code",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0f171b;--panel:#162228;--ink:#e4ecef;--muted:#93a4ac;--line:#26353c;
-  --a:#6f9be8;--b:#34507c;--c:#4a5058;--accent:#f0a066;--warn:#f08a4b;--good:#5cc489;--chip:#1d2d34;--star:#d4a72c;
-  --to:#5cc489;--fgv:#b48ce6;--ceb:#ec7aab;color-scheme:dark}}
+  --bg:#0B1220;--panel:#121C2E;--ink:#E6EDF7;--muted:#94A3B8;--line:#22304A;
+  --a:#60A5FA;--b:#64748B;--c:#94A3B8;--accent:#F59E0B;--warn:#F87171;--good:#2DD4BF;--chip:#1B2840;--star:#FBBF24;
+  --to:#2DD4BF;--fgv:#A78BFA;--ceb:#F472B6;--shadow-xs:0 1px 2px 0 rgba(0,0,0,0.35);--shadow-sm:0 2px 6px 0 rgba(0,0,0,0.45);color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0f171b;--panel:#162228;--ink:#e4ecef;--muted:#93a4ac;--line:#26353c;
-  --a:#6f9be8;--b:#34507c;--c:#4a5058;--accent:#f0a066;--warn:#f08a4b;--good:#5cc489;--chip:#1d2d34;--star:#d4a72c;
-  --to:#5cc489;--fgv:#b48ce6;--ceb:#ec7aab;color-scheme:dark}
+  --bg:#0B1220;--panel:#121C2E;--ink:#E6EDF7;--muted:#94A3B8;--line:#22304A;
+  --a:#60A5FA;--b:#64748B;--c:#94A3B8;--accent:#F59E0B;--warn:#F87171;--good:#2DD4BF;--chip:#1B2840;--star:#FBBF24;
+  --to:#2DD4BF;--fgv:#A78BFA;--ceb:#F472B6;--shadow-xs:0 1px 2px 0 rgba(0,0,0,0.35);--shadow-sm:0 2px 6px 0 rgba(0,0,0,0.45);color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45}
 .wrap{max-width:1180px;margin:0 auto;padding:20px 16px 48px;display:grid;gap:20px}
@@ -30,10 +32,36 @@ h1{font-size:clamp(24px,4vw,34px);font-weight:700} h2{font-size:20px;font-weight
 .eyebrow{font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 .note{font-size:13px;color:var(--muted)} .num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
 header{display:grid;gap:4px;border-bottom:2px solid var(--ink);padding-bottom:12px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;display:grid;gap:12px;min-width:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:grid;gap:14px;min-width:0;box-shadow:var(--shadow-xs)}
+.theme-btn{font:inherit;font-size:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer;box-shadow:var(--shadow-xs)}
+.theme-btn:hover{border-color:var(--accent);background:var(--chip)}
+.adv-box{border:1px dashed var(--line);border-radius:10px;padding:10px 14px;background:var(--bg)}
+.adv-box>summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--muted)}
+.adv-box[open]>summary{margin-bottom:10px;color:var(--ink)}
+#entradas{border-top:3px solid var(--a)}
+#resumo-radar{border-top:3px solid var(--good)}
+#cloud-bar{border-top:3px solid var(--accent)}
+.btn-save{background:var(--good) !important;border-color:var(--good) !important;color:#fff !important}
+.btn-replan{background:var(--a) !important;border-color:var(--a) !important;color:#fff !important}
+.btn-pdf{background:var(--accent) !important;border-color:var(--accent) !important;color:#fff !important}
+.hoje-card{border-left:4px solid var(--accent);box-shadow:var(--shadow-sm);background:color-mix(in srgb,var(--accent) 4%,var(--panel))}
+.ent-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px}
+.ent-grid label{display:grid;gap:4px;font-size:11.5px;font-weight:600;color:var(--muted);background:var(--chip);padding:8px 10px;border-radius:10px;border:1px solid var(--line)}
+.ent-grid select,.ent-grid input{width:100%;height:36px;border-radius:7px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:0 8px;font:inherit;font-size:13.5px;font-weight:500}
+.horas-box{display:grid;gap:10px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:color-mix(in srgb,var(--a) 4%,var(--panel))}
+.horas-box .dias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.horas-box .dias label{display:grid;gap:4px;text-align:center;font-size:11.5px;font-weight:600;color:var(--muted);text-transform:uppercase}
+.horas-box .dias input{width:100%;text-align:center;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-family:var(--f-mono);font-size:14px;font-weight:600}
+@media(max-width:640px){.horas-box .dias{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.hoje-prog{height:8px;border-radius:999px;background:var(--chip);overflow:hidden;border:1px solid var(--line)}
+.hoje-prog>i{display:block;height:100%;background:var(--good);transition:width .25s ease}
+.hoje-list{display:grid;gap:8px}
+.hoje-item{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.hoje-item.feito{opacity:.55;text-decoration:line-through}
+.hoje-item input[type=checkbox]{width:18px;height:18px;cursor:pointer}
 .campos{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:end}
 .campos label{display:grid;gap:4px;font-size:13px;color:var(--muted);min-width:0;max-width:100%}
-select,input{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--ink);max-width:100%}
+select,input{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);max-width:100%;box-shadow:var(--shadow-xs)}
 select{max-width:260px} input[type=number]{width:70px} input[type=date]{width:150px} input[type=time]{width:110px}
 .dias{display:flex;flex-wrap:wrap;gap:6px} .dias label{width:64px}
 button.f{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer}
@@ -82,6 +110,25 @@ footer{font-size:12px;color:var(--muted);display:grid;gap:6px}
   details.tr{display:none} .panel{border:0;padding:0}
   .pill,.nuc.n1{color:#000 !important;background:none !important;border:1px solid #000}
 }
+.cad-q{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:16px 18px;display:grid;gap:12px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.cad-q.ok{border-left-color:#16a34a;background:color-mix(in srgb,#16a34a 4%,var(--panel))}
+.cad-q.err{border-left-color:#dc2626;background:color-mix(in srgb,#dc2626 4%,var(--panel))}
+.cad-q-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-bottom:8px;border-bottom:1px dashed var(--line)}
+.cad-num{display:inline-flex;align-items:center;gap:6px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);font-weight:700;font-size:13px;padding:3px 10px;border-radius:999px}
+.cad-enun{white-space:pre-line;line-height:1.7;font-size:15px;padding:12px 14px;border-radius:8px;background:color-mix(in srgb,var(--chip) 60%,transparent);border:1px solid var(--line)}
+.cad-opt{display:flex;align-items:flex-start;gap:10px;text-align:left;border-radius:10px;padding:10px 12px;line-height:1.45;transition:all .15s ease;border:1px solid var(--line);background:var(--panel)}
+.cad-opt:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.cad-opt.prim{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--ink)}
+.cad-opt.ok{border-color:#16a34a !important;background:color-mix(in srgb,#16a34a 14%,transparent) !important}
+.cad-opt.err{border-color:#dc2626 !important;background:color-mix(in srgb,#dc2626 12%,transparent) !important}
+.cad-opt.riscada{opacity:.48;text-decoration:line-through}
+.cad-opt-row{display:flex;align-items:stretch;gap:6px}
+.cad-opt-row .cad-opt{flex:1}
+.cad-riscar{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer;font-size:13px}
+.cad-riscar:hover{border-color:var(--warn);color:var(--warn)}
+.cad-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:12px}
+.cad-letra{flex:0 0 auto;width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;background:var(--chip);border:1px solid var(--line)}
+.cad-opt.prim .cad-letra{background:var(--accent);color:#fff;border-color:var(--accent)}
 [hidden]{display:none !important}
 </style>
 <style id="vis-css">
@@ -90,47 +137,101 @@ __VISUAL_CSS__
 </head>
 <body>
 <div class="wrap">
-<header>
-  <div class="eyebrow noprint"><a href="index.html">Início</a> · <a id="lk-radar" href="#">Radar</a> · <a id="lk-approval" href="approval_os.html" target="_blank" rel="noopener">Approval OS</a></div>
-  <h1 id="titulo">Planejador de estudos PC-TO 2026</h1>
-  <div class="note">Cronograma semanal até a data da prova, montado com os mesmos pesos dos radares (questões esperadas do cenário, núcleos de Pareto). Estimativa organizada pelos pesos, não garantia.</div>
+<header style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+  <div style="display:grid;gap:4px">
+    <div class="eyebrow noprint"><a href="index.html">Início</a> · <a href="tutorial.html">Tutorial</a><span id="lk-radar-wrap"> · <a id="lk-radar" href="#">Radar</a></span> · <a id="lk-approval" href="approval_os.html" target="_blank" rel="noopener">Approval OS</a></div>
+    <h1 id="titulo">Planejador de estudos PC-TO 2026</h1>
+    <div class="note">Cronograma semanal até a data da prova, montado com os mesmos pesos dos radares (questões esperadas do cenário, núcleos de Pareto). Estimativa organizada pelos pesos, não garantia.</div>
+  </div>
+  <button type="button" class="theme-btn noprint" id="b-tema" title="Alternar tema claro/escuro">🌙 Escuro</button>
 </header>
 
+<section class="panel noprint" id="cloud-bar" hidden aria-label="Conta e sincronização">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+    <div><span class="eyebrow">Conta do aluno (nuvem)</span> <span class="note" id="cloud-status">Entre para salvar seu cronograma na nuvem e liberar o acompanhamento.</span></div>
+    <div class="acoes" id="cloud-user-btns" hidden>
+      <button type="button" class="f" id="b-marco" title="Registra uma versão no histórico (ex.: pré-edital ou pós-edital)">Salvar marco no histórico</button>
+      <button type="button" class="f" id="b-sair">Sair</button>
+    </div>
+  </div>
+  <div class="campos" id="cloud-auth-form">
+    <label for="c-email">E-mail<input id="c-email" type="email" placeholder="seu@email.com" style="width:210px"></label>
+    <label for="c-senha">Senha<input id="c-senha" type="password" placeholder="mín. 6 caracteres" style="width:160px"></label>
+    <label for="c-nome" class="c-cad" hidden>Seu nome<input id="c-nome" type="text" placeholder="Nome completo" style="width:180px"></label>
+    <label for="c-telefone" class="c-cad" hidden>WhatsApp (com DDD)<input id="c-telefone" type="tel" placeholder="(63) 99999-9999" style="width:155px"></label>
+    <label for="c-turma" class="c-cad" hidden>Turma<input id="c-turma" type="text" placeholder="Ex.: PC-TO 2026" style="width:140px"></label>
+    <label for="c-cargo" class="c-cad" hidden>Cargo pretendido<select id="c-cargo" style="width:190px"><option value="delegado">Delegado de Polícia</option><option value="oi">Oficial Investigador (Agente/Escrivão)</option></select></label>
+    <label for="c-banca" class="c-cad" hidden>Banca de referência<select id="c-banca" style="width:130px"><option value="Cebraspe">Cebraspe</option><option value="FGV">FGV</option></select></label>
+    <label for="c-whats" class="c-cad" hidden><span style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink);padding-top:18px"><input id="c-whats" type="checkbox" checked> Aceito avisos no WhatsApp</span></label>
+    <button type="button" class="f prim" id="b-entrar">Entrar</button>
+    <button type="button" class="f" id="b-toggle-cad">Criar conta</button>
+    <button type="button" class="f" id="b-esqueci">Esqueci a senha</button>
+  </div>
+</section>
+
+<details class="panel noprint" id="resumo-radar">
+  <summary style="cursor:pointer;font-weight:600;font-size:15px">Como este plano foi calculado · Fontes e Metodologia</summary>
+  <div id="resumo-radar-body" style="display:grid;gap:10px;margin-top:8px;font-size:14px"></div>
+</details>
+
+<section class="panel noprint" id="cloud-gate" hidden style="text-align:center;padding:28px 20px">
+  <h2>🔒 Acesso exclusivo para alunos cadastrados</h2>
+  <p class="note" style="max-width:540px;margin:6px auto 0">Entre com sua conta ou clique em <b>Criar conta</b> acima para liberar o Planejador de Estudos, configurar suas horas e gerar seu cronograma.</p>
+</section>
+
+<div id="plano-conteudo" style="display:grid;gap:20px">
 <section class="panel" id="entradas" aria-label="Entradas">
   <h2>1. Cargo, cenário e datas</h2>
-  <div class="campos">
+  <div class="ent-grid">
     <label for="i-cargo">Cargo<select id="i-cargo"></select></label>
     <label for="i-cen">Cenário<select id="i-cen"></select></label>
     <label for="i-banca">Assuntos e núcleos da banca<select id="i-banca"><option value="Cebraspe">Cebraspe</option><option value="FGV">FGV</option></select></label>
     <label for="i-ini">Início<input id="i-ini" type="date"></label>
-    <label for="i-prova">Data da prova <span class="tag proj" id="t-prova">sem data oficial: hipótese</span><input id="i-prova" type="date"></label>
-    <label for="i-dias-prova">Dias até a prova<input id="i-dias-prova" type="number" min="1" max="3650" step="1" style="width:80px"></label>
+    <label for="i-prova"><span>Data da prova <span class="tag proj" id="t-prova">hipótese</span></span><input id="i-prova" type="date"></label>
+    <label for="i-dias-prova">Dias até a prova<input id="i-dias-prova" type="number" min="1" max="3650" step="1"></label>
     <label for="i-hora" hidden>Hora de início do estudo<input id="i-hora" type="time"></label>
   </div>
-  <div class="note">Horas por dia da semana (<span id="h-sem" class="num"></span> h por semana):</div>
-  <div class="dias" id="i-dias"></div>
-  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px">
-    <button class="f" id="b-mesmas-horas" title="Preenche todos os dias com o valor de segunda">Mesmas horas todos os dias</button>
-    <span class="note"><span id="h-total" class="num"></span> h disponiveis · <span id="h-semanas" class="num"></span> semanas</span>
-  </div>
-  <h3>Recorte (opcional; mesmo filtro dos radares)</h3>
-  <div class="campos">
-    <label for="i-faixa">Faixa<select id="i-faixa"><option value="">Todas</option><option value="A">A</option><option value="B">B</option><option value="C">C</option></select></label>
-    <label for="i-nuc">Núcleo<select id="i-nuc"><option value="">Todos</option><option value="1">Núcleo 1</option><option value="2">Núcleo 2</option><option value="3">Núcleo 3</option><option value="4">Cauda</option></select></label>
-    <label for="i-disc">Disciplina<select id="i-disc"></select></label>
+  <div class="horas-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+      <span style="font-size:13px;font-weight:600">Horas disponíveis por dia da semana</span>
+      <span class="pill" style="background:var(--a);color:#fff"><span id="h-sem" class="num"></span>h/sem · <span id="h-total" class="num"></span>h total · <span id="h-semanas" class="num"></span> semanas</span>
+    </div>
+    <div class="dias" id="i-dias"></div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <button class="f" id="b-mesmas-horas" title="Preenche todos os dias com o valor de segunda">Mesmas horas todos os dias</button>
+    </div>
   </div>
   <div class="acoes noprint">
-    <button class="f prim" id="b-replan" title="Recomeça hoje: tira o que já foi feito e redistribui o resto até a prova">Replanejar a partir de hoje</button>
-    <button class="f prim" id="b-pdf" title="Gera o cronograma de acordo com as seleções acima">Exportar cronograma (PDF)</button>
-    <button class="f prim" id="b-html" title="Gera um arquivo HTML interativo (abre offline) com o cronograma visual">Exportar cronograma (HTML)</button>
+    <button class="f prim btn-save" id="b-salvar-nuvem" hidden title="Salva imediatamente seu cronograma e progresso na nuvem">💾 Salvar na nuvem</button>
+    <button class="f prim btn-replan" id="b-replan" title="Recomeça hoje: tira o que já foi feito e redistribui o resto até a prova">🔄 Replanejar a partir de hoje</button>
+    <button class="f prim btn-pdf" id="b-pdf" title="Gera o cronograma de acordo com as seleções acima">📄 Exportar cronograma (PDF)</button>
+    <button class="f" id="b-html" title="Gera um arquivo HTML interativo (abre offline) com o cronograma visual">Exportar cronograma (HTML)</button>
     <button class="f" id="b-ics" hidden>.ics</button><button class="f" id="b-print" hidden>Imprimir</button><button class="f" id="b-exp" hidden>JSON</button>
-    <label class="f" style="display:inline-block;cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px">Importar progresso<input id="b-imp" type="file" accept="application/json,.json" hidden></label>
-    <label class="f" hidden style="display:inline-block;cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px">Importar materiais (materiais/indice.json)<input id="b-mat" type="file" accept="application/json,.json" hidden></label>
-    <button class="f" id="b-limpar">Apagar progresso deste cargo</button>
   </div>
+  <details class="adv-box noprint">
+    <summary>Ajustes avançados (recortes por faixa/núcleo/disciplina e backup)</summary>
+    <div style="display:grid;gap:12px">
+      <div class="campos">
+        <label for="i-faixa">Faixa<select id="i-faixa"><option value="">Todas</option><option value="A">A</option><option value="B">B</option><option value="C">C</option></select></label>
+        <label for="i-nuc">Núcleo<select id="i-nuc"><option value="">Todos</option><option value="1">Núcleo 1</option><option value="2">Núcleo 2</option><option value="3">Núcleo 3</option><option value="4">Cauda</option></select></label>
+        <label for="i-disc">Disciplina<select id="i-disc"></select></label>
+      </div>
+      <div class="acoes">
+        <label class="f" style="display:inline-block;cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px">Importar progresso<input id="b-imp" type="file" accept="application/json,.json" hidden></label>
+        <label class="f" hidden style="display:inline-block;cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px">Importar materiais (materiais/indice.json)<input id="b-mat" type="file" accept="application/json,.json" hidden></label>
+        <button class="f" id="b-limpar">Apagar progresso deste cargo</button>
+      </div>
+      <div id="hist-wrap" hidden style="display:grid;gap:6px;border-top:1px solid var(--line);padding-top:10px">
+        <span class="eyebrow">Histórico de alterações de rotina</span>
+        <div id="hist-planos" class="note"></div>
+      </div>
+    </div>
+  </details>
   <div class="note" id="salvo" aria-live="polite"></div>
   <div id="saida-txt" class="panel" hidden><h3 id="saida-tit"></h3><div class="note">Este ambiente não permite baixar arquivos: copie o texto e salve num arquivo com o nome indicado.</div><textarea id="saida-area" rows="8" readonly style="width:100%;font-family:var(--f-mono);font-size:12px"></textarea><div class="acoes"><button class="f prim" id="saida-copiar">Copiar texto</button><button class="f" id="saida-fechar">Fechar</button></div></div>
 </section>
+
+<section class="panel hoje-card noprint" id="estudar-hoje" aria-label="Estudar hoje"></section>
 
 <section class="panel noprint" id="vista-p" aria-label="Forma de exibição"><div class="acoes"><span class="eyebrow" style="align-self:center">Exibição</span><button class="f prim" id="v-vis" aria-pressed="true">Visual interativo</button><button class="f" id="v-lista" aria-pressed="false">Lista clássica</button></div></section>
 
@@ -141,7 +242,7 @@ __VISUAL_CSS__
 
 <section class="panel" id="crono-p">
   <h2>3. Cronograma semana a semana</h2>
-  <div class="legenda"><span class="pill t-teoria">teoria</span><span class="pill t-questoes">questões</span><span class="pill t-revisao">revisão</span><span class="pill t-simulado">simulado</span><span class="pill t-discursiva">discursiva</span><span>· marque o quadrado quando terminar; abra “Como estudar” para ver a técnica recomendada por assunto. “Treinar” abre questões com a página do caderno (p. N).</span></div>
+  <div class="legenda"><span class="pill t-teoria">TEORIA</span><span class="pill t-questoes">QUESTÕES</span><span class="pill t-revisao">REVISÃO</span><span class="pill t-simulado">SIMULADO</span><span class="pill t-discursiva">DISCURSIVA</span><span>· marque o quadrado quando terminar; abra “Como estudar” para ver a técnica recomendada por assunto.</span></div>
   <div id="crono"></div>
 </section>
 
@@ -159,9 +260,63 @@ __VISUAL_CSS__
 </section>
 </div>
 
+<details class="panel noprint" id="ranking-aluno-box">
+  <summary style="cursor:pointer;font-weight:600;font-size:15px">Meu ranking de erros e acertos por assunto</summary>
+  <div class="note" style="margin:6px 0 8px">Ordenado dos assuntos com menor aproveitamento para os de maior domínio. Assuntos abaixo de <span id="lim-rank">70</span>% recebem reforço automático no cronograma.</div>
+  <div class="scroll"><table id="ranking-aluno"></table></div>
+</details>
+</div>
+
 <footer>
-  <div><b>Serviço independente de preparação, sem vínculo com a FGV, o Cebraspe, a Fundação Aroeira, a SES-TO ou a Polícia Civil. Estimativa probabilística, nunca garantia.</b> Seu progresso, acertos e materiais ficam só neste navegador (e nos arquivos que você exportar); nada é enviado. Em janela privada o navegador pode não guardar: exporte o JSON. Gerado em <span id="gerado"></span>.</div>
+  <div><b>© 2026 Professor Aglimar Guedes</b> · <a href="https://instagram.com/aglimar.guedes" target="_blank" rel="noopener">@aglimar.guedes</a> — Metodologia e curadoria própria.</div>
+  <div><b>Serviço independente de preparação, sem vínculo com as bancas (FGV, Cebraspe e demais) ou com a Polícia Civil. Estimativa probabilística, nunca garantia.</b> dezembro/2026.<span id="gerado" hidden></span></div>
 </footer>
+</div>
+
+<div id="caderno-modal" class="noprint" hidden style="position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:12px">
+  <div class="panel" style="max-width:900px;width:100%;max-height:94vh;overflow:auto;gap:14px">
+    <div style="position:sticky;top:0;background:var(--panel);padding-bottom:10px;border-bottom:1px solid var(--line);z-index:2">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+        <div><span class="eyebrow">Caderno compilado do assunto</span><h3 id="cad-tit" style="margin:2px 0 0;font-size:16px"></h3></div>
+        <button type="button" class="f" id="cad-fechar">✕ Fechar</button>
+      </div>
+      <div class="cad-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <span id="cad-cont" class="pill">Respondidas: 0/0</span>
+          <button type="button" class="f" id="cad-so-erros" hidden style="padding:3px 10px;font-size:12px">Mostrar só as que errei</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <span id="cad-timer-txt" class="pill num">⏱ 00:00</span>
+          <button type="button" class="f prim" id="cad-timer-btn" style="padding:3px 10px;font-size:12px">▶ Iniciar</button>
+        </div>
+      </div>
+    </div>
+    <div id="cad-msg" class="note"></div>
+    <div id="cad-lista" style="display:grid;gap:18px"></div>
+    <div id="cad-rodape" style="border-top:1px solid var(--line);padding-top:12px;display:grid;gap:10px">
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button type="button" class="f prim" id="cad-conferir">✔ Conferir gabarito e salvar acertos</button>
+        <button type="button" class="f" id="cad-refazer-erros" hidden>🔁 Refazer só as que errei</button>
+        <span id="cad-placar" class="note"></span>
+      </div>
+      <div id="cad-gabarito" hidden class="panel" style="padding:12px;background:var(--chip)"></div>
+    </div>
+  </div>
+</div>
+
+<div id="q-modal" class="noprint" hidden style="position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:16px">
+  <div class="panel" style="max-width:780px;width:100%;max-height:92vh;overflow:auto;position:relative;gap:12px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+      <div><span class="eyebrow">Questão da base</span><h3 id="q-modal-tit" style="margin:2px 0 0;font-size:15px"></h3></div>
+      <button type="button" class="f" id="q-modal-fechar" aria-label="Fechar">✕ Fechar</button>
+    </div>
+    <div id="q-modal-msg" class="note"></div>
+    <img id="q-modal-img" alt="Captura da questão" hidden style="width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <button type="button" class="f prim" id="q-modal-gab-btn">Mostrar gabarito</button>
+      <span id="q-modal-gab" class="pill" hidden></span>
+    </div>
+  </div>
 </div>
 
 <script type="application/json" id="dados">__DADOS__</script>
@@ -177,7 +332,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const Q4 = h => Math.round(h * 4), H = q => q / 4;
 const fh = q => { const h = Math.floor(q/4), m = (q%4)*15; return h + 'h' + (m ? String(m).padStart(2,'0') : ''); };
 const DIAS = ['seg','ter','qua','qui','sex','sáb','dom'];
-const TIPO = {teoria:'teoria', questoes:'questões', revisao:'revisão', simulado:'simulado', discursiva:'discursiva'};
+const TIPO = {teoria:'TEORIA', questoes:'QUESTÕES', revisao:'REVISÃO', simulado:'SIMULADO', discursiva:'DISCURSIVA'};
 const NUCT = n => n === 4 ? 'Cauda' : 'N' + n;
 const ordenarFora = (itens, nomes) => itens.slice().sort((a, b) =>
   a.nuc - b.nuc ||
@@ -225,7 +380,9 @@ const ler = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); }
 const gravar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch(e) { return false; } };
 function padrao(cargo){
   const c = D.cargos[cargo];
-  return {cargo, cen: c.padrao, banca: PR.banca_padrao, faixa: '', nuc: '', disc: '', inicio: hoje(), prova: addD(hoje(), PR.data_prova_padrao_dias),
+  const cenCeb = cargo === 'oi' ? 'CEBRASPE_OI' : 'CEBRASPE';
+  const cen0 = (PR.banca_padrao === 'Cebraspe' && c.cen[cenCeb]) ? cenCeb : c.padrao;
+  return {cargo, cen: cen0, banca: PR.banca_padrao, faixa: '', nuc: '', disc: '', inicio: hoje(), prova: addD(hoje(), PR.data_prova_padrao_dias),
           prova_hipotese: true, horas: PR.horas_por_dia_padrao.slice(), hora: PR.hora_inicio_padrao, estados: {}, acertos: {}, feitos: {}};
 }
 let E = padrao(Object.keys(D.cargos)[0]);
@@ -691,7 +848,9 @@ function replanejar(P){
 // ---------- hash (mesmas chaves dos radares + cargo) ----------
 function lerHash(){
   const u = new URLSearchParams(location.hash.replace(/^#/, ''));
-  const cargo = D.cargos[u.get('cargo')] ? u.get('cargo') : (D.cargos[E.cargo] ? E.cargo : Object.keys(D.cargos)[0]);
+  let cargoCad = null;
+  try { const s = JSON.parse(localStorage.getItem('pcto_cloud_session_v1') || 'null'); cargoCad = s && s.user && s.user.user_metadata && s.user.user_metadata.cargo; } catch(e) {}
+  const cargo = (cargoCad && D.cargos[cargoCad]) ? cargoCad : (D.cargos[u.get('cargo')] ? u.get('cargo') : (D.cargos[E.cargo] ? E.cargo : Object.keys(D.cargos)[0]));
   const f = {};
   carregarCargo(cargo);
   if (u.has('cenario') && D.cargos[cargo].cen[u.get('cenario')]) f.cen = u.get('cenario');
@@ -714,7 +873,14 @@ function gravarHash(){
 let ULT = null, HASH_PROPRIO = '';
 function sincEntradas(){
   const cg = D.cargos[E.cargo], v = (id, x) => { const el = document.getElementById(id); if (el.value !== String(x)) el.value = x; };
-  document.getElementById('i-cen').innerHTML = cg.vistas.filter(x => cg.cen[x.id] && x.cor !== 'to').map(x => '<option value="'+esc(x.id)+'">'+esc(x.rotulo)+'</option>').join('');
+  const pref = E.banca === 'FGV' ? 'FGV' : 'CEBRASPE';
+  const vistasBanca = cg.vistas.filter(x => cg.cen[x.id] && x.cor !== 'to' && x.id.startsWith(pref));
+  const vistasExibir = vistasBanca.length ? vistasBanca : cg.vistas.filter(x => cg.cen[x.id] && x.cor !== 'to');
+  if (!vistasExibir.some(x => x.id === E.cen) && vistasExibir.length) E.cen = vistasExibir[0].id;
+  document.getElementById('i-cen').innerHTML = vistasExibir.map(x => {
+    const rot = (x.id === 'CEBRASPE' || x.id === 'CEBRASPE_OI') ? 'Cebraspe PC-TO 2026' : x.rotulo;
+    return '<option value="'+esc(x.id)+'">'+esc(rot)+'</option>';
+  }).join('');
   const discs = [...new Set(cg.cen[E.cen].itens.map(i => i[0]))].sort((a,b) => (cg.nomes[a]||a).localeCompare(cg.nomes[b]||b, 'pt-BR'));
   document.getElementById('i-disc').innerHTML = '<option value="">Todas</option>' + discs.map(d => '<option value="'+d+'">'+esc(cg.nomes[d]||d)+'</option>').join('');
   if (E.disc && !discs.includes(E.disc)) E.disc = '';
@@ -741,9 +907,10 @@ function sincEntradas(){
   document.getElementById('lk-approval').href = 'approval_os.html#' + approval.toString();
 }
 function linkQ(cg, qi){
-  const [pi, num, rec, pg] = cg.q[qi], p = cg.provas[pi], pt = p[2].find(x => num >= x[0] && num <= x[1]);
+  const [pi, num, rec, pg, gab, hasImg] = cg.q[qi], p = cg.provas[pi], pid = p[3] || '', pt = p[2].find(x => num >= x[0] && num <= x[1]);
   const u = pt ? pt[2] + (pg ? '#page=' + pg : '') : '';
-  return '<li><span class="tag">'+esc(p[0])+'</span> '+(u ? '<a href="'+esc(u)+'" target="_blank" rel="noopener">Q'+num+(pg ? ' · p. '+pg : '')+'</a>' : 'Q'+num)+' '+esc(rec)+'</li>';
+  const btn = (hasImg && D.cloud && D.cloud.url) ? ' <button type="button" class="f btn-ver-q" data-pid="'+esc(pid)+'" data-num="'+num+'" data-gab="'+esc(gab || '')+'" data-tit="'+esc(p[0]+' · Q'+num+(pg ? ' · p. '+pg : '')+' — '+rec)+'" style="padding:2px 8px;font-size:11px">📷 Ver questão</button>' : '';
+  return '<li><span class="tag">'+esc(p[0])+'</span> '+(u ? '<a href="'+esc(u)+'" target="_blank" rel="noopener">Q'+num+(pg ? ' · p. '+pg : '')+'</a>' : 'Q'+num)+' '+esc(rec)+btn+'</li>';
 }
 function renderResumo(P){
   const cg = D.cargos[E.cargo], el = document.getElementById('resumo');
@@ -807,10 +974,33 @@ function renderCrono(P){
               + (b.key ? '<b>'+esc(b.sub)+'</b> <span class="note">'+esc(cg.nomes[b.disc]||b.disc)+'</span> <span class="nuc n'+b.nuc+'">'+NUCT(b.nuc)+'</span>'+(b.atraso ? ' <span class="note">(+'+b.atraso+' d)</span>' : '') : esc(b.rot))
               + metodo
               + (ms.length ? '<div class="note">Material: '+ms.map(m => '<a href="../'+esc(m)+'" target="_blank" rel="noopener">'+esc(m.split('/').pop())+'</a>').join(' · ')+'</div>' : '')
-              + (t && t.rec.length && b.tipo !== 'teoria' ? '<details class="tr"><summary>treinar: '+t.rec.length+' questões da base</summary><ol>'+t.rec.map(i => linkQ(cg, i)).join('')+'</ol></details>' : '')
+              + (t && t.rec.length && b.tipo !== 'teoria' ? '<div style="margin-top:4px"><button type="button" class="f prim btn-caderno" data-key="'+esc(b.key)+'" data-min="'+((b.q||0)*15)+'" style="padding:3px 10px;font-size:12px">📝 Abrir caderno de questões ('+t.rec.length+')</button></div><details class="tr"><summary>ver lista individual: '+t.rec.length+' questões da base</summary><ol>'+t.rec.map(i => linkQ(cg, i)).join('')+'</ol></details>' : '')
               + '</div><span class="num note">'+fh(b.q)+'</span></div>'; }).join('') || '<span class="note">livre</span>')
         + '</div></div>').join('') + '</details>'; }).join('');
   el.querySelectorAll('input[type=checkbox]').forEach(x => x.addEventListener('change', e => { if (e.target.checked) E.feitos[e.target.dataset.id] = 1; else delete E.feitos[e.target.dataset.id]; salvar(); e.target.closest('.bl').classList.toggle('feito', e.target.checked); renderResumo(ULT); }));
+}
+function renderRankingAluno(){
+  const tb = document.getElementById('ranking-aluno');
+  if (!tb) return;
+  const limEl = document.getElementById('lim-rank');
+  if (limEl) limEl.textContent = PR.reforco_fraco.acerto_limite;
+  const cg = D.cargos[E.cargo], L = [];
+  (cg.ass[E.banca] || []).forEach(a => {
+    const k = a[0] + '|' + a[1], v = E.acertos[k];
+    if (v !== '' && v != null && !isNaN(Number(v))) L.push({k, disc: cg.nomes[a[0]] || a[0], sub: a[1], pct: Number(v), rec: (a[6] || []).length});
+  });
+  L.sort((a, b) => a.pct - b.pct);
+  if (!L.length) {
+    tb.innerHTML = '<tbody><tr><td class="note">Nenhum assunto com acertos registrados ainda. Resolva um Caderno de Questões ou preencha o campo "Acerto %" na Lista clássica.</td></tr></tbody>';
+    return;
+  }
+  const lim = PR.reforco_fraco.acerto_limite;
+  tb.innerHTML = '<thead><tr><th>#</th><th>Assunto</th><th>Disciplina</th><th class="n">Acerto %</th><th>Situação</th><th>Ação</th></tr></thead><tbody>'
+    + L.map((x, i) => {
+      const sit = x.pct < lim ? '<span class="pill t-questoes">Reforço automático ativo</span>' : (x.pct < 85 ? '<span class="pill t-revisao">Em consolidação</span>' : '<span class="pill t-teoria">Dominado</span>');
+      const acao = x.rec ? '<button type="button" class="f btn-caderno" data-key="'+esc(x.k)+'" style="padding:2px 8px;font-size:11px">📝 Caderno ('+x.rec+')</button>' : '–';
+      return '<tr><td class="num">'+(i+1)+'</td><td><b>'+esc(x.sub)+'</b></td><td class="note">'+esc(x.disc)+'</td><td class="n"><b>'+x.pct+'%</b></td><td>'+sit+'</td><td>'+acao+'</td></tr>';
+    }).join('') + '</tbody>';
 }
 function renderAss(P){
   const cg = D.cargos[E.cargo], q = document.getElementById('a-busca').value.trim().toLowerCase();
@@ -862,7 +1052,15 @@ const HK_VIS = {
   getFeito: id => !!E.feitos[id], setFeito: (id, v) => { if (v) E.feitos[id] = 1; else delete E.feitos[id]; salvar(); },
   getAcerto: k => E.acertos[k] === undefined ? '' : E.acertos[k],
   setAcerto: (k, v) => { if (v === '') delete E.acertos[k]; else E.acertos[k] = v; render(); },
-  acertoReplana: true, estado: VST
+  acertoReplana: true, estado: VST,
+  treinarHtml: b => {
+    if (!b.k || b.t !== 'questoes' || !ULT) return '';
+    const t = ULT.tarefas.find(x => x.key === b.k);
+    if (!t || !t.rec || !t.rec.length) return '';
+    const cg = D.cargos[E.cargo];
+    return '<div style="margin-top:6px"><button type="button" class="f prim btn-caderno" data-key="'+esc(b.k)+'" data-min="'+((b.q||0)*15)+'" style="padding:3px 10px;font-size:12px">📝 Abrir caderno de questões ('+t.rec.length+')</button></div>'
+      + '<details class="metodo"><summary>Ver lista individual ('+t.rec.length+')</summary><ol style="margin:6px 0 0;padding-left:18px;font-size:12px">' + t.rec.map(i => linkQ(cg, i)).join('') + '</ol></details>';
+  }
 };
 function renderVis(P){
   const root = document.getElementById('vis-root');
@@ -900,12 +1098,94 @@ function aplicarVista(){
   bv.classList.toggle('prim', v); bl.classList.toggle('prim', !v); bv.setAttribute('aria-pressed', v); bl.setAttribute('aria-pressed', !v);
 }
 
+function renderHoje(P){
+  const el = document.getElementById('estudar-hoje');
+  if (!el) return;
+  const hj = hoje();
+  const n1 = P.blocos.filter(b => b.nuc === 1);
+  const n1Feitos = n1.filter(b => E.feitos[b.id]).length;
+  const pctN1 = n1.length ? Math.round(n1Feitos * 100 / n1.length) : 0;
+  const totFeitos = P.blocos.filter(b => E.feitos[b.id]).length;
+  const pctTot = P.blocos.length ? Math.round(totFeitos * 100 / P.blocos.length) : 0;
+  const fbr = s => s.split('-').reverse().join('/');
+  let dia = P.dias.find(d => d.data === hj && d.blocos.length);
+  let lbl = 'Estudar hoje (' + fbr(hj) + ')';
+  if (!dia) {
+    dia = P.dias.find(d => d.data >= hj && d.blocos.length);
+    if (dia) lbl = 'Próximo dia de estudo (' + fbr(dia.data) + ')';
+  }
+  let h = '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2 style="margin:0">★ ' + lbl + '</h2><span class="note num">Núcleo 1: <b>' + pctN1 + '%</b> · Plano total: <b>' + pctTot + '%</b> (' + totFeitos + '/' + P.blocos.length + ' blocos)</span></div>';
+  h += '<div class="hoje-prog"><i style="width:' + pctTot + '%"></i></div>';
+  if (!dia || !dia.blocos.length) {
+    h += '<div class="note">Nenhum bloco pendente para os próximos dias.</div>';
+  } else {
+    const tmap = new Map(P.tarefas.map(t => [t.key, t])), cg = D.cargos[E.cargo];
+    h += '<div class="hoje-list">' + dia.blocos.map(b => {
+      const ok = !!E.feitos[b.id];
+      const tit = b.key ? ((cg.nomes[b.disc] || b.disc) + ' · ' + b.sub) : (b.tipo === 'simulado' ? 'Simulado completo' : 'Discursiva / redação');
+      const tec = b.protocolos && b.protocolos.length ? (' · ' + (b.protocolos[0].nome || b.protocolos[0].name || '')) : '';
+      const t = b.key ? tmap.get(b.key) : null;
+      const tr = (b.tipo === 'questoes' && t && t.rec && t.rec.length)
+        ? '<div style="margin:6px 0 0 24px"><button type="button" class="f prim btn-caderno" data-key="'+esc(b.key)+'" data-min="'+((b.q||0)*15)+'" style="padding:3px 10px;font-size:12px">📝 Abrir caderno de questões ('+t.rec.length+')</button></div>'
+          + '<details class="tr" style="margin:4px 0 0 24px"><summary>Ver lista individual ('+t.rec.length+')</summary><ol>' + t.rec.map(i => linkQ(cg, i)).join('') + '</ol></details>'
+        : '';
+      return '<div class="hoje-item' + (ok ? ' feito' : '') + '" style="display:block"><label style="display:flex;align-items:center;gap:10px;cursor:pointer"><input type="checkbox" data-hj="' + esc(b.id) + '"' + (ok ? ' checked' : '') + '><span style="flex:1"><span class="pill t-' + b.tipo + '">' + (TIPO[b.tipo] || b.tipo.toUpperCase()) + '</span> <b>' + esc(tit) + '</b><span class="note">' + esc(tec) + '</span></span><span class="num">' + fh(b.q) + '</span></label>' + tr + '</div>';
+    }).join('') + '</div>';
+  }
+  el.innerHTML = h;
+  el.querySelectorAll('input[data-hj]').forEach(cb => cb.addEventListener('change', () => {
+    if (cb.checked) E.feitos[cb.dataset.hj] = true; else delete E.feitos[cb.dataset.hj];
+    render();
+  }));
+}
+function renderResumoRadar(){
+  const el = document.getElementById('resumo-radar-body');
+  if (!el) return;
+  const cg = D.cargos[E.cargo], rr = cg.resumo_radar;
+  if (!rr) { el.innerHTML = '<div class="note">Resumo indisponível.</div>'; return; }
+  const infoBanca = (rr.por_banca && rr.por_banca[E.banca]) || {provas: rr.n_provas, questoes: rr.n_questoes};
+  const cen = cg.cen[E.cen] || {};
+  const nomeCargo = (cg.titulo || '').replace(/^Radar\s+/i, '').replace(/\s+2026$/, '');
+  const detBanca = (rr.provas_detalhe || []).filter(x => x.banca === E.banca);
+  let fontesHtml = '';
+  if (detBanca.length) {
+    const porUf = new Map();
+    detBanca.forEach(x => { const u = x.uf || 'OUT'; if (!porUf.has(u)) porUf.set(u, []); porUf.get(u).push(x); });
+    const ufNome = {AC:'Acre',AL:'Alagoas',AM:'Amazonas',AP:'Amapá',BA:'Bahia',CE:'Ceará',DF:'Distrito Federal',ES:'Espírito Santo',GO:'Goiás',MA:'Maranhão',MG:'Minas Gerais',MS:'Mato Grosso do Sul',MT:'Mato Grosso',PA:'Pará',PB:'Paraíba',PE:'Pernambuco',PI:'Piauí',PR:'Paraná',RJ:'Rio de Janeiro',RN:'Rio Grande do Norte',RO:'Rondônia',RR:'Roraima',RS:'Rio Grande do Sul',SC:'Santa Catarina',SE:'Sergipe',SP:'São Paulo',TO:'Tocantins'};
+    fontesHtml = '<div style="display:grid;gap:6px">'
+      + '<div><b>Fontes oficiais analisadas (' + esc(E.banca) + ' · ' + porUf.size + ' estados):</b></div>'
+      + '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:6px">'
+      + [...porUf.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([uf, ls]) => {
+          const itens = ls.slice().sort((a, b) => (b.ano - a.ano) || a.cargo.localeCompare(b.cargo, 'pt-BR')).map(x => esc(x.cargo) + (x.ano ? ' ' + x.ano : '')).join(' · ');
+          return '<div style="padding:6px 10px;border-radius:8px;background:var(--chip);border:1px solid var(--line);font-size:12.5px"><span class="tag" style="margin-right:6px;font-weight:700;color:var(--a)">' + esc(uf) + '</span><b>' + esc(ufNome[uf] || uf) + ':</b> <span class="note">' + itens + '</span></div>';
+        }).join('')
+      + '</div><div class="note">Estimativa probabilística baseada em editais e cadernos oficiais; sem vínculo com bancas ou órgãos.</div></div>';
+  } else {
+    const fontesBanca = (rr.provas_nomes || []).filter(s => s.startsWith(E.banca + ' · '));
+    const fontesExibir = fontesBanca.length ? fontesBanca : (rr.provas_nomes || []);
+    fontesHtml = '<div class="note"><b>Fontes oficiais analisadas (' + esc(E.banca) + ' · ' + esc(nomeCargo) + '):</b> ' + esc(fontesExibir.join(' · ')) + '. Estimativa probabilística baseada em editais e cadernos oficiais; sem vínculo com bancas ou órgãos.</div>';
+  }
+  el.innerHTML =
+    '<div class="stats">' +
+      '<div class="stat" style="border-top:3px solid var(--a);background:color-mix(in srgb,var(--a) 6%,var(--panel))"><span class="eyebrow">📄 Provas analisadas (' + esc(E.banca) + ')</span><b>' + infoBanca.provas + '</b><span class="note">Cargo: <span style="font-weight:600">' + esc(nomeCargo) + '</span> · banca <span style="font-weight:600">' + esc(E.banca) + '</span></span></div>' +
+      '<div class="stat" style="border-top:3px solid var(--good);background:color-mix(in srgb,var(--good) 6%,var(--panel))"><span class="eyebrow">📊 Questões na base (' + esc(E.banca) + ')</span><b>' + Number(infoBanca.questoes || 0).toLocaleString('pt-BR') + '</b><span class="note">Questões lidas e classificadas da banca ' + esc(E.banca) + '</span></div>' +
+      '<div class="stat" style="border-top:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 6%,var(--panel))"><span class="eyebrow">🎯 Cenário ativo</span><b>' + esc(cen.nome || E.cen) + '</b><span class="note">' + (cen.total || cg.total) + ' questões previstas</span></div>' +
+    '</div>' +
+    '<div><b>1. Como as horas são divididas:</b> o tempo semanal é distribuído proporcionalmente às questões esperadas de cada disciplina no cenário escolhido (priorizando disciplinas de Faixa A).</div>' +
+    '<div><b>2. Por que estudar nessa ordem (Regra de Pareto):</b> dentro de cada disciplina, os assuntos são ordenados pelo índice de incidência histórica da banca <span style="font-weight:600">' + esc(E.banca) + '</span> (recência × cargo). O <b>Núcleo 1</b> concentra os primeiros 50% do peso da banca, seguido dos Núcleos 2 (até 66,7%), 3 (até 80%) e Cauda.</div>' +
+    '<div><b>3. Revisões e reforço:</b> após concluir a teoria, o sistema agenda revisões espaçadas (+1, +7 e +30 dias) e aumenta a carga horária automaticamente nos assuntos em que seu acerto ficar abaixo de ' + PR.reforco_fraco.acerto_limite + '%.</div>' +
+    fontesHtml;
+}
 function render(){
   if (D.cargos[E.cargo].cen[E.cen] && D.cargos[E.cargo].vistas.find(v => v.id === E.cen).cor === 'to') E.cen = D.cargos[E.cargo].padrao;
   gravarHash(); sincEntradas(); salvar();
   ULT = planejar(E);
   aplicarVista();
+  renderResumoRadar();
+  renderHoje(ULT);
+  renderRankingAluno();
   if (VISTA === 'visual') renderVis(ULT); else { renderResumo(ULT); renderCrono(ULT); renderProtocolos(ULT); renderAss(ULT); }
+  if (window.CLOUD_SYNC) window.CLOUD_SYNC.agendar(ULT);
 }
 
 // ---------- eventos ----------
@@ -913,7 +1193,13 @@ const on = (id, ev, fn) => document.getElementById(id).addEventListener(ev, fn);
 document.getElementById('i-cargo').innerHTML = Object.values(D.cargos).map(c => '<option value="'+c.id+'">'+esc(c.titulo.replace('Radar ','').replace(' 2026',''))+'</option>').join('');
 on('i-cargo', 'change', e => { carregarCargo(e.target.value, {faixa: '', nuc: '', disc: ''}); render(); });
 on('i-cen', 'change', e => { E.cen = e.target.value; render(); });
-on('i-banca', 'change', e => { E.banca = e.target.value; render(); });
+on('i-banca', 'change', e => {
+  E.banca = e.target.value;
+  const cg = D.cargos[E.cargo], cCeb = E.cargo === 'oi' ? 'CEBRASPE_OI' : 'CEBRASPE', cFgv = E.cargo === 'oi' ? 'FGV_GERAL_OI' : 'FGV_GERAL';
+  if (E.banca === 'Cebraspe' && cg.cen[cCeb]) E.cen = cCeb;
+  else if (E.banca === 'FGV' && cg.cen[cFgv]) E.cen = cFgv;
+  render();
+});
 on('i-ini', 'change', e => { if (e.target.value) { E.inicio = e.target.value; const dp = document.getElementById('i-dias-prova'); if (dp && E.prova) dp.value = Math.max(1, Math.round((toD(E.prova) - toD(E.inicio)) / 864e5)); } render(); });
 on('i-prova', 'change', e => { if (e.target.value) { E.prova = e.target.value; E.prova_hipotese = false; const dp = document.getElementById('i-dias-prova'); if (dp) dp.value = Math.max(1, Math.round((toD(E.prova) - toD(E.inicio)) / 864e5)); } render(); });
 on('i-dias-prova', 'change', e => { const v = +e.target.value; if (v > 0) { E.prova = addD(E.inicio, v); E.prova_hipotese = false; const ip = document.getElementById('i-prova'); if (ip) ip.value = E.prova; } render(); });
@@ -941,8 +1227,506 @@ window.addEventListener('hashchange', () => { if (location.hash !== HASH_PROPRIO
 
 document.getElementById('lim').textContent = PR.reforco_fraco.acerto_limite;
 document.getElementById('gerado').textContent = D.gerado_em;
+// Tema claro/escuro sincronizado com os radares
+(function(){
+  const root = document.documentElement, btn = document.getElementById('b-tema');
+  const setTema = t => {
+    if (t) { root.setAttribute('data-theme', t); try { localStorage.setItem('pcto_tema', t); } catch(e){} }
+    const dark = (root.getAttribute('data-theme') === 'dark') || (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme:dark)').matches);
+    if (btn) btn.textContent = dark ? '☀️ Claro' : '🌙 Escuro';
+  };
+  try { setTema(localStorage.getItem('pcto_tema') || ''); } catch(e) { setTema(''); }
+  if (btn) btn.addEventListener('click', () => {
+    const dark = (root.getAttribute('data-theme') === 'dark') || (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme:dark)').matches);
+    setTema(dark ? 'light' : 'dark');
+  });
+})();
+// Sincronização na nuvem (Supabase Auth + REST API via fetch puro, sem CDN)
+(function(){
+  const cfg = D.cloud || {};
+  if (!cfg.url || !cfg.key) return;
+  const lkRadar = document.getElementById('lk-radar-wrap');
+  if (lkRadar) lkRadar.hidden = true;
+  const bar = document.getElementById('cloud-bar');
+  if (bar) bar.hidden = false;
+  const URL_BASE = cfg.url.replace(/\/+$/, ''), KEY = cfg.key;
+  const TOK_KEY = 'pcto_cloud_session_v1';
+  let sessao = null, modoCad = false, timer = null, ultimoMarcoSig = '';
+  const st = t => { const el = document.getElementById('cloud-status'); if (el) el.textContent = t; };
+  const lerSessao = () => { try { return JSON.parse(localStorage.getItem(TOK_KEY) || 'null'); } catch(e) { return null; } };
+  const gravarSessao = s => { sessao = s; try { if (s) localStorage.setItem(TOK_KEY, JSON.stringify(s)); else localStorage.removeItem(TOK_KEY); } catch(e) {} };
+  async function api(path, opts, retry){
+    const hd = Object.assign({'apikey': KEY, 'Content-Type': 'application/json'}, opts && opts.headers || {});
+    if (sessao && sessao.access_token) hd['Authorization'] = 'Bearer ' + sessao.access_token;
+    const r = await fetch(URL_BASE + path, Object.assign({}, opts, {headers: hd}));
+    const txt = await r.text();
+    let j = null; try { j = txt ? JSON.parse(txt) : null; } catch(e) {}
+    if (r.status === 401 && !retry && sessao && sessao.refresh_token && !path.includes('/auth/v1/token')) {
+      try {
+        const rr = await fetch(URL_BASE + '/auth/v1/token?grant_type=refresh_token', {
+          method: 'POST', headers: {'apikey': KEY, 'Content-Type': 'application/json'},
+          body: JSON.stringify({refresh_token: sessao.refresh_token})
+        });
+        const rj = await rr.json();
+        if (rr.ok && rj && rj.access_token) { gravarSessao(rj); return api(path, opts, true); }
+      } catch(e2) {}
+    }
+    if (!r.ok) throw new Error((j && (j.msg || j.error_description || j.message)) || ('HTTP ' + r.status));
+    return j;
+  }
+  function atualizarUI(){
+    const logado = !!(sessao && sessao.user);
+    document.getElementById('cloud-auth-form').hidden = logado;
+    document.getElementById('cloud-user-btns').hidden = !logado;
+    const bs = document.getElementById('b-salvar-nuvem'); if (bs) bs.hidden = !logado;
+    const hw = document.getElementById('hist-wrap'); if (hw) hw.hidden = !logado;
+    const gate = document.getElementById('cloud-gate'), cont = document.getElementById('plano-conteudo');
+    if (gate) gate.hidden = logado;
+    if (cont) cont.hidden = !logado;
+    const cargoCad = logado && sessao.user.user_metadata && sessao.user.user_metadata.cargo;
+    const selCargo = document.getElementById('i-cargo');
+    if (cargoCad && D.cargos[cargoCad]) {
+      if (E.cargo !== cargoCad) { carregarCargo(cargoCad); render(); }
+      if (selCargo) { selCargo.disabled = true; selCargo.title = 'Cargo vinculado ao seu cadastro'; }
+    } else if (selCargo) {
+      selCargo.disabled = false; selCargo.title = '';
+    }
+    if (logado) st('Conectado como ' + (sessao.user.email || 'aluno') + (cargoCad ? ' (' + (cargoCad === 'delegado' ? 'Delegado' : 'Oficial Investigador') + ')' : '') + ' · sincronização automática ativa.');
+  }
+  async function carregarNuvem(){
+    if (!sessao || !sessao.user) return;
+    try {
+      const rows = await api('/rest/v1/progresso_alunos?user_id=eq.' + sessao.user.id + '&cargo=eq.' + E.cargo + '&select=estado_json,atualizado_em');
+      if (rows && rows.length && rows[0].estado_json) {
+        E = Object.assign(padrao(E.cargo), rows[0].estado_json);
+        ultimoMarcoSig = JSON.stringify([E.horas, E.prova, E.cen]);
+        render();
+        st('Progresso carregado da nuvem (' + (sessao.user.email || '') + ').');
+      }
+      await carregarHistorico();
+    } catch(e) { st('Aviso ao carregar nuvem: ' + e.message); }
+  }
+  async function carregarHistorico(){
+    const el = document.getElementById('hist-planos');
+    if (!el || !sessao || !sessao.user) return;
+    try {
+      const hs = await api('/rest/v1/historico_planos?user_id=eq.' + sessao.user.id + '&cargo=eq.' + E.cargo + '&order=criado_em.desc&limit=12&select=fase,horas_semana,data_prova,motivo,criado_em');
+      if (!hs || !hs.length) { el.textContent = 'Nenhum marco registrado ainda.'; return; }
+      el.innerHTML = '<ul style="margin:0;padding-left:18px">' + hs.map(h => '<li><b>' + esc(h.criado_em.slice(0,10).split('-').reverse().join('/')) + '</b> · ' + esc(h.fase === 'pos_edital' ? 'Pós-edital' : 'Pré-edital') + ' · <b>' + h.horas_semana + 'h/sem</b>' + (h.data_prova ? (' · prova ' + h.data_prova.split('-').reverse().join('/')) : '') + ' (' + esc(h.motivo) + ')</li>').join('') + '</ul>';
+    } catch(e) {}
+  }
+  async function enviar(P, motivoMarco){
+    if (!sessao || !sessao.user || !P) return;
+    const hSem = (E.horas || []).reduce((s, x) => s + (+x || 0), 0);
+    const acVals = Object.values(E.acertos || {}).filter(v => v !== '' && v != null).map(Number);
+    const medAc = acVals.length ? Math.round(acVals.reduce((a,b) => a+b, 0) * 10 / acVals.length) / 10 : null;
+    const feitos = Object.keys(E.estados || {}).filter(k => E.estados[k] === 'feito').length;
+    const rev = Object.keys(E.estados || {}).filter(k => E.estados[k] === 'revisao').length;
+    const totAss = (D.cargos[E.cargo].ass[E.banca] || []).length;
+    try {
+      await api('/rest/v1/progresso_alunos?on_conflict=user_id,cargo', {
+        method: 'POST',
+        headers: {'Prefer': 'resolution=merge-duplicates,return=minimal'},
+        body: JSON.stringify({
+          user_id: sessao.user.id, cargo: E.cargo, cenario: E.cen, inicio: E.inicio || null, prova: E.prova || null,
+          horas_semana: hSem, total_assuntos: totAss, assuntos_feitos: feitos, assuntos_revisao: rev,
+          media_acertos: medAc, estado_json: E, atualizado_em: new Date().toISOString()
+        })
+      });
+      const sig = JSON.stringify([E.horas, E.prova, E.cen]);
+      if (motivoMarco || (ultimoMarcoSig && sig !== ultimoMarcoSig)) {
+        ultimoMarcoSig = sig;
+        await api('/rest/v1/historico_planos', {
+          method: 'POST',
+          headers: {'Prefer': 'return=minimal'},
+          body: JSON.stringify({
+            user_id: sessao.user.id, cargo: E.cargo, fase: E.prova_hipotese ? 'pre_edital' : 'pos_edital',
+            cenario: E.cen, horas_semana: hSem, data_prova: E.prova || null,
+            motivo: motivoMarco || 'Alteração de rotina/data', snapshot_json: E
+          })
+        });
+        await carregarHistorico();
+      } else if (!ultimoMarcoSig) ultimoMarcoSig = sig;
+      st('Sincronizado na nuvem (' + new Date().toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'}) + ').');
+      const sl = document.getElementById('salvo'); if (sl) sl.textContent = 'Plano e progresso salvos na nuvem (' + new Date().toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'}) + ').';
+    } catch(e) { st('Offline / erro ao sincronizar: ' + e.message); }
+  }
+  window.CLOUD_SYNC = {
+    agendar: P => { if (!sessao || !sessao.user) return; clearTimeout(timer); timer = setTimeout(() => enviar(P), 2000); },
+    agora: () => enviar(ULT),
+    marco: m => enviar(ULT, m),
+    iniciar: () => { sessao = lerSessao(); atualizarUI(); if (sessao && sessao.user) carregarNuvem(); }
+  };
+  const bSalvar = document.getElementById('b-salvar-nuvem');
+  if (bSalvar) bSalvar.addEventListener('click', () => enviar(ULT));
+  document.getElementById('b-toggle-cad').addEventListener('click', () => {
+    modoCad = !modoCad;
+    document.querySelectorAll('.c-cad').forEach(el => el.hidden = !modoCad);
+    document.getElementById('b-entrar').textContent = modoCad ? 'Cadastrar' : 'Entrar';
+    document.getElementById('b-toggle-cad').textContent = modoCad ? 'Já tenho conta' : 'Criar conta';
+  });
+  const elTel = document.getElementById('c-telefone');
+  if (elTel) elTel.addEventListener('input', () => {
+    let d = elTel.value.replace(/\D/g, '').slice(0, 11);
+    if (d.length > 6) elTel.value = '(' + d.slice(0, 2) + ') ' + d.slice(2, d.length - 4) + '-' + d.slice(-4);
+    else if (d.length > 2) elTel.value = '(' + d.slice(0, 2) + ') ' + d.slice(2);
+    else elTel.value = d;
+  });
+  document.getElementById('b-entrar').addEventListener('click', async () => {
+    const email = document.getElementById('c-email').value.trim(), password = document.getElementById('c-senha').value;
+    if (!email || !password) return st('Preencha e-mail e senha.');
+    try {
+      if (modoCad) {
+        const nome = document.getElementById('c-nome').value.trim() || email.split('@')[0];
+        const telefoneRaw = (elTel ? elTel.value : '').replace(/\D/g, '');
+        if (telefoneRaw.length < 10) return st('Informe um WhatsApp válido com DDD (mín. 10 dígitos).');
+        const telefone = elTel.value.trim();
+        const aceita_whats = !!(document.getElementById('c-whats') && document.getElementById('c-whats').checked);
+        const turma = document.getElementById('c-turma').value.trim() || 'Geral';
+        const cargoCad = document.getElementById('c-cargo').value || 'delegado';
+        const bancaCad = document.getElementById('c-banca').value || 'Cebraspe';
+        const res = await api('/auth/v1/signup', {method: 'POST', body: JSON.stringify({email, password, data: {nome, telefone, aceita_whats, turma, cargo: cargoCad, banca: bancaCad}})});
+        if (res && res.access_token) {
+          gravarSessao(res);
+          await api('/rest/v1/perfis?on_conflict=id', {method: 'POST', headers: {'Prefer': 'resolution=merge-duplicates,return=minimal'}, body: JSON.stringify({id: res.user.id, nome, email, telefone, aceita_whats, turma, papel: 'aluno'})});
+          if (D.cargos[cargoCad]) { carregarCargo(cargoCad, {banca: bancaCad}); render(); }
+          atualizarUI(); await enviar(ULT, 'Início do plano'); await carregarHistorico();
+        } else st('Conta criada! Verifique seu e-mail se a confirmação estiver ativa e faça login.');
+      } else {
+        const res = await api('/auth/v1/token?grant_type=password', {method: 'POST', body: JSON.stringify({email, password})});
+        gravarSessao(res);
+        const meta = (res && res.user && res.user.user_metadata) || {};
+        if (meta.cargo && D.cargos[meta.cargo]) { carregarCargo(meta.cargo, meta.banca ? {banca: meta.banca} : undefined); render(); }
+        atualizarUI(); await carregarNuvem();
+      }
+    } catch(e) { st('Erro no acesso: ' + e.message); }
+  });
+  document.getElementById('b-esqueci').addEventListener('click', async () => {
+    const email = document.getElementById('c-email').value.trim();
+    if (!email) return st('Digite seu e-mail para receber o link de redefinição.');
+    try { await api('/auth/v1/recover', {method: 'POST', body: JSON.stringify({email})}); st('Link de redefinição enviado para ' + email + '.'); }
+    catch(e) { st('Erro ao recuperar senha: ' + e.message); }
+  });
+  document.getElementById('b-sair').addEventListener('click', () => { gravarSessao(null); atualizarUI(); st('Desconectado. Entre novamente para acessar o planejador.'); });
+  document.getElementById('b-marco').addEventListener('click', () => { const m = prompt('Descrição do marco (ex.: Virada pós-edital):', 'Marco do plano'); if (m) enviar(ULT, m); });
+})();
+
 lerHash(); render();
+if (window.CLOUD_SYNC && window.CLOUD_SYNC.iniciar) window.CLOUD_SYNC.iniciar();
 window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ordenarFora, agruparNucleos, protocolosAssociados, ics, pdfBytes, montarPDF, snapshotVisual, docHTML, renderVis, vista: v => { VISTA = v; render(); }, replanejar, render, padrao, carregarCargo, lerHash, ultimo: () => ULT, hoje, addD};
+
+// Caderno compilado de questoes por assunto + integracao automatica com Acerto %
+(function(){
+  const modal = document.getElementById('caderno-modal');
+  if (!modal) return;
+  const tit = document.getElementById('cad-tit'), msg = document.getElementById('cad-msg');
+  const lista = document.getElementById('cad-lista'), placar = document.getElementById('cad-placar'), gabBox = document.getElementById('cad-gabarito');
+  const contEl = document.getElementById('cad-cont'), soErrosBtn = document.getElementById('cad-so-erros'), refazerBtn = document.getElementById('cad-refazer-erros');
+  const timerTxt = document.getElementById('cad-timer-txt'), timerBtn = document.getElementById('cad-timer-btn');
+  let atual = null, textosCache = {}, urlsCache = {};
+  let timerId = null, timerRodando = false, timerFase = 'res', blocoMin = 0, resRest = 0, revRest = 0, segGastos = 0, jaConferido = false, filtrandoErros = false;
+
+  const fmtMMSS = s => {
+    const neg = s < 0, a = Math.abs(Math.round(s)), m = Math.floor(a / 60), r = a % 60;
+    return (neg ? '-' : '') + String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+  };
+  const atualizarTimerUI = () => {
+    if (!timerTxt) return;
+    if (blocoMin > 0) {
+      if (timerFase === 'res') {
+        const revMin = Math.max(1, Math.round(revRest / 60));
+        timerTxt.textContent = (resRest >= 0 ? '⏱ Resolução: ' + fmtMMSS(resRest) : '⏰ Tempo esgotado (' + fmtMMSS(resRest) + ')') + ' · +' + revMin + 'm revisão';
+        timerTxt.className = 'pill num ' + (resRest <= 0 ? 't-questoes' : '');
+      } else {
+        timerTxt.textContent = '🔍 Revisão dos erros: ' + fmtMMSS(revRest);
+        timerTxt.className = 'pill num ' + (revRest <= 0 ? 't-questoes' : 't-revisao');
+      }
+    } else {
+      timerTxt.textContent = '⏱ ' + fmtMMSS(segGastos);
+      timerTxt.className = 'pill num';
+    }
+    if (timerBtn) timerBtn.textContent = timerRodando ? '⏸ Pausar' : '▶ Iniciar';
+  };
+  const pararTimer = () => { if (timerId) { clearInterval(timerId); timerId = null; } timerRodando = false; atualizarTimerUI(); };
+  const iniciarTimer = () => {
+    if (timerRodando) return;
+    timerRodando = true;
+    timerId = setInterval(() => {
+      if (timerFase === 'res') {
+        segGastos++;
+        if (blocoMin > 0) resRest--;
+      } else if (blocoMin > 0 && revRest > 0) {
+        revRest--;
+      }
+      atualizarTimerUI();
+    }, 1000);
+    atualizarTimerUI();
+  };
+  const resetTimer = mins => {
+    pararTimer();
+    blocoMin = mins > 0 ? mins : 0;
+    timerFase = 'res'; segGastos = 0; jaConferido = false;
+    if (blocoMin > 0) {
+      const resMin = Math.max(1, Math.round(blocoMin * 2 / 3));
+      resRest = resMin * 60;
+      revRest = Math.max(60, (blocoMin - resMin) * 60);
+    } else { resRest = 0; revRest = 0; }
+    atualizarTimerUI();
+  };
+  if (timerBtn) timerBtn.addEventListener('click', () => { if (timerRodando) pararTimer(); else iniciarTimer(); });
+  const atualizarContador = () => {
+    if (!atual || !contEl) return;
+    const r = atual.itens.filter(x => !!x.resp).length;
+    contEl.textContent = 'Respondidas: ' + r + '/' + atual.itens.length;
+  };
+  const fecharModal = () => { pararTimer(); modal.hidden = true; lista.innerHTML = ''; };
+  document.getElementById('cad-fechar').addEventListener('click', fecharModal);
+  modal.addEventListener('click', e => { if (e.target === modal) fecharModal(); });
+
+  async function assinarLote(paths){
+    const cfg = D.cloud || {};
+    let sessao = null; try { sessao = JSON.parse(localStorage.getItem('pcto_cloud_session_v1') || 'null'); } catch(e) {}
+    if (!cfg.url || !cfg.key || !sessao || !sessao.access_token || !paths.length) return {};
+    const base = cfg.url.replace(/\/+$/, '');
+    try {
+      const r = await fetch(base + '/storage/v1/object/sign/questoes', {
+        method: 'POST',
+        headers: {'apikey': cfg.key, 'Authorization': 'Bearer ' + sessao.access_token, 'Content-Type': 'application/json'},
+        body: JSON.stringify({expiresIn: 600, paths})
+      });
+      const arr = await r.json();
+      if (Array.isArray(arr)) {
+        const out = {};
+        arr.forEach(x => { if (x.path && x.signedURL) out[x.path] = x.signedURL.startsWith('http') ? x.signedURL : (base + '/storage/v1' + (x.signedURL.startsWith('/') ? '' : '/') + x.signedURL); });
+        return out;
+      }
+    } catch(e) {}
+    return {};
+  }
+
+  async function buscarTextos(itens){
+    const cfg = D.cloud || {};
+    let sessao = null; try { sessao = JSON.parse(localStorage.getItem('pcto_cloud_session_v1') || 'null'); } catch(e) {}
+    if (!cfg.url || !cfg.key || !sessao || !sessao.access_token || !itens.length) return {};
+    const base = cfg.url.replace(/\/+$/, '');
+    const pids = [...new Set(itens.map(x => x.pid).filter(Boolean))];
+    const nums = [...new Set(itens.map(x => x.num))];
+    if (!pids.length || !nums.length) return {};
+    try {
+      const q = '/rest/v1/questoes_texto?prova_id=in.(' + pids.map(encodeURIComponent).join(',') + ')&numero=in.(' + nums.join(',') + ')&select=prova_id,numero,enunciado,alternativas,justificativa,tem_imagem';
+      const r = await fetch(base + q, {headers: {'apikey': cfg.key, 'Authorization': 'Bearer ' + sessao.access_token}});
+      if (!r.ok) return {};
+      const rows = await r.json();
+      const out = {};
+      if (Array.isArray(rows)) rows.forEach(x => { out[x.prova_id + '|' + x.numero] = x; });
+      return out;
+    } catch(e) { return {}; }
+  }
+
+  function renderListaCaderno(){
+    gabBox.hidden = true; gabBox.innerHTML = ''; placar.textContent = '';
+    if (soErrosBtn) { soErrosBtn.hidden = true; filtrandoErros = false; soErrosBtn.textContent = 'Mostrar só as que errei'; }
+    if (refazerBtn) refazerBtn.hidden = true;
+    atualizarContador();
+    const rowOpt = (i, L, corpoOpt, pad) => '<div class="cad-opt-row"><button type="button" class="f cad-opt" data-i="'+i+'" data-l="'+esc(L)+'"'+(pad?' style="padding:'+pad+'"':'')+'>'+corpoOpt+'</button><button type="button" class="cad-riscar" data-i="'+i+'" data-l="'+esc(L)+'" title="Riscar alternativa">✂</button></div>';
+    lista.innerHTML = atual.itens.map((q, i) => {
+      const tx = textosCache[q.pid + '|' + q.num];
+      q.just = (tx && tx.justificativa) || '';
+      let corpo = '', optsHtml = '';
+      if (tx && tx.enunciado) {
+        const alts = tx.alternativas && typeof tx.alternativas === 'object' ? Object.entries(tx.alternativas) : [];
+        if (alts.length >= 4) {
+          optsHtml = '<div style="display:grid;gap:8px">' + alts.map(([L, txtAlt]) => rowOpt(i, L, '<span class="cad-letra">'+esc(L)+'</span><span>'+esc(txtAlt)+'</span>', '')).join('') + '</div>';
+        } else if (q.fmt === 'ce') {
+          optsHtml = '<div style="display:flex;gap:10px;flex-wrap:wrap">' + rowOpt(i, 'C', '<span class="cad-letra">C</span><span>Certo</span>', '8px 16px') + rowOpt(i, 'E', '<span class="cad-letra">E</span><span>Errado</span>', '8px 16px') + '</div>';
+        } else {
+          const lets = q.fmt === 'mc4' ? ['A','B','C','D'] : ['A','B','C','D','E'];
+          optsHtml = '<div style="display:flex;gap:8px;flex-wrap:wrap">' + lets.map(L => rowOpt(i, L, '<span class="cad-letra">'+L+'</span>', '6px 14px')).join('') + '</div>';
+        }
+        corpo = '<div class="cad-enun">' + esc(tx.enunciado) + '</div>';
+        if (tx.tem_imagem && q.hasImg) {
+          corpo += '<div style="margin-top:4px"><button type="button" class="f btn-ver-q" data-pid="'+esc(q.pid)+'" data-num="'+q.num+'" data-gab="'+esc(q.gab)+'" data-tit="'+esc(q.pLabel+' · Q'+q.num)+'" style="padding:3px 10px;font-size:11px">📷 Ver recorte original (contém figura/tabela)</button></div>';
+        }
+      } else {
+        const u = urlsCache[q.objPath];
+        corpo = u
+          ? '<img src="'+esc(u)+'" alt="Questão '+q.idx+'" loading="lazy" style="width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff">'
+          : '<div class="note" style="padding:10px;border:1px dashed var(--line);border-radius:8px">Texto ainda não enviado ao banco. '+(q.pdfUrl ? '<a href="'+esc(q.pdfUrl)+'" target="_blank" rel="noopener">Abrir PDF na página '+(q.pg || '')+'</a>' : 'Referência: '+esc(q.pLabel)+' Q'+q.num)+'</div>';
+        if (q.fmt === 'ce') {
+          optsHtml = '<div style="display:flex;gap:10px;flex-wrap:wrap">' + rowOpt(i, 'C', '<span class="cad-letra">C</span><span>Certo</span>', '8px 16px') + rowOpt(i, 'E', '<span class="cad-letra">E</span><span>Errado</span>', '8px 16px') + '</div>';
+        } else {
+          const lets = q.fmt === 'mc4' ? ['A','B','C','D'] : ['A','B','C','D','E'];
+          optsHtml = '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span class="note">Sua resposta:</span>' + lets.map(L => rowOpt(i, L, '<span class="cad-letra">'+L+'</span>', '6px 14px')).join('') + '</div>';
+        }
+      }
+      return '<div class="cad-q" data-qi="'+i+'">'
+        + '<div class="cad-q-hd"><span class="cad-num">Questão '+q.idx+' de '+atual.itens.length+'</span><span class="tag">'+esc(q.pLabel)+' · Q'+q.num+(q.pg ? ' · p. '+q.pg : '')+'</span></div>'
+        + corpo + optsHtml
+        + '<div class="cad-res note"></div>'
+        + '</div>';
+    }).join('');
+  }
+
+  document.addEventListener('click', async e => {
+    const btn = e.target.closest('.btn-caderno');
+    if (!btn || !ULT) return;
+    const key = btn.dataset.key, t = ULT.tarefas.find(x => x.key === key);
+    if (!t || !t.rec || !t.rec.length) return;
+    const cg = D.cargos[E.cargo], mins = +(btn.dataset.min || 0);
+    atual = {key, itens: t.rec.map((qi, idx) => {
+      const [pi, num, rec, pg, gab, hasImg] = cg.q[qi], p = cg.provas[pi], pid = p[3] || '', fmt = p[4] || 'mc5';
+      const pt = p[2].find(x => num >= x[0] && num <= x[1]);
+      const pdfUrl = pt ? pt[2] + (pg ? '#page=' + pg : '') : '';
+      const objPath = pid + '/q' + String(num).padStart(3, '0') + '.png';
+      return {idx: idx + 1, pid, fmt, pLabel: p[0], num, rec, pg, gab: String(gab || '').trim().toUpperCase(), hasImg: !!hasImg, pdfUrl, objPath, resp: ''};
+    })};
+    tit.textContent = (cg.nomes[t.disc] || t.disc) + ' · ' + t.sub + ' (' + atual.itens.length + ' questões)';
+    resetTimer(mins);
+    gabBox.hidden = true; gabBox.innerHTML = ''; placar.textContent = '';
+    msg.textContent = 'Carregando questões do caderno...';
+    lista.innerHTML = '';
+    modal.hidden = false;
+
+    textosCache = await buscarTextos(atual.itens);
+    const faltaTextoPaths = [...new Set(atual.itens.filter(x => !textosCache[x.pid + '|' + x.num] && x.hasImg).map(x => x.objPath))];
+    urlsCache = await assinarLote(faltaTextoPaths);
+    msg.textContent = (mins > 0 ? 'Clique em "▶ Iniciar" ou marque a 1ª alternativa para iniciar o cronômetro do bloco (' + mins + ' min).' : 'Selecione a alternativa em cada questão e clique em "Conferir gabarito e salvar acertos" ao final.');
+    renderListaCaderno();
+  });
+
+  lista.addEventListener('click', e => {
+    const risc = e.target.closest('.cad-riscar');
+    if (risc) {
+      const opt = lista.querySelector('.cad-opt[data-i="'+risc.dataset.i+'"][data-l="'+risc.dataset.l+'"]');
+      if (opt) opt.classList.toggle('riscada');
+      return;
+    }
+    const b = e.target.closest('.cad-opt');
+    if (!b || !atual) return;
+    if (!timerRodando && !jaConferido) iniciarTimer();
+    const i = +b.dataset.i, l = b.dataset.l;
+    atual.itens[i].resp = (atual.itens[i].resp === l) ? '' : l;
+    lista.querySelectorAll('.cad-opt[data-i="'+i+'"]').forEach(x => {
+      x.classList.toggle('prim', x.dataset.l === atual.itens[i].resp);
+      if (x.dataset.l === atual.itens[i].resp) x.classList.remove('riscada');
+    });
+    atualizarContador();
+  });
+
+  if (soErrosBtn) soErrosBtn.addEventListener('click', () => {
+    filtrandoErros = !filtrandoErros;
+    soErrosBtn.textContent = filtrandoErros ? 'Mostrar todas as questões' : 'Mostrar só as que errei';
+    lista.querySelectorAll('.cad-q').forEach(c => { c.hidden = filtrandoErros && !c.classList.contains('err'); });
+  });
+  if (refazerBtn) refazerBtn.addEventListener('click', () => {
+    if (!atual) return;
+    const erradas = atual.itens.filter(q => q.resp && q.resp !== q.gab).map((q, idx) => Object.assign({}, q, {idx: idx + 1, resp: ''}));
+    if (!erradas.length) return;
+    atual.itens = erradas;
+    resetTimer(0);
+    msg.textContent = 'Modo revisão: refaça apenas as ' + erradas.length + ' questões que você errou.';
+    renderListaCaderno();
+  });
+
+  document.getElementById('cad-conferir').addEventListener('click', () => {
+    if (!atual) return;
+    jaConferido = true;
+    const tempoRes = segGastos;
+    if (blocoMin > 0) { timerFase = 'rev'; if (!timerRodando) iniciarTimer(); else atualizarTimerUI(); }
+    else pararTimer();
+    let resp = 0, acertos = 0, erros = 0;
+    const gabList = [];
+    atual.itens.forEach((q, i) => {
+      const card = lista.querySelector('.cad-q[data-qi="'+i+'"]');
+      const box = card ? card.querySelector('.cad-res') : null;
+      const justHtml = q.just ? '<div class="note" style="margin-top:6px;padding:8px 10px;border-left:3px solid var(--accent);background:var(--chip);border-radius:4px">' + esc(q.just) + '</div>' : '';
+      if (card) {
+        card.classList.remove('ok', 'err');
+        card.querySelectorAll('.cad-opt').forEach(o => {
+          o.classList.remove('ok', 'err');
+          if (o.dataset.l === q.gab) o.classList.add('ok');
+          else if (o.dataset.l === q.resp && q.resp !== q.gab) o.classList.add('err');
+        });
+      }
+      if (q.gab === 'X') {
+        gabList.push('<b>' + q.idx + ':</b> Anulada');
+        if (box) box.innerHTML = '<span class="pill">Anulada</span>' + justHtml;
+        return;
+      }
+      gabList.push('<b>' + q.idx + ':</b> ' + esc(q.gab || '–'));
+      if (q.resp) {
+        resp++;
+        const ok = q.resp === q.gab;
+        if (ok) acertos++; else erros++;
+        if (card) card.classList.add(ok ? 'ok' : 'err');
+        if (box) box.innerHTML = (ok ? '<span class="pill t-teoria">✓ Acertou ('+q.gab+')</span>' : '<span class="pill t-questoes">✕ Gabarito: '+esc(q.gab)+'</span>') + justHtml;
+      } else if (box) {
+        box.innerHTML = '<span class="note">Gabarito: <b>'+esc(q.gab)+'</b></span>' + justHtml;
+      }
+    });
+    const justConsolidadas = atual.itens.filter(q => q.just).map(q => '<div style="margin-top:6px"><b>Questão '+q.idx+' ('+esc(q.pLabel)+' · Q'+q.num+'):</b> <span class="note">'+esc(q.just)+'</span></div>').join('');
+    gabBox.innerHTML = '<div><b>Gabarito consolidado:</b></div><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;font-size:13px">' + gabList.map(x => '<span>'+x+'</span>').join('') + '</div>' + (justConsolidadas ? '<div style="margin-top:10px;border-top:1px solid var(--line);padding-top:8px"><b>Justificativas oficiais:</b>' + justConsolidadas + '</div>' : '');
+    gabBox.hidden = false;
+    if (soErrosBtn) soErrosBtn.hidden = erros === 0;
+    if (refazerBtn) refazerBtn.hidden = erros === 0;
+    if (resp > 0) {
+      const pct = Math.round(acertos * 100 / resp);
+      const ritmo = tempoRes > 0 ? ' · ' + fmtMMSS(tempoRes) + ' (' + Math.round(tempoRes / resp) + 's/questão)' : '';
+      E.acertos[atual.key] = pct;
+      placar.innerHTML = '<b>Resultado:</b> ' + acertos + '/' + resp + ' (' + pct + '%)' + ritmo + ' — salvo no seu Ranking e Planejador!';
+      render();
+      if (window.CLOUD_SYNC && window.CLOUD_SYNC.agora) window.CLOUD_SYNC.agora();
+    } else {
+      placar.textContent = 'Gabarito exibido! Marque ao menos uma resposta para registrar o seu % de acertos.';
+    }
+  });
+})();
+
+// Visualizador de questao (Supabase Storage bucket privado 'questoes')
+(function(){
+  const modal = document.getElementById('q-modal');
+  if (!modal) return;
+  const tit = document.getElementById('q-modal-tit'), msg = document.getElementById('q-modal-msg');
+  const img = document.getElementById('q-modal-img'), gabBtn = document.getElementById('q-modal-gab-btn'), gabEl = document.getElementById('q-modal-gab');
+  let gabAtual = '';
+  const fechar = () => { modal.hidden = true; img.hidden = true; img.removeAttribute('src'); };
+  document.getElementById('q-modal-fechar').addEventListener('click', fechar);
+  modal.addEventListener('click', e => { if (e.target === modal) fechar(); });
+  gabBtn.addEventListener('click', () => { gabEl.textContent = 'Gabarito: ' + (gabAtual || 'não informado'); gabEl.hidden = false; });
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('.btn-ver-q');
+    if (!b) return;
+    const cfg = D.cloud || {};
+    let sessao = null; try { sessao = JSON.parse(localStorage.getItem('pcto_cloud_session_v1') || 'null'); } catch(err) {}
+    tit.textContent = b.dataset.tit || '';
+    gabAtual = b.dataset.gab || '';
+    gabEl.hidden = true; gabEl.textContent = '';
+    img.hidden = true; img.removeAttribute('src');
+    msg.textContent = 'Carregando imagem da questão...';
+    modal.hidden = false;
+    if (!cfg.url || !cfg.key || !sessao || !sessao.access_token) {
+      msg.textContent = 'Faça login acima para visualizar a imagem da questão.';
+      return;
+    }
+    try {
+      const base = cfg.url.replace(/\/+$/, '');
+      const obj = b.dataset.pid + '/q' + String(b.dataset.num).padStart(3, '0') + '.png';
+      const r = await fetch(base + '/storage/v1/object/sign/questoes/' + obj, {
+        method: 'POST',
+        headers: {'apikey': cfg.key, 'Authorization': 'Bearer ' + sessao.access_token, 'Content-Type': 'application/json'},
+        body: JSON.stringify({expiresIn: 300})
+      });
+      const j = await r.json();
+      if (!r.ok || !j.signedURL) throw new Error((j && (j.message || j.error)) || ('HTTP ' + r.status));
+      const fullUrl = j.signedURL.startsWith('http') ? j.signedURL : (base + '/storage/v1' + (j.signedURL.startsWith('/') ? '' : '/') + j.signedURL);
+      img.onload = () => { msg.textContent = ''; img.hidden = false; };
+      img.onerror = () => { msg.textContent = 'Imagem ainda não enviada ao bucket privado ("' + obj + '").'; };
+      img.src = fullUrl;
+    } catch(err) {
+      msg.textContent = 'Não foi possível carregar a imagem: ' + err.message;
+    }
+  });
+})();
 </script>
 </body>
 </html>

@@ -46,16 +46,37 @@ def cargo(chave, arq, ficha):
     for b in ass:
         for a in ass[b]:
             a[6] = [novo[i] for i in a[6]]
-    q = [[X["base"][i][0], X["base"][i][1], X["base"][i][4], X["base"][i][8]] for i in ordem]
-    provas = [[p["label"], p["banca"], [[x["ini"], x["fim"], x["caderno"]] for x in p["partes"]]] for p in X["provas"]]
+    img_path = os.path.join(RAIZ, "dados", "provas", "imagens_disponiveis.json")
+    img_disp = {}
+    if os.path.exists(img_path):
+        with open(img_path, encoding="utf-8") as fi:
+            img_disp = {k: set(v) for k, v in json.load(fi).items()}
+    q = [[X["base"][i][0], X["base"][i][1], X["base"][i][4], X["base"][i][8], X["base"][i][5],
+          1 if X["base"][i][1] in img_disp.get(X["provas"][X["base"][i][0]]["id"], set()) else 0] for i in ordem]
+    provas = [[p["label"], p["banca"], [[x["ini"], x["fim"], x["caderno"]] for x in p["partes"]], p["id"], p.get("formato", "mc5")] for p in X["provas"]]
     cens = {c["id"]: {"nome": c["nome"], "total": c["total"], "itens": [[i["codigo"], i["esp"], i["faixa"]] for i in c["itens"]],
                       "fora": [f["nome"] for f in (c.get("fora_do_numero") or [])]} for c in X["cenarios"]}
+    por_banca = {}
+    for p in X["provas"]:
+        b = p["banca"]
+        por_banca[b] = por_banca.get(b, {"provas": 0, "questoes": 0})
+        por_banca[b]["provas"] += 1
+        por_banca[b]["questoes"] += p.get("n", 0)
+    resumo_radar = {
+        "n_provas": len(X["provas"]),
+        "n_questoes": X.get("n_lidas", len(X["base"])),
+        "por_banca": por_banca,
+        "selo": X.get("selo_hip", {}),
+        "metodo": X.get("metodo", ""),
+        "provas_nomes": [f"{p['banca']} · {p['label']} ({p.get('n', 0)} q)" for p in X["provas"]],
+        "provas_detalhe": [{"banca": p["banca"], "uf": p.get("uf", ""), "cargo": p.get("cargo", ""), "ano": p.get("ano_prova") or p.get("ano") or ""} for p in X["provas"]],
+    }
     return {"id": chave, "titulo": X["titulo"], "radar": arq, "total": X["total"], "padrao": X["padrao"],
             "vistas": [{"id": v["id"], "rotulo": v["rotulo"], "cor": v["cor"]} for v in X["vistas"]], "cen": cens,
             "nomes": X["nomes"], "ass": ass, "q": q, "provas": provas, "discursiva": X["discursiva"],
             "conc": {"vagas": conc["vagas"], "corrigidas": conc.get("discursivas_corrigidas"), "fases": conc["fases"],
                      "discursiva": conc["discursiva"], "status": conc["status"]},
-            "local": X["local"]}
+            "local": X["local"], "resumo_radar": resumo_radar}
 
 
 def indexar_materiais():
@@ -83,7 +104,13 @@ def indexar_materiais():
 
 
 def main():
+    cloud_path = os.path.join(RAIZ, "config", "cloud.json")
+    cloud = {}
+    if os.path.exists(cloud_path):
+        with open(cloud_path, encoding="utf-8") as fc:
+            cloud = json.load(fc)
     dados = {"cargos": {k: cargo(k, *v) for k, v in RADARES.items()}, "params": cfg.carregar("planejador"),
+             "cloud": {"url": cloud.get("supabase_url", ""), "key": cloud.get("supabase_anon_key", ""), "fase": cloud.get("fase_padrao", "pre_edital")},
              "gerado_em": date.today().strftime("%d/%m/%Y")}
     carga = json.dumps(dados, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     with open(os.path.join(AQUI, "planejador_modelo.html"), encoding="utf-8") as f:

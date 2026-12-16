@@ -1,0 +1,7 @@
+{
+  "_doc": "Preencha supabase_url e supabase_anon_key para ativar login, sincronizacao em nuvem e Painel Mestre no build web. Enquanto vazios, o Planejador opera 100% offline em localStorage.",
+  "supabase_url": "https://tyvioorszotmbhjtqcqk.supabase.co",
+  "supabase_anon_key": "sb_publishable_R3Thzia__XSVVGIAPuWPTA_w5x1qTkq",
+  "fase_padrao": "pre_edital",
+  "whatsapp_suporte": "5563992417541"
+}

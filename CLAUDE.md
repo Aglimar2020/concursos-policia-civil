@@ -1,127 +1,97 @@
-# Concursos Polícia Civil: radares multibanca e painel de editais
+# Concursos Polícia Civil — Documentação Unificada (`CLAUDE.md` / `GEMINI.md`)
 
-Projeto do usuário (preparação para concursos de Polícia Civil, foco no **PC-TO**, Tocantins).
-Idioma de trabalho: português do Brasil.
+Projeto de preparação e inteligência de provas para concursos de **Polícia Civil**, com foco principal no **PC-TO (Tocantins)** — cargos de **Delegado** (`delegado`) e **Oficial Investigador de Polícia** (`oi`).  
+Idioma de trabalho: **português do Brasil**.
 
-## Objetivo
-1. **Radar Delegado multibanca**: análise preditiva de provas de Delegado por banca e por cenário, focada no PC-TO e adaptável a outros estados.
-2. **Radar Oficial Investigador**: mesma estrutura, em versão FGV e multibanca.
-3. **Painel de monitoramento**: editais, bancas, vagas, datas, status e links. Atualizado só quando o usuário pedir.
+---
 
-## Origem dos dados (artefatos já existentes no Claude)
-- "Radar PC-TO Delegado" (FGV, Delegado, comparação com Fundação Aroeira 2014)
-- "Radar FGV Polícia Civil" (agente, investigador, inspetor, oficial)
-- "Concursos de Delegado de Polícia 2018-2026 (exceto FGV)" (Claude Doc: tabela de bancas, 2026 em andamento, distribuição de questões de PE 2026 e AP 2026, links)
-- Radares FGV SES-TO (Enfermeiro, Fisioterapeuta): usados só como **modelo** de layout e metodologia.
+## 1. Arquitetura Atual e Stack
 
-## Modelo (herdado dos Radares)
-- Peso da questão = recência × tipo de cargo (Delegado = 1; escrivão 0,7; papiloscopista 0,6).
+- **Geração estática (Python 3):** scripts em `scripts/` leem os dados estruturados (`dados/`, `config/`, `entrada/`) e geram painéis HTML autossuficientes em `paineis/`, `paineis/publico/` e `paineis/web/`.
+- **Frontend (HTML/CSS/JS puro):** modelos em `scripts/*_modelo.html`, estilização compartilhada em `scripts/visual.css` e `scripts/visual.js` (paleta unificada PC-TO nos modos claro e escuro), além de `scripts/approval-schema.js` e `scripts/raio_x_visual.py`.
+- **Backend / Nuvem (Supabase):**
+  - Autenticação (`Supabase Auth` com renovação automática via `refresh_token`), perfis (`public.perfis`), progresso (`progresso_alunos`), histórico (`historico_planos`) e textos de questões (`questoes_texto`).
+  - Configuração de conexão em `config/cloud.json` e schema em `config/supabase_schema.sql` (+ `scripts/supabase_mestre_usuarios.sql`).
+- **Hospedagem Web (Cloudflare Workers Static Assets):**
+  - Configurada em `wrangler.jsonc` (`assets.directory = "./paineis/web"`).
+  - Publicação via `scripts/deploy_web.py` para `https://radar-pcto.aglimar2.workers.dev`.
+- **Suíte de Testes:** `scripts/testes.py` (valida base de questões, gabaritos, cenários, radares, Planejador, Approval OS e biblioteca).
+
+---
+
+## 2. Estrutura de Pastas
+
+- `config/`: configurações do modelo (`cenarios_delegado.json`, `cenarios_oi.json`, `taxonomia.json`, `faixas.json`, `filtros.json`, `pesos_cargo.json`, `recencia.json`, `planejador.json`, `biblioteca.json`, `tema.json`, `cloud.json`, `supabase_schema.sql`).
+- `dados/`:
+  - `dados/brutos/`: extrações brutas (sem alteração manual).
+  - `dados/provas/`: base principal (`questoes.csv`, `provas.json`, `biblioteca.json`, `estrutura.csv`, `paginas.csv`, `cobranca_cebraspe.csv`, `imagens_disponiveis.json`, `analise_pcma26_del.json`, `analise_pcma26_oi.json`).
+  - `dados/editais.json` e `dados/cenarios_banca_oi.json`.
+- `entrada/`: CSVs individuais por concurso/cargo para inclusão via `adicionar_caderno.py`.
+- `scripts/`: geradores, pipelines de dados, deploy e suíte de testes:
+  - **Painéis:** `gerar_radar.py`, `gerar_radar_multibanca.py`, `gerar_pcto_cebraspe.py`, `gerar_painel_editais.py`, `gerar_planejador.py`, `gerar_approval_os.py`, `gerar_painel_mestre.py`, `gerar_tutorial.py`, `publicar_artefatos.py`.
+  - **Raio-X e Previsão:** `gerar_previsao_pcto.py`, `gerar_raio_x_cebraspe.py`, `gerar_raio_x_pcma26.py`, `gerar_raio_x_pcma26_del.py`, `raio_x_visual.py`.
+  - **Base e Questões:** `adicionar_caderno.py`, `construir_cenarios.py`, `reclassificar_oi_cebraspe.py`, `recortar_questoes.py`, `extrair_textos_questoes.py`, `subir_questoes_supabase.py`, `subir_textos_supabase.py`, `mapear_paginas.py`.
+  - **Deploy e QA:** `deploy_web.py`, `testes.py`, `backtest.py`, `verificar_links.py`.
+- `paineis/`:
+  - `paineis/web/`: pacote publicado no Cloudflare Workers (`index.html`, `planejador.html`, `approval_os.html`, `painel_mestre.html`, `tutorial.html`).
+  - `paineis/publico/`: versão pública sem dados privados.
+  - Raiz de `paineis/`: HTMLs completos locais (radares, editais, planejador, approval_os, painel_mestre, tutorial).
+- `questoes_img/`: 3.447 PNGs recortados e `questoes_texto.json` (3.920 questões extraídas, ~251 MB — **não versionar no Git**).
+- `provas/`, `editais/`, `materiais/`: PDFs e materiais protegidos/privados (**não versionar no Git**).
+- `docs/`: metodologia, backtest, guias (`COMO_ATUALIZAR.md`, `DEPLOY_ONLINE.md`), lacunas e raios-X.
+- `.agent/`: regras (`.agent/rules/`) e workflows (`.agent/workflows/`) sincronizados para o Antigravity.
+
+---
+
+## 3. Regras de Negócio e Decisões Consolidadas
+
+### 3.1. Modelo Probabilístico e Fontes
+- Peso da questão = `recência × tipo de cargo` (Delegado = 1,0; escrivão FGV = 0,7; escrivão Cebraspe = 1,0 em `CEBRASPE_MEDIA_OI` por decisão de 17/11/2026; papiloscopista = 0,6).
 - Disciplinas em faixas A/B/C; assuntos com índice, prioridade (★) e Pareto em núcleos 1 a 4.
-- Plano de horas proporcional às questões esperadas no edital escolhido.
-- Estimativa probabilística, nunca garantia. Mostrar sempre o nível de confiança (nº de provas e de questões da banca).
+- Todo dado precisa de `fonte` (URL) e `data_consulta`; fontes não oficiais recebem `fonte_oficial = false`. Lacunas são registradas, nunca preenchidas por suposição.
+- **Legislação local do PC-TO:** estatuto vigente é a **Lei nº 3.461/2019** (a Lei nº 1.818/2007 não entra; a Lei nº 1.654/2006 aparece apenas como referência histórica do edital Aroeira 2014).
+- **Cenário padrão:** abertura no Planejador em **Cebraspe PC-TO 2026** (80 questões previstas para OI e 100 para Delegado).
 
-## Regras
-- Guardar só **classificação e gabarito** das questões (disciplina, assunto, prova, nº, gabarito, situação). Não reproduzir enunciados nem textos de provas.
-- Fontes de blog ou preparatório são **não oficiais**: marcar `fonte_oficial = false` e pedir conferência no edital.
-- Todo dado precisa de `fonte` (URL) e `data_consulta`. Lacuna é registrada, nunca preenchida por suposição.
-- PC-TO 2026: banca e edital ainda não definidos (452 vagas autorizadas, 69 de Delegado). O radar trabalha com **cenários de banca**, não com previsão única.
-- Edital de referência do PC-TO: Fundação Aroeira, 2014 (Delegado: 60 questões objetivas + discursiva).
+### 3.2. Planejador, Approval OS e Caderno de Questões
+- **Acesso e Nuvem:** acesso bloqueado até o login; cadastro exige **cargo** (`delegado` ou `oi`), **banca de referência** (`Cebraspe` ou `FGV`), **WhatsApp com DDD** e consentimento (`aceita_whats`). Botão explícito **💾 Salvar na nuvem**.
+- **Terminologia:** termos de estudo em maiúsculas (`TEORIA`, `QUESTÕES`, `REVISÃO`, `SIMULADO`, `DISCURSIVA`).
+- **Identidade e Visões:**
+  - **Resumo:** KPIs coloridos, cards de divisão de horas e mini-cards semanais clicáveis.
+  - **Calendário:** paleta de 28 disciplinas (`DISC_ESTILO`), etiqueta lateral `T`/`Q`/`R`, altura proporcional à duração, filtros por Semana e Tipo.
+  - **Checklist:** filtros por disciplina/núcleo/busca, Expandir/Recolher todas, 7 botões de fase (`T`, `Q`, `+1`, `+7`, `+14`, `+21`, `+30`).
+  - **Approval OS:** 6 abas + `Ver tudo`, filtros locais, protocolos agrupados por disciplina, agenda de revisões e plano semanal (sessões ≤ 90 min, distribuição 50/30/20).
+  - **Caderno de Questões:** integrado ao Planejador via Supabase (`questoes_texto`), tesoura para eliminar alternativas (`✂`), cronômetro em duas fases (2/3 resolução + 1/3 revisão), gabarito/justificativas apenas ao final, filtro/refazer erros e atualização automática de acertos e ranking pessoal.
+- **Tutorial (`tutorial.html`):** tema policial/concursos, 5 passos atualizados, guia de menus e botão de suporte WhatsApp (`5563992417541`).
 
-## Estrutura
-- `dados/brutos/`: extrações dos artefatos, sem alteração.
-- `dados/provas/`: questões classificadas por banca e cargo (CSV/JSON).
-- `dados/editais.json`: base do painel de monitoramento.
-- `paineis/`: HTMLs autossuficientes (abrem no navegador, sem internet).
-- `scripts/`: extração, cálculo do modelo e geração dos painéis.
-- `docs/`: metodologia, lacunas e histórico de atualização.
+### 3.3. Painel Mestre (`painel_mestre.html`)
+- Ranking da turma visível **apenas** no Painel Mestre (o aluno vê apenas **Meu ranking de erros e acertos por assunto**).
+- Ordenação (`Ranking`, `Progresso`, `Mais recente`), filtro `Acerto < 70%`, exibição de alunos sem plano sincronizado e busca por nome, e-mail ou telefone.
+- Ações do professor: **Copiar orientação para WhatsApp**, **Enviar no WhatsApp** (`wa.me/55...`), **Enviar reset de senha**, **Resetar progresso**, **Excluir usuário** e exportação **CSV** com `Telefone` e `AceitaWhats`.
 
-## Bancas da primeira rodada
-FGV, Cebraspe, AOCP, Cesgranrio, Vunesp, Idecan.
+### 3.4. Fluxo de Atualização Padrão
+```powershell
+py -3 -X utf8 -I scripts/adicionar_caderno.py entrada/<arquivo>.csv
+py -3 -X utf8 -I scripts/construir_cenarios.py
+py -3 -X utf8 -I scripts/gerar_radar.py
+py -3 -X utf8 -I scripts/publicar_artefatos.py --web
+python scripts/testes.py
+```
+Para publicar online: `py -3 -X utf8 -I scripts/deploy_web.py`.
 
-## Como atualizar
-Ver `docs/COMO_ATUALIZAR.md`.
-- "atualize o painel de editais": conferir site da banca e notícias, ajustar `dados/editais.json` (campos `edital_oficial`, `caderno`, `ressalvas`), rodar `scripts/gerar_painel_editais.py`.
-- "inclua o caderno do <concurso>": ler o caderno e o gabarito, classificar cada questão (sem copiar enunciado) e rodar `scripts/adicionar_caderno.py`.
+---
 
-## Estado em 31/10/2026
-- Base de questões classificadas: só FGV (20 provas, 1.486 questões). Cadernos de outras bancas entram conforme as provas forem aplicadas (PC-MA Delegado em 01/11/2026, PC-MA OI, PC-AP, PC-BA em 06/12/2026).
-- Edital oficial aberto no site da banca: só PC-DF 2026 (Cebraspe). Os demais vêm de preparatórios e estão marcados como não confirmados.
-- Perfil por disciplina das outras bancas vem dos editais (ex.: PC-AP 2026 Cesgranrio, PC-MA OI Cebraspe), não de provas aplicadas.
-- Correções ao levantamento "exceto FGV": PC-PE 2026 já tem edital (Cebraspe); PC-MA 2026 já tem edital para Delegado e Oficial Investigador; fim das inscrições do PC-AP é 19/10 (uma fonte).
+## 4. Pendências / Próximos Passos
 
-## Radares (gerados por `scripts/gerar_radar.py`)
-- `paineis/radar_delegado_multibanca.html` e `paineis/radar_oficial_investigador_multibanca.html`.
-- Seções: estado e cenário, ranking, comparação entre bancas, mapa de calor disciplina x concurso, panorama de temas com frequência em cada concurso, banco de questões por concurso, plano de horas, conteúdo local, cobertura.
-- Cenários em `dados/cenarios_banca.json` (Delegado) e `dados/cenarios_banca_oi.json` (OI), criados por `scripts/construir_cenarios.py`.
-- Ordem após incluir um caderno: `adicionar_caderno.py` → `construir_cenarios.py` → `gerar_radar.py`.
-
-## Estado em 12/11/2026
-- Incluídos: PC-MA Delegado 2026 (Cebraspe, 100 questões, gabarito preliminar, `PCMA26_DEL`) e PC-MA 2017/2018 Investigador e Escrivão (Cebraspe, 60 questões cada, gabarito definitivo, `PCMA17_INV` e `PCMA17_ESC`).
-- Disciplinas novas: DDIG (Direito Digital), DPC (Processual Civil), DAGR (Agrário), ATU (Atualidades), ETI (Ética no Serviço Público).
-- A classificação de disciplina e tema das provas do Cebraspe foi feita pelo modelo a partir do caderno; revisar se algum tema parecer fora do lugar. Pendente: gabarito definitivo do PC-MA Delegado 2026.
-- Para baixar cadernos do Cebraspe: a página do concurso só carrega com JavaScript; usar o navegador do app, e ler os PDFs com pdf.js dentro da página do `cdn.cebraspe.org.br`.
-
-## Rodada de 12/11/2026 (PE, AP, BA, DF, PR), lida nos sites oficiais das bancas
-- PE (Cebraspe): edital oficial confirmado; Delegado em 14/03/2027, 100 questões em 12 disciplinas (DC12 DA12 DP15 DPP15 LPE10 LI5 ML5 CRIM5 DCIV6 DH5 DFT5 DAMB5).
-- AP (Cesgranrio): edital oficial confirmado no portal (/avaliacoes/26; o endereço /29 redireciona). Provas em 06/12/2026, 80 questões; inscrições até 23/10.
-- BA (AOCP): edital oficial confirmado; 100 questões, prova em 06/12/2026; a tabela por disciplina não foi lida no PDF.
-- DF (Cebraspe): caderno e gabarito definitivo incluídos (`PCDF26_DEL`, 120 itens certo/errado, 9 anulados).
-- PR (FGV): gabarito definitivo de 11/11/2026 aplicado a `PCPR26_DEL` e `PCPR26_AGT`.
-- Script da rodada: `scripts/atualizar_verificacao_20261112.py`. Disciplina nova: DEMP (Direito Empresarial).
-
-### PC-BA (AOCP) – edital lido em 12/11/2026
-Tabela 7.1 é imagem no PDF (renderizar com pdf.js no navegador). Só 40 gerais + 60 específicos; sem divisão por disciplina (não existe no edital). Medicina Legal e Legislação Geral (4 leis estaduais BA + Estatuto da Advocacia) estão nos gerais. Script: `scripts/atualizar_ba_20261112.py`.
-
-## Rodada de 17/11/2026: Cebraspe e PC-TO
-- PC-TO 2026: banca Cebraspe contratada (contrato no DOE de 16/11/2026); 452 vagas (Delegado, Perito Oficial, Oficial Investigador); edital previsto em até 30 dias (imprensa, não oficial).
-- Provas do Cebraspe incluídas (todas com gabarito definitivo, classificadas pelo modelo): Delegado PCCE25_DEL, PCRJ21_DEL (aplicada 13/3/2022), PCES22_DEL, PCPB21_DEL (13/2/2022), PCRO22_DEL (cargo 3, 25/9/2022), PCPE16_DEL; agente: PCPB21_AGT, PCRO22_AGT, PCPE16_AGT, PCGO16_AGT. Disciplina nova: DEL (Direito Eleitoral).
-- Cebraspe na base: 8 provas de Delegado (780 q) e 6 de agente/investigador/escrivão (MA17 INV e ESC + 4 novas). Sem caderno publicado: PC-PE 2023/24 (só gabaritos). PF, polícia penal e PM ficaram fora.
-- Cenários novos: CEBRASPE_MEDIA (Delegado) e CEBRASPE_MEDIA_OI, com peso por recência (2025-26 = 1; 2022 = 0,75; 2018 = 0,5; 2016 = 0,35).
-- Painel específico: `scripts/gerar_pcto_cebraspe.py` (modelo `scripts/pcto_cebraspe_modelo.html`) gera `paineis/pcto26_cebraspe.html`.
-- Ordem de atualização: adicionar_caderno.py → construir_cenarios.py (listas CEB_DEL/CEB_OI) → gerar_radar.py → gerar_pcto_cebraspe.py.
-
-## Rodada de 17/11/2026 (noite): escrivães e PC-AL 2023
-- PC-AL Delegado 2023 (`PCAL22_DEL`, aplicada em 09/07/2023): o concurso está em `cebraspe.org.br/concursos/pc_al_22_delegado` (código 22, não 23). 120 itens certo/errado (30 gerais: LP 1-20 e INF 21-30; 90 específicos), gabarito definitivo oficial com 6 anulados (16, 52, 69, 83, 98, 106). Prova de Delegado com Direito Civil (14 itens) e Medicina Legal (cerca de 12 itens).
-- Escrivães do Cebraspe (grupo `escrivao`, peso 0,7): `PCPB21_ESC` (80 q, 2022), `PCPE16_ESC` (60 q, 2016, gerais iguais às do agente), `PCGO16_ESC` (70 q, 2016, gerais iguais às do agente). Por decisão do usuário (17/11/2026), os escrivães do Cebraspe entram na média `CEBRASPE_MEDIA_OI` (11 provas, com MA 2018 Escrivão e as duas do PC-AL 2021) com o mesmo peso do agente/investigador/inspetor (só recência; `peso_cargo` = 1,0 nessas 5 provas). Os escrivães da FGV (AM 2022, MA 2012) seguem com 0,7, porque vêm do artefato original.
-- PC-AL 2021 Agente e Escrivão (`PCAL21_AGT`, `PCAL21_ESC`, 120 itens C/E cada, 50 gerais comuns + 70 específicos): aplicada em 29/08/2021, cancelada em 29/10/2021 (Edital 5, fraude) e restabelecida em 2022 (Edital 6 o tornou sem efeito). Gabarito definitivo do Cebraspe. Os PDFs do Cebraspe têm fonte sem mapeamento (texto ilegível no pdf.js), então a classificação usou a cópia legível dos cadernos no QConcursos (`arquivos.qconcursos.com/prova/arquivo_prova/84749` agente e `84266` escrivão, lida via WebFetch). Gabarito lido do PDF do Cebraspe; a correspondência entre o caderno do QConcursos e o do Cebraspe foi checada só por amostra (coerência entre o enunciado e C/E de alguns itens), não item a item. Entram na média `CEBRASPE_MEDIA_OI` (peso de recência 0,7).
-- Pendentes: gabarito definitivo do PC-MA Delegado 2026; cadernos do PC-PE 2023/24.
-
-## Rodada de 17/11/2026 (madrugada): reanálise dos temas do grupo Oficial Investigador (Cebraspe)
-- Script: `scripts/reclassificar_oi_cebraspe.py` (mapa item a item por prova; reexecutável a partir de `questoes.csv`). Cobre PCPB21_AGT/ESC, PCRO22_AGT, PCPE16_AGT/ESC, PCGO16_AGT/ESC, PCAL21_AGT (nomes), PCMA17_INV/ESC (nomes e 6 itens).
-- Vocabulário de subtema harmonizado (DA, DC, DP, DPP, INF, LP...) para que o mesmo tema apareça com o mesmo nome nas 11 provas; `assunto` é descritor curto (nunca enunciado). LP (exceto redação oficial) e PC-AL 2021 seguem com subtema/assunto de bloco, sem leitura item a item.
-- Erros de dado corrigidos: RO22 gerais (LP 1-15, RLM 16-20, antes LP 1-18); PB21_AGT gabarito 19-20 (X→A, D); GO16_AGT 51-52 (DA→DC); GO16_AGT 69-70 (DP→DPP, são prisões); GO16 38 (DPP→LPE, Juizados Especiais); PB21_AGT 11 (EST→RLM); MA17_ESC 6 (ETI→LP redação oficial); PE16_AGT 50 (DP→LPE, tortura).
-- Autorizado pelo usuário e aplicado (17/11, noite): GO 21 e 25 → LPE; PB_AGT 9-10 → RLM; RO 54 → DA.
-- Autorizado e aplicado (17/11, noite, item 4): regime disciplinar do policial PB (agente 18, escrivão 19) → LI; por consistência com o MA, regime jurídico dos servidores estaduais (RO 87, GO 48-50, AL 107-111) passou de REG para LI (subtema "Regime jurídico dos servidores estaduais"); subtemas de LI unificados em "Estatuto e organização da Polícia Civil" e "Regime disciplinar". REG ficou só para história/geografia e Constituição estadual.
-- PC-AL 2021: o caderno do Cebraspe (`MATRIZ_600_PCAL_001/002.PDF`) é legível no pdf.js (só a capa tem fonte sem mapeamento); AL agente e escrivão foram reclassificados item a item (LP 1-20 segue por bloco). Itens 31-35 de DH são da Convenção Americana (Pacto de São José, previsto no edital de DH de AL), 36-42 são DH geral; permanecem em DH (subtema Sistema interamericano / Teoria geral). AL agente 97 (maus antecedentes) ficou em DPP por cautela (limite com DP).
-- Temas fora do edital PC-MA 2026 conferidos nos editais do Cebraspe: ver `docs/temas_fora_do_edital_ma26.md`. Todos estavam nos editais das provas em que apareceram; classificados pelo conteúdo, sem sinalizador nem redução de peso. Subtema novo "Sistemas de informação e teoria da informação" (PB agente 58 e 66).
-- `DETALHADAS` em `gerar_pcto_cebraspe.py` agora inclui as provas reclassificadas (painel PC-TO mostra frequência de subtema por prova).
-
-## Rodada de 17/11/2026 (noite): previsão do edital do PC-TO (artefato separado)
-- Pedido: prever o edital do PC-TO 2026 (Cebraspe) para Delegado (100 q) e Oficial Investigador (80 q) a partir de todos os editais e provas do Cebraspe da base; **sem painel novo em `paineis/`**, só artefato publicado.
-- Gerador: `scripts/gerar_previsao_pcto.py SAIDA.html` (modelo `scripts/previsao_pcto_modelo.html`). Quadro previsto = mistura 50/50 da média dos editais/provas de 2025-26 com a média ponderada por recência (`CEBRASPE_MEDIA` para Delegado; MA26 OI + `CEBRASPE_MEDIA_OI` para OI), distribuição pelo maior resto. Variação = mín/máx nos cenários Cebraspe, ajustados ao mesmo total.
-- Âncoras lidas em 17/11: edital PC-PE 2026 (Agente/Escrivão: Noções de Direito 20 + Conhecimentos Específicos 40, redação 30 linhas; Delegado 100 q em 12 disciplinas), PC-MA 2026 OI (fonte secundária), PC-TO 2014 (Aroeira) só para conteúdo local.
-- Fatos do TO (452 vagas, 80 q OI, 100 q Delegado, salários, etapas) vêm da imprensa: não oficiais.
-- **Legislação local do TO (decisão do usuário, 17/11/2026):** o estatuto da Polícia Civil do Tocantins é a **Lei nº 3.461/2019** (art. 6º: etapas do concurso). A **Lei nº 1.818/2007 (servidores civis) NÃO entra** na previsão: a PC-TO tem estatuto próprio. O edital de 2014 cobrava o estatuto da época (Lei 1.654/2006). Imprensa: Lei 4.653/2025 unificou escrivão e investigador em Oficial Investigador de Polícia (nível superior e CNH); confirmar no edital.
-
-## Rodada de 17/11/2026 (noite): editais de 2026 do Cebraspe para a linha Oficial Investigador
-- Varredura dos editais do Cebraspe dos últimos 2 anos para agente/investigador/escrivão (`cebraspe.org.br/concursos`): só há três, todos de 2026 e todos com **nível superior + CNH**: PC-MA OI, PC-AL Agente/Escrivão e PC-PE Agente/Escrivão. PC-MG 2025 (TPAG, auxiliar de perícia) fica fora; PC-CE 2025 Oficial Investigador é da CEV/UECE (não Cebraspe); PC-ES 2025 OI é da Ibade.
-- **PC-MA 2026 OI lido no edital oficial** (edital nº 1, 13/07/2026): quadro por disciplina confere com o preparatório (LP10 INF12 RLM6 CONT6 EST4 ADM4 REG3 | DP10 DPP8 DA8 DC8 LPE8 DH5 ML5 CRIM3), 5 opções, 100 pontos, 5 h; redação de até 30 linhas, 20 pontos; vagas 357 + 714 CR. Estatuto da PC-MA (Lei 8.508/2006) e RJU (Lei 6.107/1994) estão dentro de Direito Administrativo. `CEBRASPE_MA26_OI` passou de confiança baixa para **média** e `editais.json` ficou com `fonte_oficial = true`.
-- **PC-AL 2026** (edital nº 1, 02/07/2026): 120 itens certo/errado (50 básicos + 70 específicos), sem número por disciplina; sem ML, Criminologia e Administração; bloco de Legislação Institucional de AL; novidades: Tecnologia da Informação e Segurança Cibernética, Estatística e Análise de Dados, Crimes Cibernéticos e Segurança Digital. **PC-PE 2026 Agente/Escrivão**: 60 questões (Noções de Direito 20 + Específicos 40), redação 30 linhas, sem ML/CRIM/DH/ADM. AL e PE só entram como presença e formato (`ED26_OI` em `gerar_previsao_pcto.py`), não no cálculo numérico.
-- Previsão do OI atualizada: Arquivologia saiu do quadro (nenhum edital de 2026 a traz); chance por disciplina do OI = presença nos 3 editais de 2026. Script da rodada: `scripts/atualizar_oi_editais_20261117.py` (idempotente; atualiza `dados/editais.json`). Artefatos republicados: previsão (v2) e radar OI (v10).
-- Radar Delegado: a `nota_local` (seção 8) em `scripts/gerar_radar.py` agora cita a Lei 3.461/2019 como estatuto vigente (17/11/2026); Lei 1.818/2007 fora; Lei 1.654/2006 só como referência do edital de 2014.
-- Painel PC-TO Cebraspe: a nota sobre legislação local (modelo `scripts/pcto_cebraspe_modelo.html`) cita a Lei 3.461/2019 como estatuto; Lei 1.818/2007 fora (17/11/2026).
-- Auditoria de cobertura do Cebraspe (18/11/2026): lista de links e lacunas em `docs/provas_cebraspe_links.md`. Estavam fora da base em 18/11 e foram incluídas em 29/11/2026 (cadernos, gabaritos e editais localizados em 18/11/2026): Delegado PC-SE 2018, PC-MA 2017, PJC-MT 2017, PC-GO 2016 (cadernos no índice `cdn.cebraspe.org.br/concursos/PC_GO_16_DELEGADO/`) e PC-PE 2023; Escrivão PC-DF 2019 e PC-RO 2022; Agente PC-DF 2020; Agente e Escrivão PC-PE 2023; Agente/Escrivão PC-SE 2021 (nível superior).
-- Vagas e cadastro de reserva nos editais do Cebraspe (29/11/2026): `docs/editais_cebraspe_vagas_cr.md`. Com CR quantificado: PC-MA 2017, PC-AL 2022, PC-DF 2020, PC-CE 2025, PC-MA 2026 (Delegado e OI), PC-DF 2026, PC-AL 2026. Sem CR: PC-GO 2016, PC-AL 2021, PC-SE 2021, PC-PE 2023 e PC-PE 2026.
-
-## Raio-X Cebraspe (29/11/2026)
-- `scripts/gerar_raio_x_cebraspe.py` + `scripts/raio_x_cebraspe_modelo.html` geram o artefato; `docs/raio_x_cebraspe.md` é o resumo em texto. Recorrência do Delegado exclui subtemas genéricos (277 de 900 questões classificadas só por disciplina, na versão com 9 provas; hoje o raio-x calcula isso sobre as 14 provas).
-
-- Perfil de cobrança Cebraspe (29/11/2026): `dados/provas/cobranca_cebraspe.csv` (prova_id, numero, disciplina, grupo, fonte J/D/L/S, hipotetico, lp G/I/O/C, ferramenta) classificava 1.540 questões (18 provas; hoje 2.656, ver rodada de 29/11 à noite) por palavras-chave sobre o texto dos cadernos (enunciados não guardados). Cadernos de básicos têm nome `*_CG1_01.PDF`/`CB1` no cdn. Fora: PC-AL 2021 (fonte ilegível), Ética/Atualidades. Heurística, margem de alguns pontos.
-
-## Rodada de 29/11/2026 (noite): 12 provas do Cebraspe incluídas
-- Incluídas e classificadas item a item (modelo), com gabarito definitivo: `PCSE18_DEL` (150 itens C/E), `PCMA17_DEL` (100, prova 28/01/2018), `PCMT17_DEL` (80), `PCGO16_DEL` (100), `PCPE23_DEL` (100), `PCPE23_AGT` e `PCPE23_ESC` (60 cada; prova de 03/03/2024, `ano` = 2024), `PCDF19_ESC` (120 C/E, aplicada em 2021), `PCDF20_AGT` (120 C/E, aplicada em 2021), `PCSE21_AGT` e `PCSE21_ESC` (100 C/E; itens 1-30 comuns), `PCRO22_ESC` (100). Cebraspe na base: 32 provas (14 Delegado, 18 agente/investigador/escrivão).
-- Disciplina nova: ING (Língua Inglesa; só em DF 2019 e DF 2020). `PCDF20_AGT` itens 1-50: caderno de básicos escaneado, lido por OCR (tesseract.js no navegador); classificação menos segura e sem perfil de cobrança. Na `PCDF19_ESC` a segmentação do caderno trouxe as instruções da capa nos itens 1-7; foram recuperados à mão.
-- Conferência: os 90 itens do Escrivão SE 2021 que repetem itens do Agente têm o mesmo gabarito (checado). Gabarito lido do PDF definitivo de cada prova (X = anulada).
-- Pesos de recência nas médias (`construir_cenarios.py`): PE 2024 = 0,9; DF 2021 e SE 2021 = 0,7; RO 2022 = 0,75; SE 2018 e MA 2018 = 0,5; MT 2017 = 0,4; GO 2016 = 0,35. Delegado entra em `CEB_DEL`, agente em `CEB_OI`, escrivão em `CEB_ESC`. Radares e painel PC-TO Cebraspe regenerados; `docs/provas_cebraspe_links.md` e o raio-x (agora com 32 provas) atualizados.
-- `cobranca_cebraspe.csv` passou a 2.656 linhas (inclui as novas, menos Ética, Inglês e Atualidades e os itens 1-50 do DF20 agente). O classificador (palavras-chave) fica registrado na transcrição da sessão; para refazê-lo, reaplicar as expressões RX sobre o texto dos cadernos.
-
+1. **Restaurar campo `partes` em `dados/provas/provas.json` (divergência detectada na auditoria):**
+   - `scripts/radar_pcto_modelo.html` já contém a correção em `bibDrive(p)`, mas na working tree atual `dados/provas/provas.json` está com `0` provas contendo o campo `partes` (as 20 provas multi-caderno do Cebraspe precisam desse campo para que questões de Conhecimentos Gerais/Básicos não abram o caderno de Específicos).
+2. **Suíte de Testes (`scripts/testes.py` — atualmente `170 OK, 36 FALHA, 2 PENDENTE de 208`):**
+   - **4 falhas do Planejador no próprio script de teste:** atualizar asserts para os cenários/seletores atuais (`CEBRASPE`/`CEBRASPE_OI`, gráfico de carga semanal e aba de protocolos).
+   - **32 falhas de metadados, biblioteca e painéis legados:** padronização de `provas.json` (`formato`, `ano_prova`, `gabarito_situacao`, `status`), alinhamento `estrutura.csv`/`entrada/*.csv` × `questoes.csv`, taxonomia (subtemas novos/sem uso), link `PCMA26_DEL`, cópias no Drive, `radar_pcto_oi.html` e 4 painéis legados.
+   - **2 pendências documentadas:** 53 provas sem fonte formal de `ano_edital` e 3 lacunas de caderno (`PCTO14_DEL`, `PCTO14_AGT`, `PCMA26_OI`).
+3. **Ações manuais e Deploy:**
+   - Confirmar se `scripts/supabase_mestre_usuarios.sql` já foi executado no SQL Editor do Supabase.
+   - Executar `py -3 -X utf8 -I scripts/deploy_web.py` após regenerar os painéis atualizados (último build local de `paineis/web/` em `15/12/2026`).
+   - Remover o arquivo temporário `if` da raiz do repositório (resíduo de comando shell).
+4. **Evoluções futuras:**
+   - Envio automático/em massa de notificações no WhatsApp (via WhatsApp Cloud API, n8n ou Edge Function agendada).
+   - Atualizar raio-X geral da Cebraspe e artefatos publicados com `PCMA26_OI` e gabarito definitivo de `PCMA26_DEL`.

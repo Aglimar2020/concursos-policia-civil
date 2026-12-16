@@ -5,10 +5,10 @@ import os
 import re
 import sys
 
-import configuracao as cfg
-
-RAIZ = cfg.RAIZ
 SCRIPTS = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, SCRIPTS)
+import configuracao as cfg
+RAIZ = cfg.RAIZ
 
 
 def extract(pattern, text, label):

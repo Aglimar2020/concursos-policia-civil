@@ -1485,106 +1485,106 @@ PCTO14_AGT,Fundação Aroeira,TO,2014,investigador_agente,77,LPE,Crimes contra a
 PCTO14_AGT,Fundação Aroeira,TO,2014,investigador_agente,78,LPE,Identificação criminal,Identificação criminal – Lei 12.037,D,Gabarito oficial (Aroeira)
 PCTO14_AGT,Fundação Aroeira,TO,2014,investigador_agente,79,LPE,Lei de Tortura,Tortura – Lei 9.455,A,Gabarito oficial (Aroeira)
 PCTO14_AGT,Fundação Aroeira,TO,2014,investigador_agente,80,LPE,Abuso de Autoridade,Abuso de autoridade – Lei 4.898,C,Gabarito oficial (Aroeira)
-PCMA26_DEL,Cebraspe,MA,2026,delegado,1,DDIG,Inteligência artificial e prova digital,Relatório de IA generativa como prova (STJ),B,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,2,DDIG,Fraudes bancárias digitais,Golpe da falsa central e responsabilidade do banco,C,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,3,DDIG,LGPD e proteção de dados,Fiscalização e processo sancionador da ANPD,A,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,4,DDIG,Marco Civil da Internet,Provedores de conexão e de aplicações; guarda de registros,D,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,5,DCIV,Pessoa natural,Tutela jurídica do nascituro,C,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,6,DCIV,Parte geral e pessoas,Invalidade e vícios do negócio jurídico,E,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,7,DCIV,Responsabilidade civil,Dano por incêndio em imóvel vizinho,A,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,8,DCIV,LINDB (Decreto 9.830/2019),Decisão administrativa e interpretação nova de norma,B,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,9,DPC,Habeas corpus e prisão civil,Cabimento de HC no processo civil,A,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,10,DPC,Competência internacional,Ação sobre imóvel situado no Brasil,C,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,11,DPC,Tutela provisória e citação,Tutela de urgência e citação por suspeita de ocultação,C,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,12,DPC,Competência e sua modificação,Conflito de competência e prorrogação,A,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,13,DAGR,Reforma agrária e questão fundiária,Política de reforma agrária pós-1988,A,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,14,DAGR,Contratos agrários,Arrendamento rural e parceria,D,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,15,DAGR,Terras indígenas,Demarcação e reassentamento de ocupantes,D,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,16,DAGR,Terras quilombolas,Procedimento de titulação de remanescentes de quilombos,C,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,17,DAMB,Unidades de conservação e florestas,Aspectos legais e crimes em unidades de conservação,A,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,18,DAMB,Responsabilidade ambiental,Responsabilidade ambiental e jurisprudência dos tribunais superiores,C,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,19,DAMB,Licenciamento e infrações ambientais,Licenciamento e crimes contra o meio ambiente,D,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,20,DAMB,Crimes ambientais,Sanções penais e administrativas por lesão ao meio ambiente,E,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,21,DA,Princípios e serviços públicos,"Fontes, regime jurídico-administrativo e princípios",E,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,22,DA,Atos e processo administrativo,"Cassação, revogação, anulação e silêncio administrativo",D,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,23,DA,Poderes administrativos e abuso de poder,Poder de polícia e fiscalização de estabelecimento,D,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,24,DA,Bens públicos e intervenção na propriedade,Uso e utilização de bens públicos,C,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,25,DA,Agentes públicos e regime disciplinar,Responsabilidade e regime dos agentes públicos,E,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,26,DA,Organização administrativa,Agência reguladora e ato normativo (consulta pública),D,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,27,DA,Poderes administrativos e abuso de poder,Poderes e deveres da administração; abuso de poder,B,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,28,DA,Improbidade administrativa,Lei Anticorrupção e Lei de Improbidade,A,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,29,DC,Constituição do Estado do Maranhão,Limitações do poder de tributar,D,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,30,DC,Nacionalidade,Cargos privativos de brasileiro nato e perda,B,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,31,DC,"Poderes, processo legislativo e controle",Processo de emenda constitucional,B,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,32,DC,Segurança pública (art. 144) e defesa do Estado,Órgãos de segurança pública e atribuições,D,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,33,DC,Direitos e garantias fundamentais e remédios,Direitos e garantias individuais; prisão ilegal,E,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,34,DC,"Poderes, processo legislativo e controle",Comissões parlamentares de inquérito,E,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,35,DC,Direitos e garantias fundamentais e remédios,Aprovação de tratados de direitos humanos pelo Congresso,A,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,36,DC,Constituição do Estado do Maranhão,Terras devolutas e outros temas da Constituição estadual,B,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,37,ML,Perícia e laudo,Perícia psíquica de tortura (Protocolo de Istambul),B,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,38,ML,Traumatologia forense,Ferida perfurante e linhas de força cutâneas,A,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,39,ML,Traumatologia e balística,Lesões por projétil: entrada e saída,B,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,40,ML,Asfixias e causa jurídica da morte,Morte súbita durante a alimentação,C,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,41,ML,Tanatologia,Entomologia forense e cronotanatognose,C,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,42,ML,Perícia e laudo,Investigação de morte em custódia (Protocolo de Minnesota),D,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,43,ML,Tanatologia,Concepto: idade gestacional e vida extrauterina,E,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,44,ML,Toxicologia forense,Envenenamento por substância cáustica,D,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,45,DH,Teoria geral e incorporação de tratados,Direitos de segunda dimensão/geração,C,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,46,DH,Teoria geral e incorporação de tratados,Incorporação e status dos tratados de direitos humanos,C,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,47,DH,Sistema interamericano,Pacto de San José: integridade pessoal,C,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,48,DH,Sistema interamericano,Competência da Corte Interamericana,E,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,49,DH,Sistema global (ONU) e tratados,Convenção 169 da OIT: consulta a povos tradicionais,D,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,50,DH,Uso da força policial,Regras da ONU sobre uso de armas de fogo,A,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,51,DH,Sistema global (ONU) e tratados,Regras de Mandela: sanções disciplinares,C,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,52,DH,Sistema global (ONU) e tratados,Conceito de tortura em instrumentos internacionais,D,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,53,DP,Lei penal no tempo e no espaço,Novatio legis in pejus e crime mais gravoso,B,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,54,DP,Lei penal no tempo e no espaço,Lei excepcional ou temporária,E,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,55,DP,"Iter criminis, tentativa e desistência",Disparo contra pessoa atrás de porta; tentativa e erro,D,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,56,DP,Ilicitude e excludentes,Excludentes por policial militar,A,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,57,DP,Culpabilidade e imputabilidade,Obediência hierárquica e falsidade em documento,D,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,58,DP,Concurso de pessoas,Teorias sobre autoria e participação,B,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,59,DP,Crimes contra a dignidade sexual,Estupro de vulnerável e registro de cena,E,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,60,DP,Crimes contra o patrimônio,Receptação e subtração de cabos de energia por milícia,E,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,61,DP,Crimes contra a pessoa,Feminicídio,A,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,62,DP,Crimes contra o patrimônio,Furto simples e qualificado,B,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,63,DP,Extinção da punibilidade e prescrição,Prescrição da pretensão punitiva,A,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,64,DP,Crimes contra a pessoa,Crimes contra a liberdade pessoal (ameaça e outros),D,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,65,DPP,Lei processual no tempo,Norma processual nova e atos já praticados,C,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,66,DPP,Inquérito policial e investigação,Indiciamento e condução do inquérito (Lei 12.830/2013),C,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,67,DPP,Ação penal,Inércia do MP e ação penal privada subsidiária,B,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,68,DPP,Competência,Conexão e continência,A,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,69,DPP,Provas e busca e apreensão,Reconhecimento fotográfico de suspeito,C,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,70,DPP,Juizados Especiais Criminais,Transação penal,E,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,71,DPP,Prisão em flagrante,Flagrante após perseguição,A,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,72,DPP,Outros temas,"Coisa julgada, habeas corpus e reconhecimento de autoria",A,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,73,DPP,Outros temas,Processo penal constitucional e jurisprudência,E,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,74,DPP,Nulidades,Nulidades no processo penal,C,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,75,DPP,"Atos processuais, recursos e exceções",Recursos em geral e fungibilidade,B,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,76,DPP,Provas e busca e apreensão,Acesso a celular e jurisprudência do STJ,C,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,77,LPE,Prisão temporária,Prazo em crime hediondo (Leis 8.072 e 7.960),C,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,78,LPE,Crimes de preconceito (Lei 7.716),Classificação e disciplina dos crimes de preconceito,C,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,79,LPE,Estatuto do Desarmamento,Posse de arma de fogo sem registro,E,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,80,LPE,Lei de Drogas,Tráfico privilegiado,B,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,81,LPE,Provas e busca e apreensão,Busca domiciliar: horário e consentimento,A,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,82,LPE,ECA – crimes,Venda de bebida alcoólica a adolescente,B,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,83,LPE,Lei Maria da Penha,Medidas protetivas em local sem comarca,C,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,84,LPE,Lavagem de dinheiro,Alienação antecipada de bens apreendidos,B,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,85,LPE,Lei de Tortura,Tortura-castigo e efeitos da condenação,C,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,86,LPE,Organizações Criminosas,Entrega vigiada (Marco Legal do Crime Organizado),A,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,87,LPE,Execução Penal (LEP),Progressão de regime em crime hediondo com morte,E,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,88,LPE,Lavagem de dinheiro,Ocultação de bens e indiciamento de ex-prefeito,A,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,89,CRIM,Controle social,Conceito e estratégias de controle social,B,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,90,CRIM,Prevenção do delito e teorias da pena,Modelos de reação ao crime,B,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,91,CRIM,"Conceito, objeto e métodos",Método empírico da criminologia moderna,C,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,92,CRIM,Vitimologia,Vítima e culpabilização no processo,E,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,93,CRIM,Prevenção do delito e teorias da pena,Prevenção secundária,A,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,94,CRIM,Escolas criminológicas,Teorias sociológicas e cidade (Escola de Chicago),B,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,95,CRIM,Política criminal,Funções da criminologia e da política criminal,E,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,96,CRIM,Prevenção do delito e teorias da pena,Prevenção primária,C,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,97,CRIM,"Conceito, objeto e métodos",Pilares das ciências criminais,E,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,98,CRIM,Prevenção do delito e teorias da pena,Programas orientados às causas do crime,B,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,99,CRIM,"Conceito, objeto e métodos",Objetos da criminologia moderna,E,Gabarito preliminar
-PCMA26_DEL,Cebraspe,MA,2026,delegado,100,CRIM,Criminologias críticas e contemporâneas,Teoria do etiquetamento (labelling approach),C,Gabarito preliminar
+PCMA26_DEL,Cebraspe,MA,2026,delegado,1,DDIG,Inteligência artificial e prova digital,Relatório de IA generativa como prova (STJ),X,Anulada
+PCMA26_DEL,Cebraspe,MA,2026,delegado,2,DDIG,Fraudes bancárias digitais,Golpe da falsa central e responsabilidade do banco,C,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,3,DDIG,LGPD e proteção de dados,Fiscalização e processo sancionador da ANPD,A,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,4,DDIG,Marco Civil da Internet,Provedores de conexão e de aplicações; guarda de registros,D,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,5,DCIV,Pessoa natural,Tutela jurídica do nascituro,C,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,6,DCIV,Parte geral e pessoas,Invalidade e vícios do negócio jurídico,E,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,7,DCIV,Responsabilidade civil,Dano por incêndio em imóvel vizinho,X,Anulada
+PCMA26_DEL,Cebraspe,MA,2026,delegado,8,DCIV,LINDB (Decreto 9.830/2019),Decisão administrativa e interpretação nova de norma,B,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,9,DPC,Habeas corpus e prisão civil,Cabimento de HC no processo civil,A,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,10,DPC,Competência internacional,Ação sobre imóvel situado no Brasil,C,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,11,DPC,Tutela provisória e citação,Tutela de urgência e citação por suspeita de ocultação,C,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,12,DPC,Competência e sua modificação,Conflito de competência e prorrogação,A,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,13,DAGR,Reforma agrária e questão fundiária,Política de reforma agrária pós-1988,A,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,14,DAGR,Contratos agrários,Arrendamento rural e parceria,D,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,15,DAGR,Terras indígenas,Demarcação e reassentamento de ocupantes,D,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,16,DAGR,Terras quilombolas,Procedimento de titulação de remanescentes de quilombos,A,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,17,DAMB,Unidades de conservação e florestas,Aspectos legais e crimes em unidades de conservação,A,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,18,DAMB,Responsabilidade ambiental,Responsabilidade ambiental e jurisprudência dos tribunais superiores,C,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,19,DAMB,Licenciamento e infrações ambientais,Licenciamento e crimes contra o meio ambiente,X,Anulada
+PCMA26_DEL,Cebraspe,MA,2026,delegado,20,DAMB,Crimes ambientais,Sanções penais e administrativas por lesão ao meio ambiente,E,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,21,DA,Princípios e serviços públicos,"Fontes, regime jurídico-administrativo e princípios",E,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,22,DA,Atos e processo administrativo,"Cassação, revogação, anulação e silêncio administrativo",X,Anulada
+PCMA26_DEL,Cebraspe,MA,2026,delegado,23,DA,Poderes administrativos e abuso de poder,Poder de polícia e fiscalização de estabelecimento,X,Anulada
+PCMA26_DEL,Cebraspe,MA,2026,delegado,24,DA,Bens públicos e intervenção na propriedade,Uso e utilização de bens públicos,C,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,25,DA,Agentes públicos e regime disciplinar,Responsabilidade e regime dos agentes públicos,E,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,26,DA,Organização administrativa,Agência reguladora e ato normativo (consulta pública),D,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,27,DA,Poderes administrativos e abuso de poder,Poderes e deveres da administração; abuso de poder,B,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,28,DA,Improbidade administrativa,Lei Anticorrupção e Lei de Improbidade,A,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,29,DC,Constituição do Estado do Maranhão,Limitações do poder de tributar,D,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,30,DC,Nacionalidade,Cargos privativos de brasileiro nato e perda,B,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,31,DC,"Poderes, processo legislativo e controle",Processo de emenda constitucional,X,Anulada
+PCMA26_DEL,Cebraspe,MA,2026,delegado,32,DC,Segurança pública (art. 144) e defesa do Estado,Órgãos de segurança pública e atribuições,D,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,33,DC,Direitos e garantias fundamentais e remédios,Direitos e garantias individuais; prisão ilegal,E,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,34,DC,"Poderes, processo legislativo e controle",Comissões parlamentares de inquérito,E,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,35,DC,Direitos e garantias fundamentais e remédios,Aprovação de tratados de direitos humanos pelo Congresso,A,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,36,DC,Constituição do Estado do Maranhão,Terras devolutas e outros temas da Constituição estadual,B,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,37,ML,Perícia e laudo,Perícia psíquica de tortura (Protocolo de Istambul),B,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,38,ML,Traumatologia forense,Ferida perfurante e linhas de força cutâneas,A,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,39,ML,Traumatologia e balística,Lesões por projétil: entrada e saída,B,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,40,ML,Asfixias e causa jurídica da morte,Morte súbita durante a alimentação,C,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,41,ML,Tanatologia,Entomologia forense e cronotanatognose,C,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,42,ML,Perícia e laudo,Investigação de morte em custódia (Protocolo de Minnesota),D,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,43,ML,Tanatologia,Concepto: idade gestacional e vida extrauterina,E,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,44,ML,Toxicologia forense,Envenenamento por substância cáustica,D,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,45,DH,Teoria geral e incorporação de tratados,Direitos de segunda dimensão/geração,C,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,46,DH,Teoria geral e incorporação de tratados,Incorporação e status dos tratados de direitos humanos,X,Anulada
+PCMA26_DEL,Cebraspe,MA,2026,delegado,47,DH,Sistema interamericano,Pacto de San José: integridade pessoal,C,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,48,DH,Sistema interamericano,Competência da Corte Interamericana,E,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,49,DH,Sistema global (ONU) e tratados,Convenção 169 da OIT: consulta a povos tradicionais,D,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,50,DH,Uso da força policial,Regras da ONU sobre uso de armas de fogo,A,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,51,DH,Sistema global (ONU) e tratados,Regras de Mandela: sanções disciplinares,X,Anulada
+PCMA26_DEL,Cebraspe,MA,2026,delegado,52,DH,Sistema global (ONU) e tratados,Conceito de tortura em instrumentos internacionais,X,Anulada
+PCMA26_DEL,Cebraspe,MA,2026,delegado,53,DP,Lei penal no tempo e no espaço,Novatio legis in pejus e crime mais gravoso,B,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,54,DP,Lei penal no tempo e no espaço,Lei excepcional ou temporária,E,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,55,DP,"Iter criminis, tentativa e desistência",Disparo contra pessoa atrás de porta; tentativa e erro,D,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,56,DP,Ilicitude e excludentes,Excludentes por policial militar,A,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,57,DP,Culpabilidade e imputabilidade,Obediência hierárquica e falsidade em documento,D,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,58,DP,Concurso de pessoas,Teorias sobre autoria e participação,X,Anulada
+PCMA26_DEL,Cebraspe,MA,2026,delegado,59,DP,Crimes contra a dignidade sexual,Estupro de vulnerável e registro de cena,E,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,60,DP,Crimes contra o patrimônio,Receptação e subtração de cabos de energia por milícia,E,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,61,DP,Crimes contra a pessoa,Feminicídio,A,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,62,DP,Crimes contra o patrimônio,Furto simples e qualificado,B,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,63,DP,Extinção da punibilidade e prescrição,Prescrição da pretensão punitiva,A,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,64,DP,Crimes contra a pessoa,Crimes contra a liberdade pessoal (ameaça e outros),D,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,65,DPP,Lei processual no tempo,Norma processual nova e atos já praticados,C,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,66,DPP,Inquérito policial e investigação,Indiciamento e condução do inquérito (Lei 12.830/2013),C,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,67,DPP,Ação penal,Inércia do MP e ação penal privada subsidiária,B,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,68,DPP,Competência,Conexão e continência,A,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,69,DPP,Provas e busca e apreensão,Reconhecimento fotográfico de suspeito,C,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,70,DPP,Juizados Especiais Criminais,Transação penal,E,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,71,DPP,Prisão em flagrante,Flagrante após perseguição,A,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,72,DPP,Outros temas,"Coisa julgada, habeas corpus e reconhecimento de autoria",A,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,73,DPP,Outros temas,Processo penal constitucional e jurisprudência,E,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,74,DPP,Nulidades,Nulidades no processo penal,C,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,75,DPP,"Atos processuais, recursos e exceções",Recursos em geral e fungibilidade,B,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,76,DPP,Provas e busca e apreensão,Acesso a celular e jurisprudência do STJ,X,Anulada
+PCMA26_DEL,Cebraspe,MA,2026,delegado,77,LPE,Prisão temporária,Prazo em crime hediondo (Leis 8.072 e 7.960),C,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,78,LPE,Crimes de preconceito (Lei 7.716),Classificação e disciplina dos crimes de preconceito,C,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,79,LPE,Estatuto do Desarmamento,Posse de arma de fogo sem registro,E,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,80,LPE,Lei de Drogas,Tráfico privilegiado,B,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,81,LPE,Provas e busca e apreensão,Busca domiciliar: horário e consentimento,A,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,82,LPE,ECA – crimes,Venda de bebida alcoólica a adolescente,B,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,83,LPE,Lei Maria da Penha,Medidas protetivas em local sem comarca,C,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,84,LPE,Lavagem de dinheiro,Alienação antecipada de bens apreendidos,B,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,85,LPE,Lei de Tortura,Tortura-castigo e efeitos da condenação,C,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,86,LPE,Organizações Criminosas,Entrega vigiada (Marco Legal do Crime Organizado),A,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,87,LPE,Execução Penal (LEP),Progressão de regime em crime hediondo com morte,E,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,88,LPE,Lavagem de dinheiro,Ocultação de bens e indiciamento de ex-prefeito,A,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,89,CRIM,Controle social,Conceito e estratégias de controle social,B,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,90,CRIM,Prevenção do delito e teorias da pena,Modelos de reação ao crime,B,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,91,CRIM,"Conceito, objeto e métodos",Método empírico da criminologia moderna,C,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,92,CRIM,Vitimologia,Vítima e culpabilização no processo,E,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,93,CRIM,Prevenção do delito e teorias da pena,Prevenção secundária,A,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,94,CRIM,Escolas criminológicas,Teorias sociológicas e cidade (Escola de Chicago),B,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,95,CRIM,Política criminal,Funções da criminologia e da política criminal,E,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,96,CRIM,Prevenção do delito e teorias da pena,Prevenção primária,C,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,97,CRIM,"Conceito, objeto e métodos",Pilares das ciências criminais,E,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,98,CRIM,Prevenção do delito e teorias da pena,Programas orientados às causas do crime,B,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,99,CRIM,"Conceito, objeto e métodos",Objetos da criminologia moderna,E,Gabarito definitivo
+PCMA26_DEL,Cebraspe,MA,2026,delegado,100,CRIM,Criminologias críticas e contemporâneas,Teoria do etiquetamento (labelling approach),C,Gabarito definitivo
 PCMA17_INV,Cebraspe,MA,2018,investigador_agente,1,LP,Reescrita de frases e trechos,Correção gramatical e substituição,D,Gabarito definitivo
 PCMA17_INV,Cebraspe,MA,2018,investigador_agente,2,LP,Pontuação e ortografia,Pontuação do texto,B,Gabarito definitivo
 PCMA17_INV,Cebraspe,MA,2018,investigador_agente,3,LP,Reescrita de frases e trechos,Reescrita de período,B,Gabarito definitivo
@@ -4455,3 +4455,103 @@ PCRO22_ESC,Cebraspe,RO,2022,escrivao,97,ML,Traumatologia forense,Hematoma,D,Gaba
 PCRO22_ESC,Cebraspe,RO,2022,escrivao,98,ML,Tanatologia,Fenômenos cadavéricos,E,Gabarito definitivo
 PCRO22_ESC,Cebraspe,RO,2022,escrivao,99,ML,Sexologia forense,Parafilias,E,Gabarito definitivo
 PCRO22_ESC,Cebraspe,RO,2022,escrivao,100,ML,Toxicologia forense,Tolerância a substâncias,A,Gabarito definitivo
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,1,LP,Interpretação de texto,Conclusão que se extrai das ideias do texto (valorização dos jovens),C,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,2,LP,Pontuação,Função do ponto e vírgula no último parágrafo,E,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,3,LP,Coesão referencial,"Referente da expressão ""Essa visão""",A,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,4,LP,Gêneros textuais,Gênero predominante do texto: artigo de opinião,D,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,5,LP,Significação das palavras,"Substituição de ""desperdiçando"" por sinônimo contextual",D,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,6,LP,Reescrita de trecho,Reescrita que preserva correção e sentido (relativo/pronome),B,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,7,LP,Morfossintaxe,"Voz passiva com ""se"", vírgula e concordância ""tem/têm""",C,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,8,LP,Redação oficial,Reformulação de ofício segundo o Manual da Presidência,C,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,9,LP,Redação oficial,"Trecho adequado: impessoalidade e uso de ""esta/essa""",E,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,10,LP,Redação oficial,Campo Assunto do ofício (frase nominal concisa),C,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,11,INF,Linux: links simbólicos,Resolução de caminho relativo de link simbólico após mv,C,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,12,INF,Windows: atalhos,Atalho criado a partir de outro atalho (.lnk),E,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,13,INF,Correio eletrônico,Papéis de SMTP e IMAP; anexos,B,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,14,INF,Mecanismos de busca,Operador AND e aspas na pesquisa,D,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,15,INF,Redes: IPv6,SLAAC e classificação do endereço (Unique Local),A,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,16,INF,Computação em nuvem,"Sincronização, edição simultânea e histórico de versões",E,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,17,INF,Segurança: malware,Worm (propagação) e ransomware (carga),E,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,18,INF,Segurança: firewall,Firewall stateful com roteamento assimétrico,A,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,19,INF,Evidência digital e hash,Alcance da verificação por hash (SHA-256) e cadeia de custódia,D,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,20,INF,LGPD,Controlador × operador × encarregado,C,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,21,INF,Inteligência artificial,Sobreajuste (overfitting) em aprendizado de máquina,E,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,22,INF,Criptomoedas,Bitcoin: troco em UTXO,A,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,23,RLM,Probabilidade,"Probabilidade de no máximo um defeito em três gravações (binomial, p=10%)",E,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,24,RLM,Princípios de contagem,Arranjos com repetição: códigos Morse de 1 a 4 símbolos,D,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,25,RLM,Operações com conjuntos,"Boletins por região (sul, norte, fora das duas)",B,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,26,RLM,Geometria,"Diagonal de retângulo (perímetro 180 m, lado 30 m) e alcance de câmera",C,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,27,RLM,Lógica de primeira ordem,"Negação de ""todo policial perseguiu pelo menos um suspeito""",B,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,28,RLM,Lógica sentencial,Tabela-verdade com três variáveis: linhas verdadeiras,C,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,29,CONT,Patrimônio,Equação fundamental: ativo = passivo + patrimônio líquido,E,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,30,CONT,Atos e fatos administrativos,Contrato futuro sem efeito patrimonial imediato: fato ou ato?,B,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,31,CONT,Contas,Conta como instrumento de registro de fatos da mesma natureza,A,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,32,CONT,Escrituração,Fórmulas de lançamento na venda a prazo com tributos,A,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,33,CONT,Balanço patrimonial,Direitos realizáveis em até 12 meses: ativo circulante,B,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,34,CONT,DRE,Composição da DRE: custo das mercadorias vendidas,B,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,35,EST,Probabilidade,Valor esperado de variável exponencial discretizada,E,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,36,EST,Distribuições amostrais,"Erro padrão estimado de proporção (p=20%, n=400)",A,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,37,EST,Estimação pontual,EMV da variância de uma Poisson (variância = λ = média),C,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,38,EST,Técnicas de amostragem,Estratificada com alocação ótima de Neyman,C,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,39,ADM,Comportamento organizacional,Herzberg: fatores estritamente motivacionais,C,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,40,ADM,Orçamento público,Orçamento-programa,B,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,41,ADM,Administração financeira,SIAFI e órgão central (Secretaria do Tesouro Nacional),E,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,42,ADM,Administração financeira,Conta Única do Tesouro: unidade de caixa,E,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,43,REG,História do Maranhão,"Balaiada: período, causas e caracterização",B,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,44,REG,Geografia do Maranhão,"Localização, limites e pontos extremos",A,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,45,REG,Geografia do Maranhão,"Portos e aeroportos (Alumar, Ponta da Madeira, Itaqui, Imperatriz)",C,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,46,DP,Lesão corporal,"Lesão corporal: deformidade, ação penal e consentimento",B,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,47,DP,Abandono de incapaz,"Art. 133: lugar ermo, classificação e aumento de pena",A,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,48,DP,Crimes contra a honra,"Imunidade judiciária, exceção da verdade, retratação",B,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,49,DP,Crimes contra a liberdade pessoal,"Perseguição, constrangimento ilegal, ameaça, sequestro",B,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,50,DP,Furto,Furto mediante fraude × estelionato; qualificadoras e majorantes,E,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,51,DP,Crimes contra a dignidade sexual,"Assédio sexual, estupro, violação sexual mediante fraude",B,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,52,DP,Crimes contra o patrimônio,"Extorsão, roubo, latrocínio, extorsão mediante sequestro",C,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,53,DP,Crimes contra a administração pública,"Peculato, concussão, inserção de dados falsos",D,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,54,DP,Crimes contra a administração pública,"Comunicação falsa, autoacusação, falso testemunho, coação no curso do processo",D,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,55,DP,Culpabilidade,"Imputabilidade: emoção, embriaguez, semi-imputabilidade, sistema biopsicológico",A,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,56,DPP,Juiz das garantias e arquivamento,"Arquivamento, juiz das garantias e prisão preventiva (STF)",A,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,57,DPP,Princípios e sistemas,Estrutura acusatória e aplicação da lei processual,B,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,58,DPP,Inquérito policial,"Perícia, arquivamento e diligências no inquérito",E,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,59,DPP,Prova: reconhecimento de pessoas,Reconhecimento fotográfico (art. 226) e invalidade,A,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,60,DPP,Prisões cautelares,"Preventiva, flagrante, ingresso em domicílio e temporária",D,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,61,DPP,Outras medidas cautelares,"Fiança, cumulação e substituição de cautelares",D,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,62,DPP,Prova: cadeia de custódia,Quebra da cadeia de custódia e validade da prova,A,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,63,DPP,Prisão temporária,"Lei 7.960/1989: fundamentação, rol e prazo (STF)",C,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,64,DA,Legislação estadual do MA,"Estatuto da PC-MA (8.508/2006) e RJU (6.107/1994): remoção, posse, penalidades",D,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,65,DA,Lei Orgânica Nacional das Polícias Civis,"Lei 14.735/2023: investidura, estabilidade, exoneração",E,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,66,DA,Atos administrativos em espécie,Alvará como forma do ato de licença,B,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,67,DA,Responsabilidade civil do Estado,Suicídio de preso sob custódia (STF),C,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,68,DA,Licitações,Diálogo competitivo (Lei 14.133/2021),C,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,69,DA,Poderes administrativos,Poder disciplinar e seus destinatários,B,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,70,DA,Estatuto Policial Federal,"Lei 4.878/1965: remoção, ajuda de custo, férias",B,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,71,DA,Improbidade administrativa,Sanções por enriquecimento ilícito (Lei 8.429/1992),C,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,72,DC,Classificação da Constituição,"CF/88: rígida, analítica, eclética, dogmática",C,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,73,DC,Dignidade e princípios fundamentais,"Dignidade da pessoa humana (STF): visitas, reserva do possível, algemas",E,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,74,DC,Direitos e garantias fundamentais,"Entrada em domicílio, escritório de advocacia, pena de suspensão (STF)",D,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,75,DC,Remédios constitucionais,"Habeas data, mandado de segurança coletivo",A,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,76,DC,Administração pública,Acumulação remunerada de cargos,C,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,77,DC,Segurança pública,"Art. 144: polícias penais, civis, ferroviária, direção da polícia civil",E,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,78,DC,Ordem social,"Terras indígenas, animais, idosos, filiação socioafetiva, seguridade",D,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,79,DC,Organização do Estado,Bens dos estados (art. 26) × bens da União (art. 20),D,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,80,LPE,Lei de Drogas,"Posse para consumo pessoal, TCO e Lei 11.343/2006",D,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,81,LPE,Lei Maria da Penha,"Descumprimento de medida protetiva: prisão, fiança, JECrim",E,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,82,LPE,Estatuto do Desarmamento,Posse de munição isolada e insignificância,B,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,83,LPE,Lei 7.716/1989,Injúria racial como racismo (Lei 14.532/2023),B,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,84,LPE,Interceptação telefônica,"Lei 9.296/1996: prazo, hipóteses, captação ambiental",E,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,85,LPE,ECA,Infiltração virtual de agentes (art. 190-A),B,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,86,LPE,Organização criminosa,Ação controlada e Lei 15.358/2026,E,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,87,LPE,Juizados Especiais,"Institutos despenalizadores: 9.099, 11.340 e 11.343 (Súmulas STJ)",B,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,88,DH,Dimensões dos direitos fundamentais,Dimensões subjetiva e objetiva (eficácia irradiante),A,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,89,DH,Controle de convencionalidade,Teoria do duplo controle,B,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,90,DH,Hierarquia dos tratados,"EC 45/2004, art. 5º, §3º e tratados supralegais (STF)",C,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,91,DH,Sistema global (ONU),Comitê de Direitos Humanos do PIDCP,C,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,92,DH,Direitos humanos e atividade policial,Princípios Básicos de Havana: uso da força e armas de fogo,C,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,93,ML,Corpo de delito e perícia,"Exame complementar, lesão grave e prova testemunhal (CPP)",C,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,94,ML,Identidade e identificação,Identidade × identificação × reconhecimento; odontolegal,E,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,95,ML,Lesões por arma de fogo e outras,"Traumatologia: contusão, perfurocortante, PAF",B,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,96,ML,Tanatologia,"Cronotanatognose, comoriência e primoriência",A,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,97,ML,Exumação e causa jurídica da morte,"Morte súbita, morte suspeita, toxicologia post mortem",E,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,98,CRIM,Conceito e métodos,Método da criminologia e criminologia do etiquetamento,E,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,99,CRIM,Controle social,Controle social formal × informal e criminologia crítica,C,Gabarito preliminar
+PCMA26_OI,Cebraspe,MA,2026,investigador_agente,100,CRIM,Teorias sociológicas,"Associação diferencial, ecológica e anomia",E,Gabarito preliminar

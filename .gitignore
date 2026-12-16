@@ -15,3 +15,7 @@ __pycache__/
 # Metadados do Windows
 desktop.ini
 **/desktop.ini
+# Imagens recortadas e JSONs pesados de questões (~251 MB; enviados ao Supabase)
+/questoes_img/
+# Cache local do Cloudflare Wrangler
+.wrangler/

@@ -91,13 +91,14 @@
     ],
     "discursiva": "4 questões de 5 pontos + 1 peça prático-profissional de 20 pontos (total 40)"
    },
-   "fonte_oficial": false,
+   "fonte_oficial": true,
    "fontes": [
+    "https://cdn.cebraspe.org.br/concursos/PC_MA_26_DELEGADO/arquivos/EFDB82F2BC4D85E2890C408FAC97465CE87CEF1B7F0808613C328BCE48FE8782.pdf",
     "https://www.estrategiaconcursos.com.br/blog/concurso-pc-ma-2026-edital-publicado/",
     "https://www.acheconcursos.com.br/noticias/concurso-policia-civil-pc-ma-2026-edital-delegado-e-investigador-91688"
    ],
    "pagina_banca": "http://www.cebraspe.org.br/concursos/pc_ma_26_delegado",
-   "observacao": "Prova objetiva em 01/11/2026. O levantamento anterior dizia apenas 'Cebraspe já contratado'; edital já saiu. Números por grupo vêm de preparatório; a distribuição por disciplina dentro dos grupos não foi publicada nas fontes lidas. Conferir no edital.",
+   "observacao": "Prova objetiva em 01/11/2026. O levantamento anterior dizia apenas 'Cebraspe já contratado'; edital já saiu. Números por grupo vêm de preparatório; a distribuição por disciplina dentro dos grupos não foi publicada nas fontes lidas. Conferir no edital. Edital nº 1 (13/07/2026) lido no PDF oficial em 15/12/2026: quadro por grupo confere (20, 32 e 48; o edital não divide por disciplina, a prova dividiu em partes iguais: 4, 8 e 12); conteúdo programático no item 23.2 (Direito Digital 7 itens, Civil 9, Processo Civil 5, Agrário 6, Ambiental 8, Administrativo 20, Constitucional 19, Medicina Legal 7, Direitos Humanos 8, Penal 10, Processo Penal 30, Legislação Especial 51, Criminologia 3); itens 22.32 e 22.33.1 (legislação até a data do edital e jurisprudência até 30 dias antes da prova).",
    "ultima_verificacao": "2026-11-12",
    "cargos_painel": [
     "delegado"
@@ -105,21 +106,13 @@
    "edital_oficial": {
     "confirmado": true,
     "url": "https://cdn.cebraspe.org.br/concursos/PC_MA_26_DELEGADO/arquivos/EFDB82F2BC4D85E2890C408FAC97465CE87CEF1B7F0808613C328BCE48FE8782.pdf",
-    "nota": "Edital nº 1 (13/07/2026) aberto no site do Cebraspe: 58 vagas imediatas (40 ampla, 6 PcD, 12 pretos e pardos) e 174 de cadastro de reserva.",
-    "arquivo": {
-     "caminho": "editais/cebraspe/pc_ma_26_delegado/edital.pdf",
-     "bytes": 766006,
-     "sha256": "e71d8847ce921ee631e37bfd5999c87fa2263ea356b4dcf291ea8f7c59bad962",
-     "baixado_em": "2026-11-19",
-     "status_link": "ok",
-     "copia_drive": "G:/Meu Drive/concursos-policia-civil/editais/cebraspe/pc_ma_26_delegado/edital.pdf"
-    }
+    "nota": "Edital nº 1 (13/07/2026) aberto no site do Cebraspe: 58 vagas imediatas (40 ampla, 6 PcD, 12 pretos e pardos) e 174 de cadastro de reserva."
    },
    "caderno": {
     "status": "disponivel_confirmado",
     "url": "https://cdn.cebraspe.org.br/concursos/pc_ma_26_delegado/arquivos/656D00BAE831C932D2309E85E6891E3D78938C176E115A3AFEEF23B66F3D607E.pdf",
-    "nota": "Prova aplicada em 01/11/2026. Caderno e gabarito preliminar baixados do site do Cebraspe e classificados na base (100 questões). Gabarito definitivo ainda não localizado na página em 12/11/2026.",
-    "url_gabarito": "https://cdn.cebraspe.org.br/concursos/pc_ma_26_delegado/arquivos/9892AC4A388835CB0E67704806457AFA7174603677B44DF48E96E8DC06C9D10B.pdf"
+    "nota": "Prova aplicada em 01/11/2026. Caderno e gabarito preliminar baixados do site do Cebraspe e classificados na base (100 questões). Gabarito definitivo lido em 15/12/2026 e aplicado na base: 11 questões anuladas (1, 7, 19, 22, 23, 31, 46, 51, 52, 58 e 76) e a Q16 mudou de C para A.",
+    "url_gabarito": "https://cdn.cebraspe.org.br/concursos/pc_ma_26_delegado/arquivos/BEC521E94B711EE3ACE839AA60BE52A99AE00C5BAF32FD73CCF3E3499BD291A1.pdf"
    },
    "ressalvas": [
     "Número de questões por disciplina não foi publicado nas fontes lidas, só por grupo (20, 32 e 48).",
@@ -135,7 +128,7 @@
    "grupo_cargo": "investigador_agente",
    "ano": 2026,
    "banca": "Cebraspe",
-   "status": "prova_marcada",
+   "status": "prova_realizada",
    "vagas": {
     "total": 1071,
     "imediatas": 357,
@@ -189,20 +182,12 @@
    "edital_oficial": {
     "confirmado": true,
     "url": "https://cdn.cebraspe.org.br/concursos/pc_ma_26_investigador/arquivos/9EE70E72CE79EB274C5319BEEB5B9B7D8519FF48DA21986A0830B5DB02C4F8B0.pdf",
-    "nota": "Edital nº 1 – PCMA – Investigador (13/07/2026), aberto e lido no site do Cebraspe em 17/11/2026.",
-    "arquivo": {
-     "caminho": "editais/cebraspe/pc_ma_26_investigador/edital.pdf",
-     "bytes": 706823,
-     "sha256": "4a5bb8bae4ba36778303ff7028acb4c7b6ec39b7012eac473ce703237fbae94a",
-     "baixado_em": "2026-11-19",
-     "status_link": "ok",
-     "copia_drive": "G:/Meu Drive/concursos-policia-civil/editais/cebraspe/pc_ma_26_investigador/edital.pdf"
-    }
+    "nota": "Edital nº 1 – PCMA – Investigador (13/07/2026), aberto e lido no site do Cebraspe em 17/11/2026."
    },
    "caderno": {
-    "status": "nao_aplicada",
+    "status": "disponivel_confirmado",
     "url": "",
-    "nota": "Prova em 06/12/2026."
+    "nota": "Caderno incluído e classificado na base (100 questões). Gabarito preliminar."
    },
    "ressalvas": [
     "Datas e conteúdo podem mudar por retificação; conferir o edital atualizado."
@@ -215,26 +200,22 @@
    "cargo": "Delegado, Oficial Investigador e Perito",
    "grupo_cargo": "delegado",
    "ano": 2026,
-   "banca": "Cebraspe",
-   "status": "banca_definida",
+   "banca": null,
+   "status": "autorizado",
    "vagas": {
     "total": 452,
-    "imediatas": 452,
-    "cadastro_reserva": 0,
     "delegado": 69,
-    "oficial_investigador": 323,
-    "perito_oficial": 60
+    "delegado_imediatas": 60,
+    "delegado_cadastro_reserva": 9
    },
    "datas": {},
    "fonte_oficial": false,
    "fontes": [
-    "https://www.portalonorte.com.br/concursos-e-empregos/2026/11/17/cebraspe-e-contratado-para-organizar-concurso-da-policia-civil-do-tocantins-com-452-vagas.html",
-    "https://clebertoledo.com.br/tocantins/contrato-com-cebraspe-e-publicado-e-concurso-da-policia-civil-do-tocantins-tera-edital-em-ate-30-dias-para-452-vagas/",
-    "Termo de Referência assinado em 04/09/2026, conhecido por resumos de imprensa e imagens enviadas pelo usuário; original não conferido",
-    "Detalhamento (confirmado × projeção, com fontes): dados/concurso_pcto.json"
+    "Radar PC-TO Delegado (informação de 21/08/2026)",
+    "Levantamento exceto FGV (22/10/2026)"
    ],
-   "observacao": "Banca contratada: Cebraspe. Edital ainda não publicado (sem prazo oficial). Último edital: Fundação Aroeira, 2014.",
-   "ultima_verificacao": "2026-11-18",
+   "observacao": "Comissão formada, banca e edital ainda não definidos. Último edital: Fundação Aroeira, 2014. Radares usam cenários de banca.",
+   "ultima_verificacao": "2026-10-22",
    "cargos_painel": [
     "delegado",
     "oficial_investigador"
@@ -242,7 +223,7 @@
    "edital_oficial": {
     "confirmado": false,
     "url": "",
-    "nota": "Edital ainda não publicado (sem prazo oficial)."
+    "nota": "Edital ainda não publicado."
    },
    "caderno": {
     "status": "nao_aplicada",
@@ -250,9 +231,7 @@
     "nota": "Sem prova marcada."
    },
    "ressalvas": [
-    "Banca e números vêm do contrato noticiado em 16/11/2026 e do Termo de Referência de 04/09/2026, lido por resumos de imprensa e imagens; o documento original não foi conferido. O edital pode divergir do TR.",
-    "Divergência: reportagens anteriores falavam em 60 + 9 CR para Delegado (381 imediatas + 71 CR no total); o TR traz 69 e 452 vagas, sem cadastro de reserva. Prevalece o TR.",
-    "Disciplinas, pesos e datas ainda são projeção: os radares trabalham com cenários (Cebraspe como principal)."
+    "Banca não definida: os radares trabalham com cenários de banca, não com previsão única."
    ]
   },
   {
@@ -324,15 +303,7 @@
    "edital_oficial": {
     "confirmado": true,
     "url": "https://cdn.cebraspe.org.br/concursos/PC_PE_26/arquivos/19E649EFD47D414D072E0EBB585FDBE3E315F1A3D8F6C94626FB29E70ECB66FB.pdf",
-    "nota": "Edital nº 1 (02/10/2026), versão atualizada até o Edital nº 3 (09/11/2026, publicado em 11/11), aberto no site do Cebraspe em 12/11/2026.",
-    "arquivo": {
-     "caminho": "editais/cebraspe/pc_pe_26/edital.pdf",
-     "bytes": 1048977,
-     "sha256": "15bad6a9f4dea325902e36cdf3d85337736fcd249509aa6f6234fd3feaff88fb",
-     "baixado_em": "2026-11-19",
-     "status_link": "ok",
-     "copia_drive": "G:/Meu Drive/concursos-policia-civil/editais/cebraspe/pc_pe_26/edital.pdf"
-    }
+    "nota": "Edital nº 1 (02/10/2026), versão atualizada até o Edital nº 3 (09/11/2026, publicado em 11/11), aberto no site do Cebraspe em 12/11/2026."
    },
    "caderno": {
     "status": "nao_aplicada",
@@ -594,15 +565,7 @@
    "edital_oficial": {
     "confirmado": true,
     "url": "https://arquivos-site.institutoaocp.org.br/publicacoes/b4ede8b8-2d46-453f-bd62-8db933257439.pdf",
-    "nota": "Edital SAEB nº 02/2026 (29/07/2026, retificado em 16/09/2026) aberto no site do Instituto AOCP em 12/11/2026. Página: https://www.institutoaocp.org.br/concursos/706",
-    "arquivo": {
-     "caminho": "editais/aocp/pc_ba_26/edital.pdf",
-     "bytes": 1012883,
-     "sha256": "d84ebfaf23d144424a24865ce112ce99342ac04eed060b39d18737f885d11bf7",
-     "baixado_em": "2026-11-19",
-     "status_link": "ok",
-     "copia_drive": "G:/Meu Drive/concursos-policia-civil/editais/aocp/pc_ba_26/edital.pdf"
-    }
+    "nota": "Edital SAEB nº 02/2026 (29/07/2026, retificado em 16/09/2026) aberto no site do Instituto AOCP em 12/11/2026. Página: https://www.institutoaocp.org.br/concursos/706"
    },
    "caderno": {
     "status": "nao_aplicada",
@@ -648,15 +611,7 @@
    "edital_oficial": {
     "confirmado": true,
     "url": "https://cdn.cebraspe.org.br/concursos/PC_AL_26/arquivos/5D5AD5B60F3E7BDD8865B1E3FB9965D652ADB351313D202E409B68BE1CEEFCC5.pdf",
-    "nota": "Edital nº 1 – PC/AL (02/07/2026), aberto e lido no site do Cebraspe em 17/11/2026.",
-    "arquivo": {
-     "caminho": "editais/cebraspe/pc_al_26/edital.pdf",
-     "bytes": 632581,
-     "sha256": "a06e7020f275a9ac90f117a1c31e9e1fe29d30735c9f388ef13241993ed8f7d2",
-     "baixado_em": "2026-11-19",
-     "status_link": "ok",
-     "copia_drive": "G:/Meu Drive/concursos-policia-civil/editais/cebraspe/pc_al_26/edital.pdf"
-    }
+    "nota": "Edital nº 1 – PC/AL (02/07/2026), aberto e lido no site do Cebraspe em 17/11/2026."
    },
    "caderno": {
     "status": "nao_aplicada",
@@ -741,15 +696,7 @@
    "edital_oficial": {
     "confirmado": true,
     "url": "https://cdn.cebraspe.org.br/concursos/pc_df_26_delegado/arquivos/AD7E2F4CE08CDF71156479BBBCF986508ECB955DFD0F9E252B4DA78101D40793.pdf",
-    "nota": "Edital nº 4 (09/04/2026), do site do Cebraspe, lido nesta sessão; os PDFs lidos trazem só edital e cronograma.",
-    "arquivo": {
-     "caminho": "editais/cebraspe/pc_df_26_delegado/edital.pdf",
-     "bytes": 315040,
-     "sha256": "f42e9b4f9ab264ad57a08a1a2c8197b8c480d316da1e0d85f63c493961a17bc6",
-     "baixado_em": "2026-11-19",
-     "status_link": "ok",
-     "copia_drive": "G:/Meu Drive/concursos-policia-civil/editais/cebraspe/pc_df_26_delegado/edital.pdf"
-    }
+    "nota": "Edital nº 4 (09/04/2026), do site do Cebraspe, lido nesta sessão; os PDFs lidos trazem só edital e cronograma."
    },
    "caderno": {
     "status": "disponivel_confirmado",
@@ -785,16 +732,8 @@
    ],
    "edital_oficial": {
     "confirmado": true,
-    "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-01-2026-pcpr-publicacao-2.pdf",
-    "nota": "Edital nº 01/2026 (publicação 2) no site da FGV (página do concurso: https://conhecimento.fgv.br/concursos/pcpr26); publicado no DOE-PR em 06/07/2026 segundo imprensa. Baixado em 19/11/2026; conteúdo ainda não lido nesta base.",
-    "arquivo": {
-     "caminho": "editais/fgv/pc_pr_26/edital.pdf",
-     "bytes": 1383777,
-     "sha256": "b76f5c47b68ec32b45529bc6460002e9f51df73766e2e5818d77c918e0e2d64f",
-     "baixado_em": "2026-11-19",
-     "status_link": "ok",
-     "copia_drive": "G:/Meu Drive/concursos-policia-civil/editais/fgv/pc_pr_26/edital.pdf"
-    }
+    "url": "https://conhecimento.fgv.br/sites/default/files/concursos/cns101-delegado-de-policia-cns101-tipo-1.pdf",
+    "nota": "Endereço do caderno registrado no Radar PC-TO Delegado."
    },
    "caderno": {
     "status": "disponivel_confirmado",

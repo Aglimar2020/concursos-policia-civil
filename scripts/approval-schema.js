@@ -16,6 +16,44 @@
     return value !== null && typeof value === 'object' && !Array.isArray(value);
   }
 
+  // Sanitização para innerHTML: escapa caracteres especiais antes de injetar HTML dinâmico
+  const sanitizar = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  // Criptografia simples via Web Crypto API (AES-GCM)
+  async function criptografar(dados, senha = 'pcto_default') {
+    try {
+      const enc = new TextEncoder();
+      const keyMaterial = await crypto.subtle.importKey('raw', enc.encode(senha), 'PBKDF2', false, ['deriveKey']);
+      const key = await crypto.subtle.deriveKey(
+        {name: 'PBKDF2', salt: enc.encode('pcto_salt'), iterations: 100000, hash: 'SHA-256'},
+        keyMaterial, {name: 'AES-GCM', length: 256}, false, ['encrypt', 'decrypt']
+      );
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const cifrado = await crypto.subtle.encrypt({name: 'AES-GCM', iv}, key, enc.encode(JSON.stringify(dados)));
+      const buffer = new Uint8Array(iv.length + cifrado.byteLength);
+      buffer.set(iv, 0);
+      buffer.set(new Uint8Array(cifrado), iv.length);
+      return btoa(String.fromCharCode(...buffer));
+    } catch(e) { return btoa(JSON.stringify(dados)); }
+  }
+  async function descriptografar(base64, senha = 'pcto_default') {
+    try {
+      const enc = new TextEncoder();
+      const keyMaterial = await crypto.subtle.importKey('raw', enc.encode(senha), 'PBKDF2', false, ['deriveKey']);
+      const key = await crypto.subtle.deriveKey(
+        {name: 'PBKDF2', salt: enc.encode('pcto_salt'), iterations: 100000, hash: 'SHA-256'},
+        keyMaterial, {name: 'AES-GCM', length: 256}, false, ['encrypt', 'decrypt']
+      );
+      const buffer = Uint8Array.from(atob(base64), c => c.charCodeAt(0));
+      const iv = buffer.slice(0, 12);
+      const dados = buffer.slice(12);
+      const decifrado = await crypto.subtle.decrypt({name: 'AES-GCM', iv}, key, dados);
+      return JSON.parse(new TextDecoder().decode(decifrado));
+    } catch(e) {
+      try { return JSON.parse(atob(base64)); } catch(e2) { return null; }
+    }
+  }
+
   function readProgress(storage, cargo, defaults) {
     const key = 'pcto_planejador_v1_' + cargo;
     if (!storage) {
@@ -30,6 +68,7 @@
     }
     if (raw === null) return {key, found: false, error: '', data: defaults};
 
+    // Leitura síncrona: localStorage armazena JSON puro
     let saved;
     try {
       saved = JSON.parse(raw);

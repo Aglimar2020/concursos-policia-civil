@@ -867,6 +867,21 @@ html{scroll-behavior:smooth}
   background:rgba(99,102,241,0.15);
   color:var(--ink);
 }
+
+/* Etapa A: Abas reais, Resumo Executivo, Filtros 2 níveis e Tema */
+.theme-btn{font:inherit;font-size:12px;border:1px solid var(--border-default);background:var(--surface);color:var(--ink);border-radius:var(--radius-full);padding:5px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-shadow:var(--shadow-xs);transition:border-color .15s,background .15s}
+.theme-btn:hover{border-color:var(--accent);background:var(--chip-bg)}
+.exec-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.exec-card{background:var(--surface);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:14px 16px;box-shadow:var(--shadow-xs);display:grid;gap:6px;align-content:start}
+.exec-card .eyebrow{margin:0}
+.exec-list{margin:0;padding-left:18px;font-size:13.5px;display:grid;gap:3px}
+.rtabs{display:flex;gap:6px;overflow-x:auto;border-bottom:2px solid var(--border-subtle);padding-bottom:0;scrollbar-width:thin}
+.rtabs button{font:600 13.5px/1.2 var(--f-body);border:0;border-bottom:3px solid transparent;margin-bottom:-2px;background:none;color:var(--text-secondary);padding:10px 14px;cursor:pointer;white-space:nowrap;border-radius:var(--radius-sm) var(--radius-sm) 0 0;transition:color .15s,border-color .15s,background .15s}
+.rtabs button:hover{color:var(--ink);background:var(--chip-bg)}
+.rtabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent);background:var(--surface)}
+.tab-off{display:none !important}
+.g-adv{display:flex;flex-wrap:wrap;gap:14px;align-items:end;padding-top:10px;margin-top:8px;border-top:1px dashed var(--border-subtle)}
+.tip-q{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:999px;border:1px solid var(--border-default);font-size:11px;font-family:var(--f-mono);color:var(--text-secondary);cursor:help;margin-left:4px;vertical-align:middle}
 </style>
 </head>
 <body>
@@ -877,20 +892,32 @@ html{scroll-behavior:smooth}
     <h1 id="titulo"></h1>
     <div class="muted" id="sub"></div>
   </div>
-  <div class="count"><div class="big num" id="k-q">–</div><div class="eyebrow">questões lidas e classificadas</div></div>
+  <div class="count" style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
+    <button type="button" class="theme-btn" id="b-tema" title="Alternar tema claro/escuro">🌙 Tema</button>
+    <div><div class="big num" id="k-q">–</div><div class="eyebrow">questões lidas e classificadas</div></div>
+  </div>
 </header>
+
+<section class="exec-sum" id="exec-sum" aria-label="Resumo executivo">
+  <div class="exec-card"><span class="eyebrow">Onde focar (Faixa A)</span><b id="ex-faixa-a" style="font-size:15px">–</b><span class="note" id="ex-faixa-an"></span></div>
+  <div class="exec-card"><span class="eyebrow">Temas que mais caem (Núcleo 1)</span><ol class="exec-list" id="ex-top5"></ol></div>
+  <div class="exec-card"><span class="eyebrow">Base e confiança</span><b id="ex-conf" style="font-size:15px">–</b><span class="note" id="ex-confn"></span></div>
+</section>
 
 <details class="gbar" id="gbar" open>
   <summary><span class="eyebrow">Filtros</span> <span id="g-resumo" class="note"></span></summary>
   <div class="sim gsel">
     <label for="g-cen">Cenário<select id="g-cen"></select></label>
-    <label for="g-banca">Banca dos assuntos<select id="g-banca"><option value="Cebraspe">Cebraspe</option><option value="FGV">FGV</option><option value="Comparar">Comparar (ambas)</option></select></label>
     <label for="g-disc">Disciplina<select id="g-disc"></select></label>
-    <label for="g-faixa">Faixa<select id="g-faixa"><option value="">Todas</option><option value="A">A</option><option value="B">B</option><option value="C">C</option></select></label>
-    <label for="g-nuc">Núcleo<select id="g-nuc"><option value="">Todos</option><option value="1">Núcleo 1</option><option value="2">Núcleo 2</option><option value="3">Núcleo 3</option><option value="4">Cauda</option></select></label>
+    <label for="g-busca" class="gq">Buscar assunto<input id="g-busca" type="search" placeholder="ex.: flagrante, licitações"></label>
+    <button type="button" class="f" id="b-mais-filtros" aria-expanded="false">+ Mais filtros</button>
+  </div>
+  <div class="g-adv" id="g-adv" hidden>
+    <label for="g-banca">Banca dos assuntos<select id="g-banca"><option value="Cebraspe">Cebraspe</option><option value="FGV">FGV</option><option value="Comparar">Comparar (ambas)</option></select></label>
+    <label for="g-faixa">Faixa <span class="tip-q" title="Faixa A: maior peso no edital/cenário. Faixa B: peso intermediário. Faixa C: menor peso.">?</span><select id="g-faixa"><option value="">Todas</option><option value="A">A</option><option value="B">B</option><option value="C">C</option></select></label>
+    <label for="g-nuc">Núcleo <span class="tip-q" title="Núcleo 1: topo do Pareto (50% do peso). Núcleo 2: até 66,7%. Núcleo 3: até 80%. Cauda: demais assuntos.">?</span><select id="g-nuc"><option value="">Todos</option><option value="1">Núcleo 1</option><option value="2">Núcleo 2</option><option value="3">Núcleo 3</option><option value="4">Cauda</option></select></label>
     <label for="g-prio">Prioridade<select id="g-prio"><option value="">Todas</option><option>★★★</option><option>★★</option><option>★</option></select></label>
     <label for="g-prova">Prova<select id="g-prova"></select></label>
-    <label for="g-busca" class="gq">Buscar assunto<input id="g-busca" type="search" placeholder="ex.: flagrante, licitações"></label>
   </div>
   <div class="gfoot">
     <div class="chips" id="g-chips"></div>
@@ -903,10 +930,16 @@ html{scroll-behavior:smooth}
   <div class="alert" id="g-aviso" hidden></div>
 </details>
 
-<nav class="secnav" aria-label="Seções da página">
-  <a href="#ranking">Disciplinas</a><a href="#assuntos">Assuntos</a><a href="#pareto">Núcleos</a><a href="#mapa">Mapa de calor</a><a href="#plano">Horas</a><a href="#comparativo">Comparativo</a><a href="#obs">Observações</a><a href="#biblioteca">Biblioteca</a><a href="#base">Questões</a>
+<nav class="rtabs" id="rtabs" role="tablist" aria-label="Abas do Radar">
+  <button type="button" role="tab" data-tab="visao" aria-selected="true">1. Visão Geral &amp; Disciplinas</button>
+  <button type="button" role="tab" data-tab="assuntos" aria-selected="false">2. Assuntos &amp; Pareto</button>
+  <button type="button" role="tab" data-tab="mapa" aria-selected="false">3. Mapa de Calor</button>
+  <button type="button" role="tab" data-tab="comparativo" aria-selected="false">4. FGV × Cebraspe</button>
+  <button type="button" role="tab" data-tab="horas" aria-selected="false">5. Plano de Horas &amp; Local</button>
+  <button type="button" role="tab" data-tab="base" aria-selected="false">6. Biblioteca &amp; Questões</button>
 </nav>
 
+<div data-tab-panel="visao" style="display:grid;gap:24px">
 <section class="panel" id="ficha-concurso" aria-label="Ficha do concurso"></section>
 
 <section class="panel" aria-label="Cenário">
@@ -918,8 +951,8 @@ html{scroll-behavior:smooth}
 <section class="kpis" aria-label="Resumo">
   <div class="kpi"><span class="eyebrow">Top 3 disciplinas</span><b class="num" id="k-top3">–</b><span class="note" id="k-top3n"></span></div>
   <div class="kpi"><span class="eyebrow">Bloco jurídico</span><b class="num" id="k-jur">–</b><span class="note" id="k-jurn"></span></div>
-  <div class="kpi"><span class="eyebrow">Faixa A</span><b class="num" id="k-a">–</b><span class="note" id="k-an"></span></div>
-  <div class="kpi"><span class="eyebrow">Núcleo 1 de Pareto</span><b class="num" id="k-n1">–</b><span class="note" id="k-n1n"></span></div>
+  <div class="kpi"><span class="eyebrow">Faixa A <span class="tip-q" title="Disciplinas de maior peso no cenário atual.">?</span></span><b class="num" id="k-a">–</b><span class="note" id="k-an"></span></div>
+  <div class="kpi"><span class="eyebrow">Núcleo 1 de Pareto <span class="tip-q" title="Assuntos que concentram os primeiros 50% do peso da banca.">?</span></span><b class="num" id="k-n1">–</b><span class="note" id="k-n1n"></span></div>
   <div class="kpi"><span class="eyebrow">Confiança</span><b id="k-conf">–</b><span class="note" id="k-confn"></span></div>
 </section>
 
@@ -940,6 +973,9 @@ html{scroll-behavior:smooth}
   </div>
   <div class="panel" id="ficha" aria-live="polite"></div>
 </section>
+</div>
+
+<div data-tab-panel="assuntos" class="tab-off" style="display:grid;gap:24px">
 
 <section class="panel" id="assuntos">
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center">
@@ -972,7 +1008,9 @@ html{scroll-behavior:smooth}
   <div id="p-disc"></div>
   <div class="note">Como usar: Núcleo 1 primeiro, depois Núcleos 2 e 3; a cauda vai para revisão rápida e treino de questões. A faixa da disciplina continua definindo a divisão das horas. Núcleos são calculados sobre todos os assuntos da banca e do cargo; os filtros só escolhem o que aparece.</div>
 </section>
+</div>
 
+<div data-tab-panel="mapa" class="tab-off" style="display:grid;gap:24px">
 <section class="panel" id="mapa">
   <h2>Mapa de calor: disciplina × prova</h2>
   <div class="note" id="heat-note">Número de questões de cada disciplina em cada caderno lido (peso do caderno no modelo entre parênteses). Clique numa célula para ver as questões na base. Mostra as provas da banca escolhida nos filtros (“Comparar” mostra todas). Colunas: <span class="pill ceb">Cebraspe</span> <span class="pill fgv">FGV</span>.</div>
@@ -980,7 +1018,9 @@ html{scroll-behavior:smooth}
   <div class="scroll"><table id="heat"></table></div>
   <div id="heat-det"></div>
 </section>
+</div>
 
+<div data-tab-panel="comparativo" class="tab-off" style="display:grid;gap:24px">
 <section class="panel" id="comparativo">
   <h2>Comparativo FGV × Cebraspe</h2>
   <div class="note" id="cmp-note"></div>
@@ -998,7 +1038,9 @@ html{scroll-behavior:smooth}
   <div class="scroll"><table id="obs-tab"></table></div>
   <div class="note">Conhecimentos Regionais (história e geografia do Tocantins): o edital da Fundação Aroeira de 2014 serve só como referência do tema; não entra em nenhum cálculo nem aparece como cenário. Conferir no edital do PC-TO.</div>
 </section>
+</div>
 
+<div data-tab-panel="horas" class="tab-off" style="display:grid;gap:24px">
 <section class="two">
   <div class="panel" id="plano">
     <h2>Plano de horas</h2>
@@ -1011,7 +1053,9 @@ html{scroll-behavior:smooth}
     <div class="note" id="local"></div>
   </div>
 </section>
+</div>
 
+<div data-tab-panel="base" class="tab-off" style="display:grid;gap:24px">
 <section class="panel" id="biblioteca">
   <h2>Biblioteca de provas</h2>
   <div class="note">Links oficiais das bancas (cadernos e gabaritos; caderno tipo 1 ou único). Peso no cálculo = recência × cargo. “p. N” = página da questão no PDF oficial (o link abre na página; no celular, que ignora o número da página, use o “p. N”). Cópia de reserva na pasta do Google Drive do usuário (privada; passe o mouse para ver a pasta). Situação dos links conferida por <code>scripts/verificar_links.py</code>. A banca e a prova escolhidas nos filtros ficam destacadas.</div>
@@ -1029,10 +1073,12 @@ html{scroll-behavior:smooth}
   <div class="note" id="busca-n" aria-live="polite"></div>
   <div class="scroll tall"><table id="bco"><thead><tr><th>Disciplina / assunto</th><th>Prova</th><th>Q</th><th>Recorte cobrado</th><th>Gab.</th><th>Situação</th><th>Caderno</th></tr></thead><tbody></tbody></table></div>
 </section>
+</div>
 
 <footer>
   <div id="metodo"></div>
-  <div><b>Serviço independente de preparação, sem vínculo com a FGV, o Cebraspe, a Fundação Aroeira, a SES-TO ou a Polícia Civil. Estimativa probabilística, nunca garantia.</b> Nenhum enunciado de questão é reproduzido: a base traz só disciplina, assunto, recorte e gabarito; o texto está no caderno oficial. Emblema e identidade visual próprios, sem brasão nem símbolo oficial. O estado dos filtros vai no endereço da página (#…), sem dados pessoais. Gerado em <span id="gerado"></span>.</div>
+  <div><b>© 2026 Professor Aglimar Guedes</b> · <a href="https://instagram.com/aglimar.guedes" target="_blank" rel="noopener">@aglimar.guedes</a> — Metodologia e curadoria própria.</div>
+  <div><b>Serviço independente de preparação, sem vínculo com as bancas (FGV, Cebraspe e demais) ou com a Polícia Civil. Estimativa probabilística, nunca garantia.</b> Nenhum enunciado é reproduzido; o estado dos filtros vai no endereço da página (#…), sem dados pessoais. dezembro/2026.<span id="gerado" hidden></span></div>
 </footer>
 </div>
 
@@ -1136,7 +1182,17 @@ function pgUrl(pi, q, pg){ const u = cadernoUrl(pi, q); return u ? u + (pg ? '#p
 function refQ(i){ const r = Q[i], p = PV[r[0]], u = pgUrl(r[0], r[1], r[8]);
   return '<span class="tag">'+esc(p.label)+'</span> '+(u ? '<a href="'+esc(u)+'" target="_blank" rel="noopener">Q'+r[1]+(r[8]?' · p. '+r[8]:'')+'</a>' : 'Q'+r[1])+' '+esc(r[4]); }
 const nucTxt = n => n === 4 ? 'Cauda' : 'Núcleo ' + n;
-const irPara = id => { const el = document.getElementById(id); if (el) el.scrollIntoView({behavior:'smooth', block:'start'}); };
+function setTab(id){
+  document.querySelectorAll('#rtabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === id)));
+  document.querySelectorAll('[data-tab-panel]').forEach(p => p.classList.toggle('tab-off', p.dataset.tabPanel !== id));
+}
+const irPara = id => {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const pn = el.closest('[data-tab-panel]');
+  if (pn) setTab(pn.dataset.tabPanel);
+  el.scrollIntoView({behavior:'smooth', block:'start'});
+};
 function mudar(novo, destino){
   Object.assign(S, novo);
   aplicar();
@@ -1174,7 +1230,7 @@ function renderConcurso(){
 const discs = [...new Set(Q.map(r => r[2]))].sort((a,b) => nomeD(a).localeCompare(nomeD(b),'pt-BR'));
 function montarBarra(){
   const optv = v => '<option value="'+esc(v.id)+'">'+esc(v.rotulo)+'</option>';
-  document.getElementById('g-cen').innerHTML = X.vistas.filter(v => !v.ref).map(optv).join('') + '<optgroup label="Outras referências (não entram no cálculo)">' + X.vistas.filter(v => v.ref).map(optv).join('') + '</optgroup>';
+  document.getElementById('g-cen').innerHTML = X.vistas.filter(v => !v.ref).map(optv).join('') + '<optgroup label="Cenários isolados de outros estados (referência)">' + X.vistas.filter(v => v.ref).map(optv).join('') + '</optgroup>';
   const opt = '<option value="">Todas</option>' + discs.map(d => '<option value="'+d+'">'+esc(nomeD(d))+'</option>').join('');
   document.getElementById('g-disc').innerHTML = opt; document.getElementById('f-disc').innerHTML = opt;
   const optp = '<option value="">Todas as provas</option>' + PV.map((p,i) => REFP(p) ? '' : '<option value="'+i+'">'+esc(p.banca+' · '+p.label+' · '+p.cargo)+'</option>').join('');
@@ -1542,7 +1598,8 @@ function bibDrive(p){
   if (!p.partes || !p.partes.length) return 'sem arquivo';
   const n = p.partes.reduce((a,x) => a + x.drive.length, 0), kb = p.partes.reduce((a,x) => a + x.kb, 0);
   if (!n) return 'pendente';
-  const pasta = X.biblio.drive_raiz + '/' + p.partes[0].drive[0].split('/').slice(1,-1).join('/');
+  const firstDrive = p.partes.flatMap(x => x.drive).find(Boolean) || '';
+  const pasta = firstDrive ? X.biblio.drive_raiz + '/' + firstDrive.split('/').slice(1,-1).join('/') : '';
   return '<span title="'+esc(pasta)+'">cópia ✓ ('+n+' arq., '+kb+' kB)</span>';
 }
 function bibSit(p){
@@ -1637,7 +1694,46 @@ document.getElementById('metodo').textContent = X.metodo;
 document.getElementById('gerado').textContent = X.gerado_em;
 try { if (window.matchMedia('(max-width:640px)').matches) document.getElementById('gbar').open = false; } catch(e) {}
 montarBarra(); renderConcurso(); lerHash(location.hash); aplicar();
-window.RADAR = {S, aplicar, mudar, lerHash, hashDe, estadoInicial, contagens: () => ({assuntos: CONT_ASS.slice(), base: CONT_BASE.slice()}), modo};
+function renderExecSummary(){
+  const c = cen(); if (!c) return;
+  const itensA = c.itens.filter(i => i.faixa === 'A').slice(0, 3);
+  document.getElementById('ex-faixa-a').textContent = itensA.map(i => i.codigo).join(' · ') || '–';
+  document.getElementById('ex-faixa-an').textContent = itensA.map(i => i.nome + ' (' + f1(i.esp) + ' q)').join(' · ');
+  const banca = S.banca === 'Comparar' ? 'Cebraspe' : S.banca;
+  const top5 = (X.assuntos[banca] || []).filter(a => a.nucleo === 1).slice(0, 5);
+  document.getElementById('ex-top5').innerHTML = top5.map(a => '<li><b>' + esc(a.disc) + '</b> · ' + esc(a.sub) + '</li>').join('');
+  document.getElementById('ex-conf').textContent = X.selo_hip ? ('Confiança ' + X.selo_hip.nivel) : '–';
+  document.getElementById('ex-confn').textContent = X.selo_hip ? X.selo_hip.texto : '';
+  const advCnt = ['banca','faixa','nuc','prio','prova'].filter(k => k === 'banca' ? S[k] !== estadoInicial().banca : Boolean(S[k])).length;
+  const bm = document.getElementById('b-mais-filtros');
+  if (bm) bm.textContent = advCnt ? ('+ Mais filtros (' + advCnt + ')') : '+ Mais filtros';
+}
+const _origAplicar = aplicar;
+aplicar = function(){ _origAplicar(); renderExecSummary(); };
+
+// Tema claro/escuro + abas + mais filtros
+(function(){
+  const root = document.documentElement, btn = document.getElementById('b-tema');
+  const setTema = t => {
+    if (t) { root.setAttribute('data-theme', t); try { localStorage.setItem('pcto_tema', t); } catch(e){} }
+    const dark = (root.getAttribute('data-theme') === 'dark') || (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme:dark)').matches);
+    if (btn) btn.textContent = dark ? '☀️ Claro' : '🌙 Escuro';
+  };
+  try { setTema(localStorage.getItem('pcto_tema') || ''); } catch(e) { setTema(''); }
+  if (btn) btn.addEventListener('click', () => {
+    const dark = (root.getAttribute('data-theme') === 'dark') || (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme:dark)').matches);
+    setTema(dark ? 'light' : 'dark');
+  });
+  document.querySelectorAll('#rtabs button').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
+  const bm = document.getElementById('b-mais-filtros'), adv = document.getElementById('g-adv');
+  if (bm && adv) bm.addEventListener('click', () => {
+    const open = adv.hidden;
+    adv.hidden = !open;
+    bm.setAttribute('aria-expanded', String(open));
+  });
+})();
+
+window.RADAR = {S, aplicar, mudar, lerHash, hashDe, estadoInicial, contagens: () => ({assuntos: CONT_ASS.slice(), base: CONT_BASE.slice()}), modo, setTab};
 
 // tabelas de texto viram cartões no celular (CSS em @media); rótulos tirados do cabeçalho de cada tabela
 (function(){

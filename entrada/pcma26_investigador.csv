@@ -1,0 +1,101 @@
+numero,disciplina,subtema,assunto,gabarito,gabarito_situacao
+1,LP,Interpretação de texto,Conclusão que se extrai das ideias do texto (valorização dos jovens),C,Gabarito preliminar
+2,LP,Pontuação,Função do ponto e vírgula no último parágrafo,E,Gabarito preliminar
+3,LP,Coesão referencial,"Referente da expressão ""Essa visão""",A,Gabarito preliminar
+4,LP,Gêneros textuais,Gênero predominante do texto: artigo de opinião,D,Gabarito preliminar
+5,LP,Significação das palavras,"Substituição de ""desperdiçando"" por sinônimo contextual",D,Gabarito preliminar
+6,LP,Reescrita de trecho,Reescrita que preserva correção e sentido (relativo/pronome),B,Gabarito preliminar
+7,LP,Morfossintaxe,"Voz passiva com ""se"", vírgula e concordância ""tem/têm""",C,Gabarito preliminar
+8,LP,Redação oficial,Reformulação de ofício segundo o Manual da Presidência,C,Gabarito preliminar
+9,LP,Redação oficial,"Trecho adequado: impessoalidade e uso de ""esta/essa""",E,Gabarito preliminar
+10,LP,Redação oficial,Campo Assunto do ofício (frase nominal concisa),C,Gabarito preliminar
+11,INF,Linux: links simbólicos,Resolução de caminho relativo de link simbólico após mv,C,Gabarito preliminar
+12,INF,Windows: atalhos,Atalho criado a partir de outro atalho (.lnk),E,Gabarito preliminar
+13,INF,Correio eletrônico,Papéis de SMTP e IMAP; anexos,B,Gabarito preliminar
+14,INF,Mecanismos de busca,Operador AND e aspas na pesquisa,D,Gabarito preliminar
+15,INF,Redes: IPv6,SLAAC e classificação do endereço (Unique Local),A,Gabarito preliminar
+16,INF,Computação em nuvem,"Sincronização, edição simultânea e histórico de versões",E,Gabarito preliminar
+17,INF,Segurança: malware,Worm (propagação) e ransomware (carga),E,Gabarito preliminar
+18,INF,Segurança: firewall,Firewall stateful com roteamento assimétrico,A,Gabarito preliminar
+19,INF,Evidência digital e hash,Alcance da verificação por hash (SHA-256) e cadeia de custódia,D,Gabarito preliminar
+20,INF,LGPD,Controlador × operador × encarregado,C,Gabarito preliminar
+21,INF,Inteligência artificial,Sobreajuste (overfitting) em aprendizado de máquina,E,Gabarito preliminar
+22,INF,Criptomoedas,Bitcoin: troco em UTXO,A,Gabarito preliminar
+23,RLM,Probabilidade,"Probabilidade de no máximo um defeito em três gravações (binomial, p=10%)",E,Gabarito preliminar
+24,RLM,Princípios de contagem,Arranjos com repetição: códigos Morse de 1 a 4 símbolos,D,Gabarito preliminar
+25,RLM,Operações com conjuntos,"Boletins por região (sul, norte, fora das duas)",B,Gabarito preliminar
+26,RLM,Geometria,"Diagonal de retângulo (perímetro 180 m, lado 30 m) e alcance de câmera",C,Gabarito preliminar
+27,RLM,Lógica de primeira ordem,"Negação de ""todo policial perseguiu pelo menos um suspeito""",B,Gabarito preliminar
+28,RLM,Lógica sentencial,Tabela-verdade com três variáveis: linhas verdadeiras,C,Gabarito preliminar
+29,CONT,Patrimônio,Equação fundamental: ativo = passivo + patrimônio líquido,E,Gabarito preliminar
+30,CONT,Atos e fatos administrativos,Contrato futuro sem efeito patrimonial imediato: fato ou ato?,B,Gabarito preliminar
+31,CONT,Contas,Conta como instrumento de registro de fatos da mesma natureza,A,Gabarito preliminar
+32,CONT,Escrituração,Fórmulas de lançamento na venda a prazo com tributos,A,Gabarito preliminar
+33,CONT,Balanço patrimonial,Direitos realizáveis em até 12 meses: ativo circulante,B,Gabarito preliminar
+34,CONT,DRE,Composição da DRE: custo das mercadorias vendidas,B,Gabarito preliminar
+35,EST,Probabilidade,Valor esperado de variável exponencial discretizada,E,Gabarito preliminar
+36,EST,Distribuições amostrais,"Erro padrão estimado de proporção (p=20%, n=400)",A,Gabarito preliminar
+37,EST,Estimação pontual,EMV da variância de uma Poisson (variância = λ = média),C,Gabarito preliminar
+38,EST,Técnicas de amostragem,Estratificada com alocação ótima de Neyman,C,Gabarito preliminar
+39,ADM,Comportamento organizacional,Herzberg: fatores estritamente motivacionais,C,Gabarito preliminar
+40,ADM,Orçamento público,Orçamento-programa,B,Gabarito preliminar
+41,ADM,Administração financeira,SIAFI e órgão central (Secretaria do Tesouro Nacional),E,Gabarito preliminar
+42,ADM,Administração financeira,Conta Única do Tesouro: unidade de caixa,E,Gabarito preliminar
+43,REG,História do Maranhão,"Balaiada: período, causas e caracterização",B,Gabarito preliminar
+44,REG,Geografia do Maranhão,"Localização, limites e pontos extremos",A,Gabarito preliminar
+45,REG,Geografia do Maranhão,"Portos e aeroportos (Alumar, Ponta da Madeira, Itaqui, Imperatriz)",C,Gabarito preliminar
+46,DP,Lesão corporal,"Lesão corporal: deformidade, ação penal e consentimento",B,Gabarito preliminar
+47,DP,Abandono de incapaz,"Art. 133: lugar ermo, classificação e aumento de pena",A,Gabarito preliminar
+48,DP,Crimes contra a honra,"Imunidade judiciária, exceção da verdade, retratação",B,Gabarito preliminar
+49,DP,Crimes contra a liberdade pessoal,"Perseguição, constrangimento ilegal, ameaça, sequestro",B,Gabarito preliminar
+50,DP,Furto,Furto mediante fraude × estelionato; qualificadoras e majorantes,E,Gabarito preliminar
+51,DP,Crimes contra a dignidade sexual,"Assédio sexual, estupro, violação sexual mediante fraude",B,Gabarito preliminar
+52,DP,Crimes contra o patrimônio,"Extorsão, roubo, latrocínio, extorsão mediante sequestro",C,Gabarito preliminar
+53,DP,Crimes contra a administração pública,"Peculato, concussão, inserção de dados falsos",D,Gabarito preliminar
+54,DP,Crimes contra a administração pública,"Comunicação falsa, autoacusação, falso testemunho, coação no curso do processo",D,Gabarito preliminar
+55,DP,Culpabilidade,"Imputabilidade: emoção, embriaguez, semi-imputabilidade, sistema biopsicológico",A,Gabarito preliminar
+56,DPP,Juiz das garantias e arquivamento,"Arquivamento, juiz das garantias e prisão preventiva (STF)",A,Gabarito preliminar
+57,DPP,Princípios e sistemas,Estrutura acusatória e aplicação da lei processual,B,Gabarito preliminar
+58,DPP,Inquérito policial,"Perícia, arquivamento e diligências no inquérito",E,Gabarito preliminar
+59,DPP,Prova: reconhecimento de pessoas,Reconhecimento fotográfico (art. 226) e invalidade,A,Gabarito preliminar
+60,DPP,Prisões cautelares,"Preventiva, flagrante, ingresso em domicílio e temporária",D,Gabarito preliminar
+61,DPP,Outras medidas cautelares,"Fiança, cumulação e substituição de cautelares",D,Gabarito preliminar
+62,DPP,Prova: cadeia de custódia,Quebra da cadeia de custódia e validade da prova,A,Gabarito preliminar
+63,DPP,Prisão temporária,"Lei 7.960/1989: fundamentação, rol e prazo (STF)",C,Gabarito preliminar
+64,DA,Legislação estadual do MA,"Estatuto da PC-MA (8.508/2006) e RJU (6.107/1994): remoção, posse, penalidades",D,Gabarito preliminar
+65,DA,Lei Orgânica Nacional das Polícias Civis,"Lei 14.735/2023: investidura, estabilidade, exoneração",E,Gabarito preliminar
+66,DA,Atos administrativos em espécie,Alvará como forma do ato de licença,B,Gabarito preliminar
+67,DA,Responsabilidade civil do Estado,Suicídio de preso sob custódia (STF),C,Gabarito preliminar
+68,DA,Licitações,Diálogo competitivo (Lei 14.133/2021),C,Gabarito preliminar
+69,DA,Poderes administrativos,Poder disciplinar e seus destinatários,B,Gabarito preliminar
+70,DA,Estatuto Policial Federal,"Lei 4.878/1965: remoção, ajuda de custo, férias",B,Gabarito preliminar
+71,DA,Improbidade administrativa,Sanções por enriquecimento ilícito (Lei 8.429/1992),C,Gabarito preliminar
+72,DC,Classificação da Constituição,"CF/88: rígida, analítica, eclética, dogmática",C,Gabarito preliminar
+73,DC,Dignidade e princípios fundamentais,"Dignidade da pessoa humana (STF): visitas, reserva do possível, algemas",E,Gabarito preliminar
+74,DC,Direitos e garantias fundamentais,"Entrada em domicílio, escritório de advocacia, pena de suspensão (STF)",D,Gabarito preliminar
+75,DC,Remédios constitucionais,"Habeas data, mandado de segurança coletivo",A,Gabarito preliminar
+76,DC,Administração pública,Acumulação remunerada de cargos,C,Gabarito preliminar
+77,DC,Segurança pública,"Art. 144: polícias penais, civis, ferroviária, direção da polícia civil",E,Gabarito preliminar
+78,DC,Ordem social,"Terras indígenas, animais, idosos, filiação socioafetiva, seguridade",D,Gabarito preliminar
+79,DC,Organização do Estado,Bens dos estados (art. 26) × bens da União (art. 20),D,Gabarito preliminar
+80,LPE,Lei de Drogas,"Posse para consumo pessoal, TCO e Lei 11.343/2006",D,Gabarito preliminar
+81,LPE,Lei Maria da Penha,"Descumprimento de medida protetiva: prisão, fiança, JECrim",E,Gabarito preliminar
+82,LPE,Estatuto do Desarmamento,Posse de munição isolada e insignificância,B,Gabarito preliminar
+83,LPE,Lei 7.716/1989,Injúria racial como racismo (Lei 14.532/2023),B,Gabarito preliminar
+84,LPE,Interceptação telefônica,"Lei 9.296/1996: prazo, hipóteses, captação ambiental",E,Gabarito preliminar
+85,LPE,ECA,Infiltração virtual de agentes (art. 190-A),B,Gabarito preliminar
+86,LPE,Organização criminosa,Ação controlada e Lei 15.358/2026,E,Gabarito preliminar
+87,LPE,Juizados Especiais,"Institutos despenalizadores: 9.099, 11.340 e 11.343 (Súmulas STJ)",B,Gabarito preliminar
+88,DH,Dimensões dos direitos fundamentais,Dimensões subjetiva e objetiva (eficácia irradiante),A,Gabarito preliminar
+89,DH,Controle de convencionalidade,Teoria do duplo controle,B,Gabarito preliminar
+90,DH,Hierarquia dos tratados,"EC 45/2004, art. 5º, §3º e tratados supralegais (STF)",C,Gabarito preliminar
+91,DH,Sistema global (ONU),Comitê de Direitos Humanos do PIDCP,C,Gabarito preliminar
+92,DH,Direitos humanos e atividade policial,Princípios Básicos de Havana: uso da força e armas de fogo,C,Gabarito preliminar
+93,ML,Corpo de delito e perícia,"Exame complementar, lesão grave e prova testemunhal (CPP)",C,Gabarito preliminar
+94,ML,Identidade e identificação,Identidade × identificação × reconhecimento; odontolegal,E,Gabarito preliminar
+95,ML,Lesões por arma de fogo e outras,"Traumatologia: contusão, perfurocortante, PAF",B,Gabarito preliminar
+96,ML,Tanatologia,"Cronotanatognose, comoriência e primoriência",A,Gabarito preliminar
+97,ML,Exumação e causa jurídica da morte,"Morte súbita, morte suspeita, toxicologia post mortem",E,Gabarito preliminar
+98,CRIM,Conceito e métodos,Método da criminologia e criminologia do etiquetamento,E,Gabarito preliminar
+99,CRIM,Controle social,Controle social formal × informal e criminologia crítica,C,Gabarito preliminar
+100,CRIM,Teorias sociológicas,"Associação diferencial, ecológica e anomia",E,Gabarito preliminar

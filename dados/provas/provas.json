@@ -473,9 +473,9 @@
   "uso": "completa",
   "peso_cargo": 1.0,
   "peso_no_radar": {},
-  "gabarito_situacao": "Gabarito preliminar",
+  "gabarito_situacao": "Gabarito definitivo",
   "url_caderno": "https://cdn.cebraspe.org.br/concursos/pc_ma_26_delegado/arquivos/656D00BAE831C932D2309E85E6891E3D78938C176E115A3AFEEF23B66F3D607E.pdf",
-  "url_gabarito": "https://cdn.cebraspe.org.br/concursos/pc_ma_26_delegado/arquivos/9892AC4A388835CB0E67704806457AFA7174603677B44DF48E96E8DC06C9D10B.pdf",
+  "url_gabarito": "https://cdn.cebraspe.org.br/concursos/pc_ma_26_delegado/arquivos/BEC521E94B711EE3ACE839AA60BE52A99AE00C5BAF32FD73CCF3E3499BD291A1.pdf",
   "url_pagina": "",
   "fonte_oficial": true,
   "radares_de_origem": [
@@ -1129,6 +1129,27 @@
   "gabarito_situacao": "Gabarito definitivo",
   "url_caderno": "https://cdn.cebraspe.org.br/concursos/PC_RO_22/arquivos/733_PCROAGENTE_002_01.PDF",
   "url_gabarito": "https://cdn.cebraspe.org.br/concursos/PC_RO_22/arquivos/GAB_DEFINITIVO_733_PCROAGENTE_002_01.PDF",
+  "url_pagina": "",
+  "fonte_oficial": true,
+  "radares_de_origem": [
+   "entrada_manual"
+  ]
+ },
+ {
+  "id": "PCMA26_OI",
+  "banca": "Cebraspe",
+  "uf": "MA",
+  "ano": 2026,
+  "nome": "PC-MA 2026 Oficial Investigador de Polícia",
+  "cargo": "Oficial Investigador de Polícia",
+  "grupo_cargo": "investigador_agente",
+  "n_questoes": 100,
+  "uso": "completa",
+  "peso_cargo": 1.0,
+  "peso_no_radar": {},
+  "gabarito_situacao": "Gabarito preliminar",
+  "url_caderno": "",
+  "url_gabarito": "",
   "url_pagina": "",
   "fonte_oficial": true,
   "radares_de_origem": [

@@ -1,9 +1,0 @@
----ADICIONANDO META TAG---" && python -c "
-import re
-for cargo in ['delegado', 'oi']:
-    path = f'paineis/radar_pcto_{cargo}.html'
-    with open(path, 'r', encoding='utf-8') as f:
-        content = f.read()
-    # Adicionar meta tag de cache-control logo após <head>
-    if '<meta http-equiv=\"Cache-Control\"' not in content:
-        content = content.replace('<head>', '<head>\n<meta http-equiv=\"Cache-Control\" content=\"no-cache, no-store, must-revalidate\

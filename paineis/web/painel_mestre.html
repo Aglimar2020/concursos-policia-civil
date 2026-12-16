@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painel Mestre · Acompanhamento de Alunos PC-TO</title>
+<style>
+:root{
+  --bg:#fafafa;--panel:#ffffff;--ink:#0a0a0a;--muted:#6b7280;--line:#e5e7eb;
+  --a:#1d4ed8;--accent:#ea580c;--warn:#dc2626;--good:#16a34a;--chip:#f3f4f6;
+  --shadow-xs:0 1px 2px 0 rgba(0,0,0,0.05);--shadow-sm:0 1px 3px 0 rgba(0,0,0,0.1);
+  --f-display:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --f-body:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"JetBrains Mono","Fira Code",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#09090b;--panel:#18181b;--ink:#fafafa;--muted:#a1a1aa;--line:#27272a;
+  --a:#60a5fa;--accent:#fb923c;--warn:#f87171;--good:#4ade80;--chip:#27272a;color-scheme:dark
+}}
+:root[data-theme="dark"]{
+  --bg:#09090b;--panel:#18181b;--ink:#fafafa;--muted:#a1a1aa;--line:#27272a;
+  --a:#60a5fa;--accent:#fb923c;--warn:#f87171;--good:#4ade80;--chip:#27272a;color-scheme:dark
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5}
+.wrap{max-width:1200px;margin:0 auto;padding:24px 20px 56px;display:grid;gap:20px}
+h1,h2,h3{font-family:var(--f-display);margin:0;letter-spacing:-0.02em}
+h1{font-size:clamp(24px,4vw,34px);font-weight:700} h2{font-size:19px;font-weight:600}
+.eyebrow{font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.note{font-size:13px;color:var(--muted)} .num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:grid;gap:14px;box-shadow:var(--shadow-xs);min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow-xs);display:grid;gap:4px}
+.kpi b{font-size:26px;line-height:1.1}
+.campos{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:end}
+.campos label{display:grid;gap:4px;font-size:13px;color:var(--muted)}
+select,input{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+button.f{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
+button.f.prim{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+tbody tr{cursor:pointer} tbody tr:hover td{background:var(--chip)}
+.pill{display:inline-block;font-family:var(--f-mono);font-size:11px;padding:2px 8px;border-radius:999px;background:var(--chip)}
+.pill.ok{background:rgba(22,163,74,.15);color:var(--good)} .pill.warn{background:rgba(220,38,38,.15);color:var(--warn)}
+a{color:var(--accent)} [hidden]{display:none !important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:14px">
+  <div style="display:grid;gap:4px">
+    <div class="eyebrow"><a href="index.html">Início</a> · <a href="planejador.html">Planejador</a> · Painel Mestre</div>
+    <h1>Painel Mestre · Evolução dos Alunos</h1>
+    <div class="note">Acompanhamento de carga horária, conclusão de núcleos, taxa de acertos e histórico pré/pós-edital.</div>
+  </div>
+  <button type="button" class="f" id="b-tema">🌙 Escuro</button>
+</header>
+
+<section class="panel" id="login-box">
+  <h2>Acesso do Professor (Mestre)</h2>
+  <div class="note" id="m-status">Entre com sua conta configurada com <code>papel = 'mestre'</code> no Supabase.</div>
+  <div class="campos" id="m-form">
+    <label for="m-email">E-mail<input id="m-email" type="email" placeholder="professor@email.com" style="width:230px"></label>
+    <label for="m-senha">Senha<input id="m-senha" type="password" style="width:170px"></label>
+    <button type="button" class="f prim" id="b-entrar">Entrar</button>
+  </div>
+  <div class="campos" id="m-user-bar" hidden>
+    <button type="button" class="f prim" id="b-atualizar">Atualizar dados</button>
+    <button type="button" class="f" id="b-csv">Exportar CSV</button>
+    <button type="button" class="f" id="b-sair">Sair</button>
+  </div>
+</section>
+
+<div id="dash" hidden style="display:grid;gap:20px">
+  <section class="kpis">
+    <div class="kpi"><span class="eyebrow">Alunos sincronizados</span><b class="num" id="k-tot">0</b><span class="note">registros ativos</span></div>
+    <div class="kpi"><span class="eyebrow">Ativos (≤ 7 dias)</span><b class="num" id="k-at" style="color:var(--good)">0</b><span class="note">atualizaram na semana</span></div>
+    <div class="kpi"><span class="eyebrow">Inativos (&gt; 7 dias)</span><b class="num" id="k-in" style="color:var(--warn)">0</b><span class="note">precisam de contato</span></div>
+    <div class="kpi"><span class="eyebrow">Conclusão média</span><b class="num" id="k-conc">0%</b><span class="note">dos assuntos do plano</span></div>
+    <div class="kpi"><span class="eyebrow">Acerto médio</span><b class="num" id="k-ac">–</b><span class="note">média informada pelos alunos</span></div>
+  </section>
+
+  <section class="panel">
+    <div class="campos">
+      <label for="f-turma">Turma<select id="f-turma"><option value="">Todas</option></select></label>
+      <label for="f-cargo">Cargo<select id="f-cargo"><option value="">Todos</option><option value="delegado">Delegado</option><option value="oi">Oficial Investigador</option></select></label>
+      <label for="f-sit">Situação<select id="f-sit"><option value="">Todos</option><option value="ativo">Ativos (≤ 7d)</option><option value="inativo">Inativos (&gt; 7d)</option><option value="critico">Acerto &lt; 70%</option></select></label>
+      <label for="f-ord">Ordenar por<select id="f-ord"><option value="ranking">Ranking (Acerto ↓)</option><option value="concluido">Progresso (% ↓)</option><option value="recente">Mais recente</option></select></label>
+      <label for="f-busca">Buscar aluno<input id="f-busca" type="search" placeholder="Nome, e-mail ou telefone" style="width:220px"></label>
+    </div>
+    <div class="scroll">
+      <table id="tab-alunos">
+        <thead><tr><th>#</th><th>Aluno</th><th>Turma</th><th>Cargo</th><th>Horas/sem</th><th>Prova</th><th>Concluído</th><th>Acerto médio</th><th>Última atualização</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel" id="detalhe-aluno" hidden>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+      <h2 id="det-tit">Detalhe do aluno</h2>
+      <button type="button" class="f" id="det-fechar">Fechar</button>
+    </div>
+    <div id="det-body" style="display:grid;gap:12px"></div>
+  </section>
+</div>
+
+<footer class="note" style="display:grid;gap:4px">
+  <div><b>© 2026 Professor Aglimar Guedes</b> · <a href="https://instagram.com/aglimar.guedes" target="_blank" rel="noopener">@aglimar.guedes</a> — Metodologia e curadoria própria.</div>
+  <div><b>Serviço independente de preparação, sem vínculo com as bancas (FGV, Cebraspe e demais) ou com a Polícia Civil. Estimativa probabilística, nunca garantia.</b> dezembro/2026.<span id="gerado" hidden></span></div>
+</footer>
+</div>
+
+<script id="dados" type="application/json">{"cloud":{"url":"https://tyvioorszotmbhjtqcqk.supabase.co","key":"sb_publishable_R3Thzia__XSVVGIAPuWPTA_w5x1qTkq"},"gerado_em":"15/12/2026"}</script>
+<script>
+const D = JSON.parse(document.getElementById('dados').textContent);
+document.getElementById('gerado').textContent = D.gerado_em;
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fbr = s => s ? s.slice(0,10).split('-').reverse().join('/') : '–';
+const cfg = D.cloud || {};
+const TOK_KEY = 'pcto_mestre_session_v1';
+let sessao = null, perfis = {}, progresso = [], historico = [];
+
+// Tema
+(function(){
+  const root = document.documentElement, btn = document.getElementById('b-tema');
+  const setT = t => { if (t) { root.setAttribute('data-theme', t); try { localStorage.setItem('pcto_tema', t); } catch(e){} } const d = root.getAttribute('data-theme') === 'dark' || (!root.getAttribute('data-theme') && matchMedia('(prefers-color-scheme:dark)').matches); btn.textContent = d ? '☀️ Claro' : '🌙 Escuro'; };
+  try { setT(localStorage.getItem('pcto_tema') || ''); } catch(e) { setT(''); }
+  btn.addEventListener('click', () => { const d = root.getAttribute('data-theme') === 'dark' || (!root.getAttribute('data-theme') && matchMedia('(prefers-color-scheme:dark)').matches); setT(d ? 'light' : 'dark'); });
+})();
+
+const setSt = t => { document.getElementById('m-status').textContent = t; };
+async function api(path, opts){
+  if (!cfg.url || !cfg.key) throw new Error('Configure config/cloud.json com supabase_url e supabase_anon_key antes de gerar o painel.');
+  const hd = Object.assign({'apikey': cfg.key, 'Content-Type': 'application/json'}, opts && opts.headers || {});
+  if (sessao && sessao.access_token) hd['Authorization'] = 'Bearer ' + sessao.access_token;
+  const r = await fetch(cfg.url.replace(/\/+$/, '') + path, Object.assign({}, opts, {headers: hd}));
+  const txt = await r.text(); let j = null; try { j = txt ? JSON.parse(txt) : null; } catch(e) {}
+  if (!r.ok) throw new Error((j && (j.msg || j.error_description || j.message)) || ('HTTP ' + r.status));
+  return j;
+}
+
+async function carregarTudo(){
+  setSt('Carregando dados da turma...');
+  const [ps, pr, hs] = await Promise.all([
+    api('/rest/v1/perfis?select=*'),
+    api('/rest/v1/progresso_alunos?select=*&order=atualizado_em.desc'),
+    api('/rest/v1/historico_planos?select=user_id,cargo,fase,horas_semana,data_prova,motivo,criado_em&order=criado_em.desc&limit=500')
+  ]);
+  perfis = Object.fromEntries((ps || []).map(p => [p.id, p]));
+  const meu = perfis[sessao.user.id];
+  if (!meu || meu.papel !== 'mestre') throw new Error('Esta conta não tem permissão de mestre (papel = "mestre").');
+  const prList = pr || [];
+  const comProg = new Set(prList.map(r => r.user_id));
+  const semProg = Object.values(perfis).filter(p => p.papel !== 'mestre' && !comProg.has(p.id)).map(p => ({
+    user_id: p.id, cargo: 'delegado', cenario: 'Sem plano sincronizado', horas_semana: 0,
+    prova: '', assuntos_feitos: 0, total_assuntos: 0, assuntos_revisao: 0, media_acertos: null, atualizado_em: null, estado_json: {}
+  }));
+  progresso = prList.concat(semProg); historico = hs || [];
+  const turmas = [...new Set(Object.values(perfis).map(p => p.turma).filter(Boolean))].sort();
+  document.getElementById('f-turma').innerHTML = '<option value="">Todas</option>' + turmas.map(t => '<option value="'+esc(t)+'">'+esc(t)+'</option>').join('');
+  document.getElementById('m-form').hidden = true;
+  document.getElementById('m-user-bar').hidden = false;
+  document.getElementById('dash').hidden = false;
+  setSt('Conectado como Mestre (' + (sessao.user.email || '') + ').');
+  render();
+}
+
+function diasSem(iso){ return iso ? Math.floor((Date.now() - new Date(iso).getTime()) / 864e5) : 999; }
+
+function filtrados(){
+  const tm = document.getElementById('f-turma').value, cg = document.getElementById('f-cargo').value, st = document.getElementById('f-sit').value, q = document.getElementById('f-busca').value.trim().toLowerCase();
+  return progresso.filter(r => {
+    const p = perfis[r.user_id] || {};
+    if (tm && p.turma !== tm) return false;
+    if (cg && r.cargo !== cg) return false;
+    const d = diasSem(r.atualizado_em);
+    if (st === 'ativo' && d > 7) return false;
+    if (st === 'inativo' && d <= 7) return false;
+    if (st === 'critico' && (r.media_acertos == null || Number(r.media_acertos) >= 70)) return false;
+    if (q && !(p.nome || '').toLowerCase().includes(q) && !(p.email || '').toLowerCase().includes(q) && !(p.telefone || '').toLowerCase().includes(q)) return false;
+    return true;
+  });
+}
+
+function render(){
+  const ord = (document.getElementById('f-ord') && document.getElementById('f-ord').value) || 'ranking';
+  const pctOf = r => r.total_assuntos ? (r.assuntos_feitos * 100 / r.total_assuntos) : 0;
+  const L = filtrados().slice().sort((a, b) => {
+    if (ord === 'concluido') return pctOf(b) - pctOf(a);
+    if (ord === 'recente') return String(b.atualizado_em || '').localeCompare(String(a.atualizado_em || ''));
+    const aa = a.media_acertos == null ? -1 : Number(a.media_acertos);
+    const bb = b.media_acertos == null ? -1 : Number(b.media_acertos);
+    return (bb - aa) || (pctOf(b) - pctOf(a));
+  });
+  const at = L.filter(r => diasSem(r.atualizado_em) <= 7).length;
+  const conc = L.length ? Math.round(L.reduce((s, r) => s + (r.total_assuntos ? r.assuntos_feitos * 100 / r.total_assuntos : 0), 0) / L.length) : 0;
+  const acs = L.map(r => r.media_acertos).filter(v => v != null);
+  const medAc = acs.length ? (acs.reduce((a,b) => a + Number(b), 0) / acs.length).toFixed(1) + '%' : '–';
+  document.getElementById('k-tot').textContent = L.length;
+  document.getElementById('k-at').textContent = at;
+  document.getElementById('k-in').textContent = L.length - at;
+  document.getElementById('k-conc').textContent = conc + '%';
+  document.getElementById('k-ac').textContent = medAc;
+
+  document.querySelector('#tab-alunos tbody').innerHTML = L.map((r, idx) => {
+    const p = perfis[r.user_id] || {}, d = diasSem(r.atualizado_em);
+    const pct = r.total_assuntos ? Math.round(r.assuntos_feitos * 100 / r.total_assuntos) : 0;
+    const telTxt = p.telefone ? ' · 📱 ' + esc(p.telefone) : '';
+    return '<tr data-idx="' + idx + '"><td class="num"><b>#' + (idx + 1) + '</b></td><td><b>' + esc(p.nome || 'Sem nome') + '</b><div class="note">' + esc(p.email || '') + telTxt + '</div></td><td>' + esc(p.turma || '–') + '</td><td>' + esc(r.cargo === 'delegado' ? 'Delegado' : 'OI') + '</td><td class="num">' + r.horas_semana + 'h</td><td class="num">' + fbr(r.prova) + '</td><td class="num">' + pct + '% (' + r.assuntos_feitos + '/' + r.total_assuntos + ')</td><td class="num">' + (r.media_acertos != null ? r.media_acertos + '%' : '–') + '</td><td><span class="pill ' + (d <= 7 ? 'ok' : 'warn') + '">' + fbr(r.atualizado_em) + ' (' + (d >= 999 ? '–' : d + 'd') + ')</span></td></tr>';
+  }).join('') || '<tr><td colspan="9" class="note">Nenhum aluno encontrado.</td></tr>';
+
+  document.querySelectorAll('#tab-alunos tbody tr[data-idx]').forEach(tr => tr.addEventListener('click', () => abrirDetalhe(L[+tr.dataset.idx])));
+}
+
+function abrirDetalhe(r){
+  const p = perfis[r.user_id] || {};
+  const est = r.estado_json || {};
+  const acertos = Object.entries(est.acertos || {}).filter(([,v]) => v !== '' && v != null).sort((a,b) => Number(a[1]) - Number(b[1]));
+  const criticos = acertos.filter(([,v]) => Number(v) < 70).slice(0, 10);
+  const hs = historico.filter(h => h.user_id === r.user_id && h.cargo === r.cargo);
+  const telDig = (p.telefone || '').replace(/\D/g, '');
+  const telWa = telDig ? (telDig.startsWith('55') ? telDig : '55' + telDig) : '';
+  const montarMsg = () => {
+    const primeiroNome = (p.nome || 'Aluno').split(' ')[0];
+    const foco = criticos.length ? criticos.slice(0, 4).map(([k, v]) => '- ' + k.replace('|', ' · ') + ' (' + v + '%)').join('\n') : '- Sem pontos críticos abaixo de 70%; manter revisões programadas.';
+    return 'Olá, ' + primeiroNome + '! Acompanhei sua evolução no Planejador (' + (r.cargo === 'delegado' ? 'Delegado' : 'Oficial Investigador') + ').\n'
+      + 'Progresso: ' + r.assuntos_feitos + '/' + r.total_assuntos + ' assuntos | Média de acertos: ' + (r.media_acertos != null ? r.media_acertos + '%' : 'sem registros') + '.\n'
+      + 'Pontos de atenção para reforçar nesta semana:\n' + foco;
+  };
+  document.getElementById('det-tit').textContent = (p.nome || p.email || 'Aluno') + ' · ' + (r.cargo === 'delegado' ? 'Delegado' : 'Oficial Investigador');
+  document.getElementById('det-body').innerHTML =
+    '<div class="note"><b>Contato:</b> ' + esc(p.email || '–') + (p.telefone ? ' · <b>WhatsApp:</b> ' + esc(p.telefone) + (p.aceita_whats === false ? ' (não autorizou avisos)' : '') : ' · <i>Sem telefone cadastrado</i>') + '</div>' +
+    '<div class="note"><b>Cenário:</b> ' + esc(r.cenario) + ' · <b>Carga atual:</b> ' + r.horas_semana + 'h/sem · <b>Em revisão:</b> ' + r.assuntos_revisao + ' assuntos</div>' +
+    '<div><b>Pontos de atenção (acertos &lt; 70%):</b>' + (criticos.length ? '<ul>' + criticos.map(([k,v]) => '<li>' + esc(k.replace('|',' · ')) + ': <b>' + v + '%</b></li>').join('') + '</ul>' : ' <span class="note">Nenhum registrado.</span>') + '</div>' +
+    '<div><b>Histórico de rotina (Pré-edital → Pós-edital):</b>' + (hs.length ? '<ul>' + hs.map(h => '<li><b>' + fbr(h.criado_em) + '</b> · ' + (h.fase === 'pos_edital' ? 'Pós-edital' : 'Pré-edital') + ' · <b>' + h.horas_semana + 'h/sem</b> · prova ' + fbr(h.data_prova) + ' (' + esc(h.motivo) + ')</li>').join('') + '</ul>' : ' <span class="note">Sem marcos registrados.</span>') + '</div>' +
+    '<div class="campos">' +
+      '<button type="button" class="f prim" id="b-copiar-orient">📋 Copiar orientação para WhatsApp</button>' +
+      (telWa ? '<a class="f" id="b-abrir-wa" target="_blank" rel="noopener" style="text-decoration:none;border-color:var(--good);color:var(--good)">💬 Enviar no WhatsApp</a>' : '') +
+      '<span id="orient-ok" class="note"></span>' +
+    '</div>' +
+    '<div class="campos" style="padding-top:10px;border-top:1px solid var(--line)">' +
+      '<button type="button" class="f" id="b-reset-senha">🔑 Enviar reset de senha</button>' +
+      '<button type="button" class="f" id="b-reset-prog" style="border-color:var(--accent);color:var(--accent)">↺ Resetar progresso</button>' +
+      '<button type="button" class="f" id="b-excluir-user" style="border-color:var(--warn);color:var(--warn)">🗑 Excluir usuário</button>' +
+      '<span id="adm-ok" class="note"></span>' +
+    '</div>';
+  document.getElementById('b-copiar-orient').addEventListener('click', () => {
+    navigator.clipboard.writeText(montarMsg()).then(() => { document.getElementById('orient-ok').textContent = 'Mensagem copiada!'; }, () => {});
+  });
+  const waBtn = document.getElementById('b-abrir-wa');
+  if (waBtn) waBtn.href = 'https://wa.me/' + telWa + '?text=' + encodeURIComponent(montarMsg());
+  const admSt = t => { const el = document.getElementById('adm-ok'); if (el) el.textContent = t; };
+  document.getElementById('b-reset-senha').addEventListener('click', async () => {
+    if (!p.email) return admSt('Aluno sem e-mail.');
+    if (!confirm('Enviar e-mail de redefinição de senha para ' + p.email + '?')) return;
+    try { await api('/auth/v1/recover', {method: 'POST', body: JSON.stringify({email: p.email})}); admSt('Link de redefinição enviado para ' + p.email + '.'); }
+    catch(e) { admSt('Erro: ' + e.message); }
+  });
+  document.getElementById('b-reset-prog').addEventListener('click', async () => {
+    if (!confirm('Apagar TODO o progresso e histórico na nuvem de ' + (p.nome || p.email) + '? A conta de login será mantida.')) return;
+    try {
+      await api('/rest/v1/rpc/mestre_resetar_aluno', {method: 'POST', body: JSON.stringify({alvo_id: r.user_id})});
+      admSt('Progresso resetado!'); await carregarTudo(); document.getElementById('detalhe-aluno').hidden = true;
+    } catch(e) { admSt('Erro (rode scripts/supabase_mestre_usuarios.sql no Supabase): ' + e.message); }
+  });
+  document.getElementById('b-excluir-user').addEventListener('click', async () => {
+    if (!confirm('ATENÇÃO: Excluir permanentemente o usuário ' + (p.nome || p.email) + ' (login + perfil + progresso)?')) return;
+    if (prompt('Para confirmar a exclusão permanente, digite EXCLUIR:') !== 'EXCLUIR') return;
+    try {
+      await api('/rest/v1/rpc/mestre_excluir_aluno', {method: 'POST', body: JSON.stringify({alvo_id: r.user_id})});
+      await carregarTudo(); document.getElementById('detalhe-aluno').hidden = true; setSt('Usuário excluído com sucesso.');
+    } catch(e) { admSt('Erro (rode scripts/supabase_mestre_usuarios.sql no Supabase): ' + e.message); }
+  });
+  document.getElementById('detalhe-aluno').hidden = false;
+}
+
+document.getElementById('b-entrar').addEventListener('click', async () => {
+  const email = document.getElementById('m-email').value.trim(), password = document.getElementById('m-senha').value;
+  try {
+    sessao = await api('/auth/v1/token?grant_type=password', {method: 'POST', body: JSON.stringify({email, password})});
+    try { localStorage.setItem(TOK_KEY, JSON.stringify(sessao)); } catch(e) {}
+    await carregarTudo();
+  } catch(e) { setSt('Erro: ' + e.message); }
+});
+document.getElementById('b-sair').addEventListener('click', () => {
+  sessao = null; try { localStorage.removeItem(TOK_KEY); } catch(e) {}
+  document.getElementById('m-form').hidden = false; document.getElementById('m-user-bar').hidden = true; document.getElementById('dash').hidden = true;
+  setSt('Desconectado.');
+});
+document.getElementById('b-atualizar').addEventListener('click', () => carregarTudo().catch(e => setSt('Erro: ' + e.message)));
+document.getElementById('det-fechar').addEventListener('click', () => { document.getElementById('detalhe-aluno').hidden = true; });
+['f-turma','f-cargo','f-sit','f-ord','f-busca'].forEach(id => document.getElementById(id).addEventListener(id === 'f-busca' ? 'input' : 'change', render));
+document.getElementById('b-csv').addEventListener('click', () => {
+  const L = filtrados(), lin = [['Nome','Email','Telefone','AceitaWhats','Turma','Cargo','HorasSem','Prova','Feitos','Total','AcertoMedio','Atualizado']];
+  L.forEach(r => { const p = perfis[r.user_id] || {}; lin.push([p.nome||'', p.email||'', p.telefone||'', p.aceita_whats === false ? 'nao' : 'sim', p.turma||'', r.cargo, r.horas_semana, r.prova||'', r.assuntos_feitos, r.total_assuntos, r.media_acertos??'', r.atualizado_em||'']); });
+  const csv = '\ufeff' + lin.map(a => a.map(v => '"' + String(v).replace(/"/g,'""') + '"').join(',')).join('\n');
+  const u = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
+  const a = document.createElement('a'); a.href = u; a.download = 'turma_pcto.csv'; a.click(); URL.revokeObjectURL(u);
+});
+try { sessao = JSON.parse(localStorage.getItem(TOK_KEY) || 'null'); if (sessao && sessao.user) carregarTudo().catch(() => {}); } catch(e) {}
+</script>
+</body>
+</html>

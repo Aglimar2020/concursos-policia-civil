@@ -22,14 +22,8 @@ D = os.path.join(RAIZ, "dados")
 
 
 def carregar(*partes):
-    caminho = os.path.join(D, *partes)
-    try:
-        with open(caminho, encoding="utf-8") as f:
-            return json.load(f)
-    except json.JSONDecodeError as e:
-        raise SystemExit(f"ERRO: JSON inválido em {caminho}: {e}")
-    except FileNotFoundError:
-        raise SystemExit(f"ERRO: arquivo não encontrado: {caminho}")
+    with open(os.path.join(D, *partes), encoding="utf-8") as f:
+        return json.load(f)
 
 
 def faixa(esp100, params):
@@ -96,7 +90,8 @@ CEB_OI = [
     # incluídos em 29/11/2026
     ("PCPE23_AGT", "CEBRASPE_PE24_AGT", "PC-PE 2024 Agente de Polícia", 2024, 60, 0.9, BASE_CDN + "PC_PE_23/arquivos/MATRIZ_954PC_PE001_00_COM_JUSTIFICATIVA.PDF"),
     ("PCDF20_AGT", "CEBRASPE_DF21_AGT", "PC-DF 2021 Agente de Polícia", 2021, 120, 0.7, BASE_CDN + "PC_DF_20_AGENTE/arquivos/PCDF_AGENTE_001_COMJUSTIFICATIVA.PDF"),
-    ("PCSE21_AGT", "CEBRASPE_SE21_AGT", "PC-SE 2021 Agente de Polícia", 2021, 100, 0.7, BASE_CDN + "PC_SE_21/arquivos/605_PCSE_001_01.PDF"),
+    ("PCSE21_AGT", "CEBRASPE_SE21_AGT", "PC-SE 2021 Agente de Polícia", 2021, 100, 0.7, BASE_CDN + "PC_SE_21/arquivos/605_PCSE_001_01.PDF"),    # incluído em 15/12/2026 (gabarito preliminar)
+    ("PCMA26_OI", "CEBRASPE_MA26_OI_PROVA", "PC-MA 2026 Oficial Investigador (prova aplicada)", 2026, 100, 1.0, None),
 ]
 # escrivães do Cebraspe lidos em 17/11/2026 (entram na média do OI com o mesmo peso do agente)
 CEB_ESC = [
@@ -273,7 +268,7 @@ def oficial_investigador(nomes, editais, ed):
     pd = dict(ma["prova"]["por_disciplina"])
     pd["REG"] = pd.pop("REG_LEG", 0)
     cen.append(cenario("CEBRASPE_MA26_OI", "Cebraspe, PC-MA 2026 Oficial Investigador (edital)", "Cebraspe", "estrutura_de_edital", ma["prova"]["objetiva_questoes"], pd, nomes, params, "media",
-                       "Estrutura do edital oficial nº 1/2026 (13/07/2026): 100 questões de múltipla escolha, 15 disciplinas, nível superior e CNH. Lido no site do Cebraspe em 17/11/2026. Prova em 06/12/2026, ainda não aplicada.",
+                       "Estrutura do edital oficial nº 1/2026 (13/07/2026): 100 questões de múltipla escolha, 15 disciplinas, nível superior e CNH. Lido no site do Cebraspe em 17/11/2026. Prova aplicada em 06/12/2026; a prova entra como CEBRASPE_MA26_OI_PROVA.",
                        [u for u in [ma["edital_oficial"]["url"]] + [f for f in ma.get("fontes", []) if f.startswith("http")] if u],
                        ma["ressalvas"] + ["'Legislação e Conhecimentos Regionais' (3 questões) está mapeada em REG.", "Português 10, Informática 12, Raciocínio Lógico 6, Contabilidade 6, Estatística 4, Administração 4."]))
     for pid, nome, tot in (("PCMA17_INV", "PC-MA 2017/2018 Investigador, Cebraspe (prova aplicada)", 60), ("PCMA17_ESC", "PC-MA 2017/2018 Escrivão, Cebraspe (prova aplicada)", 60)):
@@ -283,8 +278,8 @@ def oficial_investigador(nomes, editais, ed):
                            ["Prova de 2018, de outro formato que o edital de 2026 (que tem 100 questões e 15 disciplinas).", "Classificação de disciplina e tema feita pelo modelo."]))
     for pid, cid, rot, ano, total, w, url in CEB_OI + CEB_ESC:
         cen.append(cenario(cid, f"Cebraspe, {rot} (prova aplicada)", "Cebraspe", "estrutura_oficial", total, contar_prova(pid), nomes, params, "baixa",
-                           f"Prova aplicada: {total} questões classificadas, gabarito definitivo. Lida no site do Cebraspe em 17/11/2026.",
-                           [url], ["Classificação de disciplina e tema feita pelo modelo a partir do caderno.", "Cargo de agente e escrivão: a mistura de disciplinas gerais (Língua Portuguesa, Informática, Estatística, Contabilidade, Administração) varia por concurso."]
+                           (f"Prova aplicada em 06/12/2026: {total} questões classificadas, gabarito preliminar (pode mudar após recursos). Caderno Lisa, lido em 15/12/2026." if pid == "PCMA26_OI" else f"Prova aplicada: {total} questões classificadas, gabarito definitivo. Lida no site do Cebraspe em 17/11/2026."),
+                           [u for u in [url] if u], ["Classificação de disciplina e tema feita pelo modelo a partir do caderno.", "Cargo de agente e escrivão: a mistura de disciplinas gerais (Língua Portuguesa, Informática, Estatística, Contabilidade, Administração) varia por concurso."]
                            + (["Prova de 2016: referência histórica, de 10 anos atrás."] if ano < 2020 else [])))
     esp_med_oi = media_cebraspe(CEB_OI + CEB_ESC, extra=[("PCMA17_INV", "", "", 2018, 60, 0.5, ""), ("PCMA17_ESC", "", "", 2018, 60, 0.5, "")])
     cen.append(cenario("CEBRASPE_MEDIA_OI", "Cebraspe, média ponderada das provas de agente, investigador e escrivão (11 provas)", "Cebraspe", "historico_provas", 100, esp_med_oi, nomes, params, "media",

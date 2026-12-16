@@ -1,0 +1,2950 @@
+{
+ "prova_id": "PCMA26_DEL",
+ "descricao": "Classificação questão a questão da prova objetiva do PC-MA 2026, Delegado de Polícia Civil, 3ª classe (01/11/2026). Só classificação, gabarito definitivo (11 questões anuladas) e medidas numéricas das alternativas; sem enunciados nem alternativas.",
+ "gabarito_situacao": "Gabarito definitivo",
+ "criterios": "mesmos 13 códigos de pegadinha do raio-x do Oficial Investigador (ABS, PCE, TRC, NUM, JUR, EXC, CLA, LEG, RUI, INV, EXT, CAL, INT); fonte L/J/D/S; formato A/J/C; medidas de alternativas: textuais = média >= 70 caracteres e sem julgamento de itens",
+ "questoes": [
+  {
+   "n": 1,
+   "disc": "DDIG",
+   "bloco": "7",
+   "subtema": "Inteligência artificial e prova digital",
+   "assunto": "Relatório de IA generativa como prova (STJ)",
+   "fonte": "J",
+   "fmt": "A",
+   "peg": [
+    "JUR",
+    "PCE"
+   ],
+   "nota": "Três distratores trocam a premissa (juiz adstrito ao laudo, só perito humano, ausência de ilícito); a opção da chave preliminar cita racionalidade, alucinação e viés. Anulada no definitivo",
+   "gab": "X",
+   "auto_fonte": "J",
+   "auto_hip": 1,
+   "alt": {
+    "media_len": 224.0,
+    "itens": 0,
+    "rank": 1,
+    "len_correta": 269.0,
+    "len_erradas": 212.0,
+    "abs_correta": 1.0,
+    "abs_erradas": 0.75,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.25,
+    "len_enunciado": 770
+   },
+   "anulada": true
+  },
+  {
+   "n": 2,
+   "disc": "DDIG",
+   "bloco": "5",
+   "subtema": "Fraudes bancárias digitais",
+   "assunto": "Golpe da falsa central, fortuito interno e Súmula 479 do STJ",
+   "fonte": "J",
+   "fmt": "A",
+   "peg": [
+    "ABS",
+    "JUR"
+   ],
+   "nota": "\"culpa exclusiva\", \"automática em qualquer golpe\", \"jamais\", \"não há responsabilidade\": quatro absolutos contra a correta, que liga a falta de bloqueio ao fortuito interno",
+   "gab": "C",
+   "auto_fonte": "J",
+   "auto_hip": 1,
+   "alt": {
+    "media_len": 191.0,
+    "itens": 0,
+    "rank": 1,
+    "len_correta": 250.0,
+    "len_erradas": 176.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.75,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.25,
+    "len_enunciado": 1124
+   }
+  },
+  {
+   "n": 3,
+   "disc": "DDIG",
+   "bloco": "4",
+   "subtema": "LGPD: fiscalização da ANPD",
+   "assunto": "Obstrução à fiscalização e processo sancionador (Resolução CD/ANPD 1/2021)",
+   "fonte": "L",
+   "fmt": "A",
+   "peg": [
+    "NUM",
+    "EXC"
+   ],
+   "nota": "Prazo de dez dias, inexistência de TAC e \"vedada atuação de ofício\" invertem o regulamento",
+   "gab": "A",
+   "auto_fonte": "S",
+   "auto_hip": 1,
+   "alt": {
+    "media_len": 211.0,
+    "itens": 0,
+    "rank": 2,
+    "len_correta": 244.0,
+    "len_erradas": 203.0,
+    "abs_correta": 1.0,
+    "abs_erradas": 0.25,
+    "hed_correta": 1.0,
+    "hed_erradas": 0.0,
+    "len_enunciado": 809
+   }
+  },
+  {
+   "n": 4,
+   "disc": "DDIG",
+   "bloco": "2",
+   "subtema": "Marco Civil da Internet",
+   "assunto": "Guarda de registros de conexão (1 ano) e de acesso (6 meses)",
+   "fonte": "L",
+   "fmt": "A",
+   "peg": [
+    "NUM"
+   ],
+   "nota": "Cinco combinações de prazos (2 anos, 1 ano, 6 meses) e de quem guarda sigilo",
+   "gab": "D",
+   "auto_fonte": "S",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 249.0,
+    "itens": 0,
+    "rank": 1,
+    "len_correta": 285.0,
+    "len_erradas": 240.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.25,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.0,
+    "len_enunciado": 398
+   }
+  },
+  {
+   "n": 5,
+   "disc": "DCIV",
+   "bloco": "2",
+   "subtema": "Pessoa natural",
+   "assunto": "Tutela do nascituro: art. 2º do Código Civil e STJ",
+   "fonte": "J",
+   "fmt": "J",
+   "peg": [
+    "LEG",
+    "JUR",
+    "CLA"
+   ],
+   "nota": "Quatro itens, um deles com \"reforma legislativa recente\" inexistente; \"jurisprudência é uníssona\" é absoluto falso",
+   "gab": "C",
+   "auto_fonte": "J",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 10.0,
+    "itens": 0,
+    "rank": 3,
+    "len_correta": 9.0,
+    "len_erradas": 10.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.0,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.0,
+    "len_enunciado": 1136
+   }
+  },
+  {
+   "n": 6,
+   "disc": "DCIV",
+   "bloco": "4",
+   "subtema": "Invalidade do negócio jurídico",
+   "assunto": "Confirmação, simulação, fraude contra credores, erro e dolo",
+   "fonte": "L",
+   "fmt": "A",
+   "peg": [
+    "TRC",
+    "EXC"
+   ],
+   "nota": "Nulidade absoluta × relativa na simulação; falso motivo equiparado a erro; representante legal × convencional",
+   "gab": "E",
+   "auto_fonte": "J",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 226.0,
+    "itens": 0,
+    "rank": 3,
+    "len_correta": 258.0,
+    "len_erradas": 218.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.0,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.5,
+    "len_enunciado": 134
+   }
+  },
+  {
+   "n": 7,
+   "disc": "DCIV",
+   "bloco": "7",
+   "subtema": "Responsabilidade civil",
+   "assunto": "Nexo de causalidade (dano direto e imediato) e incêndio por terceiro",
+   "fonte": "J",
+   "fmt": "A",
+   "peg": [
+    "JUR",
+    "ABS",
+    "EXT"
+   ],
+   "nota": "\"dispensa nexo\", \"somente danos emergentes\", \"responsáveis solidários... só o autor do fogo\". Anulada no definitivo",
+   "gab": "X",
+   "auto_fonte": "J",
+   "auto_hip": 1,
+   "alt": {
+    "media_len": 269.0,
+    "itens": 0,
+    "rank": 5,
+    "len_correta": 186.0,
+    "len_erradas": 290.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 1.75,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.5,
+    "len_enunciado": 812
+   },
+   "anulada": true
+  },
+  {
+   "n": 8,
+   "disc": "DCIV",
+   "bloco": "9",
+   "subtema": "Decreto 9.830/2019",
+   "assunto": "Regime de transição e interpretação de normas de gestão pública",
+   "fonte": "L",
+   "fmt": "A",
+   "peg": [
+    "ABS",
+    "TRC"
+   ],
+   "nota": "\"sempre prescindirá\", \"apenas entre agentes públicos\", \"proibido... também suspensão\": absolutos sobre a LINDB regulamentada",
+   "gab": "B",
+   "auto_fonte": "S",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 222.0,
+    "itens": 0,
+    "rank": 2,
+    "len_correta": 220.0,
+    "len_erradas": 223.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.5,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.0,
+    "len_enunciado": 62
+   }
+  },
+  {
+   "n": 9,
+   "disc": "DPC",
+   "bloco": "1",
+   "subtema": "Habeas corpus no processo civil",
+   "assunto": "Prisão do alimentante e cabimento do HC fora do juízo criminal",
+   "fonte": "J",
+   "fmt": "A",
+   "peg": [
+    "ABS",
+    "EXC"
+   ],
+   "nota": "\"exclusivamente criminal\", \"sempre que prescrita\": excluem a hipótese correta (prisão civil indevida)",
+   "gab": "A",
+   "auto_fonte": "J",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 182.0,
+    "itens": 0,
+    "rank": 4,
+    "len_correta": 174.0,
+    "len_erradas": 185.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 1.0,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.25,
+    "len_enunciado": 81
+   }
+  },
+  {
+   "n": 10,
+   "disc": "DPC",
+   "bloco": "3",
+   "subtema": "Homologação de sentença estrangeira",
+   "assunto": "Imóvel no Brasil e competência exclusiva da jurisdição brasileira",
+   "fonte": "L",
+   "fmt": "C",
+   "peg": [
+    "TRC",
+    "EXC"
+   ],
+   "nota": "Quatro opções trocam STF × STJ e jurisdição estadual × federal; a correta nega a execução",
+   "gab": "C",
+   "auto_fonte": "J",
+   "auto_hip": 1,
+   "alt": {
+    "media_len": 144.0,
+    "itens": 0,
+    "rank": 1,
+    "len_correta": 194.0,
+    "len_erradas": 131.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.25,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.5,
+    "len_enunciado": 462
+   }
+  },
+  {
+   "n": 11,
+   "disc": "DPC",
+   "bloco": "4",
+   "subtema": "Tutela provisória",
+   "assunto": "Tutela de urgência concedida de ofício (arresto)",
+   "fonte": "L",
+   "fmt": "C",
+   "peg": [
+    "EXC",
+    "INV"
+   ],
+   "nota": "Quatro opções negam o amparo legal por motivos inventados (só após instrução, só em execução, só após citação)",
+   "gab": "C",
+   "auto_fonte": "S",
+   "auto_hip": 1,
+   "alt": {
+    "media_len": 115.0,
+    "itens": 0,
+    "rank": 2,
+    "len_correta": 122.0,
+    "len_erradas": 114.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 1.0,
+    "hed_correta": 2.0,
+    "hed_erradas": 1.0,
+    "len_enunciado": 401
+   }
+  },
+  {
+   "n": 12,
+   "disc": "DPC",
+   "bloco": "2",
+   "subtema": "Competência e modificação",
+   "assunto": "Conflito de competência, foro de eleição, incompetência territorial",
+   "fonte": "L",
+   "fmt": "J",
+   "peg": [
+    "PCE"
+   ],
+   "nota": "Julgamento de quatro itens; itens misturam relativa × absoluta e \"qualquer controvérsia\" no foro de eleição",
+   "gab": "A",
+   "auto_fonte": "S",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 38.0,
+    "itens": 1,
+    "rank": 5,
+    "len_correta": 27.0,
+    "len_erradas": 41.0,
+    "abs_correta": 1.0,
+    "abs_erradas": 0.75,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.0,
+    "len_enunciado": 884
+   }
+  },
+  {
+   "n": 13,
+   "disc": "DAGR",
+   "bloco": "2",
+   "subtema": "Reforma agrária",
+   "assunto": "Requisitos do beneficiário, inegociabilidade, produtividade (grau de utilização)",
+   "fonte": "L",
+   "fmt": "A",
+   "peg": [
+    "NUM",
+    "ABS"
+   ],
+   "nota": "Renda de três salários, vinte anos, 50% de utilização (o correto é 80%), imunidade \"independentemente da quantidade\"",
+   "gab": "A",
+   "auto_fonte": "L",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 207.0,
+    "itens": 0,
+    "rank": 1,
+    "len_correta": 262.0,
+    "len_erradas": 193.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.5,
+    "hed_correta": 1.0,
+    "hed_erradas": 0.0,
+    "len_enunciado": 445
+   }
+  },
+  {
+   "n": 14,
+   "disc": "DAGR",
+   "bloco": "6",
+   "subtema": "Contratos agrários",
+   "assunto": "Arrendamento, parceria, forma e cláusulas obrigatórias",
+   "fonte": "L",
+   "fmt": "J",
+   "peg": [
+    "TRC",
+    "NUM"
+   ],
+   "nota": "Julgamento de itens que troca arrendamento por parceria e admite forma verbal",
+   "gab": "D",
+   "auto_fonte": "S",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 32.0,
+    "itens": 0,
+    "rank": 1,
+    "len_correta": 38.0,
+    "len_erradas": 30.0,
+    "abs_correta": 1.0,
+    "abs_erradas": 1.0,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.0,
+    "len_enunciado": 537
+   }
+  },
+  {
+   "n": 15,
+   "disc": "DAGR",
+   "bloco": "5",
+   "subtema": "Terras indígenas",
+   "assunto": "Reassentamento, remoção, poder de polícia da Funai, lavra mineral",
+   "fonte": "L",
+   "fmt": "A",
+   "peg": [
+    "ABS",
+    "TRC"
+   ],
+   "nota": "\"vedada e insuscetível\", \"isenta\", \"não detém poder de polícia\": absolutos; a correta é a infração dos marcos",
+   "gab": "D",
+   "auto_fonte": "S",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 163.0,
+    "itens": 0,
+    "rank": 4,
+    "len_correta": 133.0,
+    "len_erradas": 170.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.5,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.0,
+    "len_enunciado": 520
+   }
+  },
+  {
+   "n": 16,
+   "disc": "DAGR",
+   "bloco": "5",
+   "subtema": "Terras quilombolas",
+   "assunto": "Autodeclaração, assistência técnica, titulação (Decreto 4.887/2003)",
+   "fonte": "L",
+   "fmt": "J",
+   "peg": [
+    "TRC",
+    "INV"
+   ],
+   "nota": "Os três itens ficaram errados no definitivo (autodeclaração só para indígenas; sem tratamento preferencial; encaminhamento do INCRA aos estados na titulação). A chave preliminar dava o item III como certo e mudou de C para A",
+   "gab": "A",
+   "auto_fonte": "S",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 31.0,
+    "itens": 1,
+    "rank": 3,
+    "len_correta": 29.0,
+    "len_erradas": 31.0,
+    "abs_correta": 1.0,
+    "abs_erradas": 0.75,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.0,
+    "len_enunciado": 1063
+   }
+  },
+  {
+   "n": 17,
+   "disc": "DAMB",
+   "bloco": "4",
+   "subtema": "Unidades de conservação",
+   "assunto": "Crimes em UC, zona de amortecimento, Lençóis Maranhenses, consulta pública",
+   "fonte": "L",
+   "fmt": "A",
+   "peg": [
+    "TRC",
+    "NUM"
+   ],
+   "nota": "A correta é a pena do art. 52 da Lei 9.605; as erradas trocam zona de amortecimento por corredor ecológico, dão ao Lençóis a categoria de uso sustentável e alteram a consulta pública",
+   "gab": "A",
+   "auto_fonte": "S",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 196.0,
+    "itens": 0,
+    "rank": 1,
+    "len_correta": 224.0,
+    "len_erradas": 189.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.0,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.5,
+    "len_enunciado": 94
+   }
+  },
+  {
+   "n": 18,
+   "disc": "DAMB",
+   "bloco": "7",
+   "subtema": "Responsabilidade ambiental",
+   "assunto": "Prescrição, intimação por edital, imprescritibilidade da reparação (STJ e STF)",
+   "fonte": "J",
+   "fmt": "J",
+   "peg": [
+    "JUR",
+    "PCE"
+   ],
+   "nota": "Três itens com teses de recurso repetitivo, repercussão geral e súmula; um erro derruba a opção",
+   "gab": "C",
+   "auto_fonte": "J",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 32.0,
+    "itens": 0,
+    "rank": 2,
+    "len_correta": 37.0,
+    "len_erradas": 30.0,
+    "abs_correta": 1.0,
+    "abs_erradas": 1.0,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.0,
+    "len_enunciado": 906
+   }
+  },
+  {
+   "n": 19,
+   "disc": "DAMB",
+   "bloco": "5",
+   "subtema": "Licenciamento e crimes ambientais",
+   "assunto": "Relatório falso, zona de amortecimento, licença prévia irregular",
+   "fonte": "L",
+   "fmt": "A",
+   "peg": [
+    "NUM",
+    "TRC"
+   ],
+   "nota": "Multa de R$ 500 a R$ 500 mil, \"apenas multa\", competência estadual em terra indígena. Anulada no definitivo",
+   "gab": "X",
+   "auto_fonte": "S",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 199.0,
+    "itens": 0,
+    "rank": 2,
+    "len_correta": 238.0,
+    "len_erradas": 190.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.25,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.0,
+    "len_enunciado": 123
+   },
+   "anulada": true
+  },
+  {
+   "n": 20,
+   "disc": "DAMB",
+   "bloco": "5",
+   "subtema": "Sanções penais e administrativas",
+   "assunto": "Suspensão condicional, pessoa jurídica, maus-tratos, pena substitutiva",
+   "fonte": "L",
+   "fmt": "A",
+   "peg": [
+    "NUM",
+    "ABS",
+    "TRC"
+   ],
+   "nota": "Teto de dois anos, cinco anos de proibição, \"independentemente de benefício\", \"não cabe substituição\"",
+   "gab": "E",
+   "auto_fonte": "S",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 211.0,
+    "itens": 0,
+    "rank": 1,
+    "len_correta": 295.0,
+    "len_erradas": 191.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.5,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.5,
+    "len_enunciado": 138
+   }
+  },
+  {
+   "n": 21,
+   "disc": "DA",
+   "bloco": "1",
+   "subtema": "Fontes e regime jurídico-administrativo",
+   "assunto": "Fontes, princípios, legalidade, supremacia e indisponibilidade",
+   "fonte": "D",
+   "fmt": "A",
+   "peg": [
+    "ABS",
+    "TRC"
+   ],
+   "nota": "\"jurisprudência é fonte primária\", \"exclusivamente orientadora\", \"costume afasta lei\", legalidade como liberdade",
+   "gab": "E",
+   "auto_fonte": "J",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 225.0,
+    "itens": 0,
+    "rank": 1,
+    "len_correta": 246.0,
+    "len_erradas": 220.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 1.0,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.75,
+    "len_enunciado": 150
+   }
+  },
+  {
+   "n": 22,
+   "disc": "DA",
+   "bloco": "4",
+   "subtema": "Atos administrativos",
+   "assunto": "Cassação, revogação, anulação, licença, permissão e silêncio administrativo",
+   "fonte": "D",
+   "fmt": "A",
+   "peg": [
+    "TRC",
+    "ABS"
+   ],
+   "nota": "Licença como vinculada (retirada por conveniência = anulação), cassação fundada em conveniência. Anulada no definitivo",
+   "gab": "X",
+   "auto_fonte": "S",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 192.0,
+    "itens": 0,
+    "rank": 4,
+    "len_correta": 132.0,
+    "len_erradas": 207.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.5,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.25,
+    "len_enunciado": 160
+   },
+   "anulada": true
+  },
+  {
+   "n": 23,
+   "disc": "DA",
+   "bloco": "5",
+   "subtema": "Poderes administrativos",
+   "assunto": "Poder hierárquico, disciplinar e de polícia; liberdades públicas",
+   "fonte": "D",
+   "fmt": "A",
+   "peg": [
+    "TRC",
+    "ABS"
+   ],
+   "nota": "Disciplinar aplicado \"a qualquer particular\", polícia só \"mediante ordem judicial\", \"indistintamente\". Anulada no definitivo",
+   "gab": "X",
+   "auto_fonte": "S",
+   "auto_hip": 1,
+   "alt": {
+    "media_len": 223.0,
+    "itens": 0,
+    "rank": 5,
+    "len_correta": 197.0,
+    "len_erradas": 229.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.75,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.25,
+    "len_enunciado": 681
+   },
+   "anulada": true
+  },
+  {
+   "n": 24,
+   "disc": "DA",
+   "bloco": "8",
+   "subtema": "Bens públicos",
+   "assunto": "Uso comum e especial, utilização privativa, alienação, dominicais",
+   "fonte": "D",
+   "fmt": "A",
+   "peg": [
+    "ABS",
+    "EXC"
+   ],
+   "nota": "\"livremente\", \"sempre\", \"usucapião de dominicais\", alienação de uso comum",
+   "gab": "C",
+   "auto_fonte": "S",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 188.0,
+    "itens": 0,
+    "rank": 2,
+    "len_correta": 201.0,
+    "len_erradas": 185.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 1.0,
+    "hed_correta": 2.0,
+    "hed_erradas": 1.0,
+    "len_enunciado": 62
+   }
+  },
+  {
+   "n": 25,
+   "disc": "DA",
+   "bloco": "13",
+   "subtema": "Agentes públicos",
+   "assunto": "Responsabilidade, função pública, vacância, provimento e emprego",
+   "fonte": "L",
+   "fmt": "A",
+   "peg": [
+    "TRC",
+    "ABS"
+   ],
+   "nota": "\"exclui\", \"somente cargo efetivo\", exoneração × demissão como penalidade, emprego \"necessariamente estatutário\"",
+   "gab": "E",
+   "auto_fonte": "S",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 135.0,
+    "itens": 0,
+    "rank": 1,
+    "len_correta": 187.0,
+    "len_erradas": 122.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.5,
+    "hed_correta": 1.0,
+    "hed_erradas": 0.25,
+    "len_enunciado": 111
+   }
+  },
+  {
+   "n": 26,
+   "disc": "DA",
+   "bloco": "17",
+   "subtema": "Agências reguladoras",
+   "assunto": "Lei 13.848/2019: mandato, AIR, consulta pública, autonomia",
+   "fonte": "L",
+   "fmt": "A",
+   "peg": [
+    "TRC",
+    "INV"
+   ],
+   "nota": "AIR como etapa posterior, dirigentes \"livremente exonerados\", \"impede controle judicial\"",
+   "gab": "D",
+   "auto_fonte": "L",
+   "auto_hip": 1,
+   "alt": {
+    "media_len": 201.0,
+    "itens": 0,
+    "rank": 1,
+    "len_correta": 221.0,
+    "len_erradas": 196.0,
+    "abs_correta": 1.0,
+    "abs_erradas": 0.25,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.5,
+    "len_enunciado": 543
+   }
+  },
+  {
+   "n": 27,
+   "disc": "DA",
+   "bloco": "19",
+   "subtema": "Poderes e deveres da administração",
+   "assunto": "Abuso de poder, dever de agir, eficiência, probidade, poder regulamentar (STF)",
+   "fonte": "D",
+   "fmt": "A",
+   "peg": [
+    "ABS",
+    "TRC"
+   ],
+   "nota": "\"somente\" no abuso, regulamento que \"inova livremente\", dever de probidade \"apenas estatutários\"",
+   "gab": "B",
+   "auto_fonte": "J",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 216.0,
+    "itens": 0,
+    "rank": 1,
+    "len_correta": 233.0,
+    "len_erradas": 211.0,
+    "abs_correta": 1.0,
+    "abs_erradas": 0.75,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.5,
+    "len_enunciado": 83
+   }
+  },
+  {
+   "n": 28,
+   "disc": "DA",
+   "bloco": "20",
+   "subtema": "Lei Anticorrupção e improbidade",
+   "assunto": "Lei 12.846/2013 e Lei 8.429/1992: responsabilidade objetiva, leniência, dolo",
+   "fonte": "L",
+   "fmt": "A",
+   "peg": [
+    "ABS",
+    "LEG"
+   ],
+   "nota": "\"sempre enriquecimento\", \"independe de dolo\" (superado pela Lei 14.230/2021), leniência exclui tudo",
+   "gab": "A",
+   "auto_fonte": "L",
+   "auto_hip": 1,
+   "alt": {
+    "media_len": 131.0,
+    "itens": 0,
+    "rank": 5,
+    "len_correta": 95.0,
+    "len_erradas": 140.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.75,
+    "hed_correta": 1.0,
+    "hed_erradas": 0.0,
+    "len_enunciado": 473
+   }
+  },
+  {
+   "n": 29,
+   "disc": "DC",
+   "bloco": "19",
+   "subtema": "Constituição do Maranhão",
+   "assunto": "Limitações do poder de tributar na Constituição Estadual",
+   "fonte": "L",
+   "fmt": "A",
+   "peg": [
+    "EXC",
+    "TRC"
+   ],
+   "nota": "Anistia por decreto, privilégio fiscal a estatais, imunidade \"ainda que alheios às finalidades\"",
+   "gab": "D",
+   "auto_fonte": "L",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 220.0,
+    "itens": 0,
+    "rank": 1,
+    "len_correta": 336.0,
+    "len_erradas": 191.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.5,
+    "hed_correta": 0.0,
+    "hed_erradas": 1.0,
+    "len_enunciado": 132
+   }
+  },
+  {
+   "n": 30,
+   "disc": "DC",
+   "bloco": "6",
+   "subtema": "Nacionalidade",
+   "assunto": "Brasileiro nato e naturalizado, perda, naturalização",
+   "fonte": "L",
+   "fmt": "A",
+   "peg": [
+    "EXC",
+    "TRC"
+   ],
+   "nota": "Cargos privativos de nato (governador não é), perda \"automática\", um ano de residência para \"qualquer estrangeiro\"",
+   "gab": "B",
+   "auto_fonte": "L",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 169.0,
+    "itens": 0,
+    "rank": 4,
+    "len_correta": 153.0,
+    "len_erradas": 173.0,
+    "abs_correta": 1.0,
+    "abs_erradas": 1.25,
+    "hed_correta": 1.0,
+    "hed_erradas": 0.25,
+    "len_enunciado": 123
+   }
+  },
+  {
+   "n": 31,
+   "disc": "DC",
+   "bloco": "3",
+   "subtema": "Emenda constitucional",
+   "assunto": "Iniciativa, quórum, rejeição e estado de sítio",
+   "fonte": "L",
+   "fmt": "A",
+   "peg": [
+    "NUM",
+    "EXC"
+   ],
+   "nota": "Um turno, maioria absoluta, vedação durante a mesma legislatura, \"líder dispensa subscrição\". Anulada no definitivo",
+   "gab": "X",
+   "auto_fonte": "L",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 197.0,
+    "itens": 0,
+    "rank": 3,
+    "len_correta": 172.0,
+    "len_erradas": 203.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.5,
+    "hed_correta": 1.0,
+    "hed_erradas": 0.5,
+    "len_enunciado": 91
+   },
+   "anulada": true
+  },
+  {
+   "n": 32,
+   "disc": "DC",
+   "bloco": "13",
+   "subtema": "Segurança pública",
+   "assunto": "Art. 144: guardas municipais, PF, PRF, polícias civis e militares",
+   "fonte": "L",
+   "fmt": "A",
+   "peg": [
+    "TRC",
+    "EXC"
+   ],
+   "nota": "Atribuições trocadas entre as polícias (guarda municipal com polícia judiciária, PM subordinada ao Exército, PRF apurando crimes); a correta limita a exclusividade da PF à polícia judiciária da União",
+   "gab": "D",
+   "auto_fonte": "L",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 192.0,
+    "itens": 0,
+    "rank": 2,
+    "len_correta": 210.0,
+    "len_erradas": 187.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.0,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.25,
+    "len_enunciado": 137
+   }
+  },
+  {
+   "n": 33,
+   "disc": "DC",
+   "bloco": "6",
+   "subtema": "Direitos e garantias individuais",
+   "assunto": "Prisão: relaxamento, ordem verbal, comunicação, prisão civil",
+   "fonte": "L",
+   "fmt": "A",
+   "peg": [
+    "ABS",
+    "TRC"
+   ],
+   "nota": "Autoridade policial relaxando em 72 horas, \"ordem verbal\", \"terminantemente vedada\" a prisão do alimentante",
+   "gab": "E",
+   "auto_fonte": "L",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 181.0,
+    "itens": 0,
+    "rank": 5,
+    "len_correta": 122.0,
+    "len_erradas": 196.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.5,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.25,
+    "len_enunciado": 90
+   }
+  },
+  {
+   "n": 34,
+   "disc": "DC",
+   "bloco": "9",
+   "subtema": "Comissões parlamentares de inquérito",
+   "assunto": "Criação, poderes, conclusões",
+   "fonte": "L",
+   "fmt": "A",
+   "peg": [
+    "ABS",
+    "TRC"
+   ],
+   "nota": "Maioria absoluta no lugar de um terço, CPI presidindo inquérito, fatos \"genéricos\", poderes \"próprios das autoridades judiciais\"",
+   "gab": "E",
+   "auto_fonte": "S",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 172.0,
+    "itens": 0,
+    "rank": 1,
+    "len_correta": 237.0,
+    "len_erradas": 156.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.0,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.25,
+    "len_enunciado": 83
+   }
+  },
+  {
+   "n": 35,
+   "disc": "DC",
+   "bloco": "6",
+   "subtema": "Tratados de direitos humanos",
+   "assunto": "Equivalência a emenda constitucional (art. 5º, §3º)",
+   "fonte": "L",
+   "fmt": "C",
+   "peg": [
+    "NUM",
+    "TRC"
+   ],
+   "nota": "Três tratados com sessão conjunta, turno único e maioria absoluta; só o de dois turnos e 3/5 é emenda",
+   "gab": "A",
+   "auto_fonte": "S",
+   "auto_hip": 1,
+   "alt": {
+    "media_len": 82.0,
+    "itens": 0,
+    "rank": 4,
+    "len_correta": 79.0,
+    "len_erradas": 83.0,
+    "abs_correta": 1.0,
+    "abs_erradas": 0.75,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.0,
+    "len_enunciado": 661
+   }
+  },
+  {
+   "n": 36,
+   "disc": "DC",
+   "bloco": "19",
+   "subtema": "Constituição do Maranhão",
+   "assunto": "Terras devolutas, uso de terras públicas, título de domínio",
+   "fonte": "L",
+   "fmt": "J",
+   "peg": [
+    "PCE",
+    "TRC"
+   ],
+   "nota": "Alienação sem demarcação, título condicionado a vínculo conjugal",
+   "gab": "B",
+   "auto_fonte": "L",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 32.0,
+    "itens": 1,
+    "rank": 3,
+    "len_correta": 28.0,
+    "len_erradas": 33.0,
+    "abs_correta": 1.0,
+    "abs_erradas": 1.0,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.0,
+    "len_enunciado": 680
+   }
+  },
+  {
+   "n": 37,
+   "disc": "ML",
+   "bloco": "2",
+   "subtema": "Protocolo de Istambul",
+   "assunto": "Perícia psicológica na documentação de tortura",
+   "fonte": "L",
+   "fmt": "A",
+   "peg": [
+    "ABS",
+    "INV"
+   ],
+   "nota": "\"somente\", \"exclusivamente após\", \"TEPT é condição necessária\": exigências que o protocolo não faz",
+   "gab": "B",
+   "auto_fonte": "S",
+   "auto_hip": 1,
+   "alt": {
+    "media_len": 166.0,
+    "itens": 0,
+    "rank": 1,
+    "len_correta": 259.0,
+    "len_erradas": 143.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 1.0,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.25,
+    "len_enunciado": 470
+   }
+  },
+  {
+   "n": 38,
+   "disc": "ML",
+   "bloco": "2",
+   "subtema": "Traumatologia: lesões perfurantes",
+   "assunto": "Lei de Langer e ferida em ponta de seta",
+   "fonte": "D",
+   "fmt": "A",
+   "peg": [
+    "RUI",
+    "TRC",
+    "ABS"
+   ],
+   "nota": "Leis de Langer × Filhos trocadas; \"necessariamente três gumes\"; \"somente cortantes\"",
+   "gab": "A",
+   "auto_fonte": "S",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 140.0,
+    "itens": 0,
+    "rank": 1,
+    "len_correta": 230.0,
+    "len_erradas": 118.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.75,
+    "hed_correta": 2.0,
+    "hed_erradas": 0.0,
+    "len_enunciado": 409
+   }
+  },
+  {
+   "n": 39,
+   "disc": "ML",
+   "bloco": "2",
+   "subtema": "Armas de fogo: entrada e saída",
+   "assunto": "Escoriação em ferida de saída apoiada em superfície rígida (sinal de Romanese)",
+   "fonte": "D",
+   "fmt": "A",
+   "peg": [
+    "RUI",
+    "ABS",
+    "INV"
+   ],
+   "nota": "\"obrigatoriamente\", \"necessariamente\", \"somente\": quatro absolutos contra a correta que admite a exceção",
+   "gab": "B",
+   "auto_fonte": "S",
+   "auto_hip": 1,
+   "alt": {
+    "media_len": 148.0,
+    "itens": 0,
+    "rank": 2,
+    "len_correta": 166.0,
+    "len_erradas": 143.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 1.5,
+    "hed_correta": 1.0,
+    "hed_erradas": 0.25,
+    "len_enunciado": 605
+   }
+  },
+  {
+   "n": 40,
+   "disc": "ML",
+   "bloco": "3",
+   "subtema": "Asfixiologia",
+   "assunto": "Sufocação direta por oclusão das vias (coffee coronary)",
+   "fonte": "D",
+   "fmt": "A",
+   "peg": [
+    "RUI",
+    "CLA"
+   ],
+   "nota": "Sufocação direta × indireta, oclusão de orifícios × glote, afogamento interno",
+   "gab": "C",
+   "auto_fonte": "S",
+   "auto_hip": 1,
+   "alt": {
+    "media_len": 148.0,
+    "itens": 0,
+    "rank": 2,
+    "len_correta": 164.0,
+    "len_erradas": 144.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.25,
+    "hed_correta": 1.0,
+    "hed_erradas": 0.0,
+    "len_enunciado": 566
+   }
+  },
+  {
+   "n": 41,
+   "disc": "ML",
+   "bloco": "4",
+   "subtema": "Entomologia forense",
+   "assunto": "Cronotanatognose por insetos; legiões de Mégnin",
+   "fonte": "D",
+   "fmt": "A",
+   "peg": [
+    "ABS",
+    "CLA"
+   ],
+   "nota": "\"independe da temperatura\", \"exclusivamente diurna\", \"somente inumados\"",
+   "gab": "C",
+   "auto_fonte": "S",
+   "auto_hip": 1,
+   "alt": {
+    "media_len": 166.0,
+    "itens": 0,
+    "rank": 3,
+    "len_correta": 163.0,
+    "len_erradas": 167.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.5,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.0,
+    "len_enunciado": 531
+   }
+  },
+  {
+   "n": 42,
+   "disc": "ML",
+   "bloco": "4",
+   "subtema": "Protocolo de Minnesota",
+   "assunto": "Investigação de morte sob custódia: prontidão, imparcialidade, transparência",
+   "fonte": "L",
+   "fmt": "A",
+   "peg": [
+    "ABS",
+    "INV"
+   ],
+   "nota": "\"proíbe qualquer participação\", \"obrigatoriamente comissão da ONU\", \"única violação\"",
+   "gab": "D",
+   "auto_fonte": "S",
+   "auto_hip": 1,
+   "alt": {
+    "media_len": 132.0,
+    "itens": 0,
+    "rank": 1,
+    "len_correta": 163.0,
+    "len_erradas": 124.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 1.0,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.0,
+    "len_enunciado": 553
+   }
+  },
+  {
+   "n": 43,
+   "disc": "ML",
+   "bloco": "5",
+   "subtema": "Aborto e infanticídio",
+   "assunto": "Docimásia hidrostática de Galeno e vida extrauterina",
+   "fonte": "D",
+   "fmt": "A",
+   "peg": [
+    "RUI",
+    "ABS",
+    "EXT"
+   ],
+   "nota": "\"depende exclusivamente\", \"prova absoluta\", \"inequívoca\": a correta pede interpretação conjunta com a putrefação",
+   "gab": "E",
+   "auto_fonte": "S",
+   "auto_hip": 1,
+   "alt": {
+    "media_len": 227.0,
+    "itens": 0,
+    "rank": 1,
+    "len_correta": 294.0,
+    "len_erradas": 210.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.25,
+    "hed_correta": 1.0,
+    "hed_erradas": 0.0,
+    "len_enunciado": 601
+   }
+  },
+  {
+   "n": 44,
+   "disc": "ML",
+   "bloco": "6",
+   "subtema": "Substâncias cáusticas",
+   "assunto": "Álcalis (liquefação) × ácidos (coagulação)",
+   "fonte": "D",
+   "fmt": "A",
+   "peg": [
+    "TRC",
+    "ABS"
+   ],
+   "nota": "Mecanismos trocados entre ácidos e álcalis; \"invariavelmente\", \"exclusivamente\", \"idêntico\"",
+   "gab": "D",
+   "auto_fonte": "S",
+   "auto_hip": 1,
+   "alt": {
+    "media_len": 158.0,
+    "itens": 0,
+    "rank": 1,
+    "len_correta": 199.0,
+    "len_erradas": 148.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.75,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.25,
+    "len_enunciado": 384
+   }
+  },
+  {
+   "n": 45,
+   "disc": "DH",
+   "bloco": "1",
+   "subtema": "Dimensões dos direitos humanos",
+   "assunto": "Direitos de segunda dimensão (trabalho e greve)",
+   "fonte": "D",
+   "fmt": "C",
+   "peg": [
+    "CLA"
+   ],
+   "nota": "Direitos de primeira, terceira e quarta dimensões misturados",
+   "gab": "C",
+   "auto_fonte": "L",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 52.0,
+    "itens": 0,
+    "rank": 4,
+    "len_correta": 49.0,
+    "len_erradas": 53.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.0,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.0,
+    "len_enunciado": 150
+   }
+  },
+  {
+   "n": 46,
+   "disc": "DH",
+   "bloco": "2",
+   "subtema": "Hierarquia dos tratados",
+   "assunto": "Status supralegal dos tratados não aprovados pelo rito do §3º (STF)",
+   "fonte": "J",
+   "fmt": "C",
+   "peg": [
+    "TRC",
+    "ABS"
+   ],
+   "nota": "Status de emenda \"automático\", lei específica, lei ordinária, \"dois turnos\" como regra geral. Anulada no definitivo",
+   "gab": "X",
+   "auto_fonte": "J",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 89.0,
+    "itens": 0,
+    "rank": 1,
+    "len_correta": 132.0,
+    "len_erradas": 79.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.0,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.0,
+    "len_enunciado": 170
+   },
+   "anulada": true
+  },
+  {
+   "n": 47,
+   "disc": "DH",
+   "bloco": "4",
+   "subtema": "Pacto de San José",
+   "assunto": "Integridade pessoal e tratamento de presos",
+   "fonte": "L",
+   "fmt": "A",
+   "peg": [
+    "ABS",
+    "TRC"
+   ],
+   "nota": "\"em nenhuma hipótese\", \"é vedado o tratamento diferenciado\", finalidade da pena trocada",
+   "gab": "C",
+   "auto_fonte": "S",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 101.0,
+    "itens": 0,
+    "rank": 2,
+    "len_correta": 142.0,
+    "len_erradas": 91.0,
+    "abs_correta": 2.0,
+    "abs_erradas": 0.25,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.25,
+    "len_enunciado": 156
+   }
+  },
+  {
+   "n": 48,
+   "disc": "DH",
+   "bloco": "4",
+   "subtema": "Sistema interamericano",
+   "assunto": "Competência da Corte IDH: medidas provisórias",
+   "fonte": "L",
+   "fmt": "C",
+   "peg": [
+    "TRC"
+   ],
+   "nota": "Funções da Comissão (diagnósticos, visitas, petições, envio de casos) atribuídas à Corte",
+   "gab": "E",
+   "auto_fonte": "S",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 117.0,
+    "itens": 0,
+    "rank": 1,
+    "len_correta": 133.0,
+    "len_erradas": 113.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.0,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.0,
+    "len_enunciado": 127
+   }
+  },
+  {
+   "n": 49,
+   "disc": "DH",
+   "bloco": "7",
+   "subtema": "Convenção 169 da OIT",
+   "assunto": "Consulta prévia, livre e informada",
+   "fonte": "L",
+   "fmt": "C",
+   "peg": [
+    "TRC"
+   ],
+   "nota": "Compensação, autorização judicial, realocação e manifestação do MP no lugar da consulta",
+   "gab": "D",
+   "auto_fonte": "S",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 46.0,
+    "itens": 0,
+    "rank": 1,
+    "len_correta": 68.0,
+    "len_erradas": 41.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.0,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.0,
+    "len_enunciado": 218
+   }
+  },
+  {
+   "n": 50,
+   "disc": "DH",
+   "bloco": "8",
+   "subtema": "Uso da força (ONU)",
+   "assunto": "Circunstâncias que admitem disparo contra pessoas",
+   "fonte": "L",
+   "fmt": "A",
+   "peg": [
+    "ABS",
+    "EXT"
+   ],
+   "nota": "Cinco circunstâncias ampliadas além do critério de ameaça à vida",
+   "gab": "A",
+   "auto_fonte": "S",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 74.0,
+    "itens": 0,
+    "rank": 1,
+    "len_correta": 96.0,
+    "len_erradas": 69.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.25,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.0,
+    "len_enunciado": 171
+   }
+  },
+  {
+   "n": 51,
+   "disc": "DH",
+   "bloco": "8",
+   "subtema": "Regras de Mandela",
+   "assunto": "Sanções disciplinares: restrição do contato familiar (regra 43)",
+   "fonte": "L",
+   "fmt": "C",
+   "peg": [
+    "TRC",
+    "ABS"
+   ],
+   "nota": "A chave preliminar admitia só a restrição de contato por prazo limitado; cela escura, confinamento solitário prolongado e redução de dieta aparecem como sanções admitidas, mas as regras os proíbem. Anulada no definitivo",
+   "gab": "X",
+   "auto_fonte": "S",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 33.0,
+    "itens": 0,
+    "rank": 4,
+    "len_correta": 30.0,
+    "len_erradas": 33.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.0,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.0,
+    "len_enunciado": 383
+   },
+   "anulada": true
+  },
+  {
+   "n": 52,
+   "disc": "DH",
+   "bloco": "8",
+   "subtema": "Conceito de tortura",
+   "assunto": "Elementos do conceito internacional (agente público, intenção, finalidade)",
+   "fonte": "L",
+   "fmt": "A",
+   "peg": [
+    "CLA",
+    "PCE"
+   ],
+   "nota": "Opções com \"com ou sem finalidade\", \"agente policial\", \"agente privado\" ou \"independentemente da finalidade\". Anulada no definitivo",
+   "gab": "X",
+   "auto_fonte": "S",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 118.0,
+    "itens": 0,
+    "rank": 2,
+    "len_correta": 150.0,
+    "len_erradas": 111.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.25,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.25,
+    "len_enunciado": 190
+   },
+   "anulada": true
+  },
+  {
+   "n": 53,
+   "disc": "DP",
+   "bloco": "5",
+   "subtema": "Aplicação da lei penal",
+   "assunto": "Analogia in malam partem e interpretação teleológica",
+   "fonte": "D",
+   "fmt": "A",
+   "peg": [
+    "ABS",
+    "EXT"
+   ],
+   "nota": "\"vedada qualquer técnica interpretativa\", analogia ampliando o tipo, \"hospital público\" estendido a bens privados",
+   "gab": "B",
+   "auto_fonte": "S",
+   "auto_hip": 1,
+   "alt": {
+    "media_len": 245.0,
+    "itens": 0,
+    "rank": 5,
+    "len_correta": 160.0,
+    "len_erradas": 266.0,
+    "abs_correta": 1.0,
+    "abs_erradas": 1.25,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.5,
+    "len_enunciado": 718
+   }
+  },
+  {
+   "n": 54,
+   "disc": "DP",
+   "bloco": "5",
+   "subtema": "Lei penal no tempo e no espaço",
+   "assunto": "Lei temporária, ultratividade, territorialidade e extraterritorialidade",
+   "fonte": "L",
+   "fmt": "A",
+   "peg": [
+    "ABS",
+    "TRC",
+    "RUI"
+   ],
+   "nota": "Três agentes e três regimes; \"territorialidade absoluta\", \"retroatividade benéfica\" para lei temporária",
+   "gab": "E",
+   "auto_fonte": "L",
+   "auto_hip": 1,
+   "alt": {
+    "media_len": 278.0,
+    "itens": 0,
+    "rank": 1,
+    "len_correta": 367.0,
+    "len_erradas": 256.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.5,
+    "hed_correta": 1.0,
+    "hed_erradas": 0.75,
+    "len_enunciado": 935
+   }
+  },
+  {
+   "n": 55,
+   "disc": "DP",
+   "bloco": "6",
+   "subtema": "Desistência e arrependimento",
+   "assunto": "Arrependimento eficaz × crime impossível × tentativa (teoria objetiva)",
+   "fonte": "D",
+   "fmt": "A",
+   "peg": [
+    "TRC",
+    "ABS"
+   ],
+   "nota": "Meio \"absolutamente ineficaz\", \"teoria naturalística\", \"teoria subjetiva\": teorias trocadas",
+   "gab": "D",
+   "auto_fonte": "D",
+   "auto_hip": 1,
+   "alt": {
+    "media_len": 278.0,
+    "itens": 0,
+    "rank": 3,
+    "len_correta": 277.0,
+    "len_erradas": 279.0,
+    "abs_correta": 1.0,
+    "abs_erradas": 1.0,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.25,
+    "len_enunciado": 758
+   }
+  },
+  {
+   "n": 56,
+   "disc": "DP",
+   "bloco": "6",
+   "subtema": "Descriminantes putativas",
+   "assunto": "Erro sobre pressupostos fáticos da legítima defesa",
+   "fonte": "D",
+   "fmt": "A",
+   "peg": [
+    "TRC",
+    "PCE"
+   ],
+   "nota": "Erro de proibição indireto, erro sobre a pessoa e erro sobre pressupostos jurídicos usados no lugar do erro de tipo permissivo",
+   "gab": "A",
+   "auto_fonte": "L",
+   "auto_hip": 1,
+   "alt": {
+    "media_len": 242.0,
+    "itens": 0,
+    "rank": 5,
+    "len_correta": 191.0,
+    "len_erradas": 255.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.5,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.75,
+    "len_enunciado": 959
+   }
+  },
+  {
+   "n": 57,
+   "disc": "DP",
+   "bloco": "6",
+   "subtema": "Obediência hierárquica",
+   "assunto": "Ordem manifestamente ilegal e coação moral irresistível",
+   "fonte": "L",
+   "fmt": "A",
+   "peg": [
+    "TRC",
+    "ABS"
+   ],
+   "nota": "Imputabilidade × culpabilidade; \"independentemente da legalidade da ordem\"; erro de proibição",
+   "gab": "D",
+   "auto_fonte": "L",
+   "auto_hip": 1,
+   "alt": {
+    "media_len": 179.0,
+    "itens": 0,
+    "rank": 5,
+    "len_correta": 157.0,
+    "len_erradas": 185.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.5,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.0,
+    "len_enunciado": 485
+   }
+  },
+  {
+   "n": 58,
+   "disc": "DP",
+   "bloco": "6",
+   "subtema": "Concurso de pessoas",
+   "assunto": "Teorias objetivo-formal e objetivo-material; comunicabilidade das elementares",
+   "fonte": "D",
+   "fmt": "A",
+   "peg": [
+    "TRC",
+    "INV"
+   ],
+   "nota": "Teorias trocadas; elementares \"comunicam-se a todos\"; circunstâncias pessoais \"ainda que elementares\". Anulada no definitivo",
+   "gab": "X",
+   "auto_fonte": "D",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 236.0,
+    "itens": 0,
+    "rank": 5,
+    "len_correta": 186.0,
+    "len_erradas": 248.0,
+    "abs_correta": 2.0,
+    "abs_erradas": 0.25,
+    "hed_correta": 0.0,
+    "hed_erradas": 1.0,
+    "len_enunciado": 112
+   },
+   "anulada": true
+  },
+  {
+   "n": 59,
+   "disc": "DP",
+   "bloco": "8c",
+   "subtema": "Dignidade sexual e registro de cena",
+   "assunto": "Estupro de vulnerável, divulgação de cena de estupro, estupro coletivo",
+   "fonte": "L",
+   "fmt": "A",
+   "peg": [
+    "LEG",
+    "TRC",
+    "ABS"
+   ],
+   "nota": "\"consunção\", \"vulnerabilidade relativa\", estupro coletivo de vulnerável, excludente pela borradura",
+   "gab": "E",
+   "auto_fonte": "L",
+   "auto_hip": 1,
+   "alt": {
+    "media_len": 248.0,
+    "itens": 0,
+    "rank": 4,
+    "len_correta": 236.0,
+    "len_erradas": 251.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.0,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.75,
+    "len_enunciado": 897
+   }
+  },
+  {
+   "n": 60,
+   "disc": "DP",
+   "bloco": "8b",
+   "subtema": "Receptação",
+   "assunto": "Receptação simples, qualificada, culposa e majorante de milícia",
+   "fonte": "L",
+   "fmt": "A",
+   "peg": [
+    "LEG",
+    "TRC",
+    "ABS"
+   ],
+   "nota": "Dolo direto \"em qualquer modalidade\", cavalo de raça fora do conceito, majorante inexistente ao tempo do fato",
+   "gab": "E",
+   "auto_fonte": "L",
+   "auto_hip": 1,
+   "alt": {
+    "media_len": 317.0,
+    "itens": 0,
+    "rank": 1,
+    "len_correta": 414.0,
+    "len_erradas": 293.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.75,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.0,
+    "len_enunciado": 930
+   }
+  },
+  {
+   "n": 61,
+   "disc": "DP",
+   "bloco": "8a",
+   "subtema": "Feminicídio",
+   "assunto": "Feminicídio político, privilegiado, vicaricídio e Lei 14.994/2024",
+   "fonte": "J",
+   "fmt": "A",
+   "peg": [
+    "LEG",
+    "JUR",
+    "TRC"
+   ],
+   "nota": "Qualificadora tratada como causa de aumento, \"feminicídio privilegiado\", concurso formal com vicaricídio",
+   "gab": "A",
+   "auto_fonte": "J",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 257.0,
+    "itens": 0,
+    "rank": 1,
+    "len_correta": 303.0,
+    "len_erradas": 246.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.0,
+    "hed_correta": 1.0,
+    "hed_erradas": 0.0,
+    "len_enunciado": 57
+   }
+  },
+  {
+   "n": 62,
+   "disc": "DP",
+   "bloco": "8b",
+   "subtema": "Furto",
+   "assunto": "Qualificadoras, privilégio, repouso noturno (STJ)",
+   "fonte": "J",
+   "fmt": "A",
+   "peg": [
+    "JUR",
+    "EXC",
+    "TRC"
+   ],
+   "nota": "Teses do STJ invertidas: roubo majorante no furto, privilégio incompatível com qualificado, repouso noturno",
+   "gab": "B",
+   "auto_fonte": "J",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 246.0,
+    "itens": 0,
+    "rank": 5,
+    "len_correta": 210.0,
+    "len_erradas": 255.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.25,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.25,
+    "len_enunciado": 51
+   }
+  },
+  {
+   "n": 63,
+   "disc": "DP",
+   "bloco": "7",
+   "subtema": "Prescrição penal",
+   "assunto": "Interrupção, termo inicial, crimes sexuais, concurso formal",
+   "fonte": "L",
+   "fmt": "A",
+   "peg": [
+    "TRC",
+    "EXC",
+    "NUM"
+   ],
+   "nota": "Efeito da interrupção estendido, termo inicial aos 18 anos \"aplicável aos demais\", rol de imprescritíveis exemplificativo",
+   "gab": "A",
+   "auto_fonte": "J",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 315.0,
+    "itens": 0,
+    "rank": 3,
+    "len_correta": 302.0,
+    "len_erradas": 318.0,
+    "abs_correta": 1.0,
+    "abs_erradas": 0.0,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.0,
+    "len_enunciado": 70
+   }
+  },
+  {
+   "n": 64,
+   "disc": "DP",
+   "bloco": "8a",
+   "subtema": "Crimes contra a liberdade pessoal",
+   "assunto": "Ameaça, violência psicológica, constrangimento, perseguição",
+   "fonte": "D",
+   "fmt": "A",
+   "peg": [
+    "ABS",
+    "CLA",
+    "EXT"
+   ],
+   "nota": "Ação incondicionada \"em todas as modalidades\", habitual × instantâneo, tentativa em crime habitual",
+   "gab": "D",
+   "auto_fonte": "D",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 267.0,
+    "itens": 0,
+    "rank": 1,
+    "len_correta": 351.0,
+    "len_erradas": 246.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.5,
+    "hed_correta": 1.0,
+    "hed_erradas": 0.5,
+    "len_enunciado": 101
+   }
+  },
+  {
+   "n": 65,
+   "disc": "DPP",
+   "bloco": "P",
+   "subtema": "Lei processual penal no tempo",
+   "assunto": "Aplicação imediata e validade dos atos anteriores (art. 2º do CPP)",
+   "fonte": "L",
+   "fmt": "A",
+   "peg": [
+    "INV",
+    "EXC"
+   ],
+   "nota": "Retroatividade, aplicação só a processos novos, \"mais favorável\" e consentimento das partes",
+   "gab": "C",
+   "auto_fonte": "L",
+   "auto_hip": 1,
+   "alt": {
+    "media_len": 158.0,
+    "itens": 0,
+    "rank": 1,
+    "len_correta": 185.0,
+    "len_erradas": 152.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.75,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.25,
+    "len_enunciado": 478
+   }
+  },
+  {
+   "n": 66,
+   "disc": "DPP",
+   "bloco": "I",
+   "subtema": "Lei 12.830/2013",
+   "assunto": "Indiciamento fundamentado e avocação do inquérito",
+   "fonte": "L",
+   "fmt": "A",
+   "peg": [
+    "ABS",
+    "INV"
+   ],
+   "nota": "Indiciamento sem fundamentação, avocação \"afastada\", redistribuição sem motivação",
+   "gab": "C",
+   "auto_fonte": "S",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 225.0,
+    "itens": 0,
+    "rank": 1,
+    "len_correta": 254.0,
+    "len_erradas": 218.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.25,
+    "hed_correta": 1.0,
+    "hed_erradas": 0.5,
+    "len_enunciado": 130
+   }
+  },
+  {
+   "n": 67,
+   "disc": "DPP",
+   "bloco": "A",
+   "subtema": "Ação penal privada subsidiária",
+   "assunto": "Inércia do MP e queixa subsidiária (art. 29 do CPP)",
+   "fonte": "L",
+   "fmt": "A",
+   "peg": [
+    "ABS",
+    "EXC"
+   ],
+   "nota": "MP \"perde a titularidade\", \"autorização judicial prévia\", \"transferência definitiva\"",
+   "gab": "B",
+   "auto_fonte": "L",
+   "auto_hip": 1,
+   "alt": {
+    "media_len": 192.0,
+    "itens": 0,
+    "rank": 1,
+    "len_correta": 260.0,
+    "len_erradas": 176.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.25,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.25,
+    "len_enunciado": 511
+   }
+  },
+  {
+   "n": 68,
+   "disc": "DPP",
+   "bloco": "C",
+   "subtema": "Conexão e continência",
+   "assunto": "Critérios de competência, separação de processos e prevenção",
+   "fonte": "L",
+   "fmt": "J",
+   "peg": [
+    "NUM",
+    "TRC"
+   ],
+   "nota": "Cinco itens e combinações de três: lugar do maior número de infrações, prevenção × gravidade",
+   "gab": "A",
+   "auto_fonte": "L",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 11.0,
+    "itens": 1,
+    "rank": 4,
+    "len_correta": 11.0,
+    "len_erradas": 12.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.0,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.0,
+    "len_enunciado": 1123
+   }
+  },
+  {
+   "n": 69,
+   "disc": "DPP",
+   "bloco": "V",
+   "subtema": "Reconhecimento de pessoas",
+   "assunto": "Reconhecimento fotográfico irregular e provas independentes (STJ)",
+   "fonte": "J",
+   "fmt": "A",
+   "peg": [
+    "JUR",
+    "PCE",
+    "ABS"
+   ],
+   "nota": "\"convalidou\", \"comprometeu todos os elementos\": extremos contra a tese do art. 226 e prova independente",
+   "gab": "C",
+   "auto_fonte": "L",
+   "auto_hip": 1,
+   "alt": {
+    "media_len": 205.0,
+    "itens": 0,
+    "rank": 1,
+    "len_correta": 225.0,
+    "len_erradas": 200.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.25,
+    "hed_correta": 1.0,
+    "hed_erradas": 0.5,
+    "len_enunciado": 634
+   }
+  },
+  {
+   "n": 70,
+   "disc": "DPP",
+   "bloco": "J",
+   "subtema": "Transação penal",
+   "assunto": "Aceitação, prazo de cinco anos, reincidência e recurso",
+   "fonte": "L",
+   "fmt": "A",
+   "peg": [
+    "NUM",
+    "TRC",
+    "EXC"
+   ],
+   "nota": "Cinco anos desde o fato, multa impedindo, irrecorribilidade, discordância do defensor",
+   "gab": "E",
+   "auto_fonte": "S",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 173.0,
+    "itens": 0,
+    "rank": 1,
+    "len_correta": 208.0,
+    "len_erradas": 164.0,
+    "abs_correta": 1.0,
+    "abs_erradas": 0.75,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.25,
+    "len_enunciado": 104
+   }
+  },
+  {
+   "n": 71,
+   "disc": "DPP",
+   "bloco": "R",
+   "subtema": "Prisão em flagrante",
+   "assunto": "Flagrante impróprio e perseguição sem contato visual",
+   "fonte": "L",
+   "fmt": "A",
+   "peg": [
+    "TRC",
+    "EXT"
+   ],
+   "nota": "Flagrante próprio, presumido e exigência de presenciar a infração",
+   "gab": "A",
+   "auto_fonte": "L",
+   "auto_hip": 1,
+   "alt": {
+    "media_len": 202.0,
+    "itens": 0,
+    "rank": 3,
+    "len_correta": 206.0,
+    "len_erradas": 202.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.25,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.5,
+    "len_enunciado": 680
+   }
+  },
+  {
+   "n": 72,
+   "disc": "DPP",
+   "bloco": "N",
+   "subtema": "Coisa julgada, HC e processo comum",
+   "assunto": "Reconhecimento, HC após trânsito em julgado, prazo em dobro de núcleos",
+   "fonte": "J",
+   "fmt": "A",
+   "peg": [
+    "JUR",
+    "ABS"
+   ],
+   "nota": "\"não é possível\" HC em qualquer caso, \"legítimas\" provas ilícitas, mistura de cinco temas",
+   "gab": "A",
+   "auto_fonte": "J",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 190.0,
+    "itens": 0,
+    "rank": 2,
+    "len_correta": 222.0,
+    "len_erradas": 182.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.0,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.25,
+    "len_enunciado": 108
+   }
+  },
+  {
+   "n": 73,
+   "disc": "DPP",
+   "bloco": "K",
+   "subtema": "Processo penal constitucional",
+   "assunto": "Testemunho indireto qualificado e juiz natural (STJ/STF)",
+   "fonte": "J",
+   "fmt": "A",
+   "peg": [
+    "JUR",
+    "ABS"
+   ],
+   "nota": "\"inadmissível\", \"ilícito\", \"violação do juiz natural\": a correta admite o testemunho de ouvir dizer sob controle",
+   "gab": "E",
+   "auto_fonte": "S",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 178.0,
+    "itens": 0,
+    "rank": 1,
+    "len_correta": 210.0,
+    "len_erradas": 171.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 1.0,
+    "hed_correta": 1.0,
+    "hed_erradas": 0.0,
+    "len_enunciado": 117
+   }
+  },
+  {
+   "n": 74,
+   "disc": "DPP",
+   "bloco": "O",
+   "subtema": "Nulidades",
+   "assunto": "Vício no inquérito, prevenção, defesa deficiente, advertência do silêncio",
+   "fonte": "J",
+   "fmt": "A",
+   "peg": [
+    "JUR",
+    "ABS"
+   ],
+   "nota": "\"contamina toda a ação\", prevenção como nulidade absoluta, \"válida a confissão sem advertência\"",
+   "gab": "C",
+   "auto_fonte": "S",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 122.0,
+    "itens": 0,
+    "rank": 2,
+    "len_correta": 127.0,
+    "len_erradas": 120.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.25,
+    "hed_correta": 1.0,
+    "hed_erradas": 0.0,
+    "len_enunciado": 65
+   }
+  },
+  {
+   "n": 75,
+   "disc": "DPP",
+   "bloco": "E",
+   "subtema": "Recursos",
+   "assunto": "Fungibilidade, juízes convocados, renúncia e nulidade",
+   "fonte": "J",
+   "fmt": "A",
+   "peg": [
+    "JUR",
+    "ABS"
+   ],
+   "nota": "\"mesmo se demonstrada boa-fé\", \"persistirá mesmo quando...\" e renúncia sem defensor",
+   "gab": "B",
+   "auto_fonte": "S",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 172.0,
+    "itens": 0,
+    "rank": 3,
+    "len_correta": 160.0,
+    "len_erradas": 176.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.25,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.0,
+    "len_enunciado": 58
+   }
+  },
+  {
+   "n": 76,
+   "disc": "DPP",
+   "bloco": "K",
+   "subtema": "Entendimento do STJ",
+   "assunto": "Acesso a celular, inquérito judicial, ações encobertas, ronda virtual",
+   "fonte": "J",
+   "fmt": "A",
+   "peg": [
+    "JUR",
+    "ABS"
+   ],
+   "nota": "\"independentemente de autorização\", \"vedada ação encoberta\", \"prescinde de autorização\". Anulada no definitivo",
+   "gab": "X",
+   "auto_fonte": "J",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 170.0,
+    "itens": 0,
+    "rank": 4,
+    "len_correta": 155.0,
+    "len_erradas": 174.0,
+    "abs_correta": 1.0,
+    "abs_erradas": 0.5,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.25,
+    "len_enunciado": 132
+   },
+   "anulada": true
+  },
+  {
+   "n": 77,
+   "disc": "LPE",
+   "bloco": "42",
+   "subtema": "Prisão temporária",
+   "assunto": "Prazo em crime hediondo (Leis 8.072 e 7.960)",
+   "fonte": "L",
+   "fmt": "C",
+   "peg": [
+    "NUM",
+    "LEG"
+   ],
+   "nota": "Cinco prazos: 60, 15 improrrogáveis, 30, 5 e 10 dias; a correta é o prazo geral de 30 dias nos hediondos (o 5+5 vale para os demais)",
+   "gab": "C",
+   "auto_fonte": "L",
+   "auto_hip": 1,
+   "alt": {
+    "media_len": 79.0,
+    "itens": 0,
+    "rank": 1,
+    "len_correta": 87.0,
+    "len_erradas": 77.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.0,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.25,
+    "len_enunciado": 454
+   }
+  },
+  {
+   "n": 78,
+   "disc": "LPE",
+   "bloco": "6",
+   "subtema": "Lei 7.716/1989",
+   "assunto": "Injúria racial, racismo recreativo, fiança e imprescritibilidade",
+   "fonte": "L",
+   "fmt": "A",
+   "peg": [
+    "LEG",
+    "TRC",
+    "EXC"
+   ],
+   "nota": "Injúria racial tratada como crime do CP e de juizado, fiança em sede policial, aumento \"em um terço\"",
+   "gab": "C",
+   "auto_fonte": "L",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 187.0,
+    "itens": 0,
+    "rank": 5,
+    "len_correta": 85.0,
+    "len_erradas": 213.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.0,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.25,
+    "len_enunciado": 207
+   }
+  },
+  {
+   "n": 79,
+   "disc": "LPE",
+   "bloco": "14",
+   "subtema": "Estatuto do Desarmamento",
+   "assunto": "Posse de arma de fogo sem registro em residência",
+   "fonte": "L",
+   "fmt": "C",
+   "peg": [
+    "TRC",
+    "EXC"
+   ],
+   "nota": "Atipicidade por desmuniciada, porte, uso restrito, comércio ilegal",
+   "gab": "E",
+   "auto_fonte": "L",
+   "auto_hip": 1,
+   "alt": {
+    "media_len": 73.0,
+    "itens": 0,
+    "rank": 4,
+    "len_correta": 49.0,
+    "len_erradas": 80.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.0,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.0,
+    "len_enunciado": 331
+   }
+  },
+  {
+   "n": 80,
+   "disc": "LPE",
+   "bloco": "12",
+   "subtema": "Lei de Drogas",
+   "assunto": "Tráfico privilegiado: hediondez, flagrante, fiança, desclassificação",
+   "fonte": "J",
+   "fmt": "C",
+   "peg": [
+    "JUR",
+    "TRC",
+    "PCE"
+   ],
+   "nota": "Hediondez mantida \"em qualquer caso\" (contraria o STF), fiança policial, \"desclassificação imediata\"",
+   "gab": "B",
+   "auto_fonte": "J",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 81.0,
+    "itens": 0,
+    "rank": 1,
+    "len_correta": 92.0,
+    "len_erradas": 78.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.25,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.0,
+    "len_enunciado": 423
+   }
+  },
+  {
+   "n": 81,
+   "disc": "LPE",
+   "bloco": "13",
+   "subtema": "Abuso de autoridade",
+   "assunto": "Busca domiciliar à noite com mandado (Lei 13.869/2019)",
+   "fonte": "L",
+   "fmt": "C",
+   "peg": [
+    "NUM",
+    "EXC"
+   ],
+   "nota": "Horário das 21 h às 5 h; \"a qualquer hora\", testemunhas, \"dolo específico de vingança\"",
+   "gab": "A",
+   "auto_fonte": "S",
+   "auto_hip": 1,
+   "alt": {
+    "media_len": 96.0,
+    "itens": 0,
+    "rank": 1,
+    "len_correta": 140.0,
+    "len_erradas": 85.0,
+    "abs_correta": 1.0,
+    "abs_erradas": 0.5,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.5,
+    "len_enunciado": 390
+   }
+  },
+  {
+   "n": 82,
+   "disc": "LPE",
+   "bloco": "17",
+   "subtema": "ECA",
+   "assunto": "Venda de bebida alcoólica a adolescente (art. 243)",
+   "fonte": "L",
+   "fmt": "C",
+   "peg": [
+    "TRC",
+    "NUM"
+   ],
+   "nota": "Contravenção, corrupção de menores, infração administrativa e aumento de 2/3",
+   "gab": "B",
+   "auto_fonte": "L",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 78.0,
+    "itens": 0,
+    "rank": 5,
+    "len_correta": 44.0,
+    "len_erradas": 86.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.0,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.0,
+    "len_enunciado": 184
+   }
+  },
+  {
+   "n": 83,
+   "disc": "LPE",
+   "bloco": "16",
+   "subtema": "Lei Maria da Penha",
+   "assunto": "Afastamento do agressor por autoridade policial (art. 12-C)",
+   "fonte": "L",
+   "fmt": "C",
+   "peg": [
+    "TRC",
+    "NUM",
+    "EXC"
+   ],
+   "nota": "Encaminhar ao MP, esperar 48 horas, prisão com liberdade provisória, alienação parental",
+   "gab": "C",
+   "auto_fonte": "S",
+   "auto_hip": 1,
+   "alt": {
+    "media_len": 123.0,
+    "itens": 0,
+    "rank": 4,
+    "len_correta": 98.0,
+    "len_erradas": 129.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.0,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.25,
+    "len_enunciado": 466
+   }
+  },
+  {
+   "n": 84,
+   "disc": "LPE",
+   "bloco": "36",
+   "subtema": "Lavagem de dinheiro",
+   "assunto": "Alienação antecipada de bens (art. 4º-A da Lei 9.613)",
+   "fonte": "L",
+   "fmt": "C",
+   "peg": [
+    "TRC",
+    "EXC"
+   ],
+   "nota": "Quem determina (juiz de ofício, MP ou representação policial), \"somente bens de origem estrangeira\", após o trânsito em julgado",
+   "gab": "B",
+   "auto_fonte": "S",
+   "auto_hip": 1,
+   "alt": {
+    "media_len": 80.0,
+    "itens": 0,
+    "rank": 1,
+    "len_correta": 108.0,
+    "len_erradas": 73.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.25,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.0,
+    "len_enunciado": 362
+   }
+  },
+  {
+   "n": 85,
+   "disc": "LPE",
+   "bloco": "7",
+   "subtema": "Lei de Tortura",
+   "assunto": "Efeito da condenação: perda do cargo e interdição pelo dobro da pena",
+   "fonte": "L",
+   "fmt": "C",
+   "peg": [
+    "NUM",
+    "TRC"
+   ],
+   "nota": "Demissão sem recurso, suspensão de direitos políticos, indenização de cem salários, cinco anos",
+   "gab": "C",
+   "auto_fonte": "L",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 99.0,
+    "itens": 0,
+    "rank": 1,
+    "len_correta": 121.0,
+    "len_erradas": 93.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.25,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.0,
+    "len_enunciado": 306
+   }
+  },
+  {
+   "n": 86,
+   "disc": "LPE",
+   "bloco": "9",
+   "subtema": "Lei 15.358/2026",
+   "assunto": "Entrega vigiada, comunicação ao juiz e Lei de Drogas",
+   "fonte": "L",
+   "fmt": "C",
+   "peg": [
+    "LEG",
+    "TRC",
+    "ABS"
+   ],
+   "nota": "Comunicação × autorização judicial, \"dispensa comunicação ao MP\", \"apenas agente público\"",
+   "gab": "A",
+   "auto_fonte": "L",
+   "auto_hip": 1,
+   "alt": {
+    "media_len": 125.0,
+    "itens": 0,
+    "rank": 3,
+    "len_correta": 131.0,
+    "len_erradas": 124.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.75,
+    "hed_correta": 1.0,
+    "hed_erradas": 0.25,
+    "len_enunciado": 377
+   }
+  },
+  {
+   "n": 87,
+   "disc": "LPE",
+   "bloco": "22",
+   "subtema": "Execução penal (Pacote Anticrime)",
+   "assunto": "Progressão de regime: hediondo com resultado morte e reincidência (STJ)",
+   "fonte": "J",
+   "fmt": "A",
+   "peg": [
+    "NUM",
+    "JUR",
+    "EXT"
+   ],
+   "nota": "Percentuais de 40%, 50%, 60% e 70% e a distinção entre reincidência genérica e específica",
+   "gab": "E",
+   "auto_fonte": "J",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 130.0,
+    "itens": 0,
+    "rank": 1,
+    "len_correta": 182.0,
+    "len_erradas": 117.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.25,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.0,
+    "len_enunciado": 343
+   }
+  },
+  {
+   "n": 88,
+   "disc": "LPE",
+   "bloco": "36",
+   "subtema": "Lavagem de dinheiro",
+   "assunto": "Autolavagem e exigência de atos autônomos de ocultação",
+   "fonte": "J",
+   "fmt": "A",
+   "peg": [
+    "JUR",
+    "ABS"
+   ],
+   "nota": "\"atípica\", \"pena reduzida da metade\", \"condenação definitiva pela infração antecedente\"",
+   "gab": "A",
+   "auto_fonte": "J",
+   "auto_hip": 1,
+   "alt": {
+    "media_len": 136.0,
+    "itens": 0,
+    "rank": 1,
+    "len_correta": 169.0,
+    "len_erradas": 128.0,
+    "abs_correta": 1.0,
+    "abs_erradas": 0.75,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.0,
+    "len_enunciado": 393
+   }
+  },
+  {
+   "n": 89,
+   "disc": "CRIM",
+   "bloco": "1b",
+   "subtema": "Controle social",
+   "assunto": "Controle social formal e informal, conceitos e agentes",
+   "fonte": "D",
+   "fmt": "A",
+   "peg": [
+    "TRC",
+    "INV"
+   ],
+   "nota": "Agentes formais e informais trocados (família e escola são informais); controle social como emancipação",
+   "gab": "B",
+   "auto_fonte": "D",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 279.0,
+    "itens": 0,
+    "rank": 5,
+    "len_correta": 191.0,
+    "len_erradas": 301.0,
+    "abs_correta": 1.0,
+    "abs_erradas": 0.0,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.0,
+    "len_enunciado": 94
+   }
+  },
+  {
+   "n": 90,
+   "disc": "CRIM",
+   "bloco": "3c",
+   "subtema": "Modelos de reação ao crime",
+   "assunto": "Modelos dissuasório, ressocializador e integrador",
+   "fonte": "D",
+   "fmt": "A",
+   "peg": [
+    "TRC",
+    "INV"
+   ],
+   "nota": "Características de dois modelos trocadas entre si",
+   "gab": "B",
+   "auto_fonte": "S",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 216.0,
+    "itens": 0,
+    "rank": 5,
+    "len_correta": 175.0,
+    "len_erradas": 226.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.0,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.0,
+    "len_enunciado": 94
+   }
+  },
+  {
+   "n": 91,
+   "disc": "CRIM",
+   "bloco": "1a",
+   "subtema": "Métodos da criminologia",
+   "assunto": "Método empírico, indução e observação",
+   "fonte": "D",
+   "fmt": "C",
+   "peg": [
+    "TRC"
+   ],
+   "nota": "Métodos dedutivo, lógico-dedutivo e formal atribuídos à criminologia moderna",
+   "gab": "C",
+   "auto_fonte": "S",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 121.0,
+    "itens": 0,
+    "rank": 5,
+    "len_correta": 95.0,
+    "len_erradas": 127.0,
+    "abs_correta": 1.0,
+    "abs_erradas": 1.0,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.0,
+    "len_enunciado": 137
+   }
+  },
+  {
+   "n": 92,
+   "disc": "CRIM",
+   "bloco": "1b",
+   "subtema": "Vitimização",
+   "assunto": "Vitimização secundária causada pela defesa do réu",
+   "fonte": "D",
+   "fmt": "C",
+   "peg": [
+    "TRC",
+    "RUI"
+   ],
+   "nota": "Primária, secundária e terciária combinadas em pares",
+   "gab": "E",
+   "auto_fonte": "S",
+   "auto_hip": 1,
+   "alt": {
+    "media_len": 129.0,
+    "itens": 0,
+    "rank": 3,
+    "len_correta": 113.0,
+    "len_erradas": 133.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.0,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.0,
+    "len_enunciado": 359
+   }
+  },
+  {
+   "n": 93,
+   "disc": "CRIM",
+   "bloco": "3b",
+   "subtema": "Prevenção do delito",
+   "assunto": "Prevenção secundária (setores de risco)",
+   "fonte": "D",
+   "fmt": "C",
+   "peg": [
+    "TRC"
+   ],
+   "nota": "As definições de primária, secundária e terciária embaralhadas entre as cinco opções",
+   "gab": "A",
+   "auto_fonte": "S",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 188.0,
+    "itens": 0,
+    "rank": 2,
+    "len_correta": 229.0,
+    "len_erradas": 178.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.5,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.0,
+    "len_enunciado": 172
+   }
+  },
+  {
+   "n": 94,
+   "disc": "CRIM",
+   "bloco": "3a",
+   "subtema": "Teorias sociológicas",
+   "assunto": "Teoria ecológica (a cidade produz delinquência)",
+   "fonte": "D",
+   "fmt": "C",
+   "peg": [
+    "TRC"
+   ],
+   "nota": "Nomes de teorias sociológicas vizinhas (processo social, conflito, anomia)",
+   "gab": "B",
+   "auto_fonte": "D",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 23.0,
+    "itens": 0,
+    "rank": 4,
+    "len_correta": 17.0,
+    "len_erradas": 24.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.0,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.0,
+    "len_enunciado": 240
+   }
+  },
+  {
+   "n": 95,
+   "disc": "CRIM",
+   "bloco": "2",
+   "subtema": "Criminologia e política criminal",
+   "assunto": "Funções da criminologia e da política criminal",
+   "fonte": "D",
+   "fmt": "A",
+   "peg": [
+    "TRC",
+    "INV"
+   ],
+   "nota": "Funções invertidas (criminologia \"normativa\", política criminal \"empírica\")",
+   "gab": "E",
+   "auto_fonte": "S",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 209.0,
+    "itens": 0,
+    "rank": 5,
+    "len_correta": 124.0,
+    "len_erradas": 230.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.0,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.0,
+    "len_enunciado": 88
+   }
+  },
+  {
+   "n": 96,
+   "disc": "CRIM",
+   "bloco": "3b",
+   "subtema": "Prevenção do delito",
+   "assunto": "Prevenção primária (causas do delito)",
+   "fonte": "D",
+   "fmt": "C",
+   "peg": [
+    "TRC"
+   ],
+   "nota": "Definições de prevenção secundária e terciária trocadas",
+   "gab": "C",
+   "auto_fonte": "S",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 170.0,
+    "itens": 0,
+    "rank": 3,
+    "len_correta": 173.0,
+    "len_erradas": 169.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.0,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.0,
+    "len_enunciado": 76
+   }
+  },
+  {
+   "n": 97,
+   "disc": "CRIM",
+   "bloco": "2",
+   "subtema": "Sistema das ciências criminais",
+   "assunto": "Criminologia, política criminal e direito penal (três pilares)",
+   "fonte": "D",
+   "fmt": "J",
+   "peg": [
+    "PCE"
+   ],
+   "nota": "Julgamento de três itens; a correta é \"todos certos\"",
+   "gab": "E",
+   "auto_fonte": "S",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 32.0,
+    "itens": 1,
+    "rank": 4,
+    "len_correta": 28.0,
+    "len_erradas": 33.0,
+    "abs_correta": 1.0,
+    "abs_erradas": 1.0,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.0,
+    "len_enunciado": 671
+   }
+  },
+  {
+   "n": 98,
+   "disc": "CRIM",
+   "bloco": "3b",
+   "subtema": "Prevenção do delito",
+   "assunto": "Prevenção primária (nome do programa)",
+   "fonte": "D",
+   "fmt": "C",
+   "peg": [
+    "CLA"
+   ],
+   "nota": "Prevenção especial, geral, primária, secundária e terciária",
+   "gab": "B",
+   "auto_fonte": "S",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 19.0,
+    "itens": 0,
+    "rank": 4,
+    "len_correta": 19.0,
+    "len_erradas": 19.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.0,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.0,
+    "len_enunciado": 221
+   }
+  },
+  {
+   "n": 99,
+   "disc": "CRIM",
+   "bloco": "1b",
+   "subtema": "Objetos da criminologia",
+   "assunto": "Delito, delinquente, vítima e controle social",
+   "fonte": "D",
+   "fmt": "C",
+   "peg": [
+    "TRC",
+    "ABS"
+   ],
+   "nota": "Objetos das escolas clássica e positivista atribuídos à criminologia moderna",
+   "gab": "E",
+   "auto_fonte": "S",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 259.0,
+    "itens": 0,
+    "rank": 1,
+    "len_correta": 345.0,
+    "len_erradas": 238.0,
+    "abs_correta": 1.0,
+    "abs_erradas": 0.0,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.0,
+    "len_enunciado": 42
+   }
+  },
+  {
+   "n": 100,
+   "disc": "CRIM",
+   "bloco": "3a",
+   "subtema": "Teoria do etiquetamento",
+   "assunto": "Labelling approach: seletividade da criminalização",
+   "fonte": "D",
+   "fmt": "C",
+   "peg": [
+    "TRC"
+   ],
+   "nota": "Cinco teorias criminológicas, cada uma com a definição de outra",
+   "gab": "C",
+   "auto_fonte": "D",
+   "auto_hip": 0,
+   "alt": {
+    "media_len": 187.0,
+    "itens": 0,
+    "rank": 2,
+    "len_correta": 216.0,
+    "len_erradas": 180.0,
+    "abs_correta": 0.0,
+    "abs_erradas": 0.0,
+    "hed_correta": 0.0,
+    "hed_erradas": 0.0,
+    "len_enunciado": 64
+   }
+  }
+ ],
+ "gabarito_definitivo": {
+  "anuladas": [
+   1,
+   7,
+   19,
+   22,
+   23,
+   31,
+   46,
+   51,
+   52,
+   58,
+   76
+  ],
+  "alteradas": {
+   "16": {
+    "de": "C",
+    "para": "A"
+   }
+  },
+  "fonte": "https://cdn.cebraspe.org.br/concursos/pc_ma_26_delegado/arquivos/BEC521E94B711EE3ACE839AA60BE52A99AE00C5BAF32FD73CCF3E3499BD291A1.pdf",
+  "data_leitura": "2026-12-15"
+ }
+}
