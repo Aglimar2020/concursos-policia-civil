@@ -28,12 +28,12 @@
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45}
 .wrap{max-width:1180px;margin:0 auto;padding:20px 16px 48px;display:grid;gap:20px}
 h1,h2,h3{font-family:var(--f-display);margin:0;text-wrap:balance}
-h1{font-size:clamp(24px,4vw,34px);font-weight:700} h2{font-size:20px;font-weight:600} h3{font-size:16px;font-weight:600}
-.eyebrow{font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+h1{font-size:clamp(24px,4vw,32px);font-weight:600} h2{font-size:20px;font-weight:600} h3{font-size:16px;font-weight:600}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.02em;color:var(--muted)}
 .note{font-size:13px;color:var(--muted)} .num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
 header{display:grid;gap:4px;border-bottom:2px solid var(--ink);padding-bottom:12px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:grid;gap:14px;min-width:0;box-shadow:var(--shadow-xs)}
-.theme-btn{font:inherit;font-size:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer;box-shadow:var(--shadow-xs)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:16px;min-width:0}
+.theme-btn{font:inherit;font-size:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:4px 12px;cursor:pointer}
 .theme-btn:hover{border-color:var(--accent);background:var(--chip)}
 .adv-box{border:1px dashed var(--line);border-radius:10px;padding:10px 14px;background:var(--bg)}
 .adv-box>summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--muted)}
@@ -61,7 +61,7 @@ header{display:grid;gap:4px;border-bottom:2px solid var(--ink);padding-bottom:12
 .hoje-item input[type=checkbox]{width:18px;height:18px;cursor:pointer}
 .campos{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:end}
 .campos label{display:grid;gap:4px;font-size:13px;color:var(--muted);min-width:0;max-width:100%}
-select,input{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);max-width:100%;box-shadow:var(--shadow-xs)}
+select,input{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);max-width:100%}
 select{max-width:260px} input[type=number]{width:70px} input[type=date]{width:150px} input[type=time]{width:110px}
 .dias{display:flex;flex-wrap:wrap;gap:6px} .dias label{width:64px}
 button.f{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer}
@@ -75,7 +75,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:13px}
 th,td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:500}
+th{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.02em;color:var(--muted);font-weight:500}
 td.n,th.n{text-align:right;font-family:var(--f-mono)}
 details.sem{border:1px solid var(--line);border-radius:6px;padding:8px 12px;background:var(--panel)}
 details.sem>summary{cursor:pointer;font-family:var(--f-display);font-weight:600;font-size:16px}
@@ -175,7 +175,7 @@ footer{font-size:12px;color:var(--muted);display:grid;gap:6px}
 </header>
 
 <section class="panel" id="cloud-gate" hidden style="text-align:center;padding:28px 20px">
-  <h2>🔒 Acesso exclusivo para alunos cadastrados</h2>
+  <h2>Acesso exclusivo para alunos cadastrados</h2>
   <p class="note" style="max-width:540px;margin:6px auto 14px">Faça login com sua conta de aluno para liberar o Approval OS sincronizado com o seu cronograma.</p>
   <a href="planejador.html" style="display:inline-block;padding:8px 18px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;font-size:13px">Entrar no Planejador</a>
 </section>
@@ -810,12 +810,12 @@ function render() {
       : 'Nenhuma seleção salva em ' + progress.key + '; usando os valores padrão.';
 
   document.getElementById('kpis').innerHTML = [
-    ['📚 Assuntos no recorte', totals.total, 'var(--a)'],
-    ['🗂️ Disciplinas', totals.disciplines, 'var(--fgv)'],
-    ['⭐ Prioridade alta (★★★)', totals.priority, 'var(--accent)'],
-    ['🎯 Núcleos 1 e 2', totals.core, 'var(--good)'],
-    ['📅 Semanas até a prova', plan.weeks.length, 'var(--a)'],
-    ['⚡ Horas disponíveis', fmtHours(totalHours), 'var(--accent)']
+    ['Assuntos no recorte', totals.total, 'var(--a)'],
+    ['Disciplinas', totals.disciplines, 'var(--fgv)'],
+    ['Prioridade alta (★★★)', totals.priority, 'var(--accent)'],
+    ['Núcleos 1 e 2', totals.core, 'var(--good)'],
+    ['Semanas até a prova', plan.weeks.length, 'var(--a)'],
+    ['Horas disponíveis', fmtHours(totalHours), 'var(--accent)']
   ].map(([label, value, kc]) => '<div class="stat kpi" style="--kc:' + kc + '"><span class="eyebrow">' + esc(label) + '</span><b>' + esc(value) + '</b></div>').join('');
 
   const diag = document.getElementById('diagnostic-note');
@@ -865,7 +865,6 @@ function render() {
       '%"><i style="width:' + pct + '%;background:' + corD(subject.disc) + '"></i></div><span class="note">' + pct + '%</span></td></tr>';
   }).join('') || '<tr><td colspan="6" class="empty">Sem horas disponíveis ou sem assuntos no recorte.</td></tr>';
 
-  const protIcons = {fundamentos: '📘', recuperacao: '⚡', questoes: '📝', intercalada: '🔀', espacada: '🔁'};
   const protocols = new Map();
   enriched.forEach(subject => subject.protocolos.forEach(protocol => {
     if (!protocols.has(protocol.codigo)) protocols.set(protocol.codigo, {protocol, subjects: []});
@@ -879,7 +878,7 @@ function render() {
       ls.map(s => '<li>' + esc(s.sub) + ' <span class="note">(' + esc(s.prio) + ' · N' + s.nucleo + ')</span></li>').join('') +
       '</ul></details>'
     ).join('') + '</div>';
-    return '<tr><td><b>' + (protIcons[protocol.codigo] || '📌') + ' ' + esc(protocol.nome) + '</b><br><span class="tag">' + esc(protocol.codigo) + '</span></td><td>' +
+    return '<tr><td><b>' + esc(protocol.nome) + '</b><br><span class="tag">' + esc(protocol.codigo) + '</span></td><td>' +
       esc(protocol.para) + '<br>' + esc(protocol.tecnica) + '</td><td>' + gruposHtml + '</td></tr>';
   }).join('') || '<tr><td colspan="3" class="empty">Nenhum protocolo aplicável.</td></tr>';
 
@@ -971,7 +970,7 @@ function refreshCargo(cargo, fromStorage) {
   const setTema = t => {
     if (t) { root.setAttribute('data-theme', t); try { localStorage.setItem('pcto_tema', t); } catch(e){} }
     const dark = (root.getAttribute('data-theme') === 'dark') || (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme:dark)').matches);
-    if (btn) btn.textContent = dark ? '☀️ Claro' : '🌙 Escuro';
+    if (btn) btn.textContent = dark ? 'Claro' : 'Escuro';
   };
   try { setTema(localStorage.getItem('pcto_tema') || ''); } catch(e) { setTema(''); }
   if (btn) btn.addEventListener('click', () => {
@@ -1000,7 +999,7 @@ scenarioEl.addEventListener('change', () => { selection.cen = scenarioEl.value; 
   const setTema = t => {
     if (t) { root.setAttribute('data-theme', t); try { localStorage.setItem('pcto_tema', t); } catch(e){} }
     const dark = (root.getAttribute('data-theme') === 'dark') || (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme:dark)').matches);
-    if (btn) btn.textContent = dark ? '☀️ Claro' : '🌙 Escuro';
+    if (btn) btn.textContent = dark ? 'Claro' : 'Escuro';
   };
   try { setTema(localStorage.getItem('pcto_tema') || ''); } catch(e) { setTema(''); }
   if (btn) btn.addEventListener('click', () => {
@@ -1040,7 +1039,7 @@ window.addEventListener('storage', event => {
   const setTema = t => {
     if (t) { root.setAttribute('data-theme', t); try { localStorage.setItem('pcto_tema', t); } catch(e){} }
     const dark = (root.getAttribute('data-theme') === 'dark') || (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme:dark)').matches);
-    if (btn) btn.textContent = dark ? '☀️ Claro' : '🌙 Escuro';
+    if (btn) btn.textContent = dark ? 'Claro' : 'Escuro';
   };
   try { setTema(localStorage.getItem('pcto_tema') || ''); } catch(e) { setTema(''); }
   if (btn) btn.addEventListener('click', () => {

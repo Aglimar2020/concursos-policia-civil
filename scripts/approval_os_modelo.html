@@ -49,7 +49,7 @@
 </header>
 
 <section class="panel" id="cloud-gate" hidden style="text-align:center;padding:28px 20px">
-  <h2>🔒 Acesso exclusivo para alunos cadastrados</h2>
+  <h2>Acesso exclusivo para alunos cadastrados</h2>
   <p class="note" style="max-width:540px;margin:6px auto 14px">Faça login com sua conta de aluno para liberar o Approval OS sincronizado com o seu cronograma.</p>
   <a href="planejador.html" style="display:inline-block;padding:8px 18px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;font-size:13px">Entrar no Planejador</a>
 </section>
@@ -306,12 +306,12 @@ function render() {
       : 'Nenhuma seleção salva em ' + progress.key + '; usando os valores padrão.';
 
   document.getElementById('kpis').innerHTML = [
-    ['📚 Assuntos no recorte', totals.total, 'var(--a)'],
-    ['🗂️ Disciplinas', totals.disciplines, 'var(--fgv)'],
-    ['⭐ Prioridade alta (★★★)', totals.priority, 'var(--accent)'],
-    ['🎯 Núcleos 1 e 2', totals.core, 'var(--good)'],
-    ['📅 Semanas até a prova', plan.weeks.length, 'var(--a)'],
-    ['⚡ Horas disponíveis', fmtHours(totalHours), 'var(--accent)']
+    ['Assuntos no recorte', totals.total, 'var(--a)'],
+    ['Disciplinas', totals.disciplines, 'var(--fgv)'],
+    ['Prioridade alta (★★★)', totals.priority, 'var(--accent)'],
+    ['Núcleos 1 e 2', totals.core, 'var(--good)'],
+    ['Semanas até a prova', plan.weeks.length, 'var(--a)'],
+    ['Horas disponíveis', fmtHours(totalHours), 'var(--accent)']
   ].map(([label, value, kc]) => '<div class="stat kpi" style="--kc:' + kc + '"><span class="eyebrow">' + esc(label) + '</span><b>' + esc(value) + '</b></div>').join('');
 
   const diag = document.getElementById('diagnostic-note');
@@ -361,7 +361,6 @@ function render() {
       '%"><i style="width:' + pct + '%;background:' + corD(subject.disc) + '"></i></div><span class="note">' + pct + '%</span></td></tr>';
   }).join('') || '<tr><td colspan="6" class="empty">Sem horas disponíveis ou sem assuntos no recorte.</td></tr>';
 
-  const protIcons = {fundamentos: '📘', recuperacao: '⚡', questoes: '📝', intercalada: '🔀', espacada: '🔁'};
   const protocols = new Map();
   enriched.forEach(subject => subject.protocolos.forEach(protocol => {
     if (!protocols.has(protocol.codigo)) protocols.set(protocol.codigo, {protocol, subjects: []});
@@ -375,7 +374,7 @@ function render() {
       ls.map(s => '<li>' + esc(s.sub) + ' <span class="note">(' + esc(s.prio) + ' · N' + s.nucleo + ')</span></li>').join('') +
       '</ul></details>'
     ).join('') + '</div>';
-    return '<tr><td><b>' + (protIcons[protocol.codigo] || '📌') + ' ' + esc(protocol.nome) + '</b><br><span class="tag">' + esc(protocol.codigo) + '</span></td><td>' +
+    return '<tr><td><b>' + esc(protocol.nome) + '</b><br><span class="tag">' + esc(protocol.codigo) + '</span></td><td>' +
       esc(protocol.para) + '<br>' + esc(protocol.tecnica) + '</td><td>' + gruposHtml + '</td></tr>';
   }).join('') || '<tr><td colspan="3" class="empty">Nenhum protocolo aplicável.</td></tr>';
 
@@ -467,7 +466,7 @@ function refreshCargo(cargo, fromStorage) {
   const setTema = t => {
     if (t) { root.setAttribute('data-theme', t); try { localStorage.setItem('pcto_tema', t); } catch(e){} }
     const dark = (root.getAttribute('data-theme') === 'dark') || (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme:dark)').matches);
-    if (btn) btn.textContent = dark ? '☀️ Claro' : '🌙 Escuro';
+    if (btn) btn.textContent = dark ? 'Claro' : 'Escuro';
   };
   try { setTema(localStorage.getItem('pcto_tema') || ''); } catch(e) { setTema(''); }
   if (btn) btn.addEventListener('click', () => {
@@ -496,7 +495,7 @@ scenarioEl.addEventListener('change', () => { selection.cen = scenarioEl.value; 
   const setTema = t => {
     if (t) { root.setAttribute('data-theme', t); try { localStorage.setItem('pcto_tema', t); } catch(e){} }
     const dark = (root.getAttribute('data-theme') === 'dark') || (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme:dark)').matches);
-    if (btn) btn.textContent = dark ? '☀️ Claro' : '🌙 Escuro';
+    if (btn) btn.textContent = dark ? 'Claro' : 'Escuro';
   };
   try { setTema(localStorage.getItem('pcto_tema') || ''); } catch(e) { setTema(''); }
   if (btn) btn.addEventListener('click', () => {
@@ -536,7 +535,7 @@ window.addEventListener('storage', event => {
   const setTema = t => {
     if (t) { root.setAttribute('data-theme', t); try { localStorage.setItem('pcto_tema', t); } catch(e){} }
     const dark = (root.getAttribute('data-theme') === 'dark') || (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme:dark)').matches);
-    if (btn) btn.textContent = dark ? '☀️ Claro' : '🌙 Escuro';
+    if (btn) btn.textContent = dark ? 'Claro' : 'Escuro';
   };
   try { setTema(localStorage.getItem('pcto_tema') || ''); } catch(e) { setTema(''); }
   if (btn) btn.addEventListener('click', () => {

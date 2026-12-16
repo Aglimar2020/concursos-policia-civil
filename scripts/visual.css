@@ -3,7 +3,7 @@
 .vis *{box-sizing:border-box}
 .vis h2,.vis h3{font-family:var(--f-display);margin:0}
 .vis .v-top{display:grid;gap:4px;border-bottom:2px solid var(--ink);padding-bottom:10px}
-.vis .v-top h2{font-size:clamp(20px,3.5vw,28px);font-weight:700}
+.vis .v-top h2{font-size:clamp(20px,3.5vw,28px);font-weight:600}
 .vis .v-barra{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;box-shadow:var(--shadow-xs)}
 .vis .v-barra label{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
 .vis select,.vis input[type=search],.vis input[type=number]{font:inherit;font-size:13px;padding:5px 8px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--ink);max-width:100%}
@@ -17,7 +17,7 @@
 .vis .v-tabs button{font:inherit;font-size:14px;font-weight:600;border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);padding:8px 12px;cursor:pointer;white-space:nowrap}
 .vis .v-tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
 .vis .v-box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;gap:12px;min-width:0;box-shadow:var(--shadow-xs)}
-.vis .eyebrow{font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.vis .eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.02em;color:var(--muted)}
 .vis .note{font-size:13px;color:var(--muted)} .vis .num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
 .vis .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .vis .kpi{border:1px solid var(--line);border-top:3px solid var(--kc,var(--a));border-radius:10px;padding:12px 14px;display:grid;gap:2px;background:color-mix(in srgb,var(--kc,var(--a)) 6%,var(--panel));box-shadow:var(--shadow-xs)}
@@ -37,7 +37,7 @@
 .vis .sem-card:hover{border-color:var(--a);transform:translateY(-1px)}
 .vis .sem-card.hoje{border:2px solid var(--accent);background:color-mix(in srgb,var(--accent) 6%,var(--panel))}
 .vis .sem-card-top{display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:11px;color:var(--muted);font-family:var(--f-mono)}
-.vis .sem-card-h{font-family:var(--f-display);font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:4px}
+.vis .sem-card-h{font-family:var(--f-display);font-size:17px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:4px}
 .vis .sem-seg{display:flex;height:6px;border-radius:999px;overflow:hidden;background:var(--chip)}
 .vis .sem-seg span{display:block;height:100%}
 .vis .leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);align-items:center}
@@ -88,7 +88,7 @@
 .vis .protocol-list li+li{margin-top:5px}
 .vis .protocol-list .note{display:block}
 .vis .ck{display:grid;grid-template-columns:minmax(0,1fr) 54px repeat(var(--ncols,5),42px) 68px;gap:6px;align-items:center;padding:5px 6px;border-top:1px solid var(--line);font-size:13px}
-.vis .ck.cab{font-family:var(--f-mono);font-size:10.5px;text-transform:uppercase;color:var(--muted);border-top:0}
+.vis .ck.cab{font-family:var(--f-mono);font-size:11px;color:var(--muted);border-top:0}
 .vis .st{font:inherit;width:34px;height:26px;border-radius:5px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer;justify-self:center;font-size:14px;line-height:1}
 .vis .st.on{background:var(--good);border-color:var(--good);color:#fff} .vis .st.na{border-style:dashed;cursor:default;opacity:.45}
 .vis .ac-b{border-color:var(--warn)!important;background:var(--chip)} .vis .ac-ok{border-color:var(--good)!important}
