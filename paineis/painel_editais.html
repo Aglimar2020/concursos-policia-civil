@@ -195,7 +195,7 @@ if(prox.length){
 
 document.getElementById('total').textContent = E.length;
 document.getElementById('sub').textContent = 'Base verificada em ' + fdt(D._meta.verificacao_rodada || D._meta.data_consulta) + '. Datas relativas calculadas pela data de hoje do seu computador.';
-document.getElementById('rodape-geral').innerHTML = '<b>Ressalvas gerais:</b> ' + (D._meta.ressalvas_gerais || []).map(esc).join(' ');
+document.getElementById('rodape-geral').innerHTML = '<b>Ressalvas gerais:</b> ' + (D._meta.ressalvas_gerais || []).map(esc).join(' ') + ' <b>Serviço independente de preparação, sem vínculo com a FGV, o Cebraspe, a Fundação Aroeira, a SES-TO ou a Polícia Civil. Estimativa probabilística, nunca garantia.</b>';
 render();
 </script>
 </body>
