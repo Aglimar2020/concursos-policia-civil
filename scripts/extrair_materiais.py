@@ -117,7 +117,8 @@ def ler_mapa(pasta: str) -> dict[str, str]:
 def limpar_linhas_pagina(txt: str, cabecalho_curso: str) -> list[str]:
     out = []
     for raw in limpar_bidi(txt).splitlines():
-        s = re.sub(r"\s+", " ", raw).strip()
+        s = re.sub(r"==[A-Za-z0-9_-]+==", "", raw)
+        s = re.sub(r"\s+", " ", s).strip()
         if not s:
             continue
         if RE_RUIDO_LINHA.match(s):
