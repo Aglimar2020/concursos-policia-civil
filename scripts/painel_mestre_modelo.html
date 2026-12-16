@@ -6,46 +6,55 @@
 <title>Painel Mestre · Acompanhamento de Alunos PC-TO</title>
 <style>
 :root{
-  --bg:#fafafa;--panel:#ffffff;--ink:#0a0a0a;--muted:#6b7280;--line:#e5e7eb;
-  --a:#1d4ed8;--accent:#ea580c;--warn:#dc2626;--good:#16a34a;--chip:#f3f4f6;
-  --shadow-xs:0 1px 2px 0 rgba(0,0,0,0.05);--shadow-sm:0 1px 3px 0 rgba(0,0,0,0.1);
+  --bg:#F4F6F9;--panel:#FFFFFF;--ink:#0F1B2D;--muted:#52637A;--line:#DCE3EC;
+  --a:#1E3A5F;--accent:#C27803;--warn:#B91C1C;--good:#0F766E;--chip:#EEF2F7;
+  --shadow-xs:0 1px 2px 0 rgba(15,27,45,0.06);--shadow-sm:0 2px 6px -1px rgba(15,27,45,0.08);
   --f-display:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
   --f-body:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-  --f-mono:"JetBrains Mono","Fira Code",ui-monospace,Menlo,Consolas,monospace;
+  --f-mono:"JetBrains Mono","Fira Code",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   color-scheme:light
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#09090b;--panel:#18181b;--ink:#fafafa;--muted:#a1a1aa;--line:#27272a;
-  --a:#60a5fa;--accent:#fb923c;--warn:#f87171;--good:#4ade80;--chip:#27272a;color-scheme:dark
+  --bg:#0B1220;--panel:#121C2E;--ink:#E6EDF7;--muted:#94A3B8;--line:#22304A;
+  --a:#60A5FA;--accent:#F59E0B;--warn:#F87171;--good:#2DD4BF;--chip:#1B2840;color-scheme:dark
 }}
 :root[data-theme="dark"]{
-  --bg:#09090b;--panel:#18181b;--ink:#fafafa;--muted:#a1a1aa;--line:#27272a;
-  --a:#60a5fa;--accent:#fb923c;--warn:#f87171;--good:#4ade80;--chip:#27272a;color-scheme:dark
+  --bg:#0B1220;--panel:#121C2E;--ink:#E6EDF7;--muted:#94A3B8;--line:#22304A;
+  --a:#60A5FA;--accent:#F59E0B;--warn:#F87171;--good:#2DD4BF;--chip:#1B2840;color-scheme:dark
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5}
-.wrap{max-width:1200px;margin:0 auto;padding:24px 20px 56px;display:grid;gap:20px}
-h1,h2,h3{font-family:var(--f-display);margin:0;letter-spacing:-0.02em}
-h1{font-size:clamp(24px,4vw,34px);font-weight:700} h2{font-size:19px;font-weight:600}
-.eyebrow{font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45}
+.wrap{max-width:1200px;margin:0 auto;padding:24px 16px 56px;display:grid;gap:20px}
+h1,h2,h3{font-family:var(--f-display);margin:0;letter-spacing:-0.015em}
+h1{font-size:clamp(24px,4vw,32px);font-weight:600} h2{font-size:19px;font-weight:600}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.02em;color:var(--muted)}
 .note{font-size:13px;color:var(--muted)} .num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:grid;gap:14px;box-shadow:var(--shadow-xs);min-width:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:16px;min-width:0}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow-xs);display:grid;gap:4px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--a);border-radius:12px;padding:16px;display:grid;gap:4px}
 .kpi b{font-size:26px;line-height:1.1}
 .campos{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:end}
 .campos label{display:grid;gap:4px;font-size:13px;color:var(--muted)}
-select,input{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
-button.f{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
+select,input{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);max-width:100%}
+button.f{font:inherit;font-size:13px;font-weight:500;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:8px 16px;min-height:38px;cursor:pointer}
+button.f:hover{border-color:var(--accent)}
 button.f.prim{background:var(--ink);color:var(--panel);border-color:var(--ink)}
-.scroll{overflow-x:auto}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 table{border-collapse:collapse;width:100%;font-size:13.5px}
-th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.02em;color:var(--muted);font-weight:500}
 tbody tr{cursor:pointer} tbody tr:hover td{background:var(--chip)}
 .pill{display:inline-block;font-family:var(--f-mono);font-size:11px;padding:2px 8px;border-radius:999px;background:var(--chip)}
-.pill.ok{background:rgba(22,163,74,.15);color:var(--good)} .pill.warn{background:rgba(220,38,38,.15);color:var(--warn)}
+.pill.ok{background:color-mix(in srgb,var(--good) 14%,transparent);color:var(--good)} .pill.warn{background:color-mix(in srgb,var(--warn) 14%,transparent);color:var(--warn)}
 a{color:var(--accent)} [hidden]{display:none !important}
+@media (max-width:640px){
+  .wrap{padding:16px 12px 48px;gap:16px}
+  .panel{padding:16px}
+  .campos label{width:100%}
+  .campos select,.campos input{width:100% !important}
+  #tab-alunos{min-width:720px}
+}
 </style>
 </head>
 <body>
@@ -56,7 +65,7 @@ a{color:var(--accent)} [hidden]{display:none !important}
     <h1>Painel Mestre · Evolução dos Alunos</h1>
     <div class="note">Acompanhamento de carga horária, conclusão de núcleos, taxa de acertos e histórico pré/pós-edital.</div>
   </div>
-  <button type="button" class="f" id="b-tema">🌙 Escuro</button>
+  <button type="button" class="f" id="b-tema">Escuro</button>
 </header>
 
 <section class="panel" id="login-box">
@@ -127,7 +136,7 @@ let sessao = null, perfis = {}, progresso = [], historico = [];
 // Tema
 (function(){
   const root = document.documentElement, btn = document.getElementById('b-tema');
-  const setT = t => { if (t) { root.setAttribute('data-theme', t); try { localStorage.setItem('pcto_tema', t); } catch(e){} } const d = root.getAttribute('data-theme') === 'dark' || (!root.getAttribute('data-theme') && matchMedia('(prefers-color-scheme:dark)').matches); btn.textContent = d ? '☀️ Claro' : '🌙 Escuro'; };
+  const setT = t => { if (t) { root.setAttribute('data-theme', t); try { localStorage.setItem('pcto_tema', t); } catch(e){} } const d = root.getAttribute('data-theme') === 'dark' || (!root.getAttribute('data-theme') && matchMedia('(prefers-color-scheme:dark)').matches); btn.textContent = d ? 'Claro' : 'Escuro'; };
   try { setT(localStorage.getItem('pcto_tema') || ''); } catch(e) { setT(''); }
   btn.addEventListener('click', () => { const d = root.getAttribute('data-theme') === 'dark' || (!root.getAttribute('data-theme') && matchMedia('(prefers-color-scheme:dark)').matches); setT(d ? 'light' : 'dark'); });
 })();
@@ -238,14 +247,14 @@ function abrirDetalhe(r){
     '<div><b>Pontos de atenção (acertos &lt; 70%):</b>' + (criticos.length ? '<ul>' + criticos.map(([k,v]) => '<li>' + esc(k.replace('|',' · ')) + ': <b>' + v + '%</b></li>').join('') + '</ul>' : ' <span class="note">Nenhum registrado.</span>') + '</div>' +
     '<div><b>Histórico de rotina (Pré-edital → Pós-edital):</b>' + (hs.length ? '<ul>' + hs.map(h => '<li><b>' + fbr(h.criado_em) + '</b> · ' + (h.fase === 'pos_edital' ? 'Pós-edital' : 'Pré-edital') + ' · <b>' + h.horas_semana + 'h/sem</b> · prova ' + fbr(h.data_prova) + ' (' + esc(h.motivo) + ')</li>').join('') + '</ul>' : ' <span class="note">Sem marcos registrados.</span>') + '</div>' +
     '<div class="campos">' +
-      '<button type="button" class="f prim" id="b-copiar-orient">📋 Copiar orientação para WhatsApp</button>' +
-      (telWa ? '<a class="f" id="b-abrir-wa" target="_blank" rel="noopener" style="text-decoration:none;border-color:var(--good);color:var(--good)">💬 Enviar no WhatsApp</a>' : '') +
+      '<button type="button" class="f prim" id="b-copiar-orient">Copiar orientação para WhatsApp</button>' +
+      (telWa ? '<a class="f" id="b-abrir-wa" target="_blank" rel="noopener" style="text-decoration:none;border-color:var(--good);color:var(--good)">Enviar no WhatsApp</a>' : '') +
       '<span id="orient-ok" class="note"></span>' +
     '</div>' +
     '<div class="campos" style="padding-top:10px;border-top:1px solid var(--line)">' +
-      '<button type="button" class="f" id="b-reset-senha">🔑 Enviar reset de senha</button>' +
-      '<button type="button" class="f" id="b-reset-prog" style="border-color:var(--accent);color:var(--accent)">↺ Resetar progresso</button>' +
-      '<button type="button" class="f" id="b-excluir-user" style="border-color:var(--warn);color:var(--warn)">🗑 Excluir usuário</button>' +
+      '<button type="button" class="f" id="b-reset-senha">Enviar reset de senha</button>' +
+      '<button type="button" class="f" id="b-reset-prog" style="border-color:var(--accent);color:var(--accent)">Resetar progresso</button>' +
+      '<button type="button" class="f" id="b-excluir-user" style="border-color:var(--warn);color:var(--warn)">Excluir usuário</button>' +
       '<span id="adm-ok" class="note"></span>' +
     '</div>';
   document.getElementById('b-copiar-orient').addEventListener('click', () => {

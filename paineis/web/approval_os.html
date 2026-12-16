@@ -185,12 +185,12 @@ body[data-view="config"] #estudar-hoje,body[data-view="config"] #vista-p,body[da
 .badge.warn{color:var(--warn);border:1px solid var(--warn)}
 .badge.good{color:var(--good);border:1px solid var(--good)}
 .ap-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-.ap-tab{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s}
+.ap-tab{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:38px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;transition:border-color .15s,background-color .15s}
 .ap-tab:hover{border-color:var(--a)}
 .ap-tab.on{background:var(--a);color:#fff;border-color:var(--a)}
-.ap-subbar{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;padding:10px 12px;border-radius:10px;background:var(--chip);border:1px solid var(--line)}
-.ap-subbar label{display:grid;gap:3px;font-size:12px;color:var(--muted)}
-.ap-subbar select{font:inherit;font-size:13px;padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.ap-subbar{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;padding:12px;border-radius:10px;background:var(--chip);border:1px solid var(--line)}
+.ap-subbar label{display:grid;gap:4px;font-size:12px;color:var(--muted)}
+.ap-subbar select{font:inherit;font-size:13px;padding:8px 10px;min-height:38px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 .prot-grupos{display:grid;gap:8px}
 .prot-disc{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--chip)}
 .prot-disc summary{cursor:pointer;font-weight:600;font-size:13px}
@@ -201,7 +201,7 @@ body[data-view="config"] #estudar-hoje,body[data-view="config"] #vista-p,body[da
 .task.review{border-left-color:var(--good)}
 .empty{color:var(--muted);font-style:italic}
 .nowrap{white-space:nowrap}
-@media(max-width:640px){.filters{position:static}.scroll table{min-width:720px}}
+@media(max-width:640px){.filters{position:static}.ap-tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}.ap-subbar label{width:100%}.ap-subbar select{width:100%}.scroll table{min-width:720px}}
 </style>
 </head>
 <body>
@@ -212,7 +212,7 @@ body[data-view="config"] #estudar-hoje,body[data-view="config"] #vista-p,body[da
     <h1>Approval OS · PC-TO 2026</h1>
     <div class="note">Escolha uma aba abaixo para consultar diagnóstico, técnicas de estudo, tempo por assunto, protocolos, revisões ou sua semana.</div>
   </div>
-  <button type="button" class="ap-tab" id="b-tema" title="Alternar tema claro/escuro" style="padding:5px 12px;font-size:12px">🌙 Escuro</button>
+  <button type="button" class="ap-tab" id="b-tema" title="Alternar tema claro/escuro" style="padding:5px 12px;font-size:12px">Escuro</button>
 </header>
 
 <section class="panel" id="cloud-gate" hidden style="text-align:center;padding:28px 20px">
