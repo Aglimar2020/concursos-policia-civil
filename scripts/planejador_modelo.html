@@ -129,6 +129,10 @@ footer{font-size:12px;color:var(--muted);display:grid;gap:6px}
 .cad-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:12px}
 .cad-letra{flex:0 0 auto;width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;background:var(--chip);border:1px solid var(--line)}
 .cad-opt.prim .cad-letra{background:var(--accent);color:#fff;border-color:var(--accent)}
+.teo-body{font-size:15.5px;line-height:1.72;color:var(--ink);max-width:74ch;display:grid;gap:12px}
+.teo-body h3{font-size:16px;font-weight:600;color:var(--a);margin:10px 0 2px;padding-top:8px;border-top:1px dashed var(--line)}
+.teo-body p{margin:0}
+.teo-body strong{color:var(--ink);font-weight:600}
 [hidden]{display:none !important}
 /* App Shell responsivo (NEWSEG + Estrategia + DESIGN.md) */
 .app-shell{display:grid;grid-template-columns:244px minmax(0,1fr);min-height:100vh}
@@ -383,6 +387,24 @@ __VISUAL_CSS__
         <span id="cad-placar" class="note"></span>
       </div>
       <div id="cad-gabarito" hidden class="panel" style="padding:12px;background:var(--chip)"></div>
+    </div>
+  </div>
+</div>
+
+<div id="teoria-modal" class="noprint" hidden style="position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:12px">
+  <div class="panel" style="max-width:860px;width:100%;max-height:94vh;overflow:auto;gap:14px">
+    <div style="position:sticky;top:0;background:var(--panel);padding-bottom:10px;border-bottom:1px solid var(--line);z-index:2;display:grid;gap:8px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+        <div><span class="eyebrow">Material de estudo</span><h3 id="teo-tit" style="margin:2px 0 0;font-size:16px"></h3></div>
+        <button type="button" class="f" id="teo-fechar">✕ Fechar</button>
+      </div>
+      <div id="teo-tabs" class="acoes" hidden></div>
+    </div>
+    <div id="teo-msg" class="note"></div>
+    <div id="teo-body" class="teo-body"></div>
+    <div style="border-top:1px solid var(--line);padding-top:12px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+      <span class="note" id="teo-rodape-info"></span>
+      <button type="button" class="f prim" id="teo-concluir">✔ Marcar teoria como concluída</button>
     </div>
   </div>
 </div>
@@ -1156,11 +1178,15 @@ const HK_VIS = {
   setAcerto: (k, v) => { if (v === '') delete E.acertos[k]; else E.acertos[k] = v; render(); },
   acertoReplana: true, estado: VST,
   treinarHtml: b => {
-    if (!b.k || b.t !== 'questoes' || !ULT) return '';
+    if (!b.k || !ULT) return '';
+    if (b.t === 'teoria' || b.t === 'revisao') {
+      return '<div style="margin-top:6px"><button type="button" class="f btn-teoria" data-key="'+esc(b.k)+'" data-bid="'+esc(b.id || '')+'" style="padding:4px 12px;font-size:12px">Ler Teoria</button></div>';
+    }
+    if (b.t !== 'questoes') return '';
     const t = ULT.tarefas.find(x => x.key === b.k);
     if (!t || !t.rec || !t.rec.length) return '';
     const cg = D.cargos[E.cargo];
-    return '<div style="margin-top:6px"><button type="button" class="f prim btn-caderno" data-key="'+esc(b.k)+'" data-min="'+((b.q||0)*15)+'" style="padding:3px 10px;font-size:12px">📝 Abrir caderno de questões ('+t.rec.length+')</button></div>'
+    return '<div style="margin-top:6px"><button type="button" class="f prim btn-caderno" data-key="'+esc(b.k)+'" data-min="'+((b.q||0)*15)+'" style="padding:4px 12px;font-size:12px">Abrir caderno de questões ('+t.rec.length+')</button></div>'
       + '<details class="metodo"><summary>Ver lista individual ('+t.rec.length+')</summary><ol style="margin:6px 0 0;padding-left:18px;font-size:12px">' + t.rec.map(i => linkQ(cg, i)).join('') + '</ol></details>';
   }
 };
@@ -1228,9 +1254,11 @@ function renderHoje(P){
       const tec = b.protocolos && b.protocolos.length ? (' · ' + (b.protocolos[0].nome || b.protocolos[0].name || '')) : '';
       const t = b.key ? tmap.get(b.key) : null;
       const tr = (b.tipo === 'questoes' && t && t.rec && t.rec.length)
-        ? '<div style="margin:6px 0 0 24px"><button type="button" class="f prim btn-caderno" data-key="'+esc(b.key)+'" data-min="'+((b.q||0)*15)+'" style="padding:3px 10px;font-size:12px">📝 Abrir caderno de questões ('+t.rec.length+')</button></div>'
+        ? '<div style="margin:6px 0 0 24px"><button type="button" class="f prim btn-caderno" data-key="'+esc(b.key)+'" data-min="'+((b.q||0)*15)+'" style="padding:4px 12px;font-size:12px">Abrir caderno de questões ('+t.rec.length+')</button></div>'
           + '<details class="tr" style="margin:4px 0 0 24px"><summary>Ver lista individual ('+t.rec.length+')</summary><ol>' + t.rec.map(i => linkQ(cg, i)).join('') + '</ol></details>'
-        : '';
+        : ((b.tipo === 'teoria' || b.tipo === 'revisao') && b.key
+          ? '<div style="margin:6px 0 0 24px"><button type="button" class="f btn-teoria" data-key="'+esc(b.key)+'" data-bid="'+esc(b.id)+'" style="padding:4px 12px;font-size:12px">Ler Teoria</button></div>'
+          : '');
       return '<div class="hoje-item' + (ok ? ' feito' : '') + '" style="display:block"><label style="display:flex;align-items:center;gap:10px;cursor:pointer"><input type="checkbox" data-hj="' + esc(b.id) + '"' + (ok ? ' checked' : '') + '><span style="flex:1"><span class="pill t-' + b.tipo + '">' + (TIPO[b.tipo] || b.tipo.toUpperCase()) + '</span> <b>' + esc(tit) + '</b><span class="note">' + esc(tec) + '</span></span><span class="num">' + fh(b.q) + '</span></label>' + tr + '</div>';
     }).join('') + '</div>';
   }
@@ -1625,6 +1653,20 @@ window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ordenarFora, 
     } catch(e) { return {}; }
   }
 
+  async function buscarExtras(key){
+    const cfg = D.cloud || {};
+    let sessao = null; try { sessao = JSON.parse(localStorage.getItem('pcto_cloud_session_v1') || 'null'); } catch(e) {}
+    if (!cfg.url || !cfg.key || !sessao || !sessao.access_token || !key) return [];
+    const base = cfg.url.replace(/\/+$/, '');
+    try {
+      const q = '/rest/v1/questoes_extras?chave=eq.' + encodeURIComponent(key) + '&select=aula_origem,numero,origem,enunciado,alternativas,gabarito,comentario&order=aula_origem.asc,numero.asc';
+      const r = await fetch(base + q, {headers: {'apikey': cfg.key, 'Authorization': 'Bearer ' + sessao.access_token}});
+      if (!r.ok) return [];
+      const rows = await r.json();
+      return Array.isArray(rows) ? rows : [];
+    } catch(e) { return []; }
+  }
+
   function renderListaCaderno(){
     gabBox.hidden = true; gabBox.innerHTML = ''; placar.textContent = '';
     if (soErrosBtn) { soErrosBtn.hidden = true; filtrandoErros = false; soErrosBtn.textContent = 'Mostrar só as que errei'; }
@@ -1632,7 +1674,7 @@ window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ordenarFora, 
     atualizarContador();
     const rowOpt = (i, L, corpoOpt, pad) => '<div class="cad-opt-row"><button type="button" class="f cad-opt" data-i="'+i+'" data-l="'+esc(L)+'"'+(pad?' style="padding:'+pad+'"':'')+'>'+corpoOpt+'</button><button type="button" class="cad-riscar" data-i="'+i+'" data-l="'+esc(L)+'" title="Riscar alternativa">✂</button></div>';
     lista.innerHTML = atual.itens.map((q, i) => {
-      const tx = textosCache[q.pid + '|' + q.num];
+      const tx = q.extraTx || textosCache[q.pid + '|' + q.num];
       q.just = (tx && tx.justificativa) || '';
       let corpo = '', optsHtml = '';
       if (tx && tx.enunciado) {
@@ -1689,8 +1731,31 @@ window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ordenarFora, 
     lista.innerHTML = '';
     modal.hidden = false;
 
-    textosCache = await buscarTextos(atual.itens);
-    const faltaTextoPaths = [...new Set(atual.itens.filter(x => !textosCache[x.pid + '|' + x.num] && x.hasImg).map(x => x.objPath))];
+    const [textosRes, extrasRes] = await Promise.all([buscarTextos(atual.itens), buscarExtras(key)]);
+    textosCache = textosRes;
+    if (extrasRes && extrasRes.length) {
+      extrasRes.forEach(ex => {
+        const altsObj = ex.alternativas && typeof ex.alternativas === 'object' ? ex.alternativas : {};
+        const fmtEx = Object.keys(altsObj).length >= 4 ? (Object.keys(altsObj).includes('E') ? 'mc5' : 'mc4') : 'ce';
+        atual.itens.push({
+          idx: atual.itens.length + 1,
+          pid: 'EXTRA',
+          fmt: fmtEx,
+          pLabel: ex.origem ? ('Extra · ' + ex.origem) : ('Extra · ' + ex.aula_origem),
+          num: ex.numero,
+          rec: '',
+          pg: 0,
+          gab: String(ex.gabarito || '').trim().toUpperCase(),
+          hasImg: false,
+          pdfUrl: '',
+          objPath: '',
+          resp: '',
+          extraTx: {enunciado: ex.enunciado, alternativas: altsObj, justificativa: ex.comentario || ''}
+        });
+      });
+      tit.textContent = (cg.nomes[t.disc] || t.disc) + ' · ' + t.sub + ' (' + atual.itens.length + ' questões)';
+    }
+    const faltaTextoPaths = [...new Set(atual.itens.filter(x => !x.extraTx && !textosCache[x.pid + '|' + x.num] && x.hasImg).map(x => x.objPath))];
     urlsCache = await assinarLote(faltaTextoPaths);
     msg.textContent = (mins > 0 ? 'Clique em "▶ Iniciar" ou marque a 1ª alternativa para iniciar o cronômetro do bloco (' + mins + ' min).' : 'Selecione a alternativa em cada questão e clique em "Conferir gabarito e salvar acertos" ao final.');
     renderListaCaderno();
@@ -1827,6 +1892,84 @@ window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ordenarFora, 
     } catch(err) {
       msg.textContent = 'Não foi possível carregar a imagem: ' + err.message;
     }
+  });
+})();
+
+// Leitor de Teoria (Supabase tabela privada 'materiais_conteudo')
+(function(){
+  const modal = document.getElementById('teoria-modal');
+  if (!modal) return;
+  const tit = document.getElementById('teo-tit'), msg = document.getElementById('teo-msg');
+  const tabs = document.getElementById('teo-tabs'), body = document.getElementById('teo-body');
+  const info = document.getElementById('teo-rodape-info'), btnConcluir = document.getElementById('teo-concluir');
+  const cache = {};
+  let atualKey = '', atualBid = '';
+  const fechar = () => { modal.hidden = true; body.innerHTML = ''; };
+  document.getElementById('teo-fechar').addEventListener('click', fechar);
+  modal.addEventListener('click', e => { if (e.target === modal) fechar(); });
+
+  function renderAula(aulas, idx){
+    const a = aulas[idx];
+    if (!a) return;
+    body.innerHTML = a.conteudo_html || '<div class="note">Conteúdo vazio.</div>';
+    info.textContent = (a.aula_origem ? a.aula_origem + ' · ' : '') + (a.n_paginas ? a.n_paginas + ' págs. originais' : '');
+    if (tabs) {
+      tabs.querySelectorAll('button').forEach((b, i) => b.classList.toggle('prim', i === idx));
+    }
+  }
+
+  document.addEventListener('click', async e => {
+    const btn = e.target.closest('.btn-teoria');
+    if (!btn) return;
+    atualKey = btn.dataset.key || '';
+    atualBid = btn.dataset.bid || '';
+    const cg = D.cargos[E.cargo], [disc, sub] = atualKey.split('|');
+    tit.textContent = (cg.nomes[disc] || disc) + ' · ' + (sub || atualKey);
+    tabs.hidden = true; tabs.innerHTML = '';
+    body.innerHTML = ''; info.textContent = '';
+    msg.textContent = 'Carregando material de estudo...';
+    btnConcluir.hidden = !atualBid;
+    modal.hidden = false;
+
+    if (!cache[atualKey]) {
+      const cfg = D.cloud || {};
+      let sessao = null; try { sessao = JSON.parse(localStorage.getItem('pcto_cloud_session_v1') || 'null'); } catch(_) {}
+      if (!cfg.url || !cfg.key || !sessao || !sessao.access_token) {
+        msg.textContent = 'Faça login para acessar os materiais de teoria.';
+        return;
+      }
+      try {
+        const base = cfg.url.replace(/\/+$/, '');
+        const q = '/rest/v1/materiais_conteudo?chave=eq.' + encodeURIComponent(atualKey) + '&select=titulo,aula_origem,conteudo_html,n_paginas&order=aula_origem.asc';
+        const r = await fetch(base + q, {headers: {'apikey': cfg.key, 'Authorization': 'Bearer ' + sessao.access_token}});
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        const rows = await r.json();
+        cache[atualKey] = Array.isArray(rows) ? rows : [];
+      } catch(err) {
+        msg.textContent = 'Não foi possível carregar a teoria: ' + err.message;
+        return;
+      }
+    }
+    const aulas = cache[atualKey];
+    if (!aulas.length) {
+      msg.textContent = 'Material de teoria ainda não publicado para este assunto ("' + atualKey + '").';
+      return;
+    }
+    msg.textContent = '';
+    if (aulas.length > 1) {
+      tabs.innerHTML = aulas.map((a, i) => '<button type="button" class="f'+(i===0?' prim':'')+'" data-ti="'+i+'">'+esc(a.aula_origem || ('Parte '+(i+1)))+'</button>').join('');
+      tabs.hidden = false;
+      tabs.querySelectorAll('button').forEach(b => b.addEventListener('click', () => renderAula(aulas, +b.dataset.ti)));
+    }
+    renderAula(aulas, 0);
+  });
+
+  btnConcluir.addEventListener('click', () => {
+    if (atualBid) E.feitos[atualBid] = true;
+    if (atualKey && !E.estados[atualKey]) E.estados[atualKey] = 'teoria';
+    render();
+    if (window.CLOUD_SYNC && window.CLOUD_SYNC.agora) window.CLOUD_SYNC.agora();
+    fechar();
   });
 })();
 
