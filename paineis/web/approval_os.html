@@ -136,10 +136,24 @@ footer{font-size:12px;color:var(--muted);display:grid;gap:6px}
 .teo-body strong{color:var(--ink);font-weight:600}
 .teo-lei{padding:12px 14px;border-radius:8px;border:1px solid var(--line);border-left:4px solid var(--a);background:color-mix(in srgb,var(--a) 7%,var(--panel));font-size:14.5px;line-height:1.65;text-align:justify;hyphens:auto}
 .teo-destaque{padding:12px 14px;border-radius:8px;border:1px solid var(--line);border-left:4px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--panel));font-size:14.5px;line-height:1.65;text-align:justify;hyphens:auto}
+.teo-tabela{width:100%;border-collapse:collapse;font-size:13.5px;display:block;overflow-x:auto}
+.teo-tabela th,.teo-tabela td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.teo-tabela th{background:var(--chip);font-weight:600}
 mark.teo-hl-y{background:rgba(250,204,21,.42);color:inherit;padding:1px 3px;border-radius:3px}
 mark.teo-hl-g{background:rgba(45,212,191,.32);color:inherit;padding:1px 3px;border-radius:3px}
 mark.teo-hl-p{background:rgba(244,114,182,.32);color:inherit;padding:1px 3px;border-radius:3px}
 .teo-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.teo-tools-r{margin-left:auto;display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center}
+.mod-box{max-width:900px;width:100%;max-height:94vh;display:flex;flex-direction:column;overflow:hidden;padding:0;gap:0}
+.mod-hd{padding:16px 20px 10px;border-bottom:1px solid var(--line);background:var(--panel);flex-shrink:0;display:grid;gap:8px}
+.mod-bd{padding:16px 20px;overflow:auto;flex:1;display:grid;gap:14px;align-content:start}
+@media (max-width:640px){
+  .mod-wrap{padding:6px !important}
+  .mod-hd{padding:12px 12px 8px}
+  .mod-bd{padding:12px}
+  .cad-q{padding:12px}
+  .teo-tools-r{margin-left:0;width:100%}
+}
 .teo-swatch{width:22px;height:22px;border-radius:999px;border:1px solid var(--line);cursor:pointer;padding:0}
 [hidden]{display:none !important}
 /* App Shell responsivo (NEWSEG + Estrategia + DESIGN.md) */

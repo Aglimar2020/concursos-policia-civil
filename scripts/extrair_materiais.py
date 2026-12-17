@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Extrai Teoria (somente *_Apostila_Simplificada.pdf) e Questoes Comentadas
-(secao 'Questoes Comentadas' de *_Apostila.pdf) 100% localmente, sem gastar tokens.
+"""Extrai Teoria (*_Apostila_Simplificada.pdf com fallback para *_Apostila.pdf)
+e Questoes Comentadas (secao 'Questoes Comentadas' de *_Apostila.pdf) 100% localmente.
 
 Uso:
   python -X utf8 scripts/extrair_materiais.py --pasta "C:\\caminho\\da\\pasta" --disciplina LPE
@@ -13,7 +13,7 @@ import json
 import os
 import re
 import unicodedata
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 import pymupdf
 
@@ -21,39 +21,110 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TAXONOMIA_JSON = os.path.join(RAIZ, "config", "taxonomia.json")
 OUT_DIR = os.path.join(RAIZ, "materiais", "extraidos")
 
-RE_BIDI = re.compile(r"[\u202a-\u202e\ufeff\u200b-\u200d]")
+RE_BIDI = re.compile(r"[\u202a-\u202e\ufeff\u200b-\u200d\xad]")
 RE_AULA_MAPA = re.compile(r"^\s*Aula:\s*(Aula\s+\d+)\s*>\s*(.+)$", re.I)
-RE_NUM_LEI = re.compile(r"(\d{1,2}\.?\d{3}/\d{4})")
+RE_NUM_LEI = re.compile(r"(\d{1,2}\.?\d{3}/\d{3,4})")
+
 RE_RUIDO_LINHA = re.compile(
     r"^(?:https?://t\.me/\S+|Equipe\s+Legisla|Estrat[eé]gia\s+Concursos|PC-[A-Z]{2}\s*\(|"
     r"Aula\s+\d+\s*-\s*Equipe|Autor:|www\.estrategiaconcursos|\d{1,3}\s*$|"
-    r"\.{5,}|Ol[áa],\s*Coruja!?|Índice$)",
+    r"\.{5,}|Ol[áa],\s*Coruja!?|Índice$|Sum[áa]rio$|@\w+|Ricardo\s+Torques$|"
+    r"[\w.+-]+@[\w-]+\.[\w.-]+$)",
     re.I,
 )
-RE_Q_INICIO = re.compile(r"^(\d{1,3})\.\s*((?:\([^)]+\)|[A-Z]{2,12}\s*[-–/]).*)$")
+
+# Small-caps comuns do Estrategia que chegam separados por espaco apos limpar_bidi
+_SMALLCAPS_WORDS = (
+    r"(?:Q\s+UEST[ÕO]ES|C\s+OMENTADAS|L\s+ISTA|G\s+ABARITO|C\s+OMENT[ÁA]RIOS?|"
+    r"D\s+IREITO|C\s+AP[ÍI]TULO|S\s+E[ÇC][ÃA]O|T\s+[ÍI]TULO|R\s+ESUMO|E\s+SQUEMA)"
+)
+RE_SMALLCAPS = re.compile(rf"\b{_SMALLCAPS_WORDS}\b")
+
+RE_Q_NUM_SOLO = re.compile(r"^(?:Quest[ãa]o\s+)?0*(\d{1,3})[.)]\s*$", re.I)
+RE_Q_INICIO = re.compile(
+    r"^(?:Quest[ãa]o\s+)?0*(\d{1,3})[.)]\s*(.+)$", re.I
+)
+RE_Q_ORIGEM_LINHA = re.compile(
+    r"^(?:\(|Prova\s*:|[A-Z]{2,12}\s*[-–/]|(?:CEBRASPE|CESPE|FGV|VUNESP|FCC|IBFC|AOCP|"
+    r"QUADRIX|IDECAN|CONSULPLAN|INSTITUTO|MPE|PRF|PF|PC|TJ|TRF|TRT|MP)\b)",
+    re.I,
+)
 RE_FIM_TEORIA = re.compile(
-    r"^(?:\d+\)\s*)?(?:quest[õo]es\s*comentadas|lista\s+de\s+quest[õo]es|exerc[íi]cios\s+de\s+fixa[çc][ãa]o|hora\s+de\s+praticar)\b",
+    r"^(?:\d+\)\s*)?(?:quest[õo]es\s*comentadas|quest[õo]es\s+de\s+concurso|"
+    r"exerc[íi]cios\s+comentados|lista\s+de\s+quest[õo]es|"
+    r"exerc[íi]cios\s+de\s+fixa[çc][ãa]o|hora\s+de\s+praticar)\b",
     re.I,
 )
 RE_TITULO_ESTRUTURA = re.compile(
     r"^(?:(?:T[ÍI]TULO|CAP[ÍI]TULO|SE[ÇC][ÃA]O|SUBSE[ÇC][ÃA]O)\s+(?:[IVXLCDM]+|\d+)\b|\d+\)\s+[A-ZÁÉÍÓÚÂÊÔÃÕÇ])"
 )
+RE_FALSO_TITULO = re.compile(
+    r"^(?:\([A-Z\s]+\)|VETADO|CERTO|ERRADO|GABARITO|COMENT[ÁA]RIOS?|DISPOSITIVO|"
+    r"STF|STJ|S[ÚU]MULA\b.*|HABEAS\s+CORPUS\b.*|[IVXLCDM]+\s*[-–]\s*\(VETADO\))",
+    re.I,
+)
 RE_INCISO_INLINE = re.compile(r"(?:(?<=^)|(?<=[:;.\s]))([IVXLCDM]{1,5}\s*[-–—]\s+)")
 RE_LEI_LINHA = re.compile(r"^(?:Art\.?\s*\d+|§\s*\d+|Parágrafo único)\b", re.I)
-RE_DESTAQUE_LINHA = re.compile(r"^(?:Atenção|Importante|Cuidado|Súmula|Jurisprudência|STF|STJ|Resumo|Esquema)\b[:\s-]*", re.I)
-RE_COMENTARIO = re.compile(r"^Coment[áa]rios?\s*:\s*(.*)$", re.I)
-RE_GABARITO = re.compile(r"^Gabarito\s*:\s*(Certo|Errado|Letra\s*([A-E])|([A-E]))\.?$", re.I)
-RE_ALT_A = re.compile(r"^(?:\(([A-E])\)|([a-e])\))\s+(.+)$")
-RE_CE_OPT = re.compile(r"^\(\s*\)\s*(Certo|Errado)$", re.I)
+RE_LEI_CONT = re.compile(
+    r"^(?:Art\.?\s*\d+|§\s*\d+|Parágrafo\s+único|[IVXLCDM]{1,5}\s*[-–—]|[a-z]\)|Pena\s*[-–:]|Multa\s*[-–:])",
+    re.I,
+)
+RE_DESTAQUE_LINHA = re.compile(
+    r"^(?:Atenção|Importante|Cuidado|Súmula|Jurisprudência|STF|STJ|Resumo|Esquema)\b[:\s-]*",
+    re.I,
+)
+RE_Q_NO_MEIO = re.compile(
+    r"^(?:\d{1,3}[.)]\s*(?:\(|Prova\s*:|[A-Z]{2,10}\s*[-–/])|"
+    r"(?:T[ÉE]CNICO|ANALISTA|DELEGADO|AGENTE|ESCRIV[ÃA]O|PROVA)\b.*(?:IBFC|FGV|CESPE|CEBRASPE|FCC|VUNESP|AOCP))",
+    re.I,
+)
+
+RE_COMENTARIO = re.compile(r"^Coment[áa]rios?(?:\s*:\s*|\s+|$)(.*)$", re.I)
+RE_GABARITO = re.compile(
+    r"^Gabarito\s*[:–-]?\s*(?:Letra\s*|Alternativa\s*)?(Certo|Errado|[A-E])\b",
+    re.I,
+)
+RE_ALT_A = re.compile(r"^(?:\(([A-Ea-e])\)|([A-Ea-e])[).–-])\s+(.+)$")
+RE_ALT_SOLO = re.compile(r"^(?:\(([A-Ea-e])\)|([A-Ea-e])[).–-])$")
+RE_CE_OPT = re.compile(r"^(?:\(\s*\)\s*)?(Certo|Errado)$", re.I)
+
+# Mapeamento explicito de leis para nomes canonicos da taxonomia
+MAPA_LEIS: dict[str, list[str]] = {
+    "11343/2006": ["Lei de Drogas"],
+    "13869/2019": ["Abuso de Autoridade"],
+    "9455/1997": ["Lei de Tortura", "Tortura"],
+    "10826/2003": ["Estatuto do Desarmamento"],
+    "9605/1998": ["Crimes ambientais"],
+    "11340/2006": ["Lei Maria da Penha"],
+    "12830/2013": ["Investigação criminal (Lei 12.830/2013)", "Outras leis especiais"],
+    "9613/1998": ["Lavagem de dinheiro"],
+    "8072/1990": ["Crimes Hediondos", "Crimes hediondos"],
+    "7716/1989": ["Crimes de preconceito (Lei 7.716)", "Lei de Combate ao Racismo"],
+    "12037/2009": ["Identificação criminal"],
+    "9099/1995": ["Juizados Especiais", "Juizados Especiais Criminais"],
+    "9503/1997": ["Crimes de trânsito", "Crimes de trânsito (CTB)"],
+    "4737/1965": ["Crimes eleitorais"],
+    "12850/2013": ["Organização criminosa e infiltração", "Organizações Criminosas"],
+    "15358/2026": ["Organização criminosa e infiltração", "Organizações Criminosas"],
+    "9296/1996": ["Interceptação telefônica"],
+    "8069/1990": ["ECA", "ECA – crimes"],
+    "10741/2003": ["Estatuto do Idoso", "Estatuto da Pessoa Idosa"],
+    "10741/203": ["Estatuto do Idoso", "Estatuto da Pessoa Idosa"],
+}
+
+STOPWORDS_ASSUNTO = {
+    "lei", "n", "no", "de", "da", "do", "das", "dos", "e", "o", "a", "as", "os",
+    "em", "para", "sobre", "suas", "seu", "sua", "dispoe", "alteracoes", "parte",
+    "estatuto", "criminal", "criminais", "crime", "crimes", "penal", "penais",
+    "especial", "especiais", "federal", "combate", "marco", "legal", "i", "ii", "iii",
+}
 
 
 def limpar_bidi(txt: str) -> str:
-    # No Estrategia, spans vem envolvidos em \u202d...\u202c; entre palavras muitas vezes ha apenas \u202c\u202d sem espaco.
+    """Remove marcadores bidi sem colar artigos maiusculos com a palavra seguinte."""
     t = (txt or "").replace("\u202c\u202d", " ")
     t = RE_BIDI.sub("", t)
-    # Junta inicial maiuscula isolada (small-caps): "Q UESTÕES" -> "QUESTÕES"
-    t = re.sub(r"\b([A-ZÁÉÍÓÚÂÊÔÃÕÇ])\s+([A-ZÁÉÍÓÚÂÊÔÃÕÇ]{2,})\b", r"\1\2", t)
-    # Remove espacos indevidos antes de pontuacao e apos parentese de abertura
+    t = RE_SMALLCAPS.sub(lambda m: re.sub(r"\s+", "", m.group(0)), t)
     t = re.sub(r"\s+([.,;:!?)])", r"\1", t)
     t = re.sub(r"([(])\s+", r"\1", t)
     return t
@@ -82,30 +153,42 @@ def carregar_taxonomia(disc: str) -> list[str]:
 
 
 def casar_assunto(titulo_aula: str, candidatos: list[str]) -> str:
-    if not candidatos:
-        return titulo_aula
-    # 1. Tenta casar pelo numero da lei (ex: 11.343/2006)
-    m_lei = RE_NUM_LEI.search(titulo_aula.replace(".", ""))
-    if not m_lei:
-        m_lei = RE_NUM_LEI.search(titulo_aula)
+    """Casa titulo do mapa com a taxonomia usando mapa explicito de leis e interseccao segura."""
+    # 1. Tenta numero da lei (ex.: 8.069/1990 -> 8069/1990)
+    t_sem_ponto = re.sub(r"(\d)\.(\d)", r"\1\2", titulo_aula)
+    m_lei = RE_NUM_LEI.search(t_sem_ponto) or RE_NUM_LEI.search(titulo_aula)
     if m_lei:
         num = m_lei.group(1).replace(".", "")
+        if num in MAPA_LEIS:
+            for alvo in MAPA_LEIS[num]:
+                if not candidatos or alvo in candidatos:
+                    return alvo
+            return MAPA_LEIS[num][0]
         for c in candidatos:
             if num in c.replace(".", ""):
                 return c
-    # 2. Tenta por sobreposicao de palavras-chave
-    pal_a = set(norm(titulo_aula).split()) - {"lei", "n", "no", "de", "da", "do", "das", "dos", "e", "o", "a"}
-    melhor, score_m = "", 0.0
+
+    if not candidatos:
+        return titulo_aula
+
+    # 2. Sobreposicao de palavras-chave especificas (excluindo termos genericos)
+    pal_a = set(norm(titulo_aula).split()) - STOPWORDS_ASSUNTO
+    melhor, score_m, inter_m = "", 0.0, 0
     for c in candidatos:
-        pal_c = set(norm(c).split()) - {"lei", "n", "no", "de", "da", "do", "das", "dos", "e", "o", "a"}
+        pal_c = set(norm(c).split()) - STOPWORDS_ASSUNTO
         if not pal_c:
             continue
         inter = len(pal_a & pal_c)
+        if inter == 0:
+            continue
         sc = inter / max(1, min(len(pal_a), len(pal_c)))
-        if sc > score_m:
+        if sc > score_m or (sc == score_m and inter > inter_m):
             score_m = sc
+            inter_m = inter
             melhor = c
-    return melhor if score_m >= 0.4 else titulo_aula
+    if inter_m >= 2 or (inter_m == 1 and score_m >= 0.85):
+        return melhor
+    return titulo_aula
 
 
 def ler_mapa(pasta: str) -> dict[str, str]:
@@ -119,6 +202,16 @@ def ler_mapa(pasta: str) -> dict[str, str]:
             if m:
                 aulas[m.group(1).strip()] = m.group(2).strip()
     return aulas
+
+
+def _eh_pagina_sumario(txt: str, pno: int) -> bool:
+    if pno > 4:
+        return False
+    low = txt.lower()
+    if "sumário" in low or "índice" in low:
+        return True
+    dotted = sum(1 for ln in txt.splitlines() if re.search(r"\.{4,}\s*\d+\s*$", ln.strip()))
+    return dotted >= 3
 
 
 def limpar_linhas_pagina(txt: str, cabecalho_curso: str) -> list[str]:
@@ -138,9 +231,19 @@ def limpar_linhas_pagina(txt: str, cabecalho_curso: str) -> list[str]:
     return out
 
 
-def _formatar_incisos(texto: str) -> str:
+def _eh_ruido_linha(s: str, cabecalho_curso: str) -> bool:
+    if not s or RE_RUIDO_LINHA.match(s):
+        return True
+    if cabecalho_curso and cabecalho_curso.lower() in s.lower() and len(s) < 120:
+        return True
+    if "estratégia concursos" in s.lower() and len(s) < 120:
+        return True
+    return False
+
+
+def _formatar_incisos(texto_html: str, texto_plain: str) -> str:
     # Se houver >= 2 incisos romanos ("I - ... II - ..."), transforma em lista limpa
-    partes = RE_INCISO_INLINE.split(texto)
+    partes = RE_INCISO_INLINE.split(texto_plain)
     if len(partes) >= 5:
         intro = partes[0].strip()
         itens = []
@@ -151,10 +254,118 @@ def _formatar_incisos(texto: str) -> str:
                 itens.append(f"<li><strong>{html.escape(marc)}</strong> {html.escape(corpo)}</li>")
         pre = f"<p>{html.escape(intro)}</p>" if intro else ""
         return pre + "<ul>" + "".join(itens) + "</ul>"
-    return f"<p>{html.escape(texto)}</p>"
+    return f"<p>{texto_html}</p>"
+
+
+def _dentro_bbox(cx: float, cy: float, bbox: tuple[float, float, float, float], pad: float = 2.0) -> bool:
+    return (bbox[0] - pad) <= cx <= (bbox[2] + pad) and (bbox[1] - pad) <= cy <= (bbox[3] + pad)
+
+
+def _extrair_linha_dict(ln: dict) -> tuple[str, str, float, bool]:
+    """Reconstroi uma linha de page.get_text('dict') preservando espacos reais e bold/italic."""
+    spans = sorted(ln.get("spans", []), key=lambda s: s["bbox"][0])
+    plain_parts: list[str] = []
+    html_parts: list[str] = []
+    sizes: list[float] = []
+    bold_chars = 0
+    total_chars = 0
+    prev_x1: float | None = None
+    prev_end_ws = True
+
+    for sp in spans:
+        raw = limpar_bidi(sp.get("text", ""))
+        raw = re.sub(r"==[A-Za-z0-9_-]+==", "", raw)
+        if not raw:
+            continue
+        x0, _, x1, _ = sp["bbox"]
+        sz = float(sp.get("size", 12.0))
+        flags = int(sp.get("flags", 0))
+        is_bold = bool(flags & 16) or "bold" in (sp.get("font") or "").lower()
+        is_italic = bool(flags & 2)
+
+        # Insere espaco real se houver gap horizontal entre spans
+        need_space = (
+            prev_x1 is not None
+            and (x0 - prev_x1) > max(1.2, sz * 0.14)
+            and not prev_end_ws
+            and not raw[0].isspace()
+        )
+        if need_space:
+            plain_parts.append(" ")
+            html_parts.append(" ")
+
+        esc = html.escape(raw)
+        if is_bold and raw.strip():
+            esc = f"<strong>{esc}</strong>"
+        elif is_italic and raw.strip():
+            esc = f"<em>{esc}</em>"
+
+        plain_parts.append(raw)
+        html_parts.append(esc)
+        n_vis = len(raw.strip())
+        if n_vis:
+            sizes.extend([sz] * n_vis)
+            total_chars += n_vis
+            if is_bold:
+                bold_chars += n_vis
+        prev_x1 = x1
+        prev_end_ws = raw[-1].isspace()
+
+    plain = re.sub(r"\s+", " ", "".join(plain_parts)).strip()
+    html_ln = "".join(html_parts).strip()
+    html_ln = html_ln.replace("</strong><strong>", "").replace("</em><em>", "")
+    html_ln = re.sub(r"\s+", " ", html_ln).strip()
+    avg_sz = (sum(sizes) / len(sizes)) if sizes else 12.0
+    all_bold = total_chars > 0 and (bold_chars / total_chars) >= 0.85
+    return plain, html_ln, avg_sz, all_bold
+
+
+def _detectar_body_size(doc: pymupdf.Document) -> float:
+    cnt: Counter[float] = Counter()
+    for pno in range(2, min(len(doc), 15)):
+        d = doc[pno].get_text("dict")
+        for b in d.get("blocks", []):
+            if b.get("type") != 0:
+                continue
+            for ln in b.get("lines", []):
+                for sp in ln.get("spans", []):
+                    t = sp.get("text", "").strip()
+                    if t:
+                        cnt[round(float(sp.get("size", 12.0)), 1)] += len(t)
+    return cnt.most_common(1)[0][0] if cnt else 12.0
+
+
+def _render_tabela_html(tbl) -> str:
+    rows = tbl.extract() or []
+    clean_rows = []
+    for r in rows:
+        cells = [re.sub(r"\s+", " ", limpar_bidi(c or "")).strip() for c in r]
+        if any(cells):
+            clean_rows.append(cells)
+    if len(clean_rows) < 2:
+        return ""
+    # Remove colunas totalmente vazias
+    ncols = max(len(r) for r in clean_rows)
+    keep_cols = [
+        ci for ci in range(ncols)
+        if any(ci < len(r) and r[ci] for r in clean_rows)
+    ]
+    if len(keep_cols) < 2:
+        return ""
+    out = ['<table class="teo-tabela">']
+    for ri, r in enumerate(clean_rows):
+        tag = "th" if ri == 0 else "td"
+        tds = "".join(f"<{tag}>{html.escape(r[ci] if ci < len(r) else '')}</{tag}>" for ci in keep_cols)
+        if ri == 0:
+            out.append(f"<thead><tr>{tds}</tr></thead><tbody>")
+        else:
+            out.append(f"<tr>{tds}</tr>")
+    out.append("</tbody></table>")
+    return "".join(out)
 
 
 def extrair_teoria_simplificada(pdf_path: str) -> tuple[str, int]:
+    """Extrai teoria com dict/spans, tabelas nativas, caixas, separacao lei/comentario e filtro de questoes."""
     doc = pymupdf.open(pdf_path)
     pags_html: list[str] = []
     cab = ""
@@ -163,66 +374,182 @@ def extrair_teoria_simplificada(pdf_path: str) -> tuple[str, int]:
         if lns:
             cab = lns[0][:40]
 
+    body_sz = _detectar_body_size(doc)
+    seen_blocos: set[str] = set()
     parar = False
+
     for pno in range(len(doc)):
         if pno in (0, 1) or parar:
             continue
         page = doc[pno]
+        if _eh_pagina_sumario(page.get_text(), pno):
+            continue
+
         h_pag = page.rect.height
-        blocks = sorted(page.get_text("blocks"), key=lambda b: (b[1], b[0]))
+        w_pag = page.rect.width
+
+        # Tabelas nativas
+        tabelas_bboxes: list[tuple[float, float, float, float]] = []
+        itens_pag: list[tuple[float, float, str, object]] = []
+        try:
+            tabs = page.find_tables()
+            for t in tabs.tables:
+                t_html = _render_tabela_html(t)
+                if t_html:
+                    tabelas_bboxes.append(t.bbox)
+                    itens_pag.append((t.bbox[1], t.bbox[0], "table", t_html))
+        except Exception:
+            pass
+
+        # Caixas/quadros desenhados (nao-tabela)
+        box_bboxes: list[tuple[float, float, float, float]] = []
+        try:
+            for dr in page.get_drawings():
+                r = dr.get("rect")
+                if not r:
+                    continue
+                bw, bh = r.width, r.height
+                if 180 <= bw <= w_pag * 0.96 and 28 <= bh <= h_pag * 0.72:
+                    cx, cy = (r.x0 + r.x1) / 2, (r.y0 + r.y1) / 2
+                    if not any(_dentro_bbox(cx, cy, tb) for tb in tabelas_bboxes):
+                        box_bboxes.append((r.x0, r.y0, r.x1, r.y1))
+        except Exception:
+            pass
+
+        d = page.get_text("dict")
+        for b in d.get("blocks", []):
+            if b.get("type") != 0:
+                continue
+            bx0, by0, bx1, by1 = b["bbox"]
+            if by0 < h_pag * 0.04 or by0 > h_pag * 0.94:
+                continue
+            cx, cy = (bx0 + bx1) / 2, (by0 + by1) / 2
+            if any(_dentro_bbox(cx, cy, tb) for tb in tabelas_bboxes):
+                continue
+            itens_pag.append((by0, bx0, "block", b))
+
+        itens_pag.sort(key=lambda it: (it[0], it[1]))
         parags: list[str] = []
-        buf = ""
+        buf_plain = ""
+        buf_html = ""
         tipo_buf = "p"
+        skip_q = False
 
         def flush_buf():
-            nonlocal buf, tipo_buf
-            if not buf:
+            nonlocal buf_plain, buf_html, tipo_buf
+            if not buf_plain:
                 return
+            chave_dedup = norm(buf_plain)
+            if len(chave_dedup) > 45:
+                if chave_dedup in seen_blocos:
+                    buf_plain = ""
+                    buf_html = ""
+                    tipo_buf = "p"
+                    return
+                seen_blocos.add(chave_dedup)
+
             if tipo_buf == "lei":
-                parags.append(f'<div class="teo-lei">{html.escape(buf)}</div>')
+                parags.append(f'<div class="teo-lei">{html.escape(buf_plain)}</div>')
             elif tipo_buf == "dest":
-                parags.append(f'<div class="teo-destaque">{html.escape(buf)}</div>')
+                parags.append(f'<div class="teo-destaque">{buf_html}</div>')
             else:
-                parags.append(_formatar_incisos(buf))
-            buf = ""
+                parags.append(_formatar_incisos(buf_html, buf_plain))
+            buf_plain = ""
+            buf_html = ""
             tipo_buf = "p"
 
-        for b in blocks:
+        for _, _, kind, payload in itens_pag:
             if parar:
                 break
-            x0, y0, x1, y1, btxt, *_ = b
-            if y0 < h_pag * 0.04 or y0 > h_pag * 0.94:
+            if kind == "table":
+                flush_buf()
+                skip_q = False
+                parags.append(str(payload))
                 continue
-            linhas = limpar_linhas_pagina(btxt, cab)
-            if not linhas:
+
+            b = payload
+            bx0, by0, bx1, by1 = b["bbox"]
+            cx, cy = (bx0 + bx1) / 2, (by0 + by1) / 2
+            em_caixa = any(_dentro_bbox(cx, cy, bb) for bb in box_bboxes)
+
+            linhas_b = []
+            for ln in b.get("lines", []):
+                pl, hl, sz, all_b = _extrair_linha_dict(ln)
+                if _eh_ruido_linha(pl, cab):
+                    continue
+                linhas_b.append((pl, hl, sz, all_b))
+            if not linhas_b:
                 continue
-            for ln in linhas:
-                if pno >= 2 and RE_FIM_TEORIA.match(ln):
+
+            # Se estavamos em modo lei e este novo bloco PDF nao continua artigo/inciso, fecha lei
+            if tipo_buf == "lei" and not RE_LEI_CONT.match(linhas_b[0][0]):
+                flush_buf()
+
+            for pl, hl, sz, all_b in linhas_b:
+                if pno >= 3 and RE_FIM_TEORIA.match(pl):
                     parar = True
                     break
-                eh_titulo = (
-                    (ln.isupper() and len(ln) > 4)
-                    or bool(RE_TITULO_ESTRUTURA.match(ln))
-                )
+
+                # Filtro de questoes de fixacao no meio da teoria
+                if RE_Q_NO_MEIO.match(pl):
+                    flush_buf()
+                    skip_q = True
+                    continue
+                if skip_q:
+                    if RE_GABARITO.match(pl):
+                        skip_q = False
+                    elif RE_TITULO_ESTRUTURA.match(pl) or RE_LEI_LINHA.match(pl) or sz >= body_sz + 1.5:
+                        skip_q = False
+                    else:
+                        continue
+
+                # Titulo real: estrutura ou tamanho maior ou negrito curto nao-falso
+                eh_titulo = False
+                if RE_TITULO_ESTRUTURA.match(pl):
+                    eh_titulo = True
+                elif sz >= body_sz + 1.4 and 4 < len(pl) <= 120 and not RE_FALSO_TITULO.match(pl):
+                    eh_titulo = True
+                elif (
+                    all_b
+                    and 4 < len(pl) <= 90
+                    and not pl.endswith((",", ";", ".", ":"))
+                    and not RE_FALSO_TITULO.match(pl)
+                    and not RE_LEI_LINHA.match(pl)
+                    and not RE_DESTAQUE_LINHA.match(pl)
+                ):
+                    eh_titulo = True
+
                 if eh_titulo:
                     flush_buf()
-                    parags.append(f"<h3>{html.escape(ln)}</h3>")
+                    chave_t = norm(pl)
+                    if len(chave_t) > 15 and chave_t in seen_blocos:
+                        continue
+                    if len(chave_t) > 15:
+                        seen_blocos.add(chave_t)
+                    parags.append(f"<h3>{html.escape(pl)}</h3>")
                     continue
 
-                novo_tipo = "lei" if RE_LEI_LINHA.match(ln) else ("dest" if RE_DESTAQUE_LINHA.match(ln) else None)
-                if novo_tipo:
+                if RE_LEI_LINHA.match(pl):
                     flush_buf()
-                    tipo_buf = novo_tipo
-                    buf = ln
+                    tipo_buf = "lei"
+                    buf_plain = pl
+                    buf_html = hl
+                    continue
+                if RE_DESTAQUE_LINHA.match(pl) or (em_caixa and tipo_buf != "dest" and not buf_plain):
+                    flush_buf()
+                    tipo_buf = "dest"
+                    buf_plain = pl
+                    buf_html = hl
                     continue
 
-                if buf.endswith("-") and len(buf) > 2 and buf[-2].isalpha():
-                    buf = buf[:-1] + ln
+                if buf_plain.endswith("-") and len(buf_plain) > 2 and buf_plain[-2].isalpha():
+                    buf_plain = buf_plain[:-1] + pl
+                    buf_html = buf_html[:-1] + hl if buf_html.endswith("-") else (buf_html + hl)
                 else:
-                    buf = (buf + " " + ln).strip() if buf else ln
+                    buf_plain = (buf_plain + " " + pl).strip() if buf_plain else pl
+                    buf_html = (buf_html + " " + hl).strip() if buf_html else hl
 
-            # Fecha o bloco ao final do paragrafo real do PDF se terminar com pontuacao
-            if buf and buf.endswith((".", "!", "?", ":")):
+            if buf_plain and buf_plain.endswith((".", "!", "?", ":")):
                 flush_buf()
 
         flush_buf()
@@ -230,20 +557,95 @@ def extrair_teoria_simplificada(pdf_path: str) -> tuple[str, int]:
     return "\n".join(pags_html), len(doc)
 
 
+def _extrair_origem_balanceada(resto: str) -> tuple[str, str]:
+    """Extrai origem entre parenteses balanceados ou prefixo 'Prova: ...'."""
+    if resto.startswith("("):
+        depth = 0
+        for idx, ch in enumerate(resto):
+            if ch == "(":
+                depth += 1
+            elif ch == ")":
+                depth -= 1
+                if depth == 0:
+                    origem = resto[1:idx].strip()
+                    apos = re.sub(r"^\s*[-–.]?\s*", "", resto[idx + 1:]).strip()
+                    return origem, apos
+    m_pr = re.match(r"^Prova\s*:\s*(.+)$", resto, re.I)
+    if m_pr:
+        return m_pr.group(1).strip(), ""
+    m_bn = re.match(r"^([A-Z]{2,12}(?:\s*[-–/]\s*[^.]{2,60}?))\s*[-–.]\s+([A-ZÁÉÍÓÚÂÊÔÃÕÇ].*)$", resto)
+    if m_bn and len(m_bn.group(1)) <= 80:
+        return m_bn.group(1).strip(), m_bn.group(2).strip()
+    return "", resto
+
+
+def _inferir_gabarito_comentario(com: str) -> str:
+    if not com:
+        return ""
+    m = re.search(
+        r"(?:alternativa\s+([A-E])\s+(?:está\s+correta|é\s+o\s+gabarito)|"
+        r"gabarito\s+(?:da\s+questão\s+)?(?:é|:)\s*(?:a\s+)?(?:letra\s+|alternativa\s+)?([A-E])\b|"
+        r"\ba\s+alternativa\s+([A-E])\s+é\s+o\s+gabarito)",
+        com,
+        re.I,
+    )
+    if m:
+        return (m.group(1) or m.group(2) or m.group(3)).upper()
+    m_ce = re.search(
+        r"(?:a\s+assertiva\s+está\s+(correta|errada|incorreta)|"
+        r"o\s+item\s+está\s+(certo|correto|errado|incorreto))",
+        com,
+        re.I,
+    )
+    if m_ce:
+        w = (m_ce.group(1) or m_ce.group(2)).lower()
+        return "C" if w in ("correta", "certo", "correto") else "E"
+    return ""
+
+
+def _extrair_gabarito_final(doc: pymupdf.Document, start_pno: int) -> dict[int, str]:
+    """Extrai tabela de gabarito ao final da apostila (fallback)."""
+    gabs: dict[int, str] = {}
+    in_gab = False
+    for pno in range(start_pno, len(doc)):
+        lns = limpar_linhas_pagina(doc[pno].get_text(), "")
+        for ln in lns:
+            if re.match(r"^GABARITO\b", ln.strip(), re.I):
+                in_gab = True
+                continue
+            if not in_gab:
+                continue
+            for m in re.finditer(r"\b0*(\d{1,3})[.)\s-]+(Certo|Errado|[A-E])\b", ln, re.I):
+                num = int(m.group(1))
+                val = m.group(2).upper()
+                if val.startswith("CERTO"):
+                    val = "C"
+                elif val.startswith("ERRADO"):
+                    val = "E"
+                gabs.setdefault(num, val)
+    return gabs
+
+
 def extrair_questoes_comentadas(pdf_path: str) -> list[dict]:
     doc = pymupdf.open(pdf_path)
     ini_pag = None
     fim_pag = len(doc)
+
     for pno in range(2, len(doc)):
-        txt = limpar_bidi(doc[pno].get_text())
+        raw_txt = doc[pno].get_text()
+        if _eh_pagina_sumario(raw_txt, pno):
+            continue
+        txt = limpar_bidi(raw_txt)
         low = txt.lower()
-        if ini_pag is None and re.search(r"quest[õo]es\s*comentadas", low):
-            # Evita falso positivo no sumario (pag 2)
-            if "gabarito:" in low or pno >= 4:
-                ini_pag = pno
+        if ini_pag is None and re.search(
+            r"(?:quest[õo]es\s*comentadas|quest[õo]es\s+de\s+concurso|exerc[íi]cios\s*comentados|bateria\s+de\s+quest[õo]es)",
+            low,
+        ):
+            ini_pag = pno
         elif ini_pag is not None and re.search(r"lista\s+de\s+quest[õo]es", low) and "gabarito:" not in low:
             fim_pag = pno
             break
+
     if ini_pag is None:
         return []
 
@@ -251,32 +653,60 @@ def extrair_questoes_comentadas(pdf_path: str) -> list[dict]:
     for pno in range(ini_pag, fim_pag):
         linhas_all.extend(limpar_linhas_pagina(doc[pno].get_text(), ""))
 
+    gab_final = _extrair_gabarito_final(doc, fim_pag)
+
     questoes: list[dict] = []
     q_cur: dict | None = None
     modo = "enun"  # enun | alts | com
     alt_atual = ""
+    aguardando_inicio = False
+    num_pendente = 0
 
     def fechar_q():
-        nonlocal q_cur
-        if q_cur and q_cur["enunciado"] and q_cur["gabarito"]:
-            q_cur["enunciado"] = re.sub(r"\s+", " ", q_cur["enunciado"]).strip()
-            q_cur["comentario"] = re.sub(r"\s+", " ", q_cur["comentario"]).strip()
-            for k in list(q_cur["alternativas"].keys()):
-                q_cur["alternativas"][k] = re.sub(r"\s+", " ", q_cur["alternativas"][k]).strip()
-            questoes.append(q_cur)
+        nonlocal q_cur, alt_atual
+        if q_cur and q_cur["enunciado"]:
+            if not q_cur["gabarito"]:
+                q_cur["gabarito"] = _inferir_gabarito_comentario(q_cur["comentario"])
+            if not q_cur["gabarito"]:
+                q_cur["gabarito"] = gab_final.get(q_cur["numero"], "")
+            if q_cur["gabarito"]:
+                q_cur["enunciado"] = re.sub(r"\s+", " ", q_cur["enunciado"]).strip()
+                q_cur["comentario"] = re.sub(r"\s+", " ", q_cur["comentario"]).strip()
+                for k in list(q_cur["alternativas"].keys()):
+                    q_cur["alternativas"][k] = re.sub(r"\s+", " ", q_cur["alternativas"][k]).strip()
+                questoes.append(q_cur)
         q_cur = None
+        alt_atual = ""
 
     for ln in linhas_all:
+        if aguardando_inicio:
+            aguardando_inicio = False
+            if RE_Q_ORIGEM_LINHA.match(ln) or (ln[0].isupper() and len(ln) > 12):
+                origem, resto = _extrair_origem_balanceada(ln)
+                q_cur = {
+                    "numero": num_pendente,
+                    "origem": origem,
+                    "enunciado": resto,
+                    "alternativas": {},
+                    "gabarito": "",
+                    "comentario": "",
+                }
+                modo = "enun"
+                alt_atual = ""
+                continue
+
+        m_solo = RE_Q_NUM_SOLO.match(ln)
+        if m_solo:
+            fechar_q()
+            num_pendente = int(m_solo.group(1))
+            aguardando_inicio = True
+            continue
+
         m_q = RE_Q_INICIO.match(ln)
-        if m_q:
+        if m_q and (RE_Q_ORIGEM_LINHA.match(m_q.group(2).strip()) or (modo != "enun" and int(m_q.group(1)) <= 120)):
             fechar_q()
             num = int(m_q.group(1))
-            resto = m_q.group(2).strip()
-            origem = ""
-            m_or = re.match(r"^\(([^)]+)\)\s*[-–]?\s*(.*)$", resto)
-            if m_or:
-                origem = m_or.group(1).strip()
-                resto = m_or.group(2).strip()
+            origem, resto = _extrair_origem_balanceada(m_q.group(2).strip())
             q_cur = {
                 "numero": num,
                 "origem": origem,
@@ -303,7 +733,7 @@ def extrair_questoes_comentadas(pdf_path: str) -> list[dict]:
             elif raw_g.lower() == "errado":
                 q_cur["gabarito"] = "E"
             else:
-                q_cur["gabarito"] = (m_gab.group(2) or m_gab.group(3) or raw_g).upper()
+                q_cur["gabarito"] = raw_g.upper()
             fechar_q()
             continue
 
@@ -315,16 +745,24 @@ def extrair_questoes_comentadas(pdf_path: str) -> list[dict]:
             continue
 
         if modo != "com":
+            m_alt_solo = RE_ALT_SOLO.match(ln)
+            if m_alt_solo:
+                modo = "alts"
+                alt_atual = (m_alt_solo.group(1) or m_alt_solo.group(2)).upper()
+                q_cur["alternativas"].setdefault(alt_atual, "")
+                continue
             m_alt = RE_ALT_A.match(ln)
             if m_alt:
                 modo = "alts"
-                letra = (m_alt.group(1) or m_alt.group(2)).upper()
-                alt_atual = letra
-                q_cur["alternativas"][letra] = m_alt.group(3).strip()
+                alt_atual = (m_alt.group(1) or m_alt.group(2)).upper()
+                q_cur["alternativas"][alt_atual] = m_alt.group(3).strip()
                 continue
 
         if modo == "enun":
-            q_cur["enunciado"] += " " + ln
+            if not q_cur["enunciado"] and q_cur["origem"] and not ln.startswith("("):
+                q_cur["enunciado"] = ln
+            else:
+                q_cur["enunciado"] += " " + ln
         elif modo == "alts" and alt_atual:
             q_cur["alternativas"][alt_atual] += " " + ln
         elif modo == "com":
@@ -367,12 +805,25 @@ def main():
     for aula_id in sorted(por_aula.keys()):
         titulo_raw = aulas_mapa.get(aula_id, aula_id)
         assunto = casar_assunto(titulo_raw, candidatos)
-        info = {"aula": aula_id, "titulo_mapa": titulo_raw, "assunto_taxonomia": assunto, "teoria_chars": 0, "fonte_teoria": "", "questoes": 0}
+        info = {
+            "aula": aula_id,
+            "titulo_mapa": titulo_raw,
+            "assunto_taxonomia": assunto,
+            "teoria_chars": 0,
+            "fonte_teoria": "",
+            "questoes": 0,
+        }
 
         teoria_pdf = por_aula[aula_id].get("simplificada") or por_aula[aula_id].get("apostila")
         if teoria_pdf:
-            info["fonte_teoria"] = "simplificada" if "simplificada" in por_aula[aula_id] else "apostila"
+            fonte = "simplificada" if "simplificada" in por_aula[aula_id] else "apostila"
             html_txt, npags = extrair_teoria_simplificada(teoria_pdf)
+            if len(html_txt) < 1500 and fonte == "simplificada" and "apostila" in por_aula[aula_id]:
+                html_fb, npags_fb = extrair_teoria_simplificada(por_aula[aula_id]["apostila"])
+                if len(html_fb) > len(html_txt):
+                    html_txt, npags = html_fb, npags_fb
+                    fonte = "apostila (fallback)"
+            info["fonte_teoria"] = fonte
             info["teoria_chars"] = len(html_txt)
             if html_txt:
                 teorias.append({
@@ -405,7 +856,7 @@ def main():
         json.dump(auditoria, f, ensure_ascii=False, indent=2)
 
     n_simp = sum(1 for a in auditoria["aulas"] if a["fonte_teoria"] == "simplificada")
-    n_apos = sum(1 for a in auditoria["aulas"] if a["fonte_teoria"] == "apostila")
+    n_apos = sum(1 for a in auditoria["aulas"] if a["fonte_teoria"].startswith("apostila"))
     print(f"[{disc}] Aulas: {len(auditoria['aulas'])} | Teorias: {len(teorias)} (simplificada: {n_simp}, apostila: {n_apos}) | Questoes comentadas: {len(questoes_all)}")
 
 

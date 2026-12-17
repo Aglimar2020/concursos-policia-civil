@@ -136,10 +136,24 @@ footer{font-size:12px;color:var(--muted);display:grid;gap:6px}
 .teo-body strong{color:var(--ink);font-weight:600}
 .teo-lei{padding:12px 14px;border-radius:8px;border:1px solid var(--line);border-left:4px solid var(--a);background:color-mix(in srgb,var(--a) 7%,var(--panel));font-size:14.5px;line-height:1.65;text-align:justify;hyphens:auto}
 .teo-destaque{padding:12px 14px;border-radius:8px;border:1px solid var(--line);border-left:4px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--panel));font-size:14.5px;line-height:1.65;text-align:justify;hyphens:auto}
+.teo-tabela{width:100%;border-collapse:collapse;font-size:13.5px;display:block;overflow-x:auto}
+.teo-tabela th,.teo-tabela td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.teo-tabela th{background:var(--chip);font-weight:600}
 mark.teo-hl-y{background:rgba(250,204,21,.42);color:inherit;padding:1px 3px;border-radius:3px}
 mark.teo-hl-g{background:rgba(45,212,191,.32);color:inherit;padding:1px 3px;border-radius:3px}
 mark.teo-hl-p{background:rgba(244,114,182,.32);color:inherit;padding:1px 3px;border-radius:3px}
 .teo-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.teo-tools-r{margin-left:auto;display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center}
+.mod-box{max-width:900px;width:100%;max-height:94vh;display:flex;flex-direction:column;overflow:hidden;padding:0;gap:0}
+.mod-hd{padding:16px 20px 10px;border-bottom:1px solid var(--line);background:var(--panel);flex-shrink:0;display:grid;gap:8px}
+.mod-bd{padding:16px 20px;overflow:auto;flex:1;display:grid;gap:14px;align-content:start}
+@media (max-width:640px){
+  .mod-wrap{padding:6px !important}
+  .mod-hd{padding:12px 12px 8px}
+  .mod-bd{padding:12px}
+  .cad-q{padding:12px}
+  .teo-tools-r{margin-left:0;width:100%}
+}
 .teo-swatch{width:22px;height:22px;border-radius:999px;border:1px solid var(--line);cursor:pointer;padding:0}
 [hidden]{display:none !important}
 /* App Shell responsivo (NEWSEG + Estrategia + DESIGN.md) */
@@ -480,9 +494,9 @@ body[data-view="config"] #estudar-hoje,body[data-view="config"] #vista-p,body[da
 </nav>
 </div>
 
-<div id="caderno-modal" class="noprint" hidden style="position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:12px">
-  <div class="panel" style="max-width:900px;width:100%;max-height:94vh;overflow:auto;gap:14px">
-    <div style="position:sticky;top:0;background:var(--panel);padding-bottom:10px;border-bottom:1px solid var(--line);z-index:2">
+<div id="caderno-modal" class="noprint mod-wrap" hidden style="position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:12px">
+  <div class="panel mod-box">
+    <div class="mod-hd">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
         <div><span class="eyebrow">Caderno compilado do assunto</span><h3 id="cad-tit" style="margin:2px 0 0;font-size:16px"></h3></div>
         <button type="button" class="f" id="cad-fechar">✕ Fechar</button>
@@ -498,22 +512,24 @@ body[data-view="config"] #estudar-hoje,body[data-view="config"] #vista-p,body[da
         </div>
       </div>
     </div>
-    <div id="cad-msg" class="note"></div>
-    <div id="cad-lista" style="display:grid;gap:18px"></div>
-    <div id="cad-rodape" style="border-top:1px solid var(--line);padding-top:12px;display:grid;gap:10px">
-      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-        <button type="button" class="f prim" id="cad-conferir">✔ Conferir gabarito e salvar acertos</button>
-        <button type="button" class="f" id="cad-refazer-erros" hidden>Refazer só as que errei</button>
-        <span id="cad-placar" class="note"></span>
+    <div class="mod-bd" id="cad-scroll">
+      <div id="cad-msg" class="note"></div>
+      <div id="cad-lista" style="display:grid;gap:18px"></div>
+      <div id="cad-rodape" style="border-top:1px solid var(--line);padding-top:12px;display:grid;gap:10px">
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <button type="button" class="f prim" id="cad-conferir">✔ Conferir gabarito e salvar acertos</button>
+          <button type="button" class="f" id="cad-refazer-erros" hidden>Refazer só as que errei</button>
+          <span id="cad-placar" class="note"></span>
+        </div>
+        <div id="cad-gabarito" hidden class="panel" style="padding:12px;background:var(--chip)"></div>
       </div>
-      <div id="cad-gabarito" hidden class="panel" style="padding:12px;background:var(--chip)"></div>
     </div>
   </div>
 </div>
 
-<div id="teoria-modal" class="noprint" hidden style="position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:12px">
-  <div class="panel" style="max-width:860px;width:100%;max-height:94vh;overflow:auto;gap:14px">
-    <div style="position:sticky;top:0;background:var(--panel);padding-bottom:10px;border-bottom:1px solid var(--line);z-index:2;display:grid;gap:8px">
+<div id="teoria-modal" class="noprint mod-wrap" hidden style="position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:12px">
+  <div class="panel mod-box" style="max-width:860px">
+    <div class="mod-hd">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
         <div><span class="eyebrow">Material de estudo</span><h3 id="teo-tit" style="margin:2px 0 0;font-size:16px"></h3></div>
         <button type="button" class="f" id="teo-fechar">✕ Fechar</button>
@@ -525,7 +541,7 @@ body[data-view="config"] #estudar-hoje,body[data-view="config"] #vista-p,body[da
         <button type="button" class="f teo-hl-btn" data-hl="g" style="padding:3px 10px;font-size:12px;background:rgba(45,212,191,.24)">Verde</button>
         <button type="button" class="f teo-hl-btn" data-hl="p" style="padding:3px 10px;font-size:12px;background:rgba(244,114,182,.24)">Rosa</button>
         <button type="button" class="f" id="teo-hl-limpar" style="padding:3px 10px;font-size:12px">Limpar</button>
-        <span style="margin-left:auto;display:inline-flex;gap:4px;align-items:center">
+        <span class="teo-tools-r">
           <button type="button" class="f teo-modo on prim" data-tm="tudo" style="padding:3px 9px;font-size:11.5px">Tudo</button>
           <button type="button" class="f teo-modo" data-tm="lei" style="padding:3px 9px;font-size:11.5px">Lei e Destaques</button>
           <button type="button" class="f teo-modo" data-tm="grifos" style="padding:3px 9px;font-size:11.5px">Meus grifos</button>
@@ -534,11 +550,13 @@ body[data-view="config"] #estudar-hoje,body[data-view="config"] #vista-p,body[da
         </span>
       </div>
     </div>
-    <div id="teo-msg" class="note"></div>
-    <div id="teo-body" class="teo-body"></div>
-    <div style="border-top:1px solid var(--line);padding-top:12px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap">
-      <span class="note" id="teo-rodape-info"></span>
-      <button type="button" class="f prim" id="teo-concluir">✔ Marcar teoria como concluída</button>
+    <div class="mod-bd" id="teo-scroll">
+      <div id="teo-msg" class="note"></div>
+      <div id="teo-body" class="teo-body"></div>
+      <div style="border-top:1px solid var(--line);padding-top:12px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+        <span class="note" id="teo-rodape-info"></span>
+        <button type="button" class="f prim" id="teo-concluir">✔ Marcar teoria como concluída</button>
+      </div>
     </div>
   </div>
 </div>
@@ -842,21 +860,23 @@ function render(root, V, hk){
       + '<div class="l-x tx">' + (b.k ? '<b>' + esc(b.s) + '</b> <span class="disc-tag" style="--dc:' + corD(b.c) + '"><i class="disc-dot"></i>' + esc(nomeD(b.c)) + '</span>' : esc(b.r)) + (b.a ? ' <span class="note">(+' + b.a + ' d)</span>' : '') + metodo + treinar + '</div>'
       + '<span class="l-n">' + (b.k ? '<span class="nuc n' + b.u + '">' + NUCT(b.u) + '</span>' : '') + '</span><span class="l-h num note">' + fh(b.q) + '</span></div>';
   }
-  function vCrono(){
+  function vCronoList(){
     const q = S.busca.trim().toLowerCase();
     const L = B.filter(b => okD(b) && (!S.tipo || b.t === S.tipo) && (!S.nuc || (b.k && b.u === +S.nuc)) && (S.sem === '' || semDe(b.d) === +S.sem) && (!S.pend || !fe(b.id)) && (!S.atr || atrasado(b)) && (!q || ((b.s || b.r || '') + ' ' + nomeD(b.c)).toLowerCase().includes(q)));
+    const grupos = {}; L.forEach(b => { (grupos[semDe(b.d)] = grupos[semDe(b.d)] || []).push(b); });
+    const ks = Object.keys(grupos).map(Number).sort((a, b) => a - b);
+    cont(L.length, B.length, 'blocos');
+    return ks.length ? ks.map(w => { const bs = grupos[w], fq = sum(bs.filter(b => fe(b.id)), b => b.q), tq = sum(bs, b => b.q), ws = semanas[w];
+      return '<details class="vsem"' + (S.sem !== '' || w === semHoje || ks.length === 1 ? ' open' : '') + '><summary>Semana ' + (w + 1) + ' <span class="note">' + dd(ws[0].d) + ' a ' + dd(ws[ws.length - 1].d) + ' · ' + fh(tq) + ' · ' + bs.length + ' blocos</span><span class="barra" role="img" aria-label="' + pct(fq, tq) + '% feito"><i class="f" style="width:' + pct(fq, tq) + '%"></i></span></summary>' + bs.map(linha).join('') + '</details>'; }).join('') : '<div class="note">Nenhum bloco com estes filtros.</div>';
+  }
+  function vCrono(){
     const opt = (v, t, cur) => '<option value="' + v + '"' + (String(cur) === String(v) ? ' selected' : '') + '>' + t + '</option>';
-    let h = '<div class="v-box"><div class="v-barra" style="border:0;padding:0"><label>Tipo <select id="f-tipo">' + opt('', 'todos', S.tipo) + CORT.map(t => opt(t, TIPO[t], S.tipo)).join('') + '</select></label>'
+    return '<div class="v-box"><div id="v-crono-hdr" class="v-barra" style="border:0;padding:0"><label>Tipo <select id="f-tipo">' + opt('', 'todos', S.tipo) + CORT.map(t => opt(t, TIPO[t], S.tipo)).join('') + '</select></label>'
       + '<label>Semana <select id="f-sem">' + opt('', 'todas', S.sem) + semanas.map((ws, w) => opt(w, (w + 1) + ' (' + dd(ws[0].d) + ')', S.sem)).join('') + '</select></label>'
       + '<label>Núcleo <select id="f-nuc">' + opt('', 'todos', S.nuc) + [1, 2, 3, 4].map(n => opt(n, NUCT(n), S.nuc)).join('') + '</select></label>'
       + '<input id="f-busca" type="search" placeholder="Buscar assunto" aria-label="Buscar assunto" value="' + esc(S.busca) + '">'
-      + '<label><input type="checkbox" id="f-pend"' + (S.pend ? ' checked' : '') + '> só pendentes</label><label><input type="checkbox" id="f-atr"' + (S.atr ? ' checked' : '') + '> só atrasados</label></div>';
-    const grupos = {}; L.forEach(b => { (grupos[semDe(b.d)] = grupos[semDe(b.d)] || []).push(b); });
-    const ks = Object.keys(grupos).map(Number).sort((a, b) => a - b);
-    h += ks.length ? ks.map(w => { const bs = grupos[w], fq = sum(bs.filter(b => fe(b.id)), b => b.q), tq = sum(bs, b => b.q), ws = semanas[w];
-      return '<details class="vsem"' + (S.sem !== '' || w === semHoje || ks.length === 1 ? ' open' : '') + '><summary>Semana ' + (w + 1) + ' <span class="note">' + dd(ws[0].d) + ' a ' + dd(ws[ws.length - 1].d) + ' · ' + fh(tq) + ' · ' + bs.length + ' blocos</span><span class="barra" role="img" aria-label="' + pct(fq, tq) + '% feito"><i class="f" style="width:' + pct(fq, tq) + '%"></i></span></summary>' + bs.map(linha).join('') + '</details>'; }).join('') : '<div class="note">Nenhum bloco com estes filtros.</div>';
-    cont(L.length, B.length, 'blocos');
-    return h + '</div>';
+      + '<label><input type="checkbox" id="f-pend"' + (S.pend ? ' checked' : '') + '> só pendentes</label><label><input type="checkbox" id="f-atr"' + (S.atr ? ' checked' : '') + '> só atrasados</label></div>'
+      + vCronoList() + '</div>';
   }
 
   function vProtocolos(){
@@ -876,17 +896,11 @@ function render(root, V, hk){
   }
 
   // ---------- checklist ----------
-  function vCheck(){
-    const opt = (v, t, cur) => '<option value="' + v + '"' + (String(cur) === String(v) ? ' selected' : '') + '>' + t + '</option>';
+  function vCheckList(){
     const fases = [['teoria', 'T', undefined, 'Teoria'], ['questoes', 'Q', undefined, 'Questões']].concat((V.revDias || [1, 7, 30]).map((d, k) => ['revisao', '+' + d, k + 1, 'Revisão +' + d + ' dias']));
     const ph = (key, f) => B.filter(b => b.k === key && b.t === f[0] && (f[2] === undefined || b.n === f[2]));
     const ckD = S.ckDisc || S.disc || '', ckQ = (S.ckBusca || '').trim().toLowerCase();
-    let n = 0, h = '<div class="v-box"><div><h3>Checklist por assunto</h3><div class="note">Cada botão marca todos os blocos daquela fase. Campo de acerto: abaixo de ' + V.limite + '% fica em alerta' + (hk.acertoReplana ? ' e o planejador dá mais horas ao assunto.' : '.') + '</div></div>'
-      + '<div class="v-barra" style="border:0;padding:0"><label>Disciplina <select id="ck-disc">' + opt('', 'todas', ckD) + V.discs.map(d => opt(d.c, esc(d.n), ckD)).join('') + '</select></label>'
-      + '<label>Núcleo <select id="ck-nuc">' + opt('', 'todos', S.ckNuc) + [1, 2, 3, 4].map(k => opt(k, NUCT(k), S.ckNuc)).join('') + '</select></label>'
-      + '<input id="ck-busca" type="search" placeholder="Buscar assunto" aria-label="Buscar assunto no checklist" value="' + esc(S.ckBusca) + '">'
-      + '<button type="button" class="v-btn" data-act="ck-exp">Expandir todas</button>'
-      + '<button type="button" class="v-btn" data-act="ck-rec">Recolher todas</button></div>';
+    let n = 0, h = '';
     V.discs.filter(d => !ckD || d.c === ckD).forEach((d, idxD) => {
       const ts = V.tarefas.filter(t => t.c === d.c && (!S.ckNuc || t.u === +S.ckNuc) && (!ckQ || t.s.toLowerCase().includes(ckQ)));
       if (!ts.length) return;
@@ -912,7 +926,18 @@ function render(root, V, hk){
         + '</details>';
     }
     cont(n, V.tarefas.length, 'assuntos');
-    return h + '</div>';
+    return h;
+  }
+  function vCheck(){
+    const opt = (v, t, cur) => '<option value="' + v + '"' + (String(cur) === String(v) ? ' selected' : '') + '>' + t + '</option>';
+    const ckD = S.ckDisc || S.disc || '';
+    return '<div class="v-box"><div><h3>Checklist por assunto</h3><div class="note">Cada botão marca todos os blocos daquela fase. Campo de acerto: abaixo de ' + V.limite + '% fica em alerta' + (hk.acertoReplana ? ' e o planejador dá mais horas ao assunto.' : '.') + '</div></div>'
+      + '<div id="v-check-hdr" class="v-barra" style="border:0;padding:0"><label>Disciplina <select id="ck-disc">' + opt('', 'todas', ckD) + V.discs.map(d => opt(d.c, esc(d.n), ckD)).join('') + '</select></label>'
+      + '<label>Núcleo <select id="ck-nuc">' + opt('', 'todos', S.ckNuc) + [1, 2, 3, 4].map(k => opt(k, NUCT(k), S.ckNuc)).join('') + '</select></label>'
+      + '<input id="ck-busca" type="search" placeholder="Buscar assunto" aria-label="Buscar assunto no checklist" value="' + esc(S.ckBusca) + '">'
+      + '<button type="button" class="v-btn" data-act="ck-exp">Expandir todas</button>'
+      + '<button type="button" class="v-btn" data-act="ck-rec">Recolher todas</button></div>'
+      + vCheckList() + '</div>';
   }
 
   function corpo(){
@@ -950,7 +975,16 @@ function render(root, V, hk){
     if (id === 'f-disc') { S.disc = t.value; corpo(); } else if (id === 'f-tipo') { S.tipo = t.value; corpo(); } else if (id === 'f-sem') { S.sem = t.value; corpo(); } else if (id === 'f-nuc') { S.nuc = t.value; corpo(); } else if (id === 'cal-sem') { S.calSem = t.value; corpo(); } else if (id === 'cal-tipo') { S.calTipo = t.value; corpo(); } else if (id === 'ck-disc') { S.ckDisc = t.value; S.ckExp = null; corpo(); } else if (id === 'ck-nuc') { S.ckNuc = t.value; S.ckExp = null; corpo(); }
     else if (id === 'f-pend') { S.pend = t.checked; corpo(); } else if (id === 'f-atr') { S.atr = t.checked; corpo(); }
   });
-  ouve('input', e => { if (e.target.id === 'f-busca') { S.busca = e.target.value; corpo(); } else if (e.target.id === 'ck-busca') { S.ckBusca = e.target.value; S.ckExp = null; corpo(); } });
+  const atualizarApos = (hdrId, html) => {
+    const hdr = root.querySelector('#' + hdrId);
+    if (!hdr) { corpo(); return; }
+    while (hdr.nextSibling) hdr.nextSibling.remove();
+    hdr.insertAdjacentHTML('afterend', html);
+  };
+  ouve('input', e => {
+    if (e.target.id === 'f-busca') { S.busca = e.target.value; atualizarApos('v-crono-hdr', vCronoList()); }
+    else if (e.target.id === 'ck-busca') { S.ckBusca = e.target.value; S.ckExp = null; atualizarApos('v-check-hdr', vCheckList()); }
+  });
   const mostra = (e) => { const t = e.target.closest && e.target.closest('[data-tip]'); if (!t) { tip.hidden = true; return; } tip.textContent = t.dataset.tip; tip.hidden = false;
     const r = t.getBoundingClientRect(), x = e.clientX || (r.left + r.width / 2), y = e.clientY || r.top; tip.style.left = Math.max(4, Math.min(innerWidth - tip.offsetWidth - 4, x + 12)) + 'px'; tip.style.top = Math.max(4, Math.min(innerHeight - tip.offsetHeight - 4, y + 14)) + 'px'; };
   ouve('pointermove', mostra); ouve('pointerleave', () => { tip.hidden = true; }); ouve('focusin', mostra); ouve('focusout', () => { tip.hidden = true; });
@@ -1027,7 +1061,7 @@ function padrao(cargo){
   const cenCeb = cargo === 'oi' ? 'CEBRASPE_OI' : 'CEBRASPE';
   const cen0 = (PR.banca_padrao === 'Cebraspe' && c.cen[cenCeb]) ? cenCeb : c.padrao;
   return {cargo, cen: cen0, banca: PR.banca_padrao, faixa: '', nuc: '', disc: '', inicio: hoje(), prova: addD(hoje(), PR.data_prova_padrao_dias),
-          prova_hipotese: true, horas: PR.horas_por_dia_padrao.slice(), hora: PR.hora_inicio_padrao, estados: {}, acertos: {}, feitos: {}};
+          prova_hipotese: true, horas: PR.horas_por_dia_padrao.slice(), hora: PR.hora_inicio_padrao, estados: {}, acertos: {}, feitos: {}, grifos: {}};
 }
 let E = padrao(Object.keys(D.cargos)[0]);
 function carregarCargo(cargo, filtros){
@@ -1553,7 +1587,7 @@ function sincEntradas(){
 function linkQ(cg, qi){
   const [pi, num, rec, pg, gab, hasImg] = cg.q[qi], p = cg.provas[pi], pid = p[3] || '', pt = p[2].find(x => num >= x[0] && num <= x[1]);
   const u = pt ? pt[2] + (pg ? '#page=' + pg : '') : '';
-  const btn = (hasImg && D.cloud && D.cloud.url) ? ' <button type="button" class="f btn-ver-q" data-pid="'+esc(pid)+'" data-num="'+num+'" data-gab="'+esc(gab || '')+'" data-tit="'+esc(p[0]+' · Q'+num+(pg ? ' · p. '+pg : '')+' — '+rec)+'" style="padding:2px 8px;font-size:11px">Ver questão</button>' : '';
+  const btn = (hasImg && D.cloud && D.cloud.url) ? ' <button type="button" class="f btn-ver-q" data-pid="'+esc(pid)+'" data-num="'+num+'" data-gab="'+esc(gab || '')+'" data-tit="'+esc(p[0]+' · Q'+num+(pg ? ' · p. '+pg : '')+' — '+rec)+'" data-pdf="'+esc(u)+'" style="padding:2px 8px;font-size:11px">Ver questão</button>' : '';
   return '<li><span class="tag">'+esc(p[0])+'</span> '+(u ? '<a href="'+esc(u)+'" target="_blank" rel="noopener">Q'+num+(pg ? ' · p. '+pg : '')+'</a>' : 'Q'+num)+' '+esc(rec)+btn+'</li>';
 }
 function renderResumo(P){
@@ -1618,10 +1652,10 @@ function renderCrono(P){
               + (b.key ? '<b>'+esc(b.sub)+'</b> <span class="note">'+esc(cg.nomes[b.disc]||b.disc)+'</span> <span class="nuc n'+b.nuc+'">'+NUCT(b.nuc)+'</span>'+(b.atraso ? ' <span class="note">(+'+b.atraso+' d)</span>' : '') : esc(b.rot))
               + metodo
               + (ms.length ? '<div class="note">Material: '+ms.map(m => '<a href="../'+esc(m)+'" target="_blank" rel="noopener">'+esc(m.split('/').pop())+'</a>').join(' · ')+'</div>' : '')
-              + (t && t.rec.length && b.tipo !== 'teoria' ? '<div style="margin-top:4px"><button type="button" class="f prim btn-caderno" data-key="'+esc(b.key)+'" data-min="'+((b.q||0)*15)+'" style="padding:3px 10px;font-size:12px">📝 Abrir caderno de questões ('+t.rec.length+')</button></div><details class="tr"><summary>ver lista individual: '+t.rec.length+' questões da base</summary><ol>'+t.rec.map(i => linkQ(cg, i)).join('')+'</ol></details>' : '')
+              + (b.key && b.tipo !== 'teoria' && ((t && t.rec.length) || (D.cloud && D.cloud.url)) ? '<div style="margin-top:4px"><button type="button" class="f prim btn-caderno" data-key="'+esc(b.key)+'" data-min="'+((b.q||0)*15)+'" style="padding:3px 10px;font-size:12px">📝 Abrir caderno de questões'+(t && t.rec.length ? ' ('+t.rec.length+')' : ' (extras)')+'</button></div>' + (t && t.rec.length ? '<details class="tr"><summary>ver lista individual: '+t.rec.length+' questões da base</summary><ol>'+t.rec.map(i => linkQ(cg, i)).join('')+'</ol></details>' : '') : '')
               + '</div><span class="num note">'+fh(b.q)+'</span></div>'; }).join('') || '<span class="note">livre</span>')
         + '</div></div>').join('') + '</details>'; }).join('');
-  el.querySelectorAll('input[type=checkbox]').forEach(x => x.addEventListener('change', e => { if (e.target.checked) E.feitos[e.target.dataset.id] = 1; else delete E.feitos[e.target.dataset.id]; salvar(); e.target.closest('.bl').classList.toggle('feito', e.target.checked); renderResumo(ULT); }));
+  el.querySelectorAll('input[type=checkbox]').forEach(x => x.addEventListener('change', e => { if (e.target.checked) E.feitos[e.target.dataset.id] = 1; else delete E.feitos[e.target.dataset.id]; salvar(); e.target.closest('.bl').classList.toggle('feito', e.target.checked); renderResumo(ULT); renderHoje(ULT); if (window.CLOUD_SYNC && window.CLOUD_SYNC.agendar) window.CLOUD_SYNC.agendar(ULT); }));
 }
 function renderRankingAluno(){
   const tb = document.getElementById('ranking-aluno');
@@ -1712,7 +1746,7 @@ function snapshotVisual(P){
 }
 let VST = {}, VISTA = 'visual';
 const HK_VIS = {
-  getFeito: id => !!E.feitos[id], setFeito: (id, v) => { if (v) E.feitos[id] = 1; else delete E.feitos[id]; salvar(); },
+  getFeito: id => !!E.feitos[id], setFeito: (id, v) => { if (v) E.feitos[id] = 1; else delete E.feitos[id]; salvar(); renderHoje(ULT); if (window.CLOUD_SYNC && window.CLOUD_SYNC.agendar) window.CLOUD_SYNC.agendar(ULT); },
   getAcerto: k => E.acertos[k] === undefined ? '' : E.acertos[k],
   setAcerto: (k, v) => { if (v === '') delete E.acertos[k]; else E.acertos[k] = v; render(); },
   acertoReplana: true, estado: VST,
@@ -1723,10 +1757,11 @@ const HK_VIS = {
     }
     if (b.t !== 'questoes') return '';
     const t = ULT.tarefas.find(x => x.key === b.k);
-    if (!t || !t.rec || !t.rec.length) return '';
+    const hasRec = !!(t && t.rec && t.rec.length);
+    if (!hasRec && !(D.cloud && D.cloud.url)) return '';
     const cg = D.cargos[E.cargo];
-    return '<div style="margin-top:6px"><button type="button" class="f prim btn-caderno" data-key="'+esc(b.k)+'" data-min="'+((b.q||0)*15)+'" style="padding:4px 12px;font-size:12px">Abrir caderno de questões ('+t.rec.length+')</button></div>'
-      + '<details class="metodo"><summary>Ver lista individual ('+t.rec.length+')</summary><ol style="margin:6px 0 0;padding-left:18px;font-size:12px">' + t.rec.map(i => linkQ(cg, i)).join('') + '</ol></details>';
+    return '<div style="margin-top:6px"><button type="button" class="f prim btn-caderno" data-key="'+esc(b.k)+'" data-min="'+((b.q||0)*15)+'" style="padding:4px 12px;font-size:12px">Abrir caderno de questões'+(hasRec ? ' ('+t.rec.length+')' : ' (extras)')+'</button></div>'
+      + (hasRec ? '<details class="metodo"><summary>Ver lista individual ('+t.rec.length+')</summary><ol style="margin:6px 0 0;padding-left:18px;font-size:12px">' + t.rec.map(i => linkQ(cg, i)).join('') + '</ol></details>' : '');
   }
 };
 function renderVis(P){
@@ -1792,9 +1827,9 @@ function renderHoje(P){
       const tit = b.key ? ((cg.nomes[b.disc] || b.disc) + ' · ' + b.sub) : (b.tipo === 'simulado' ? 'Simulado completo' : 'Discursiva / redação');
       const tec = b.protocolos && b.protocolos.length ? (' · ' + (b.protocolos[0].nome || b.protocolos[0].name || '')) : '';
       const t = b.key ? tmap.get(b.key) : null;
-      const tr = (b.tipo === 'questoes' && t && t.rec && t.rec.length)
-        ? '<div style="margin:6px 0 0 24px"><button type="button" class="f prim btn-caderno" data-key="'+esc(b.key)+'" data-min="'+((b.q||0)*15)+'" style="padding:4px 12px;font-size:12px">Abrir caderno de questões ('+t.rec.length+')</button></div>'
-          + '<details class="tr" style="margin:4px 0 0 24px"><summary>Ver lista individual ('+t.rec.length+')</summary><ol>' + t.rec.map(i => linkQ(cg, i)).join('') + '</ol></details>'
+      const tr = (b.tipo === 'questoes' && b.key && ((t && t.rec && t.rec.length) || (D.cloud && D.cloud.url)))
+        ? '<div style="margin:6px 0 0 24px"><button type="button" class="f prim btn-caderno" data-key="'+esc(b.key)+'" data-min="'+((b.q||0)*15)+'" style="padding:4px 12px;font-size:12px">Abrir caderno de questões'+(t && t.rec && t.rec.length ? ' ('+t.rec.length+')' : ' (extras)')+'</button></div>'
+          + (t && t.rec && t.rec.length ? '<details class="tr" style="margin:4px 0 0 24px"><summary>Ver lista individual ('+t.rec.length+')</summary><ol>' + t.rec.map(i => linkQ(cg, i)).join('') + '</ol></details>' : '')
         : ((b.tipo === 'teoria' || b.tipo === 'revisao') && b.key
           ? '<div style="margin:6px 0 0 24px"><button type="button" class="f btn-teoria" data-key="'+esc(b.key)+'" data-bid="'+esc(b.id)+'" style="padding:4px 12px;font-size:12px">Ler Teoria</button></div>'
           : '');
@@ -1925,6 +1960,7 @@ document.getElementById('gerado').textContent = D.gerado_em;
   const lerSessao = () => { try { return JSON.parse(localStorage.getItem(TOK_KEY) || 'null'); } catch(e) { return null; } };
   const gravarSessao = s => { sessao = s; try { if (s) localStorage.setItem(TOK_KEY, JSON.stringify(s)); else localStorage.removeItem(TOK_KEY); } catch(e) {} };
   async function api(path, opts, retry){
+    if (!sessao) sessao = lerSessao();
     const hd = Object.assign({'apikey': KEY, 'Content-Type': 'application/json'}, opts && opts.headers || {});
     if (sessao && sessao.access_token) hd['Authorization'] = 'Bearer ' + sessao.access_token;
     const r = await fetch(URL_BASE + path, Object.assign({}, opts, {headers: hd}));
@@ -2021,6 +2057,7 @@ document.getElementById('gerado').textContent = D.gerado_em;
     } catch(e) { st('Offline / erro ao sincronizar: ' + e.message); }
   }
   window.CLOUD_SYNC = {
+    fetch: (path, opts) => api(path, opts),
     agendar: P => { if (!sessao || !sessao.user) return; clearTimeout(timer); timer = setTimeout(() => enviar(P), 2000); },
     agora: () => enviar(ULT),
     marco: m => enviar(ULT, m),
@@ -2152,18 +2189,24 @@ window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ordenarFora, 
   document.getElementById('cad-fechar').addEventListener('click', fecharModal);
   modal.addEventListener('click', e => { if (e.target === modal) fecharModal(); });
 
-  async function assinarLote(paths){
+  async function sbJson(path, opts){
+    if (window.CLOUD_SYNC && window.CLOUD_SYNC.fetch) return window.CLOUD_SYNC.fetch(path, opts);
     const cfg = D.cloud || {};
     let sessao = null; try { sessao = JSON.parse(localStorage.getItem('pcto_cloud_session_v1') || 'null'); } catch(e) {}
-    if (!cfg.url || !cfg.key || !sessao || !sessao.access_token || !paths.length) return {};
+    if (!cfg.url || !cfg.key || !sessao || !sessao.access_token) throw new Error('Sessão ausente');
+    const base = cfg.url.replace(/\/+$/, '');
+    const hd = Object.assign({'apikey': cfg.key, 'Authorization': 'Bearer ' + sessao.access_token, 'Content-Type': 'application/json'}, opts && opts.headers || {});
+    const r = await fetch(base + path, Object.assign({}, opts, {headers: hd}));
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  }
+
+  async function assinarLote(paths){
+    const cfg = D.cloud || {};
+    if (!cfg.url || !paths.length) return {};
     const base = cfg.url.replace(/\/+$/, '');
     try {
-      const r = await fetch(base + '/storage/v1/object/sign/questoes', {
-        method: 'POST',
-        headers: {'apikey': cfg.key, 'Authorization': 'Bearer ' + sessao.access_token, 'Content-Type': 'application/json'},
-        body: JSON.stringify({expiresIn: 600, paths})
-      });
-      const arr = await r.json();
+      const arr = await sbJson('/storage/v1/object/sign/questoes', {method: 'POST', body: JSON.stringify({expiresIn: 600, paths})});
       if (Array.isArray(arr)) {
         const out = {};
         arr.forEach(x => { if (x.path && x.signedURL) out[x.path] = x.signedURL.startsWith('http') ? x.signedURL : (base + '/storage/v1' + (x.signedURL.startsWith('/') ? '' : '/') + x.signedURL); });
@@ -2174,18 +2217,12 @@ window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ordenarFora, 
   }
 
   async function buscarTextos(itens){
-    const cfg = D.cloud || {};
-    let sessao = null; try { sessao = JSON.parse(localStorage.getItem('pcto_cloud_session_v1') || 'null'); } catch(e) {}
-    if (!cfg.url || !cfg.key || !sessao || !sessao.access_token || !itens.length) return {};
-    const base = cfg.url.replace(/\/+$/, '');
     const pids = [...new Set(itens.map(x => x.pid).filter(Boolean))];
     const nums = [...new Set(itens.map(x => x.num))];
     if (!pids.length || !nums.length) return {};
     try {
       const q = '/rest/v1/questoes_texto?prova_id=in.(' + pids.map(encodeURIComponent).join(',') + ')&numero=in.(' + nums.join(',') + ')&select=prova_id,numero,enunciado,alternativas,justificativa,tem_imagem';
-      const r = await fetch(base + q, {headers: {'apikey': cfg.key, 'Authorization': 'Bearer ' + sessao.access_token}});
-      if (!r.ok) return {};
-      const rows = await r.json();
+      const rows = await sbJson(q);
       const out = {};
       if (Array.isArray(rows)) rows.forEach(x => { out[x.prova_id + '|' + x.numero] = x; });
       return out;
@@ -2193,15 +2230,10 @@ window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ordenarFora, 
   }
 
   async function buscarExtras(key){
-    const cfg = D.cloud || {};
-    let sessao = null; try { sessao = JSON.parse(localStorage.getItem('pcto_cloud_session_v1') || 'null'); } catch(e) {}
-    if (!cfg.url || !cfg.key || !sessao || !sessao.access_token || !key) return [];
-    const base = cfg.url.replace(/\/+$/, '');
+    if (!key) return [];
     try {
       const q = '/rest/v1/questoes_extras?chave=eq.' + encodeURIComponent(key) + '&select=aula_origem,numero,origem,enunciado,alternativas,gabarito,comentario&order=aula_origem.asc,numero.asc';
-      const r = await fetch(base + q, {headers: {'apikey': cfg.key, 'Authorization': 'Bearer ' + sessao.access_token}});
-      if (!r.ok) return [];
-      const rows = await r.json();
+      const rows = await sbJson(q);
       return Array.isArray(rows) ? rows : [];
     } catch(e) { return []; }
   }
@@ -2227,14 +2259,15 @@ window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ordenarFora, 
           optsHtml = '<div style="display:flex;gap:8px;flex-wrap:wrap">' + lets.map(L => rowOpt(i, L, '<span class="cad-letra">'+L+'</span>', '6px 14px')).join('') + '</div>';
         }
         corpo = '<div class="cad-enun">' + esc(tx.enunciado) + '</div>';
-        if (tx.tem_imagem && q.hasImg) {
-          corpo += '<div style="margin-top:4px"><button type="button" class="f btn-ver-q" data-pid="'+esc(q.pid)+'" data-num="'+q.num+'" data-gab="'+esc(q.gab)+'" data-tit="'+esc(q.pLabel+' · Q'+q.num)+'" style="padding:3px 10px;font-size:11px">📷 Ver recorte original (contém figura/tabela)</button></div>';
+        if (q.hasImg || tx.tem_imagem) {
+          corpo += '<div style="margin-top:4px"><button type="button" class="f btn-ver-q" data-pid="'+esc(q.pid)+'" data-num="'+q.num+'" data-gab="'+esc(q.gab)+'" data-tit="'+esc(q.pLabel+' · Q'+q.num)+'" data-pdf="'+esc(q.pdfUrl || '')+'" style="padding:3px 10px;font-size:11px">📷 Ver recorte original (contém figura/tabela)</button></div>';
         }
       } else {
         const u = urlsCache[q.objPath];
+        const fallbackHtml = '<div class="note" style="padding:10px;border:1px dashed var(--line);border-radius:8px">Imagem/texto indisponível no momento. '+(q.pdfUrl ? '<a href="'+esc(q.pdfUrl)+'" target="_blank" rel="noopener">Abrir PDF na página '+(q.pg || '')+'</a>' : 'Referência: '+esc(q.pLabel)+' Q'+q.num)+'</div>';
         corpo = u
-          ? '<img src="'+esc(u)+'" alt="Questão '+q.idx+'" loading="lazy" style="width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff">'
-          : '<div class="note" style="padding:10px;border:1px dashed var(--line);border-radius:8px">Texto ainda não enviado ao banco. '+(q.pdfUrl ? '<a href="'+esc(q.pdfUrl)+'" target="_blank" rel="noopener">Abrir PDF na página '+(q.pg || '')+'</a>' : 'Referência: '+esc(q.pLabel)+' Q'+q.num)+'</div>';
+          ? '<img class="cad-q-img" data-qi="'+i+'" src="'+esc(u)+'" alt="Questão '+q.idx+'" loading="lazy" style="width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff">'
+          : fallbackHtml;
         if (q.fmt === 'ce') {
           optsHtml = '<div style="display:flex;gap:10px;flex-wrap:wrap">' + rowOpt(i, 'C', '<span class="cad-letra">C</span><span>Certo</span>', '8px 16px') + rowOpt(i, 'E', '<span class="cad-letra">E</span><span>Errado</span>', '8px 16px') + '</div>';
         } else {
@@ -2250,20 +2283,33 @@ window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ordenarFora, 
     }).join('');
   }
 
+  lista.addEventListener('error', e => {
+    const img = e.target;
+    if (!img || !img.classList || !img.classList.contains('cad-q-img') || !atual) return;
+    const q = atual.itens[+img.dataset.qi];
+    if (!q) return;
+    const box = document.createElement('div');
+    box.className = 'note';
+    box.style.cssText = 'padding:10px;border:1px dashed var(--line);border-radius:8px';
+    box.innerHTML = 'Não foi possível carregar a imagem da questão. ' + (q.pdfUrl ? '<a href="'+esc(q.pdfUrl)+'" target="_blank" rel="noopener">Abrir PDF na página '+(q.pg || '')+'</a>' : 'Referência: '+esc(q.pLabel)+' Q'+q.num);
+    img.replaceWith(box);
+  }, true);
+
   document.addEventListener('click', async e => {
     const btn = e.target.closest('.btn-caderno');
     if (!btn || !ULT) return;
     const key = btn.dataset.key, t = ULT.tarefas.find(x => x.key === key);
-    if (!t || !t.rec || !t.rec.length) return;
     const cg = D.cargos[E.cargo], mins = +(btn.dataset.min || 0);
-    atual = {key, itens: t.rec.map((qi, idx) => {
+    const [discKey, subKey] = (key || '').split('|');
+    const recList = (t && Array.isArray(t.rec)) ? t.rec : [];
+    atual = {key, modoRefazer: false, itens: recList.map((qi, idx) => {
       const [pi, num, rec, pg, gab, hasImg] = cg.q[qi], p = cg.provas[pi], pid = p[3] || '', fmt = p[4] || 'mc5';
       const pt = p[2].find(x => num >= x[0] && num <= x[1]);
       const pdfUrl = pt ? pt[2] + (pg ? '#page=' + pg : '') : '';
       const objPath = pid + '/q' + String(num).padStart(3, '0') + '.png';
       return {idx: idx + 1, pid, fmt, pLabel: p[0], num, rec, pg, gab: String(gab || '').trim().toUpperCase(), hasImg: !!hasImg, pdfUrl, objPath, resp: ''};
     })};
-    tit.textContent = (cg.nomes[t.disc] || t.disc) + ' · ' + t.sub + ' (' + atual.itens.length + ' questões)';
+    tit.textContent = (cg.nomes[(t && t.disc) || discKey] || discKey) + ' · ' + ((t && t.sub) || subKey || key) + ' (' + atual.itens.length + ' questões)';
     resetTimer(mins);
     gabBox.hidden = true; gabBox.innerHTML = ''; placar.textContent = '';
     msg.textContent = 'Carregando questões do caderno...';
@@ -2292,7 +2338,12 @@ window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ordenarFora, 
           extraTx: {enunciado: ex.enunciado, alternativas: altsObj, justificativa: ex.comentario || ''}
         });
       });
-      tit.textContent = (cg.nomes[t.disc] || t.disc) + ' · ' + t.sub + ' (' + atual.itens.length + ' questões)';
+      tit.textContent = (cg.nomes[(t && t.disc) || discKey] || discKey) + ' · ' + ((t && t.sub) || subKey || key) + ' (' + atual.itens.length + ' questões)';
+    }
+    if (!atual.itens.length) {
+      msg.textContent = 'Nenhuma questão disponível ainda para este assunto.';
+      renderListaCaderno();
+      return;
     }
     const faltaTextoPaths = [...new Set(atual.itens.filter(x => !x.extraTx && !textosCache[x.pid + '|' + x.num] && x.hasImg).map(x => x.objPath))];
     urlsCache = await assinarLote(faltaTextoPaths);
@@ -2329,8 +2380,9 @@ window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ordenarFora, 
     const erradas = atual.itens.filter(q => q.resp && q.resp !== q.gab).map((q, idx) => Object.assign({}, q, {idx: idx + 1, resp: ''}));
     if (!erradas.length) return;
     atual.itens = erradas;
+    atual.modoRefazer = true;
     resetTimer(0);
-    msg.textContent = 'Modo revisão: refaça apenas as ' + erradas.length + ' questões que você errou.';
+    msg.textContent = 'Modo revisão: refaça apenas as ' + erradas.length + ' questões que você errou (seu % principal será preservado).';
     renderListaCaderno();
   });
 
@@ -2378,10 +2430,14 @@ window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ordenarFora, 
     if (resp > 0) {
       const pct = Math.round(acertos * 100 / resp);
       const ritmo = tempoRes > 0 ? ' · ' + fmtMMSS(tempoRes) + ' (' + Math.round(tempoRes / resp) + 's/questão)' : '';
-      E.acertos[atual.key] = pct;
-      placar.innerHTML = '<b>Resultado:</b> ' + acertos + '/' + resp + ' (' + pct + '%)' + ritmo + ' — salvo no seu Ranking e Planejador!';
-      render();
-      if (window.CLOUD_SYNC && window.CLOUD_SYNC.agora) window.CLOUD_SYNC.agora();
+      if (atual.modoRefazer) {
+        placar.innerHTML = '<b>Revisão dos erros:</b> ' + acertos + '/' + resp + ' (' + pct + '%)' + ritmo + ' — percentual principal preservado.';
+      } else {
+        E.acertos[atual.key] = pct;
+        placar.innerHTML = '<b>Resultado:</b> ' + acertos + '/' + resp + ' (' + pct + '%)' + ritmo + ' — salvo no seu Ranking e Planejador!';
+        render();
+        if (window.CLOUD_SYNC && window.CLOUD_SYNC.agora) window.CLOUD_SYNC.agora();
+      }
     } else {
       placar.textContent = 'Gabarito exibido! Marque ao menos uma resposta para registrar o seu % de acertos.';
     }
@@ -2404,6 +2460,7 @@ window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ordenarFora, 
     if (!b) return;
     const cfg = D.cloud || {};
     let sessao = null; try { sessao = JSON.parse(localStorage.getItem('pcto_cloud_session_v1') || 'null'); } catch(err) {}
+    const pdfFallback = b.dataset.pdf || '';
     tit.textContent = b.dataset.tit || '';
     gabAtual = b.dataset.gab || '';
     gabEl.hidden = true; gabEl.textContent = '';
@@ -2417,19 +2474,25 @@ window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ordenarFora, 
     try {
       const base = cfg.url.replace(/\/+$/, '');
       const obj = b.dataset.pid + '/q' + String(b.dataset.num).padStart(3, '0') + '.png';
-      const r = await fetch(base + '/storage/v1/object/sign/questoes/' + obj, {
-        method: 'POST',
-        headers: {'apikey': cfg.key, 'Authorization': 'Bearer ' + sessao.access_token, 'Content-Type': 'application/json'},
-        body: JSON.stringify({expiresIn: 300})
-      });
-      const j = await r.json();
-      if (!r.ok || !j.signedURL) throw new Error((j && (j.message || j.error)) || ('HTTP ' + r.status));
+      let j = null;
+      if (window.CLOUD_SYNC && window.CLOUD_SYNC.fetch) {
+        j = await window.CLOUD_SYNC.fetch('/storage/v1/object/sign/questoes/' + obj, {method: 'POST', body: JSON.stringify({expiresIn: 300})});
+      } else {
+        const r = await fetch(base + '/storage/v1/object/sign/questoes/' + obj, {
+          method: 'POST',
+          headers: {'apikey': cfg.key, 'Authorization': 'Bearer ' + sessao.access_token, 'Content-Type': 'application/json'},
+          body: JSON.stringify({expiresIn: 300})
+        });
+        j = await r.json();
+        if (!r.ok) throw new Error((j && (j.message || j.error)) || ('HTTP ' + r.status));
+      }
+      if (!j || !j.signedURL) throw new Error('URL assinada indisponível');
       const fullUrl = j.signedURL.startsWith('http') ? j.signedURL : (base + '/storage/v1' + (j.signedURL.startsWith('/') ? '' : '/') + j.signedURL);
       img.onload = () => { msg.textContent = ''; img.hidden = false; };
-      img.onerror = () => { msg.textContent = 'Imagem ainda não enviada ao bucket privado ("' + obj + '").'; };
+      img.onerror = () => { msg.innerHTML = 'Imagem ainda não enviada ao bucket privado ("' + esc(obj) + '").' + (pdfFallback ? ' <a href="'+esc(pdfFallback)+'" target="_blank" rel="noopener">Abrir PDF original</a>' : ''); };
       img.src = fullUrl;
     } catch(err) {
-      msg.textContent = 'Não foi possível carregar a imagem: ' + err.message;
+      msg.innerHTML = 'Não foi possível carregar a imagem: ' + esc(err.message) + (pdfFallback ? ' <a href="'+esc(pdfFallback)+'" target="_blank" rel="noopener">Abrir PDF original</a>' : '');
     }
   });
 })();
@@ -2440,23 +2503,96 @@ window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ordenarFora, 
   if (!modal) return;
   const tit = document.getElementById('teo-tit'), msg = document.getElementById('teo-msg');
   const tabs = document.getElementById('teo-tabs'), body = document.getElementById('teo-body');
-  const tools = document.getElementById('teo-tools');
+  const scrollBox = document.getElementById('teo-scroll'), tools = document.getElementById('teo-tools');
   const info = document.getElementById('teo-rodape-info'), btnConcluir = document.getElementById('teo-concluir');
   const cache = {};
-  let atualKey = '', atualBid = '', atualAulaId = '', fontPx = 15.5, modoTeo = 'tudo';
-  const fechar = () => { modal.hidden = true; body.innerHTML = ''; };
+  let atualKey = '', atualBid = '', atualAulaId = '', fontPx = 15.5, modoTeo = 'tudo', lastRange = null;
+  const fechar = () => { modal.hidden = true; body.innerHTML = ''; lastRange = null; };
   document.getElementById('teo-fechar').addEventListener('click', fechar);
   modal.addEventListener('click', e => { if (e.target === modal) fechar(); });
 
+  const salvarGrifos = () => {
+    salvar();
+    if (window.CLOUD_SYNC && window.CLOUD_SYNC.agendar) window.CLOUD_SYNC.agendar(ULT);
+  };
+
+  document.addEventListener('selectionchange', () => {
+    if (modal.hidden) return;
+    const sel = window.getSelection();
+    if (sel && sel.rangeCount && !sel.isCollapsed && body.contains(sel.anchorNode) && body.contains(sel.focusNode)) {
+      lastRange = sel.getRangeAt(0).cloneRange();
+    }
+  });
+
+  function mapearTexto(rootEl){
+    const w = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT);
+    const segs = [];
+    let full = '', n;
+    while ((n = w.nextNode())) {
+      const v = n.nodeValue || '';
+      if (!v) continue;
+      segs.push({node: n, start: full.length, end: full.length + v.length});
+      full += v;
+    }
+    return {segs, full};
+  }
+
+  function envolverIntervalo(startOff, endOff, cor, hid){
+    const {segs} = mapearTexto(body);
+    const alvos = [];
+    for (const s of segs) {
+      if (s.end <= startOff || s.start >= endOff) continue;
+      if (s.node.parentElement && s.node.parentElement.closest('mark[class^="teo-hl-"]')) continue;
+      const a = Math.max(0, startOff - s.start);
+      const b = Math.min(s.node.nodeValue.length, endOff - s.start);
+      if (a < b && s.node.nodeValue.slice(a, b).trim().length) alvos.push({node: s.node, a, b});
+    }
+    alvos.forEach(({node, a, b}) => {
+      let target = node;
+      if (a > 0) { target = target.splitText(a); b -= a; }
+      if (b < target.nodeValue.length) target.splitText(b);
+      const mk = document.createElement('mark');
+      mk.className = 'teo-hl-' + (cor || 'y');
+      if (hid) mk.dataset.hid = hid;
+      target.parentNode.insertBefore(mk, target);
+      mk.appendChild(target);
+    });
+  }
+
   function aplicarFiltroTeo(){
-    Array.from(body.children).forEach(el => {
-      if (modoTeo === 'tudo') { el.hidden = false; return; }
-      if (modoTeo === 'lei') {
+    const els = Array.from(body.children);
+    if (modoTeo === 'tudo') {
+      els.forEach(el => { el.hidden = false; });
+      if (msg.dataset.emptyGrifos === '1') { msg.textContent = ''; delete msg.dataset.emptyGrifos; }
+      return;
+    }
+    if (modoTeo === 'lei') {
+      if (msg.dataset.emptyGrifos === '1') { msg.textContent = ''; delete msg.dataset.emptyGrifos; }
+      els.forEach(el => {
         el.hidden = !(el.classList.contains('teo-lei') || el.classList.contains('teo-destaque') || el.tagName === 'H3');
-      } else if (modoTeo === 'grifos') {
-        el.hidden = !(el.querySelector('mark[class^="teo-hl-"]') || el.tagName === 'H3');
+      });
+      return;
+    }
+    let visCount = 0;
+    let lastH3 = null, h3HasChild = false;
+    els.forEach(el => {
+      if (el.tagName === 'H3') {
+        if (lastH3) lastH3.hidden = !h3HasChild;
+        lastH3 = el; h3HasChild = false;
+        el.hidden = true;
+      } else {
+        const hasMk = !!el.querySelector('mark[class^="teo-hl-"]');
+        el.hidden = !hasMk;
+        if (hasMk) { h3HasChild = true; visCount++; }
       }
     });
+    if (lastH3) lastH3.hidden = !h3HasChild;
+    if (!visCount) {
+      msg.textContent = 'Você ainda não tem grifos nesta aula. Selecione um trecho no modo "Tudo" e escolha uma cor.';
+      msg.dataset.emptyGrifos = '1';
+    } else if (msg.dataset.emptyGrifos === '1') {
+      msg.textContent = ''; delete msg.dataset.emptyGrifos;
+    }
   }
 
   function aplicarGrifosSalvos(){
@@ -2465,20 +2601,16 @@ window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ordenarFora, 
     if (!Array.isArray(arr) || !arr.length) return;
     arr.forEach(item => {
       if (!item || !item.t) return;
-      const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
-      let node;
-      while ((node = walker.nextNode())) {
-        const idx = node.nodeValue.indexOf(item.t);
-        if (idx !== -1 && (!node.parentElement || !node.parentElement.closest('mark'))) {
-          const r = document.createRange();
-          r.setStart(node, idx);
-          r.setEnd(node, idx + item.t.length);
-          const mk = document.createElement('mark');
-          mk.className = 'teo-hl-' + (item.c || 'y');
-          try { r.surroundContents(mk); } catch(_) {}
-          break;
-        }
+      const {full} = mapearTexto(body);
+      let bestIdx = -1, bestScore = -1, pos = 0;
+      while ((pos = full.indexOf(item.t, pos)) !== -1) {
+        let score = 0;
+        if (item.pre && full.slice(Math.max(0, pos - item.pre.length), pos) === item.pre) score += 2;
+        if (item.suf && full.slice(pos + item.t.length, pos + item.t.length + item.suf.length) === item.suf) score += 2;
+        if (score > bestScore) { bestScore = score; bestIdx = pos; if (score === 4) break; }
+        pos += item.t.length;
       }
+      if (bestIdx !== -1) envolverIntervalo(bestIdx, bestIdx + item.t.length, item.c || 'y', item.id || '');
     });
   }
 
@@ -2486,6 +2618,8 @@ window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ordenarFora, 
     const a = aulas[idx];
     if (!a) return;
     atualAulaId = a.aula_origem || ('part_' + idx);
+    lastRange = null;
+    msg.textContent = ''; delete msg.dataset.emptyGrifos;
     body.innerHTML = a.conteudo_html || '<div class="note">Conteúdo vazio.</div>';
     aplicarGrifosSalvos();
     aplicarFiltroTeo();
@@ -2494,42 +2628,99 @@ window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ordenarFora, 
     if (tabs) {
       tabs.querySelectorAll('button').forEach((b, i) => b.classList.toggle('prim', i === idx));
     }
+    if (scrollBox) scrollBox.scrollTop = 0;
   }
+
+  body.addEventListener('click', e => {
+    const mk = e.target.closest('mark[class^="teo-hl-"]');
+    if (!mk) return;
+    const hid = mk.dataset.hid || '', txtMk = mk.textContent;
+    msg.innerHTML = 'Grifo selecionado: '
+      + '<button type="button" class="f teo-mk-cor" data-c="y" style="padding:2px 8px;font-size:11px;background:rgba(250,204,21,.32)">Amarelo</button> '
+      + '<button type="button" class="f teo-mk-cor" data-c="g" style="padding:2px 8px;font-size:11px;background:rgba(45,212,191,.24)">Verde</button> '
+      + '<button type="button" class="f teo-mk-cor" data-c="p" style="padding:2px 8px;font-size:11px;background:rgba(244,114,182,.24)">Rosa</button> '
+      + '<button type="button" class="f teo-mk-rem" style="padding:2px 8px;font-size:11px">🗑 Remover</button> '
+      + '<button type="button" class="f teo-mk-canc" style="padding:2px 8px;font-size:11px">Fechar</button>';
+    const gk = atualKey + '|' + atualAulaId;
+    const alvos = hid ? Array.from(body.querySelectorAll('mark[data-hid="' + CSS.escape(hid) + '"]')) : [mk];
+    msg.querySelectorAll('.teo-mk-cor').forEach(b => b.addEventListener('click', () => {
+      const nc = b.dataset.c || 'y';
+      alvos.forEach(m => { m.className = 'teo-hl-' + nc; });
+      if (E.grifos && Array.isArray(E.grifos[gk])) {
+        const it = E.grifos[gk].find(x => (hid && x.id === hid) || x.t === txtMk);
+        if (it) it.c = nc;
+        salvarGrifos();
+      }
+      msg.textContent = '';
+    }));
+    msg.querySelector('.teo-mk-rem').addEventListener('click', () => {
+      alvos.forEach(m => m.replaceWith(document.createTextNode(m.textContent)));
+      body.normalize();
+      if (E.grifos && Array.isArray(E.grifos[gk])) {
+        E.grifos[gk] = E.grifos[gk].filter(x => !((hid && x.id === hid) || (!hid && x.t === txtMk)));
+        if (!E.grifos[gk].length) delete E.grifos[gk];
+        salvarGrifos();
+      }
+      msg.textContent = '';
+      if (modoTeo === 'grifos') aplicarFiltroTeo();
+    });
+    msg.querySelector('.teo-mk-canc').addEventListener('click', () => { msg.textContent = ''; });
+  });
 
   if (tools) {
     tools.addEventListener('click', e => {
       const hb = e.target.closest('.teo-hl-btn');
       if (hb) {
         const sel = window.getSelection();
-        const txt = sel ? sel.toString().trim() : '';
-        if (!txt || txt.length < 3 || !sel.rangeCount || !body.contains(sel.anchorNode)) {
+        let range = (sel && sel.rangeCount && !sel.isCollapsed && body.contains(sel.anchorNode) && body.contains(sel.focusNode)) ? sel.getRangeAt(0) : lastRange;
+        if (!range || range.collapsed || !body.contains(range.startContainer) || !body.contains(range.endContainer)) {
           msg.textContent = 'Selecione um trecho dentro do texto da teoria antes de escolher a cor.';
           return;
         }
-        msg.textContent = '';
-        const cor = hb.dataset.hl || 'y';
-        const mk = document.createElement('mark');
-        mk.className = 'teo-hl-' + cor;
-        try {
-          sel.getRangeAt(0).surroundContents(mk);
-          sel.removeAllRanges();
-          if (!E.grifos) E.grifos = {};
-          const gk = atualKey + '|' + atualAulaId;
-          if (!Array.isArray(E.grifos[gk])) E.grifos[gk] = [];
-          E.grifos[gk].push({t: txt, c: cor});
-          salvarEstado();
-          if (window.CLOUD_SYNC && window.CLOUD_SYNC.agora) window.CLOUD_SYNC.agora();
-        } catch(_) {
-          msg.textContent = 'Selecione um trecho dentro de um mesmo parágrafo para grifar.';
+        const txt = range.toString().trim();
+        if (!txt || txt.length < 3) {
+          msg.textContent = 'Selecione um trecho maior (mín. 3 caracteres) para grifar.';
+          return;
         }
+        const {segs, full} = mapearTexto(body);
+        const findOffset = (container, offset) => {
+          if (container.nodeType === 3) {
+            const seg = segs.find(s => s.node === container);
+            return seg ? seg.start + offset : -1;
+          }
+          const pre = document.createRange();
+          pre.selectNodeContents(body);
+          pre.setEnd(container, offset);
+          return pre.toString().length;
+        };
+        const rawStart = findOffset(range.startContainer, range.startOffset);
+        const rawEnd = findOffset(range.endContainer, range.endOffset);
+        if (rawStart < 0 || rawEnd <= rawStart) {
+          msg.textContent = 'Não foi possível localizar o trecho selecionado.';
+          return;
+        }
+        const cor = hb.dataset.hl || 'y';
+        const hid = 'g_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+        const pre = full.slice(Math.max(0, rawStart - 24), rawStart);
+        const suf = full.slice(rawEnd, rawEnd + 24);
+        envolverIntervalo(rawStart, rawEnd, cor, hid);
+        if (sel) sel.removeAllRanges();
+        lastRange = null;
+        msg.textContent = ''; delete msg.dataset.emptyGrifos;
+        if (!E.grifos) E.grifos = {};
+        const gk = atualKey + '|' + atualAulaId;
+        if (!Array.isArray(E.grifos[gk])) E.grifos[gk] = [];
+        E.grifos[gk].push({id: hid, t: full.slice(rawStart, rawEnd), pre, suf, c: cor});
+        salvarGrifos();
       }
     });
     const limp = document.getElementById('teo-hl-limpar');
     if (limp) limp.addEventListener('click', () => {
       if (E.grifos) delete E.grifos[atualKey + '|' + atualAulaId];
       body.querySelectorAll('mark[class^="teo-hl-"]').forEach(m => m.replaceWith(document.createTextNode(m.textContent)));
-      salvarEstado();
-      if (window.CLOUD_SYNC && window.CLOUD_SYNC.agora) window.CLOUD_SYNC.agora();
+      body.normalize();
+      salvarGrifos();
+      if (modoTeo === 'grifos') aplicarFiltroTeo();
     });
     tools.querySelectorAll('.teo-modo').forEach(b => b.addEventListener('click', () => {
       modoTeo = b.dataset.tm || 'tudo';
@@ -2551,7 +2742,7 @@ window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ordenarFora, 
     tabs.hidden = true; tabs.innerHTML = '';
     if (tools) tools.hidden = true;
     body.innerHTML = ''; info.textContent = '';
-    msg.textContent = 'Carregando material de estudo...';
+    msg.textContent = 'Carregando material de estudo...'; delete msg.dataset.emptyGrifos;
     btnConcluir.hidden = !atualBid;
     modal.hidden = false;
 
@@ -2563,11 +2754,16 @@ window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ordenarFora, 
         return;
       }
       try {
-        const base = cfg.url.replace(/\/+$/, '');
         const q = '/rest/v1/materiais_conteudo?chave=eq.' + encodeURIComponent(atualKey) + '&select=titulo,aula_origem,conteudo_html,n_paginas&order=aula_origem.asc';
-        const r = await fetch(base + q, {headers: {'apikey': cfg.key, 'Authorization': 'Bearer ' + sessao.access_token}});
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        const rows = await r.json();
+        let rows = null;
+        if (window.CLOUD_SYNC && window.CLOUD_SYNC.fetch) {
+          rows = await window.CLOUD_SYNC.fetch(q);
+        } else {
+          const base = cfg.url.replace(/\/+$/, '');
+          const r = await fetch(base + q, {headers: {'apikey': cfg.key, 'Authorization': 'Bearer ' + sessao.access_token}});
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          rows = await r.json();
+        }
         cache[atualKey] = Array.isArray(rows) ? rows : [];
       } catch(err) {
         msg.textContent = 'Não foi possível carregar a teoria: ' + err.message;
@@ -2620,10 +2816,12 @@ window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ordenarFora, 
       if (rk) rk.open = true;
     }
     if (v === 'checklist') {
-      const ckBtn = document.querySelector('#vis-root .v-tabs button[data-tab="checklist"], #vis-root .v-tabs button:nth-child(3)');
+      if (VISTA !== 'visual') { VISTA = 'visual'; render(); }
+      const ckBtn = document.querySelector('#vis-root #tb-check, #vis-root .v-tabs button[data-v="check"]');
       if (ckBtn) ckBtn.click();
     } else if (v === 'calendario') {
-      const resBtn = document.querySelector('#vis-root .v-tabs button[data-tab="resumo"], #vis-root .v-tabs button:first-child');
+      if (VISTA !== 'visual') { VISTA = 'visual'; render(); }
+      const resBtn = document.querySelector('#vis-root #tb-resumo, #vis-root .v-tabs button[data-v="resumo"]');
       if (resBtn) resBtn.click();
     }
     side.classList.remove('open');

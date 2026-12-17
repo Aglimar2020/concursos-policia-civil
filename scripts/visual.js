@@ -219,21 +219,23 @@ function render(root, V, hk){
       + '<div class="l-x tx">' + (b.k ? '<b>' + esc(b.s) + '</b> <span class="disc-tag" style="--dc:' + corD(b.c) + '"><i class="disc-dot"></i>' + esc(nomeD(b.c)) + '</span>' : esc(b.r)) + (b.a ? ' <span class="note">(+' + b.a + ' d)</span>' : '') + metodo + treinar + '</div>'
       + '<span class="l-n">' + (b.k ? '<span class="nuc n' + b.u + '">' + NUCT(b.u) + '</span>' : '') + '</span><span class="l-h num note">' + fh(b.q) + '</span></div>';
   }
-  function vCrono(){
+  function vCronoList(){
     const q = S.busca.trim().toLowerCase();
     const L = B.filter(b => okD(b) && (!S.tipo || b.t === S.tipo) && (!S.nuc || (b.k && b.u === +S.nuc)) && (S.sem === '' || semDe(b.d) === +S.sem) && (!S.pend || !fe(b.id)) && (!S.atr || atrasado(b)) && (!q || ((b.s || b.r || '') + ' ' + nomeD(b.c)).toLowerCase().includes(q)));
+    const grupos = {}; L.forEach(b => { (grupos[semDe(b.d)] = grupos[semDe(b.d)] || []).push(b); });
+    const ks = Object.keys(grupos).map(Number).sort((a, b) => a - b);
+    cont(L.length, B.length, 'blocos');
+    return ks.length ? ks.map(w => { const bs = grupos[w], fq = sum(bs.filter(b => fe(b.id)), b => b.q), tq = sum(bs, b => b.q), ws = semanas[w];
+      return '<details class="vsem"' + (S.sem !== '' || w === semHoje || ks.length === 1 ? ' open' : '') + '><summary>Semana ' + (w + 1) + ' <span class="note">' + dd(ws[0].d) + ' a ' + dd(ws[ws.length - 1].d) + ' · ' + fh(tq) + ' · ' + bs.length + ' blocos</span><span class="barra" role="img" aria-label="' + pct(fq, tq) + '% feito"><i class="f" style="width:' + pct(fq, tq) + '%"></i></span></summary>' + bs.map(linha).join('') + '</details>'; }).join('') : '<div class="note">Nenhum bloco com estes filtros.</div>';
+  }
+  function vCrono(){
     const opt = (v, t, cur) => '<option value="' + v + '"' + (String(cur) === String(v) ? ' selected' : '') + '>' + t + '</option>';
-    let h = '<div class="v-box"><div class="v-barra" style="border:0;padding:0"><label>Tipo <select id="f-tipo">' + opt('', 'todos', S.tipo) + CORT.map(t => opt(t, TIPO[t], S.tipo)).join('') + '</select></label>'
+    return '<div class="v-box"><div id="v-crono-hdr" class="v-barra" style="border:0;padding:0"><label>Tipo <select id="f-tipo">' + opt('', 'todos', S.tipo) + CORT.map(t => opt(t, TIPO[t], S.tipo)).join('') + '</select></label>'
       + '<label>Semana <select id="f-sem">' + opt('', 'todas', S.sem) + semanas.map((ws, w) => opt(w, (w + 1) + ' (' + dd(ws[0].d) + ')', S.sem)).join('') + '</select></label>'
       + '<label>Núcleo <select id="f-nuc">' + opt('', 'todos', S.nuc) + [1, 2, 3, 4].map(n => opt(n, NUCT(n), S.nuc)).join('') + '</select></label>'
       + '<input id="f-busca" type="search" placeholder="Buscar assunto" aria-label="Buscar assunto" value="' + esc(S.busca) + '">'
-      + '<label><input type="checkbox" id="f-pend"' + (S.pend ? ' checked' : '') + '> só pendentes</label><label><input type="checkbox" id="f-atr"' + (S.atr ? ' checked' : '') + '> só atrasados</label></div>';
-    const grupos = {}; L.forEach(b => { (grupos[semDe(b.d)] = grupos[semDe(b.d)] || []).push(b); });
-    const ks = Object.keys(grupos).map(Number).sort((a, b) => a - b);
-    h += ks.length ? ks.map(w => { const bs = grupos[w], fq = sum(bs.filter(b => fe(b.id)), b => b.q), tq = sum(bs, b => b.q), ws = semanas[w];
-      return '<details class="vsem"' + (S.sem !== '' || w === semHoje || ks.length === 1 ? ' open' : '') + '><summary>Semana ' + (w + 1) + ' <span class="note">' + dd(ws[0].d) + ' a ' + dd(ws[ws.length - 1].d) + ' · ' + fh(tq) + ' · ' + bs.length + ' blocos</span><span class="barra" role="img" aria-label="' + pct(fq, tq) + '% feito"><i class="f" style="width:' + pct(fq, tq) + '%"></i></span></summary>' + bs.map(linha).join('') + '</details>'; }).join('') : '<div class="note">Nenhum bloco com estes filtros.</div>';
-    cont(L.length, B.length, 'blocos');
-    return h + '</div>';
+      + '<label><input type="checkbox" id="f-pend"' + (S.pend ? ' checked' : '') + '> só pendentes</label><label><input type="checkbox" id="f-atr"' + (S.atr ? ' checked' : '') + '> só atrasados</label></div>'
+      + vCronoList() + '</div>';
   }
 
   function vProtocolos(){
@@ -253,17 +255,11 @@ function render(root, V, hk){
   }
 
   // ---------- checklist ----------
-  function vCheck(){
-    const opt = (v, t, cur) => '<option value="' + v + '"' + (String(cur) === String(v) ? ' selected' : '') + '>' + t + '</option>';
+  function vCheckList(){
     const fases = [['teoria', 'T', undefined, 'Teoria'], ['questoes', 'Q', undefined, 'Questões']].concat((V.revDias || [1, 7, 30]).map((d, k) => ['revisao', '+' + d, k + 1, 'Revisão +' + d + ' dias']));
     const ph = (key, f) => B.filter(b => b.k === key && b.t === f[0] && (f[2] === undefined || b.n === f[2]));
     const ckD = S.ckDisc || S.disc || '', ckQ = (S.ckBusca || '').trim().toLowerCase();
-    let n = 0, h = '<div class="v-box"><div><h3>Checklist por assunto</h3><div class="note">Cada botão marca todos os blocos daquela fase. Campo de acerto: abaixo de ' + V.limite + '% fica em alerta' + (hk.acertoReplana ? ' e o planejador dá mais horas ao assunto.' : '.') + '</div></div>'
-      + '<div class="v-barra" style="border:0;padding:0"><label>Disciplina <select id="ck-disc">' + opt('', 'todas', ckD) + V.discs.map(d => opt(d.c, esc(d.n), ckD)).join('') + '</select></label>'
-      + '<label>Núcleo <select id="ck-nuc">' + opt('', 'todos', S.ckNuc) + [1, 2, 3, 4].map(k => opt(k, NUCT(k), S.ckNuc)).join('') + '</select></label>'
-      + '<input id="ck-busca" type="search" placeholder="Buscar assunto" aria-label="Buscar assunto no checklist" value="' + esc(S.ckBusca) + '">'
-      + '<button type="button" class="v-btn" data-act="ck-exp">Expandir todas</button>'
-      + '<button type="button" class="v-btn" data-act="ck-rec">Recolher todas</button></div>';
+    let n = 0, h = '';
     V.discs.filter(d => !ckD || d.c === ckD).forEach((d, idxD) => {
       const ts = V.tarefas.filter(t => t.c === d.c && (!S.ckNuc || t.u === +S.ckNuc) && (!ckQ || t.s.toLowerCase().includes(ckQ)));
       if (!ts.length) return;
@@ -289,7 +285,18 @@ function render(root, V, hk){
         + '</details>';
     }
     cont(n, V.tarefas.length, 'assuntos');
-    return h + '</div>';
+    return h;
+  }
+  function vCheck(){
+    const opt = (v, t, cur) => '<option value="' + v + '"' + (String(cur) === String(v) ? ' selected' : '') + '>' + t + '</option>';
+    const ckD = S.ckDisc || S.disc || '';
+    return '<div class="v-box"><div><h3>Checklist por assunto</h3><div class="note">Cada botão marca todos os blocos daquela fase. Campo de acerto: abaixo de ' + V.limite + '% fica em alerta' + (hk.acertoReplana ? ' e o planejador dá mais horas ao assunto.' : '.') + '</div></div>'
+      + '<div id="v-check-hdr" class="v-barra" style="border:0;padding:0"><label>Disciplina <select id="ck-disc">' + opt('', 'todas', ckD) + V.discs.map(d => opt(d.c, esc(d.n), ckD)).join('') + '</select></label>'
+      + '<label>Núcleo <select id="ck-nuc">' + opt('', 'todos', S.ckNuc) + [1, 2, 3, 4].map(k => opt(k, NUCT(k), S.ckNuc)).join('') + '</select></label>'
+      + '<input id="ck-busca" type="search" placeholder="Buscar assunto" aria-label="Buscar assunto no checklist" value="' + esc(S.ckBusca) + '">'
+      + '<button type="button" class="v-btn" data-act="ck-exp">Expandir todas</button>'
+      + '<button type="button" class="v-btn" data-act="ck-rec">Recolher todas</button></div>'
+      + vCheckList() + '</div>';
   }
 
   function corpo(){
@@ -327,7 +334,16 @@ function render(root, V, hk){
     if (id === 'f-disc') { S.disc = t.value; corpo(); } else if (id === 'f-tipo') { S.tipo = t.value; corpo(); } else if (id === 'f-sem') { S.sem = t.value; corpo(); } else if (id === 'f-nuc') { S.nuc = t.value; corpo(); } else if (id === 'cal-sem') { S.calSem = t.value; corpo(); } else if (id === 'cal-tipo') { S.calTipo = t.value; corpo(); } else if (id === 'ck-disc') { S.ckDisc = t.value; S.ckExp = null; corpo(); } else if (id === 'ck-nuc') { S.ckNuc = t.value; S.ckExp = null; corpo(); }
     else if (id === 'f-pend') { S.pend = t.checked; corpo(); } else if (id === 'f-atr') { S.atr = t.checked; corpo(); }
   });
-  ouve('input', e => { if (e.target.id === 'f-busca') { S.busca = e.target.value; corpo(); } else if (e.target.id === 'ck-busca') { S.ckBusca = e.target.value; S.ckExp = null; corpo(); } });
+  const atualizarApos = (hdrId, html) => {
+    const hdr = root.querySelector('#' + hdrId);
+    if (!hdr) { corpo(); return; }
+    while (hdr.nextSibling) hdr.nextSibling.remove();
+    hdr.insertAdjacentHTML('afterend', html);
+  };
+  ouve('input', e => {
+    if (e.target.id === 'f-busca') { S.busca = e.target.value; atualizarApos('v-crono-hdr', vCronoList()); }
+    else if (e.target.id === 'ck-busca') { S.ckBusca = e.target.value; S.ckExp = null; atualizarApos('v-check-hdr', vCheckList()); }
+  });
   const mostra = (e) => { const t = e.target.closest && e.target.closest('[data-tip]'); if (!t) { tip.hidden = true; return; } tip.textContent = t.dataset.tip; tip.hidden = false;
     const r = t.getBoundingClientRect(), x = e.clientX || (r.left + r.width / 2), y = e.clientY || r.top; tip.style.left = Math.max(4, Math.min(innerWidth - tip.offsetWidth - 4, x + 12)) + 'px'; tip.style.top = Math.max(4, Math.min(innerHeight - tip.offsetHeight - 4, y + 14)) + 'px'; };
   ouve('pointermove', mostra); ouve('pointerleave', () => { tip.hidden = true; }); ouve('focusin', mostra); ouve('focusout', () => { tip.hidden = true; });
