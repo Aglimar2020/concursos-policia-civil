@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "gerado_em": "2026-11-12",
+  "gerado_em": "2026-12-18",
   "params": {
    "REC": {
     "2026": 1.0,
@@ -2831,6 +2831,133 @@
      "ressalva": "Ética no Serviço Público: sem presença Cebraspe do cargo em 2025–2026. Aguardando o edital do PC-TO."
     }
    ]
+  },
+  {
+   "id": "CEBRASPE_PCTO26",
+   "nome": "PC-TO 2026 Delegado — Edital Oficial (100 questões)",
+   "banca": "Cebraspe",
+   "tipo": "estrutura_de_edital",
+   "total": 100,
+   "tipo_itens": "disciplinas",
+   "completo": true,
+   "confianca": "alta",
+   "resumo_confianca": "Edital nº 1/2026 (17/12/2026): 100 questões objetivas (múltipla escolha A–E), prova em 18/04/2027. Direito Penal + Legislação Complementar (25 questões no edital) dividido em DP (13) e LPE (12) para manter os subtemas de leis especiais no Planejador.",
+   "itens": [
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 15,
+     "esp100": 15.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 13,
+     "esp100": 13.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 12,
+     "esp100": 12.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DC",
+     "nome": "Direito Constitucional",
+     "esp": 8,
+     "esp100": 8.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "DA",
+     "nome": "Direito Administrativo",
+     "esp": 8,
+     "esp100": 8.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LP",
+     "nome": "Língua Portuguesa",
+     "esp": 8,
+     "esp100": 8.0,
+     "faixa": "A"
+    },
+    {
+     "codigo": "CRIM",
+     "nome": "Criminologia",
+     "esp": 5,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DCIV",
+     "nome": "Direito Civil e do Consumidor",
+     "esp": 5,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "INF",
+     "nome": "Informática e Tecnologia",
+     "esp": 5,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "REG",
+     "nome": "Conhecimentos Regionais",
+     "esp": 4,
+     "esp100": 4.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DEMP",
+     "nome": "Direito Empresarial",
+     "esp": 4,
+     "esp100": 4.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DFT",
+     "nome": "Direito Financeiro e Tributário",
+     "esp": 4,
+     "esp100": 4.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "ML",
+     "nome": "Medicina Legal e Ciências Forenses",
+     "esp": 3,
+     "esp100": 3.0,
+     "faixa": "C"
+    },
+    {
+     "codigo": "DAMB",
+     "nome": "Direito Ambiental",
+     "esp": 3,
+     "esp100": 3.0,
+     "faixa": "C"
+    },
+    {
+     "codigo": "LI",
+     "nome": "Legislação Institucional",
+     "esp": 3,
+     "esp100": 3.0,
+     "faixa": "C"
+    }
+   ],
+   "fontes": [
+    "https://cdn.cebraspe.org.br/concursos/PC_TO_26_DELEGADO/arquivos/20F85C2861FDA6790000B75AB78FB5EB2F52852F2C4A79DD9485CB5CF670254D.pdf",
+    "http://www.cebraspe.org.br/concursos/pc_to_26_delegado",
+    "https://cdn.cebraspe.org.br/concursos/PC_TO_26_DELEGADO/arquivos/20F85C2861FDA6790000B75AB78FB5EB2F52852F2C4A79DD9485CB5CF670254D.pdf"
+   ],
+   "ressalvas": [
+    "Datas sujeitas a alteração por edital (nota do cronograma). Perito Oficial Criminal: edital não conferido nesta rodada.",
+    "DP (13) + LPE (12) = 25 questões de Direito Penal e Legislação Complementar previstas no edital oficial."
+   ]
   }
  ],
  "locais": [
@@ -3073,17 +3200,17 @@
    ]
   },
   {
-   "id": "PCTO26",
+   "id": "PCTO26_DEL",
    "uf": "TO",
    "orgao": "PC-TO",
    "ano": 2026,
-   "banca": null,
-   "status": "autorizado",
-   "edital_confirmado": false,
+   "banca": "Cebraspe",
+   "status": "edital_publicado",
+   "edital_confirmado": true,
    "caderno": "nao_aplicada",
-   "prova": null,
+   "prova": "2027-04-18",
    "ressalvas": [
-    "Banca não definida: os radares trabalham com cenários de banca, não com previsão única."
+    "Datas sujeitas a alteração por edital (nota do cronograma). Perito Oficial Criminal: edital não conferido nesta rodada."
    ]
   },
   {

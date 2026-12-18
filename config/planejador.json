@@ -12,7 +12,15 @@
  "_horas": "segunda a domingo; editável na página",
  "hora_inicio_padrao": "19:00",
  "data_prova_padrao_dias": 100,
- "_data_prova": "sem data oficial do PC-TO: a página propõe hoje + 100 dias, marcada como hipótese e trocável",
+ "data_prova_oficial": {
+  "delegado": "2027-04-18",
+  "oi": "2027-04-25"
+ },
+ "cenario_oficial": {
+  "delegado": "CEBRASPE_PCTO26",
+  "oi": "CEBRASPE_PCTO26_OI"
+ },
+ "_data_prova": "datas oficiais dos Editais nº 1 PC-TO de 17/12/2026 (Delegado 18/04/2027; Oficial Investigador 25/04/2027)",
  "banca_padrao": "Cebraspe",
  "bloco_min_h": 0.5,
  "bloco_max_h": 1.5,
@@ -23,6 +31,20 @@
   "teoria": 0.5,
   "questoes": 0.3,
   "revisao": 0.2
+ },
+ "ritmos": {
+  "base": {
+   "rotulo": "Base (50% T · 30% Q · 20% R)",
+   "teoria": 0.5,
+   "questoes": 0.3,
+   "revisao": 0.2
+  },
+  "intensivo": {
+   "rotulo": "Pós-Edital Intensivo (35% T · 45% Q · 20% R)",
+   "teoria": 0.35,
+   "questoes": 0.45,
+   "revisao": 0.2
+  }
  },
  "revisoes_dias": [
   1,
@@ -39,10 +61,24 @@
   "horas": 4
  },
  "reserva_discursiva": {
-  "delegado": 0.1,
-  "oi": 0.08
+  "delegado": 0.15,
+  "oi": 0.1
  },
- "_reserva_discursiva": "fração das horas disponíveis para redação/peça prático-profissional e discursivas, um bloco por semana",
+ "discursiva_progressiva": {
+  "delegado": {
+   "inicio": 0.12,
+   "reta_final": 0.18,
+   "min_h": 1.0,
+   "max_bloco_h": 2.0
+  },
+  "oi": {
+   "inicio": 0.1,
+   "reta_final": 0.1,
+   "min_h": 0.5,
+   "max_bloco_h": 1.5
+  }
+ },
+ "_reserva_discursiva": "Delegado: 12% na 1ª metade e 18% na 2ª metade (média 15%, peça 60L + 2 questões 15L = 100 pts); OI: 10% (redação 15L = 20 pts); com piso mínimo e quebra automática em até 2 blocos por semana",
  "reforco_fraco": {
   "acerto_limite": 60,
   "fator": 1.5

@@ -33,6 +33,8 @@ create table if not exists public.questoes_extras (
   aula_origem text not null,
   numero integer not null,
   origem text not null default '',
+  banca text not null default 'OUTRAS',
+  formato text not null default 'mc5',
   enunciado text not null,
   alternativas jsonb not null default '{}'::jsonb,
   gabarito text not null,
@@ -41,7 +43,11 @@ create table if not exists public.questoes_extras (
   unique (disciplina, assunto, aula_origem, numero)
 );
 
+alter table public.questoes_extras add column if not exists banca text not null default 'OUTRAS';
+alter table public.questoes_extras add column if not exists formato text not null default 'mc5';
+
 create index if not exists idx_qextras_chave on public.questoes_extras (chave);
+create index if not exists idx_qextras_chave_banca on public.questoes_extras (chave, banca);
 
 alter table public.questoes_extras enable row level security;
 

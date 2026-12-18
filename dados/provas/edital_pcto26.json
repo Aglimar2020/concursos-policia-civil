@@ -1,0 +1,757 @@
+{
+ "fonte": "Editais nº 1 do PC-TO de 17/12/2026 (Cebraspe), PDFs enviados pelo usuário em 18/12/2026",
+ "oi": {
+  "id": "PCTO26_OI",
+  "cargo": "Oficial Investigador de Polícia Civil",
+  "banca": "Cebraspe",
+  "pagina": "http://www.cebraspe.org.br/concursos/pc_to_26_oficial",
+  "edital": "Edital nº 1 – PCTO – Oficial Investigador de Polícia Civil, de 17/12/2026",
+  "requisitos": "Graduação em qualquer área e CNH categoria B",
+  "salario": 7917.97,
+  "taxa": 220.0,
+  "jornada": 40,
+  "vagas": {
+   "ampla": 226,
+   "pcd": 33,
+   "negros": 32,
+   "indigenas": 16,
+   "quilombolas": 16,
+   "total": 323
+  },
+  "datas": {
+   "inscricao_inicio": "2027-01-11",
+   "inscricao_fim": "2027-02-01",
+   "pagamento": "2027-02-26",
+   "locais": "2027-04-12",
+   "prova": "2027-04-25",
+   "gabarito_preliminar": "2027-04-30",
+   "resultado_objetiva": "2027-05-24"
+  },
+  "objetiva": {
+   "questoes": 80,
+   "pontos": 80,
+   "alternativas": 5,
+   "minimo": 40,
+   "duracao": "4h30 (objetiva e discursiva no mesmo turno, manhã)",
+   "aprovados": {
+    "ampla": 1130,
+    "pcd": 165,
+    "negros": 160,
+    "indigenas": 80,
+    "quilombolas": 80
+   }
+  },
+  "discursiva": {
+   "pontos": 20,
+   "minimo": 10,
+   "formato": "uma redação sobre tema do cargo, até 15 linhas"
+  },
+  "etapas": [
+   "Prova objetiva (80 pontos, eliminatória e classificatória)",
+   "Prova discursiva (20 pontos)",
+   "Exames médicos",
+   "Teste de aptidão física",
+   "Avaliação psicológica",
+   "Investigação social",
+   "Curso de formação (ESPOL/TO)"
+  ],
+  "quadro": [
+   {
+    "cod": "LP",
+    "nome": "Língua Portuguesa",
+    "q": 10,
+    "itens": 7
+   },
+   {
+    "cod": "INF",
+    "nome": "Informática",
+    "q": 17,
+    "itens": 12
+   },
+   {
+    "cod": "RLM",
+    "nome": "Matemática e raciocínio lógico",
+    "q": 10,
+    "itens": 15
+   },
+   {
+    "cod": "CONT",
+    "nome": "Contabilidade geral",
+    "q": 5,
+    "itens": 11
+   },
+   {
+    "cod": "EST",
+    "nome": "Estatística",
+    "q": 5,
+    "itens": 3
+   },
+   {
+    "cod": "DH",
+    "nome": "Direitos Humanos",
+    "q": 5,
+    "itens": 6
+   },
+   {
+    "cod": "REG",
+    "nome": "História e geografia do Tocantins",
+    "q": 4,
+    "itens": 13
+   },
+   {
+    "cod": "LI",
+    "nome": "Legislação especial (estatuto e Lei Orgânica)",
+    "q": 4,
+    "itens": 3
+   },
+   {
+    "cod": "DA",
+    "nome": "Noções de Direito administrativo",
+    "q": 5,
+    "itens": 13
+   },
+   {
+    "cod": "DC",
+    "nome": "Noções de Direito constitucional",
+    "q": 5,
+    "itens": 10
+   },
+   {
+    "cod": "DP",
+    "nome": "Noções de Direito penal (inclui as leis penais especiais)",
+    "q": 5,
+    "itens": 21
+   },
+   {
+    "cod": "DPP",
+    "nome": "Noções de Direito processual penal",
+    "q": 5,
+    "itens": 9
+   }
+  ],
+  "leis": [
+   {
+    "disc": "LI",
+    "num": "3.461/2019",
+    "nome": "Estatuto dos Servidores da Polícia Civil do Tocantins",
+    "item": "Legislação especial, item 1"
+   },
+   {
+    "disc": "LI",
+    "num": "14.735/2023",
+    "nome": "Lei Orgânica Nacional das Polícias Civis (LONPC)",
+    "item": "Legislação especial, item 2"
+   },
+   {
+    "disc": "LI",
+    "num": "4.653/2025",
+    "nome": "Lei estadual de adaptação à LONPC",
+    "item": "Legislação especial, item 3"
+   },
+   {
+    "disc": "INF",
+    "num": "12.965/2014",
+    "nome": "Marco Civil da Internet (com o Decreto 8.771/2016)",
+    "item": "Informática, item 12.1"
+   },
+   {
+    "disc": "INF",
+    "num": "13.709/2018",
+    "nome": "LGPD (tratamento para segurança pública e investigação penal)",
+    "item": "Informática, item 12.2"
+   },
+   {
+    "disc": "INF",
+    "num": "12.737/2012",
+    "nome": "Delitos informáticos",
+    "item": "Informática, item 12.3"
+   },
+   {
+    "disc": "INF",
+    "num": "Decreto 11.491/2023",
+    "nome": "Convenção de Budapeste (crime cibernético)",
+    "item": "Informática, item 12.4"
+   },
+   {
+    "disc": "DP",
+    "num": "8.072/1990",
+    "nome": "Crimes hediondos",
+    "item": "Penal, item 8"
+   },
+   {
+    "disc": "DP",
+    "num": "7.716/1989",
+    "nome": "Crimes de preconceito de raça ou de cor",
+    "item": "Penal, item 9"
+   },
+   {
+    "disc": "DP",
+    "num": "13.869/2019",
+    "nome": "Abuso de autoridade",
+    "item": "Penal, item 10"
+   },
+   {
+    "disc": "DP",
+    "num": "9.455/1997",
+    "nome": "Tortura",
+    "item": "Penal, item 11"
+   },
+   {
+    "disc": "DP",
+    "num": "8.069/1990",
+    "nome": "Estatuto da Criança e do Adolescente",
+    "item": "Penal, item 12"
+   },
+   {
+    "disc": "DP",
+    "num": "12.850/2013",
+    "nome": "Organizações criminosas",
+    "item": "Penal, item 13"
+   },
+   {
+    "disc": "DP",
+    "num": "9.503/1997",
+    "nome": "Crimes de trânsito (CTB)",
+    "item": "Penal, item 14"
+   },
+   {
+    "disc": "DP",
+    "num": "11.340/2006",
+    "nome": "Maria da Penha",
+    "item": "Penal, item 15"
+   },
+   {
+    "disc": "DP",
+    "num": "11.343/2006",
+    "nome": "Lei de Drogas",
+    "item": "Penal, item 16"
+   },
+   {
+    "disc": "DP",
+    "num": "14.344/2022",
+    "nome": "Violência doméstica contra a criança e o adolescente (Lei Henry Borel)",
+    "item": "Penal, item 17"
+   },
+   {
+    "disc": "DP",
+    "num": "9.605/1998",
+    "nome": "Crimes ambientais",
+    "item": "Penal, item 18"
+   },
+   {
+    "disc": "DP",
+    "num": "10.826/2003",
+    "nome": "Estatuto do Desarmamento",
+    "item": "Penal, item 19"
+   },
+   {
+    "disc": "DP",
+    "num": "12.852/2013",
+    "nome": "Estatuto da Juventude",
+    "item": "Penal, item 20"
+   },
+   {
+    "disc": "DPP",
+    "num": "7.960/1989",
+    "nome": "Prisão temporária",
+    "item": "Processual penal, item 6"
+   },
+   {
+    "disc": "DPP",
+    "num": "9.099/1995",
+    "nome": "Juizados Especiais Criminais",
+    "item": "Processual penal, item 7"
+   },
+   {
+    "disc": "DPP",
+    "num": "12.830/2013",
+    "nome": "Investigação criminal (delegado de polícia)",
+    "item": "Processual penal, item 8"
+   }
+  ]
+ },
+ "del": {
+  "id": "PCTO26_DEL",
+  "cargo": "Delegado de Polícia Civil",
+  "banca": "Cebraspe",
+  "pagina": "http://www.cebraspe.org.br/concursos/pc_to_26_delegado",
+  "edital": "Edital nº 1 – PCTO – Delegado de Polícia Civil, de 17/12/2026",
+  "requisitos": "Bacharelado em Direito, três anos de atividade jurídica ou policial e CNH categoria B",
+  "salario": 21901.7,
+  "taxa": 320.0,
+  "jornada": 40,
+  "vagas": {
+   "ampla": 49,
+   "pcd": 7,
+   "negros": 7,
+   "indigenas": 3,
+   "quilombolas": 3,
+   "total": 69
+  },
+  "datas": {
+   "inscricao_inicio": "2027-01-11",
+   "inscricao_fim": "2027-02-01",
+   "pagamento": "2027-02-26",
+   "locais": "2027-04-05",
+   "prova": "2027-04-18",
+   "gabarito_preliminar": "2027-04-23",
+   "resultado_objetiva": "2027-05-19"
+  },
+  "objetiva": {
+   "questoes": 100,
+   "pontos": 100,
+   "alternativas": 5,
+   "minimo": 50,
+   "duracao": "5h, turno da manhã",
+   "aprovados": {
+    "ampla": 245,
+    "pcd": 35,
+    "negros": 35,
+    "indigenas": 15,
+    "quilombolas": 15
+   }
+  },
+  "discursiva": {
+   "pontos": 100,
+   "minimo": 50,
+   "formato": "2 questões de até 15 linhas (15 pontos cada) e 1 peça prático-profissional de até 60 linhas (70 pontos); 3h30, turno da tarde",
+   "materias": "Direito Constitucional, Penal e legislação complementar, Processual Penal e legislação complementar, Administrativo"
+  },
+  "oral": {
+   "pontos": 10,
+   "formato": "até 40 minutos, 10 por disciplina: Administrativo, Constitucional, Penal e Processual Penal"
+  },
+  "titulos": {
+   "pontos": 25
+  },
+  "etapas": [
+   "Prova objetiva (100 pontos, mínimo 50)",
+   "Prova discursiva (100 pontos, mínimo 50)",
+   "Exames médicos",
+   "Teste de aptidão física",
+   "Avaliação psicológica",
+   "Investigação social",
+   "Prova oral (10 pontos)",
+   "Avaliação de títulos (25 pontos)",
+   "Curso de formação"
+  ],
+  "quadro": [
+   {
+    "cod": "DP",
+    "nome": "Direito Penal e Legislação Complementar",
+    "q": 25,
+    "itens": 44
+   },
+   {
+    "cod": "DPP",
+    "nome": "Direito Processual Penal e Legislação Complementar",
+    "q": 15,
+    "itens": 40
+   },
+   {
+    "cod": "DC",
+    "nome": "Direito Constitucional e Legislação Complementar",
+    "q": 8,
+    "itens": 24
+   },
+   {
+    "cod": "DA",
+    "nome": "Direito Administrativo",
+    "q": 8,
+    "itens": 19
+   },
+   {
+    "cod": "LP",
+    "nome": "Língua Portuguesa",
+    "q": 8,
+    "itens": 7
+   },
+   {
+    "cod": "CRIM",
+    "nome": "Criminologia",
+    "q": 5,
+    "itens": 3
+   },
+   {
+    "cod": "DCIV",
+    "nome": "Direito Civil",
+    "q": 5,
+    "itens": 7
+   },
+   {
+    "cod": "INF",
+    "nome": "Noções de Informática",
+    "q": 5,
+    "itens": 3
+   },
+   {
+    "cod": "REG",
+    "nome": "História e Geografia do Tocantins",
+    "q": 4,
+    "itens": 13
+   },
+   {
+    "cod": "DEMP",
+    "nome": "Direito Empresarial",
+    "q": 4,
+    "itens": 3
+   },
+   {
+    "cod": "DFT",
+    "nome": "Direito Tributário",
+    "q": 4,
+    "itens": 11
+   },
+   {
+    "cod": "ML",
+    "nome": "Medicina Legal",
+    "q": 3,
+    "itens": 7
+   },
+   {
+    "cod": "DAMB",
+    "nome": "Direito Ambiental e Legislação Complementar",
+    "q": 3,
+    "itens": 14
+   },
+   {
+    "cod": "LI",
+    "nome": "Legislação Estadual",
+    "q": 3,
+    "itens": 2
+   }
+  ],
+  "leis": [
+   {
+    "disc": "LI",
+    "num": "3.461/2019",
+    "nome": "Estatuto da Polícia Civil do Tocantins",
+    "item": "Legislação estadual, item 1"
+   },
+   {
+    "disc": "LI",
+    "num": "2.314/2010",
+    "nome": "Quadro próprio de Delegados de Polícia Civil do Tocantins",
+    "item": "Legislação estadual, item 2"
+   },
+   {
+    "disc": "LI",
+    "num": "4.948/2025",
+    "nome": "Quadro de Delegados (alteração)",
+    "item": "Legislação estadual, item 2"
+   },
+   {
+    "disc": "DC",
+    "num": "13.675/2018",
+    "nome": "Sistema Único de Segurança Pública (SUSP)",
+    "item": "Constitucional, legislação complementar 2"
+   },
+   {
+    "disc": "DC",
+    "num": "12.830/2013",
+    "nome": "Investigação criminal pelo delegado de polícia",
+    "item": "Constitucional, legislação complementar 3"
+   },
+   {
+    "disc": "DC",
+    "num": "14.735/2023",
+    "nome": "Lei Orgânica Nacional das Polícias Civis",
+    "item": "Constitucional, legislação complementar 4"
+   },
+   {
+    "disc": "DC",
+    "num": "13.964/2019",
+    "nome": "Pacote Anticrime (investigação e garantias)",
+    "item": "Constitucional, legislação complementar 5"
+   },
+   {
+    "disc": "DAMB",
+    "num": "9.605/1998",
+    "nome": "Crimes e infrações administrativas ambientais",
+    "item": "Ambiental, legislação complementar 2"
+   },
+   {
+    "disc": "DAMB",
+    "num": "Decreto 6.514/2008",
+    "nome": "Apuração de infrações ambientais",
+    "item": "Ambiental, legislação complementar 2"
+   },
+   {
+    "disc": "DP",
+    "num": "8.072/1990",
+    "nome": "Crimes hediondos",
+    "item": "Penal, legislação complementar 10"
+   },
+   {
+    "disc": "DP",
+    "num": "7.716/1989",
+    "nome": "Preconceito",
+    "item": "Penal, legislação complementar 8"
+   },
+   {
+    "disc": "DP",
+    "num": "8.069/1990",
+    "nome": "ECA",
+    "item": "Penal, legislação complementar 9"
+   },
+   {
+    "disc": "DP",
+    "num": "8.078/1990",
+    "nome": "Crimes contra as relações de consumo",
+    "item": "Penal, legislação complementar 11"
+   },
+   {
+    "disc": "DP",
+    "num": "8.137/1990",
+    "nome": "Crimes contra a ordem tributária e econômica",
+    "item": "Penal, legislação complementar 11 e 12"
+   },
+   {
+    "disc": "DP",
+    "num": "9.099/1995",
+    "nome": "Juizados Especiais Criminais",
+    "item": "Penal, legislação complementar 13"
+   },
+   {
+    "disc": "DP",
+    "num": "9.296/1996",
+    "nome": "Interceptação telefônica",
+    "item": "Penal, legislação complementar 15"
+   },
+   {
+    "disc": "DP",
+    "num": "9.455/1997",
+    "nome": "Tortura",
+    "item": "Penal, legislação complementar 16"
+   },
+   {
+    "disc": "DP",
+    "num": "9.503/1997",
+    "nome": "Crimes de trânsito (CTB)",
+    "item": "Penal, legislação complementar 17"
+   },
+   {
+    "disc": "DP",
+    "num": "9.605/1998",
+    "nome": "Crimes ambientais",
+    "item": "Penal, legislação complementar 18"
+   },
+   {
+    "disc": "DP",
+    "num": "9.613/1998",
+    "nome": "Lavagem de dinheiro",
+    "item": "Penal, legislação complementar 20"
+   },
+   {
+    "disc": "DP",
+    "num": "9.807/1999",
+    "nome": "Proteção a vítimas e testemunhas",
+    "item": "Penal, legislação complementar 21"
+   },
+   {
+    "disc": "DP",
+    "num": "10.741/2003",
+    "nome": "Estatuto da Pessoa Idosa",
+    "item": "Penal, legislação complementar 22"
+   },
+   {
+    "disc": "DP",
+    "num": "10.826/2003",
+    "nome": "Estatuto do Desarmamento",
+    "item": "Penal, legislação complementar 23"
+   },
+   {
+    "disc": "DP",
+    "num": "11.340/2006",
+    "nome": "Maria da Penha",
+    "item": "Penal, legislação complementar 25"
+   },
+   {
+    "disc": "DP",
+    "num": "11.343/2006",
+    "nome": "Lei de Drogas (dispositivos penais)",
+    "item": "Penal, legislação complementar 26"
+   },
+   {
+    "disc": "DP",
+    "num": "12.850/2013",
+    "nome": "Organizações criminosas",
+    "item": "Penal, legislação complementar 27"
+   },
+   {
+    "disc": "DP",
+    "num": "13.260/2016",
+    "nome": "Terrorismo",
+    "item": "Penal, legislação complementar 30"
+   },
+   {
+    "disc": "DP",
+    "num": "13.869/2019",
+    "nome": "Abuso de autoridade",
+    "item": "Penal, legislação complementar 31"
+   },
+   {
+    "disc": "DP",
+    "num": "14.344/2022",
+    "nome": "Violência doméstica contra a criança e o adolescente",
+    "item": "Penal, legislação complementar 32"
+   },
+   {
+    "disc": "DP",
+    "num": "4.737/1965",
+    "nome": "Crimes eleitorais (com 6.091/1974 e 9.504/1997)",
+    "item": "Penal, legislação complementar 5"
+   },
+   {
+    "disc": "DP",
+    "num": "Decreto-Lei 3.688/1941",
+    "nome": "Contravenções penais (com o Decreto-Lei 6.259/1944)",
+    "item": "Penal, legislação complementar 2"
+   },
+   {
+    "disc": "DP",
+    "num": "1.521/1951",
+    "nome": "Economia popular",
+    "item": "Penal, legislação complementar 3"
+   },
+   {
+    "disc": "DP",
+    "num": "2.889/1956",
+    "nome": "Genocídio",
+    "item": "Penal, legislação complementar 4"
+   },
+   {
+    "disc": "DP",
+    "num": "5.553/1968",
+    "nome": "Documentos de identificação pessoal",
+    "item": "Penal, legislação complementar 6"
+   },
+   {
+    "disc": "DP",
+    "num": "6.766/1979",
+    "nome": "Parcelamento do solo urbano",
+    "item": "Penal, legislação complementar 7"
+   },
+   {
+    "disc": "DP",
+    "num": "9.263/1996",
+    "nome": "Planejamento familiar",
+    "item": "Penal, legislação complementar 14"
+   },
+   {
+    "disc": "DP",
+    "num": "9.609/1998",
+    "nome": "Propriedade intelectual (software)",
+    "item": "Penal, legislação complementar 19"
+   },
+   {
+    "disc": "DP",
+    "num": "11.101/2005",
+    "nome": "Crimes falimentares",
+    "item": "Penal, legislação complementar 24"
+   },
+   {
+    "disc": "DP",
+    "num": "12.984/2014",
+    "nome": "Discriminação de portadores de HIV ou aids",
+    "item": "Penal, legislação complementar 28"
+   },
+   {
+    "disc": "DP",
+    "num": "13.146/2015",
+    "nome": "Crimes da Lei Brasileira de Inclusão",
+    "item": "Penal, legislação complementar 29"
+   },
+   {
+    "disc": "DP",
+    "num": "14.597/2023",
+    "nome": "Lei Geral do Esporte (crimes)",
+    "item": "Penal, legislação complementar 33"
+   },
+   {
+    "disc": "DPP",
+    "num": "7.960/1989",
+    "nome": "Prisão temporária",
+    "item": "Processual penal, legislação complementar 1"
+   },
+   {
+    "disc": "DPP",
+    "num": "8.072/1990",
+    "nome": "Crimes hediondos (aspectos processuais)",
+    "item": "Processual penal, legislação complementar 2"
+   },
+   {
+    "disc": "DPP",
+    "num": "9.099/1995",
+    "nome": "Juizados Especiais Criminais (aspectos processuais)",
+    "item": "Processual penal, legislação complementar 3"
+   },
+   {
+    "disc": "DPP",
+    "num": "9.296/1996",
+    "nome": "Interceptação telefônica, telemática e ambiental",
+    "item": "Processual penal, legislação complementar 4"
+   },
+   {
+    "disc": "DPP",
+    "num": "9.613/1998",
+    "nome": "Lavagem de dinheiro (aspectos processuais)",
+    "item": "Processual penal, legislação complementar 5"
+   },
+   {
+    "disc": "DPP",
+    "num": "9.807/1999",
+    "nome": "Proteção a vítimas e testemunhas ameaçadas",
+    "item": "Processual penal, legislação complementar 6"
+   },
+   {
+    "disc": "DPP",
+    "num": "11.340/2006",
+    "nome": "Maria da Penha (aspectos processuais)",
+    "item": "Processual penal, legislação complementar 7"
+   },
+   {
+    "disc": "DPP",
+    "num": "11.343/2006",
+    "nome": "Lei de Drogas (aspectos processuais)",
+    "item": "Processual penal, legislação complementar 8"
+   },
+   {
+    "disc": "DPP",
+    "num": "12.037/2009",
+    "nome": "Identificação criminal",
+    "item": "Processual penal, legislação complementar 9"
+   },
+   {
+    "disc": "DPP",
+    "num": "12.850/2013",
+    "nome": "Organização criminosa",
+    "item": "Processual penal, legislação complementar 10"
+   },
+   {
+    "disc": "DPP",
+    "num": "13.431/2017",
+    "nome": "Criança e adolescente vítima ou testemunha de violência",
+    "item": "Processual penal, legislação complementar 11"
+   },
+   {
+    "disc": "DPP",
+    "num": "13.869/2019",
+    "nome": "Abuso de autoridade (aspectos processuais)",
+    "item": "Processual penal, legislação complementar 12"
+   },
+   {
+    "disc": "DPP",
+    "num": "13.964/2019",
+    "nome": "Pacote Anticrime (aspectos processuais)",
+    "item": "Processual penal, legislação complementar 13"
+   },
+   {
+    "disc": "DPP",
+    "num": "14.344/2022",
+    "nome": "Lei Henry Borel",
+    "item": "Processual penal, legislação complementar 14"
+   }
+  ]
+ }
+}

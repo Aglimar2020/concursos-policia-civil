@@ -247,6 +247,16 @@ def delegado(nomes, editais, ed):
                    "pct": round(6 * 100 / 80, 1), "origem": "edital, prova não aplicada"})
     locais += locais_cebraspe(CEB_DEL[2:])
     cen.extend(cenarios_pcto("delegado", cen, nomes, params))
+    to_del = ed.get("PCTO26_DEL")
+    if to_del and to_del.get("prova", {}).get("por_disciplina"):
+        pd_to = dict(to_del["prova"]["por_disciplina"])
+        if pd_to.get("DP") == 25 and "LPE" not in pd_to:
+            pd_to["DP"], pd_to["LPE"] = 13, 12
+        cen.append(cenario("CEBRASPE_PCTO26", "PC-TO 2026 Delegado — Edital Oficial (100 questões)", "Cebraspe", "estrutura_de_edital",
+                           to_del["prova"]["objetiva_questoes"], pd_to, nomes, params, "alta",
+                           "Edital nº 1/2026 (17/12/2026): 100 questões objetivas (múltipla escolha A–E), prova em 18/04/2027. Direito Penal + Legislação Complementar (25 questões no edital) dividido em DP (13) e LPE (12) para manter os subtemas de leis especiais no Planejador.",
+                           [u for u in [to_del.get("edital_oficial", {}).get("url")] + [f for f in to_del.get("fontes", []) if f.startswith("http")] if u],
+                           to_del.get("ressalvas", []) + ["DP (13) + LPE (12) = 25 questões de Direito Penal e Legislação Complementar previstas no edital oficial."]))
     gravar("cenarios_banca.json", cen, locais, situacao_de(editais, "delegado"), params, editais["_meta"].get("verificacao_rodada"))
 
 
@@ -304,6 +314,18 @@ def oficial_investigador(nomes, editais, ed):
                    "pct": 3.0, "origem": "edital, prova não aplicada"})
     locais += locais_cebraspe(CEB_OI + CEB_ESC)
     cen.extend(cenarios_pcto("oi", cen, nomes, params))
+    to_oi = ed.get("PCTO26_OI")
+    if to_oi and to_oi.get("prova", {}).get("por_disciplina"):
+        pd_to = dict(to_oi["prova"]["por_disciplina"])
+        if "REG_LEG" in pd_to:
+            pd_to["REG"] = pd_to.pop("REG_LEG")
+        if pd_to.get("DP") == 5 and "LPE" not in pd_to:
+            pd_to["DP"], pd_to["LPE"] = 3, 2
+        cen.append(cenario("CEBRASPE_PCTO26_OI", "PC-TO 2026 Oficial Investigador — Edital Oficial (80 questões)", "Cebraspe", "estrutura_de_edital",
+                           to_oi["prova"]["objetiva_questoes"], pd_to, nomes, params, "alta",
+                           "Edital nº 1/2026 (17/12/2026): 80 questões objetivas (múltipla escolha A–E), prova em 25/04/2027. Noções de Direito Penal com 13 leis especiais (5 questões no edital) dividido em DP (3) e LPE (2) para manter os subtemas de leis especiais no Planejador.",
+                           [u for u in [to_oi.get("edital_oficial", {}).get("url")] + [f for f in to_oi.get("fontes", []) if f.startswith("http")] if u],
+                           to_oi.get("ressalvas", []) + ["DP (3) + LPE (2) = 5 questões de Noções de Direito Penal e leis especiais previstas no edital oficial."]))
     gravar("cenarios_banca_oi.json", cen, locais, situacao_de(editais, "oficial_investigador"), params, editais["_meta"].get("verificacao_rodada"))
 
 

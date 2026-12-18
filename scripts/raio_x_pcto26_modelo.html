@@ -1,0 +1,104 @@
+<title>{{title}}</title>
+<meta name="claude:search" content="{{meta}}">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>{{css}}</style>
+<div class="w">
+<header>
+<div class="eyebrow">{{eyebrow}}</div>
+<h1>{{h1}}</h1>
+<p class="lede">{{lede}}</p>
+<div class="kpis">{{kpis}}</div>
+{{stack}}
+<nav><a href="#resumo">Resumo</a><a href="#edital">O edital em números</a><a href="#quadro">Quadro de questões</a><a href="#nucleo">Núcleo das bancas</a><a href="#leis">Leis do edital</a><a href="#densidade">Itens por questão</a><a href="#mescla">PC-MA e perfil da Cebraspe</a><a href="#estudo">Direcionamentos</a><a href="#limites">Limites e fontes</a></nav>
+</header>
+
+<section id="resumo">
+<h2><small>Em resumo</small>O que o edital mostra</h2>
+<div class="fcards">{{cards}}</div>
+</section>
+
+<section id="edital">
+<h2><small>1 · O edital em números</small>Etapas, pontos e barreira</h2>
+<p>{{edital}}. Banca: Cebraspe. Página do concurso: <a href="{{pagina}}" target="_blank" rel="noopener">{{pagina}}</a>.</p>
+{{etapas}}
+<h3 style="margin-top:22px">Vagas e quantos passam na objetiva</h3>
+{{vagas}}
+<p class="sub">A relação aprovados por vaga é a do edital (item 8.11.5). Não há cadastro de reserva no edital.</p>
+
+<h3 style="margin-top:26px">Quantos passam em cada etapa</h3>
+<p>Só a prova objetiva tem corte por quantidade. Depois dela, o edital pede nota mínima e aptidão em cada fase, sem limite de pessoas, até o curso de formação, que só abre as vagas imediatas.</p>
+<div class="fcards">{{funil_cards}}</div>
+<h3 style="margin-top:26px">Quanto vale cada etapa na nota final</h3>
+{{funil_pts}}
+<h3 style="margin-top:26px">Critérios de classificação e de eliminação, fase a fase</h3>
+<p class="sub">Itens do edital: objetiva 8, discursiva 9, exames 10, aptidão física 11, psicológica 12, investigação social 13, nota final e desempate, curso de formação e recursos.</p>
+{{funil_tab}}
+</section>
+
+<section id="quadro">
+<h2><small>2 · Quadro de questões</small>Quanto vale cada disciplina</h2>
+<p>As barras mostram a diferença em pontos percentuais da prova entre o edital do TO e cada referência. Comparar em % da prova permite confrontar provas de 80, 100 e 120 questões. Penal já inclui as leis penais especiais.</p>
+<h3 style="margin-top:18px">Edital × previsão publicada em 17/11</h3>
+{{div_prev}}
+<p class="note"><b>Previstas e ausentes:</b> {{prev_fora}}.</p>
+<h3 style="margin-top:22px">Edital × média histórica da Cebraspe</h3>
+{{div_med}}
+<h3 style="margin-top:22px">Edital × PC-MA 2026</h3>
+{{div_ma}}
+{{tab_quadro}}
+</section>
+
+<section id="nucleo">
+<h2><small>3 · Núcleo das bancas</small>O edital do TO contra o núcleo da Cebraspe e da FGV</h2>
+<p>O núcleo vem do artefato <b>Núcleo de disciplinas por cargo policial</b>: disciplina presente em 80% ou mais das provas do cargo e com peso médio de 5% ou mais (provas de 2021 a 2026, {{n_c}} da Cebraspe e {{n_f}} da FGV). As {{n_comum}} disciplinas do núcleo comum às duas bancas somam <b>{{sh_to}}%</b> do edital do TO, contra {{sh_c}}% da Cebraspe e {{sh_f}}% da FGV. Legislação institucional e conhecimentos do Tocantins entram somados, como no núcleo.</p>
+{{nucleo}}
+<p class="sub">Alinhado significa diferença de até 2 pontos percentuais para a média da Cebraspe. Contabilidade, Estatística e Raciocínio lógico só são núcleo na Cebraspe.</p>
+</section>
+
+<section id="leis">
+<h2><small>4 · Leis do edital</small>As normas numeradas e quanto cada uma já caiu</h2>
+<p>O edital numera {{n_leis}} normas. Para cada uma, a base mostra quantas questões ela gerou nas provas da linha ({{np_c}} da Cebraspe e {{np_f}} da FGV, qualquer ano). <b>{{n_ja}}</b> normas já geraram questão, <b>{{n_cnu}}</b> são recorrentes na Cebraspe (3 ou mais questões em 3 ou mais provas) e <b>{{n_sem}}</b> não têm subtema próprio na base.</p>
+<h3 style="margin-top:18px">As leis do edital que mais geraram questão</h3>
+{{rank}}
+{{leis}}
+<p class="note"><b>Como ler a contagem.</b> A base classifica por tema, não por lei: "sem subtema próprio" não quer dizer que a lei nunca caiu, só que ela vem dentro de outro tema. A contagem de uma lei junta o tema dela em Legislação Penal Especial e em Processual Penal. Marcação "~" é aproximada (a lei está espalhada em temas maiores).</p>
+</section>
+
+<section id="densidade">
+<h2><small>5 · Itens por questão</small>Onde o programa é grande para o número de questões</h2>
+<p>Dividir as questões pelos itens de primeiro nível do conteúdo programático dá uma ideia da densidade: valor baixo quer dizer muito conteúdo para poucas questões.</p>
+{{dens}}
+</section>
+
+<section id="mescla">
+<h2><small>6 · PC-MA e perfil da Cebraspe</small>Como a banca cobra</h2>
+<p>{{matxt}}</p>
+<div class="ctx"><a href="{{malink}}" target="_blank" rel="noopener">{{malink_t}}</a><a href="https://claude.ai/artifact/4Re2twPLwLg1r5Vq1TgQCj" target="_blank" rel="noopener">Núcleo de disciplinas por cargo policial</a></div>
+<div class="fcards">{{mafatos}}</div>
+<h3 style="margin-top:22px">Como a Cebraspe cobra as disciplinas jurídicas do edital</h3>
+<p>Perfil por disciplina nas provas da Cebraspe de {{grupo_hist}}: o que a questão cobra (lei, jurisprudência, doutrina ou nada explícito) e quanto parte de situação hipotética.</p>
+{{perfil}}
+</section>
+
+<section id="estudo">
+<h2><small>7 · Direcionamentos</small>O que o edital sugere</h2>
+<p class="sub">São inferências a partir do edital e do histórico da base, não garantias.</p>
+{{dir}}
+</section>
+
+<section id="limites">
+<h2><small>8 · Limites e fontes</small>O que esta análise não diz</h2>
+<ul class="find">
+<li><strong>Só o edital, sem prova.</strong> A prova ainda não foi aplicada: tudo aqui é leitura do edital contra o histórico. Datas e conteúdo podem mudar por retificação.</li>
+<li><strong>Quantidade por disciplina é do edital; peso por tema não.</strong> O edital não diz quantas questões cada item terá. O histórico mostra o que costuma cair.</li>
+<li><strong>Núcleo e leis usam janelas diferentes.</strong> O núcleo é calculado com as provas de 2021 a 2026 de Cebraspe e FGV; a contagem por lei usa todas as provas completas da linha na base, de qualquer ano.</li>
+<li><strong>Classificação por tema.</strong> Os subtemas da base ligam cada questão a um assunto, e a contagem por lei é uma aproximação feita por esse vínculo. Enunciados não são guardados.</li>
+<li><strong>Quantos passam depois da objetiva não está no edital.</strong> Só o teto de aprovados na objetiva é fixo. A taxa de aprovação na discursiva e nas fases seguintes depende do desempenho dos candidatos e não consta da base; os números reais saem nos editais de resultado.</li>
+<li><strong>Perito Oficial Criminal.</strong> O edital de Perito não foi enviado e não entra aqui.</li>
+<li><strong>Prova do PC-MA.</strong> Gabarito {{gab_ma}}.</li>
+</ul>
+</section>
+<footer>Fonte: {{edital}} (Cebraspe), lido no PDF enviado pelo usuário em 18/12/2026; base do projeto (provas.json, questoes.csv, cobranca_cebraspe.csv e cenários). Nenhum enunciado é guardado.</footer>
+</div>

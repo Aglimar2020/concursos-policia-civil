@@ -85,7 +85,7 @@ a{color:var(--accent)} [hidden]{display:none !important}
 
 <div id="dash" hidden style="display:grid;gap:20px">
   <section class="kpis">
-    <div class="kpi"><span class="eyebrow">Alunos sincronizados</span><b class="num" id="k-tot">0</b><span class="note">registros ativos</span></div>
+    <div class="kpi"><span class="eyebrow">Alunos sincronizados</span><b class="num" id="k-tot">0</b><span class="note" id="k-full-note">0 no Modo Full</span></div>
     <div class="kpi"><span class="eyebrow">Ativos (≤ 7 dias)</span><b class="num" id="k-at" style="color:var(--good)">0</b><span class="note">atualizaram na semana</span></div>
     <div class="kpi"><span class="eyebrow">Inativos (&gt; 7 dias)</span><b class="num" id="k-in" style="color:var(--warn)">0</b><span class="note">precisam de contato</span></div>
     <div class="kpi"><span class="eyebrow">Conclusão média</span><b class="num" id="k-conc">0%</b><span class="note">dos assuntos do plano</span></div>
@@ -96,6 +96,7 @@ a{color:var(--accent)} [hidden]{display:none !important}
     <div class="campos">
       <label for="f-turma">Turma<select id="f-turma"><option value="">Todas</option></select></label>
       <label for="f-cargo">Cargo<select id="f-cargo"><option value="">Todos</option><option value="delegado">Delegado</option><option value="oi">Oficial Investigador</option></select></label>
+      <label for="f-plano">Plano<select id="f-plano"><option value="">Todos</option><option value="full">⭐ Modo Full</option><option value="free">Gratuito (Free)</option></select></label>
       <label for="f-sit">Situação<select id="f-sit"><option value="">Todos</option><option value="ativo">Ativos (≤ 7d)</option><option value="inativo">Inativos (&gt; 7d)</option><option value="critico">Acerto &lt; 70%</option></select></label>
       <label for="f-ord">Ordenar por<select id="f-ord"><option value="ranking">Ranking (Acerto ↓)</option><option value="concluido">Progresso (% ↓)</option><option value="recente">Mais recente</option></select></label>
       <label for="f-busca">Buscar aluno<input id="f-busca" type="search" placeholder="Nome, e-mail ou telefone" style="width:220px"></label>
@@ -123,7 +124,7 @@ a{color:var(--accent)} [hidden]{display:none !important}
 </footer>
 </div>
 
-<script id="dados" type="application/json">{"cloud":{"url":"https://tyvioorszotmbhjtqcqk.supabase.co","key":"sb_publishable_R3Thzia__XSVVGIAPuWPTA_w5x1qTkq"},"gerado_em":"16/12/2026"}</script>
+<script id="dados" type="application/json">{"cloud":{"url":"https://tyvioorszotmbhjtqcqk.supabase.co","key":"sb_publishable_R3Thzia__XSVVGIAPuWPTA_w5x1qTkq"},"gerado_em":"18/12/2026"}</script>
 <script>
 const D = JSON.parse(document.getElementById('dados').textContent);
 document.getElementById('gerado').textContent = D.gerado_em;
@@ -181,11 +182,14 @@ async function carregarTudo(){
 function diasSem(iso){ return iso ? Math.floor((Date.now() - new Date(iso).getTime()) / 864e5) : 999; }
 
 function filtrados(){
-  const tm = document.getElementById('f-turma').value, cg = document.getElementById('f-cargo').value, st = document.getElementById('f-sit').value, q = document.getElementById('f-busca').value.trim().toLowerCase();
+  const tm = document.getElementById('f-turma').value, cg = document.getElementById('f-cargo').value, pl = (document.getElementById('f-plano') && document.getElementById('f-plano').value) || '', st = document.getElementById('f-sit').value, q = document.getElementById('f-busca').value.trim().toLowerCase();
   return progresso.filter(r => {
     const p = perfis[r.user_id] || {};
+    const ehFull = p.plano === 'full' || p.papel === 'mestre';
     if (tm && p.turma !== tm) return false;
     if (cg && r.cargo !== cg) return false;
+    if (pl === 'full' && !ehFull) return false;
+    if (pl === 'free' && ehFull) return false;
     const d = diasSem(r.atualizado_em);
     if (st === 'ativo' && d > 7) return false;
     if (st === 'inativo' && d <= 7) return false;
@@ -209,7 +213,9 @@ function render(){
   const conc = L.length ? Math.round(L.reduce((s, r) => s + (r.total_assuntos ? r.assuntos_feitos * 100 / r.total_assuntos : 0), 0) / L.length) : 0;
   const acs = L.map(r => r.media_acertos).filter(v => v != null);
   const medAc = acs.length ? (acs.reduce((a,b) => a + Number(b), 0) / acs.length).toFixed(1) + '%' : '–';
+  const fullCnt = L.filter(r => { const p = perfis[r.user_id] || {}; return p.plano === 'full' || p.papel === 'mestre'; }).length;
   document.getElementById('k-tot').textContent = L.length;
+  const kfn = document.getElementById('k-full-note'); if (kfn) kfn.textContent = fullCnt + ' no Modo Full · ' + (L.length - fullCnt) + ' Free';
   document.getElementById('k-at').textContent = at;
   document.getElementById('k-in').textContent = L.length - at;
   document.getElementById('k-conc').textContent = conc + '%';
@@ -217,9 +223,11 @@ function render(){
 
   document.querySelector('#tab-alunos tbody').innerHTML = L.map((r, idx) => {
     const p = perfis[r.user_id] || {}, d = diasSem(r.atualizado_em);
+    const ehFull = p.plano === 'full' || p.papel === 'mestre';
+    const badgePl = ehFull ? ' <span class="pill ok" style="background:rgba(194,120,3,.16);color:#b45309">⭐ Full</span>' : ' <span class="pill" style="background:var(--chip);color:var(--muted)">Free</span>';
     const pct = r.total_assuntos ? Math.round(r.assuntos_feitos * 100 / r.total_assuntos) : 0;
     const telTxt = p.telefone ? ' · 📱 ' + esc(p.telefone) : '';
-    return '<tr data-idx="' + idx + '"><td class="num"><b>#' + (idx + 1) + '</b></td><td><b>' + esc(p.nome || 'Sem nome') + '</b><div class="note">' + esc(p.email || '') + telTxt + '</div></td><td>' + esc(p.turma || '–') + '</td><td>' + esc(r.cargo === 'delegado' ? 'Delegado' : 'OI') + '</td><td class="num">' + r.horas_semana + 'h</td><td class="num">' + fbr(r.prova) + '</td><td class="num">' + pct + '% (' + r.assuntos_feitos + '/' + r.total_assuntos + ')</td><td class="num">' + (r.media_acertos != null ? r.media_acertos + '%' : '–') + '</td><td><span class="pill ' + (d <= 7 ? 'ok' : 'warn') + '">' + fbr(r.atualizado_em) + ' (' + (d >= 999 ? '–' : d + 'd') + ')</span></td></tr>';
+    return '<tr data-idx="' + idx + '"><td class="num"><b>#' + (idx + 1) + '</b></td><td><b>' + esc(p.nome || 'Sem nome') + '</b>' + badgePl + '<div class="note">' + esc(p.email || '') + telTxt + '</div></td><td>' + esc(p.turma || '–') + '</td><td>' + esc(r.cargo === 'delegado' ? 'Delegado' : 'OI') + '</td><td class="num">' + r.horas_semana + 'h</td><td class="num">' + fbr(r.prova) + '</td><td class="num">' + pct + '% (' + r.assuntos_feitos + '/' + r.total_assuntos + ')</td><td class="num">' + (r.media_acertos != null ? r.media_acertos + '%' : '–') + '</td><td><span class="pill ' + (d <= 7 ? 'ok' : 'warn') + '">' + fbr(r.atualizado_em) + ' (' + (d >= 999 ? '–' : d + 'd') + ')</span></td></tr>';
   }).join('') || '<tr><td colspan="9" class="note">Nenhum aluno encontrado.</td></tr>';
 
   document.querySelectorAll('#tab-alunos tbody tr[data-idx]').forEach(tr => tr.addEventListener('click', () => abrirDetalhe(L[+tr.dataset.idx])));
@@ -252,6 +260,7 @@ function abrirDetalhe(r){
       '<span id="orient-ok" class="note"></span>' +
     '</div>' +
     '<div class="campos" style="padding-top:10px;border-top:1px solid var(--line)">' +
+      '<button type="button" class="f prim" id="b-toggle-full" style="background:' + (p.plano === 'full' ? '#64748b' : '#16a34a') + ';border-color:' + (p.plano === 'full' ? '#64748b' : '#16a34a') + '">' + (p.plano === 'full' ? '🔒 Revogar Modo Full (voltar p/ Free)' : '🔓 Liberar Modo Full') + '</button>' +
       '<button type="button" class="f" id="b-reset-senha">Enviar reset de senha</button>' +
       '<button type="button" class="f" id="b-reset-prog" style="border-color:var(--accent);color:var(--accent)">Resetar progresso</button>' +
       '<button type="button" class="f" id="b-excluir-user" style="border-color:var(--warn);color:var(--warn)">Excluir usuário</button>' +
@@ -263,6 +272,16 @@ function abrirDetalhe(r){
   const waBtn = document.getElementById('b-abrir-wa');
   if (waBtn) waBtn.href = 'https://wa.me/' + telWa + '?text=' + encodeURIComponent(montarMsg());
   const admSt = t => { const el = document.getElementById('adm-ok'); if (el) el.textContent = t; };
+  document.getElementById('b-toggle-full').addEventListener('click', async () => {
+    const prox = p.plano === 'full' ? 'free' : 'full';
+    if (!confirm((prox === 'full' ? 'Liberar o MODO FULL para ' : 'Revogar o Modo Full de ') + (p.nome || p.email) + '?')) return;
+    try {
+      await api('/rest/v1/rpc/mestre_alterar_plano', {method: 'POST', body: JSON.stringify({alvo_id: r.user_id, novo_plano: prox})});
+      admSt(prox === 'full' ? '⭐ Modo Full liberado!' : 'Plano alterado para Free.');
+      await carregarTudo();
+      abrirDetalhe(progresso.find(x => x.user_id === r.user_id && x.cargo === r.cargo) || r);
+    } catch(e) { admSt('Erro (rode config/supabase_modo_full.sql no Supabase): ' + e.message); }
+  });
   document.getElementById('b-reset-senha').addEventListener('click', async () => {
     if (!p.email) return admSt('Aluno sem e-mail.');
     if (!confirm('Enviar e-mail de redefinição de senha para ' + p.email + '?')) return;
@@ -302,10 +321,10 @@ document.getElementById('b-sair').addEventListener('click', () => {
 });
 document.getElementById('b-atualizar').addEventListener('click', () => carregarTudo().catch(e => setSt('Erro: ' + e.message)));
 document.getElementById('det-fechar').addEventListener('click', () => { document.getElementById('detalhe-aluno').hidden = true; });
-['f-turma','f-cargo','f-sit','f-ord','f-busca'].forEach(id => document.getElementById(id).addEventListener(id === 'f-busca' ? 'input' : 'change', render));
+['f-turma','f-cargo','f-plano','f-sit','f-ord','f-busca'].forEach(id => document.getElementById(id).addEventListener(id === 'f-busca' ? 'input' : 'change', render));
 document.getElementById('b-csv').addEventListener('click', () => {
-  const L = filtrados(), lin = [['Nome','Email','Telefone','AceitaWhats','Turma','Cargo','HorasSem','Prova','Feitos','Total','AcertoMedio','Atualizado']];
-  L.forEach(r => { const p = perfis[r.user_id] || {}; lin.push([p.nome||'', p.email||'', p.telefone||'', p.aceita_whats === false ? 'nao' : 'sim', p.turma||'', r.cargo, r.horas_semana, r.prova||'', r.assuntos_feitos, r.total_assuntos, r.media_acertos??'', r.atualizado_em||'']); });
+  const L = filtrados(), lin = [['Nome','Email','Telefone','AceitaWhats','Plano','Turma','Cargo','HorasSem','Prova','Feitos','Total','AcertoMedio','Atualizado']];
+  L.forEach(r => { const p = perfis[r.user_id] || {}; lin.push([p.nome||'', p.email||'', p.telefone||'', p.aceita_whats === false ? 'nao' : 'sim', p.plano||'free', p.turma||'', r.cargo, r.horas_semana, r.prova||'', r.assuntos_feitos, r.total_assuntos, r.media_acertos??'', r.atualizado_em||'']); });
   const csv = '\ufeff' + lin.map(a => a.map(v => '"' + String(v).replace(/"/g,'""') + '"').join(',')).join('\n');
   const u = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
   const a = document.createElement('a'); a.href = u; a.download = 'turma_pcto.csv'; a.click(); URL.revokeObjectURL(u);

@@ -189,9 +189,11 @@ const stored = {};
 function defaultsFor(id) {
   const c = cargos[id];
   const start = today();
+  const cenOf = (PR.cenario_oficial && PR.cenario_oficial[id]) || (id === 'oi' ? 'CEBRASPE_PCTO26_OI' : 'CEBRASPE_PCTO26');
+  const dtOf = (PR.data_prova_oficial && PR.data_prova_oficial[id]) || '';
   return {
-    cen: c.padrao, banca: PR.banca_padrao, faixa: '', nuc: '', disc: '',
-    inicio: start, prova: addDays(start, PR.data_prova_padrao_dias), prova_hipotese: true,
+    cen: c.cen[cenOf] ? cenOf : c.padrao, banca: PR.banca_padrao, faixa: '', nuc: '', disc: '',
+    inicio: start, prova: dtOf || addDays(start, PR.data_prova_padrao_dias), prova_hipotese: !dtOf,
     horas: PR.horas_por_dia_padrao.slice(), hora: PR.hora_inicio_padrao,
     estados: {}, acertos: {}, feitos: {}
   };
@@ -257,7 +259,8 @@ function syncControls() {
   const cargo = cargos[selection.cargo];
   const scenarios = cargo.vistas.filter(v => cargo.cen[v.id] && v.cor !== 'to');
   scenarioEl.innerHTML = scenarios.map(v => '<option value="' + esc(v.id) + '">' + esc(v.rotulo) + '</option>').join('');
-  if (!cargo.cen[selection.cen] || !scenarios.some(v => v.id === selection.cen)) selection.cen = cargo.padrao;
+  const cenOf = (PR.cenario_oficial && PR.cenario_oficial[selection.cargo]) || (selection.cargo === 'oi' ? 'CEBRASPE_PCTO26_OI' : 'CEBRASPE_PCTO26');
+  if (!cargo.cen[selection.cen] || !scenarios.some(v => v.id === selection.cen)) selection.cen = cargo.cen[cenOf] ? cenOf : cargo.padrao;
   const scenario = cargo.cen[selection.cen];
   const availableDisciplines = [...new Set(scenario.itens.filter(row => Number(row[1]) > 0).map(row => row[0]))]
     .sort((a, b) => (cargo.nomes[a] || a).localeCompare(cargo.nomes[b] || b, 'pt-BR'));

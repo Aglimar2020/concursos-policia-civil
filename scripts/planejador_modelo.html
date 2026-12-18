@@ -101,6 +101,17 @@ details.sem>summary .note{font-family:var(--f-body);font-weight:400}
 details.tr summary{cursor:pointer;font-size:12px;color:var(--accent)} details.tr ol{margin:4px 0;padding-left:18px;font-size:12px}
 a{color:var(--accent)}
 footer{font-size:12px;color:var(--muted);display:grid;gap:6px}
+.acoes-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-top:4px;border-top:1px solid var(--line)}
+.acoes-grp{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.exp-drop{position:relative;display:inline-block}
+.exp-drop>summary{list-style:none;cursor:pointer;user-select:none;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;background:var(--a);color:#fff;border:1px solid var(--a)}
+.exp-drop>summary::-webkit-details-marker{display:none}
+.exp-drop[open]>summary{filter:brightness(1.08)}
+.exp-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:60;min-width:255px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px;display:grid;gap:3px;box-shadow:0 12px 28px rgba(11,18,32,.18)}
+.exp-menu button{width:100%;text-align:left;background:transparent;border:0;border-radius:8px;padding:8px 10px;font:inherit;font-size:13px;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.exp-menu button:hover{background:var(--chip)}
+.exp-menu button span.note{font-size:11px}
+@media (max-width:640px){.exp-menu{left:0;right:auto}}
 .legenda{display:flex;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--muted);align-items:center}
 @media (max-width:640px){.dia{grid-template-columns:1fr}}
 @media print{
@@ -110,40 +121,97 @@ footer{font-size:12px;color:var(--muted);display:grid;gap:6px}
   details.tr{display:none} .panel{border:0;padding:0}
   .pill,.nuc.n1{color:#000 !important;background:none !important;border:1px solid #000}
 }
-.cad-q{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:16px 18px;display:grid;gap:12px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
-.cad-q.ok{border-left-color:#16a34a;background:color-mix(in srgb,#16a34a 4%,var(--panel))}
-.cad-q.err{border-left-color:#dc2626;background:color-mix(in srgb,#dc2626 4%,var(--panel))}
-.cad-q-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-bottom:8px;border-bottom:1px dashed var(--line)}
-.cad-num{display:inline-flex;align-items:center;gap:6px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);font-weight:700;font-size:13px;padding:3px 10px;border-radius:999px}
-.cad-enun{white-space:pre-line;line-height:1.7;font-size:15px;padding:12px 14px;border-radius:8px;background:color-mix(in srgb,var(--chip) 60%,transparent);border:1px solid var(--line)}
-.cad-opt{display:flex;align-items:flex-start;gap:10px;text-align:left;border-radius:10px;padding:12px 14px;min-height:44px;line-height:1.45;transition:border-color .15s ease,background-color .15s ease;border:1px solid var(--line);background:var(--panel);cursor:pointer}
-.cad-opt:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 6%,transparent)}
-.cad-opt.prim{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--ink)}
+.cad-q{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 24px;display:grid;gap:16px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.cad-q.ok{border-color:#16a34a;background:color-mix(in srgb,#16a34a 3%,var(--panel))}
+.cad-q.err{border-color:#dc2626;background:color-mix(in srgb,#dc2626 3%,var(--panel))}
+.cad-q-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.cad-badges{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;flex:1}
+.cad-bsrc{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;border-radius:6px;white-space:nowrap}
+.cad-bsrc.pol{background:color-mix(in srgb,#1d4ed8 14%,transparent);color:#1d4ed8}
+.cad-bsrc.ext{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}
+.cad-bsrc.oth{background:var(--chip);color:var(--muted)}
+.cad-orig{font-size:12.5px;color:var(--muted);line-height:1.4;white-space:normal;word-break:break-word}
+.cad-num{display:inline-flex;align-items:center;gap:6px;background:color-mix(in srgb,var(--a) 12%,transparent);color:var(--a);font-weight:700;font-size:12px;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.cad-enun{line-height:1.74;font-size:15.5px;color:var(--ink);text-align:justify;hyphens:auto;display:grid;gap:10px}
+.cad-enun p{margin:0;text-align:justify;hyphens:auto}
+.cad-cmd{font-size:14px;color:var(--muted);font-style:italic}
+.cad-ce-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cad-ce-btn{padding:15px 18px;border-radius:12px;border:2px solid var(--line);background:var(--chip);color:var(--ink);font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;transition:all .15s}
+.cad-ce-btn:hover{border-color:var(--a)}
+.cad-ce-btn.prim{border-color:var(--a);background:color-mix(in srgb,var(--a) 12%,transparent);color:var(--a)}
+.cad-ce-btn.ok{border-color:#16a34a !important;background:color-mix(in srgb,#16a34a 14%,transparent) !important;color:#15803d !important}
+.cad-ce-btn.err{border-color:#dc2626 !important;background:color-mix(in srgb,#dc2626 12%,transparent) !important;color:#b91c1c !important}
+.cad-opt{display:flex;align-items:flex-start;gap:12px;text-align:justify;hyphens:auto;border-radius:11px;padding:13px 15px;min-height:46px;line-height:1.58;font-size:14.5px;transition:border-color .15s ease,background-color .15s ease;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.cad-opt:hover{border-color:var(--a);background:color-mix(in srgb,var(--a) 5%,transparent)}
+.cad-opt.prim{border-color:var(--a);background:color-mix(in srgb,var(--a) 12%,transparent);color:var(--ink)}
 .cad-opt.ok{border-color:#16a34a !important;background:color-mix(in srgb,#16a34a 14%,transparent) !important}
 .cad-opt.err{border-color:#dc2626 !important;background:color-mix(in srgb,#dc2626 12%,transparent) !important}
-.cad-opt.riscada{opacity:.48;text-decoration:line-through}
-.cad-opt-row{display:flex;align-items:stretch;gap:6px}
+.cad-opt.riscada{opacity:.44;text-decoration:line-through}
+.cad-opt-row{display:flex;align-items:stretch;gap:7px}
 .cad-opt-row .cad-opt{flex:1}
-.cad-riscar{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer;font-size:14px}
+.cad-riscar{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:42px;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer;font-size:14px}
 .cad-riscar:hover{border-color:var(--warn);color:var(--warn)}
-.cad-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:12px}
-.cad-letra{flex:0 0 auto;width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;background:var(--chip);border:1px solid var(--line)}
-.cad-opt.prim .cad-letra{background:var(--accent);color:#fff;border-color:var(--accent)}
-.teo-body{font-size:15.5px;line-height:1.72;color:var(--ink);max-width:74ch;width:100%;margin:0 auto;display:grid;gap:12px}
-.teo-body h3{font-size:16.5px;font-weight:600;color:var(--a);margin:14px 0 4px;padding:6px 10px;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--chip) 55%,transparent);border-radius:0 6px 6px 0;text-align:left}
+.cad-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:6px;border-top:1px dashed var(--line);font-size:12px}
+.cad-filtros{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.cad-grp{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.cad-nav{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding-top:6px;border-top:1px dashed var(--line)}
+.cad-dot{min-width:28px;height:28px;padding:0 6px;border-radius:7px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:11.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.cad-dot.cur{background:var(--a);color:#fff;border-color:var(--a)}
+.cad-dot.ok{background:color-mix(in srgb,#16a34a 16%,transparent);border-color:#16a34a;color:#15803d}
+.cad-dot.err{background:color-mix(in srgb,#dc2626 14%,transparent);border-color:#dc2626;color:#b91c1c}
+.cad-dot.ans{background:color-mix(in srgb,var(--accent) 16%,transparent);border-color:var(--accent);color:var(--accent)}
+.cad-dot.cur.ok,.cad-dot.cur.err{box-shadow:0 0 0 2px var(--a)}
+.cad-tr-acoes{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:4px}
+.cad-com{margin-top:4px;padding:14px 16px;border-radius:11px;border:1px solid var(--line);border-left:4px solid var(--accent);background:var(--chip);display:grid;gap:8px;font-size:14px;line-height:1.68;color:var(--ink);text-align:justify;hyphens:auto}
+.cad-com p{margin:0;text-align:justify;hyphens:auto}
+.cad-letra{flex:0 0 26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;background:var(--chip);border:1px solid var(--line)}
+.cad-opt.prim .cad-letra{background:var(--a);color:#fff;border-color:var(--a)}
+.cad-opt.ok .cad-letra{background:#16a34a;color:#fff;border-color:#16a34a}
+.cad-opt.err .cad-letra{background:#dc2626;color:#fff;border-color:#dc2626}
+@media (max-width:560px){.cad-ce-grid{grid-template-columns:1fr}.cad-q{padding:16px 14px}}
+.teo-body{font-size:16px;line-height:1.78;color:var(--teo-ink,var(--ink));max-width:70ch;width:100%;margin:0 auto;display:grid;gap:14px}
+.teo-body h2,.teo-body h3{font-size:17.5px;font-weight:700;color:var(--teo-hd,var(--a));margin:20px 0 4px;padding:0 0 6px;border-bottom:2px solid var(--teo-line,var(--line));text-align:left;line-height:1.35;scroll-margin-top:16px}
+.teo-body h3.teo-sub{font-size:15.5px;border-bottom:0;border-left:3px solid var(--accent);padding:4px 10px;background:color-mix(in srgb,var(--chip) 45%,transparent);border-radius:0 6px 6px 0;margin-top:14px}
 .teo-body p,.teo-body li{margin:0;text-align:justify;hyphens:auto}
-.teo-body ul{margin:0;padding-left:20px;display:grid;gap:6px}
-.teo-body strong{color:var(--ink);font-weight:600}
-.teo-lei{padding:12px 14px;border-radius:8px;border:1px solid var(--line);border-left:4px solid var(--a);background:color-mix(in srgb,var(--a) 7%,var(--panel));font-size:14.5px;line-height:1.65;text-align:justify;hyphens:auto}
-.teo-destaque{padding:12px 14px;border-radius:8px;border:1px solid var(--line);border-left:4px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--panel));font-size:14.5px;line-height:1.65;text-align:justify;hyphens:auto}
-.teo-tabela{width:100%;border-collapse:collapse;font-size:13.5px;display:block;overflow-x:auto}
-.teo-tabela th,.teo-tabela td{border:1px solid var(--line);padding:8px 10px;text-align:left}
-.teo-tabela th{background:var(--chip);font-weight:600}
-mark.teo-hl-y{background:rgba(250,204,21,.42);color:inherit;padding:1px 3px;border-radius:3px}
-mark.teo-hl-g{background:rgba(45,212,191,.32);color:inherit;padding:1px 3px;border-radius:3px}
-mark.teo-hl-p{background:rgba(244,114,182,.32);color:inherit;padding:1px 3px;border-radius:3px}
+.teo-body ul,.teo-body ol{margin:0;padding-left:22px;display:grid;gap:7px}
+.teo-body strong{color:var(--teo-ink,var(--ink));font-weight:700}
+.teo-lei,.teo-destaque,.teo-jur{padding:14px 18px;border-radius:11px;border:1px solid var(--teo-line,var(--line));border-left-width:4px;font-size:.96em;line-height:1.7;text-align:justify;hyphens:auto;display:grid;gap:6px}
+.teo-lei{border-left-color:#1d4ed8;background:color-mix(in srgb,#1d4ed8 7%,var(--teo-surf,var(--panel)));font-family:"Georgia","Cambria",serif}
+.teo-lei::before{content:"⚖️ LEI SECA";font-family:var(--f-sans,system-ui,sans-serif);font-size:10.5px;font-weight:800;letter-spacing:.08em;color:#1d4ed8}
+.teo-destaque{border-left-color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--teo-surf,var(--panel)))}
+.teo-destaque::before{content:"💡 ATENÇÃO PARA PROVA";font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--accent)}
+.teo-jur{border-left-color:#6d28d9;background:color-mix(in srgb,#6d28d9 7%,var(--teo-surf,var(--panel)))}
+.teo-jur::before{content:"🏛️ JURISPRUDÊNCIA · STF / STJ";font-size:10.5px;font-weight:800;letter-spacing:.08em;color:#6d28d9}
+.teo-tabela{width:100%;border-collapse:collapse;font-size:13.5px;display:block;overflow-x:auto;border-radius:8px}
+.teo-tabela th,.teo-tabela td{border:1px solid var(--teo-line,var(--line));padding:9px 11px;text-align:left;vertical-align:top}
+.teo-tabela th{background:color-mix(in srgb,var(--chip) 75%,var(--teo-surf,var(--panel)));font-weight:700}
+.teo-tabela tr:nth-child(even) td{background:color-mix(in srgb,var(--chip) 28%,transparent)}
+mark.teo-hl-y{background:rgba(250,204,21,.44);color:inherit;padding:1px 3px;border-radius:3px;cursor:pointer}
+mark.teo-hl-g{background:rgba(45,212,191,.34);color:inherit;padding:1px 3px;border-radius:3px;cursor:pointer}
+mark.teo-hl-p{background:rgba(244,114,182,.34);color:inherit;padding:1px 3px;border-radius:3px;cursor:pointer}
 .teo-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .teo-tools-r{margin-left:auto;display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center}
+.teo-prog{height:3px;width:100%;background:var(--line);flex-shrink:0}
+.teo-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--accent));transition:width .12s linear}
+.teo-layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;align-items:start}
+.teo-layout.no-toc{grid-template-columns:minmax(0,1fr)}
+.teo-toc{position:sticky;top:0;max-height:calc(74vh);overflow-y:auto;background:var(--teo-surf2,var(--chip));border:1px solid var(--teo-line,var(--line));border-radius:12px;padding:12px;display:grid;gap:6px}
+.teo-toc summary{font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--teo-muted,var(--muted));cursor:pointer;list-style:none}
+.teo-toc-list{display:grid;gap:3px;margin-top:6px}
+.teo-toc-a{display:block;text-align:left;border:0;background:transparent;color:var(--teo-muted,var(--muted));font-size:12.5px;line-height:1.35;padding:5px 8px;border-radius:7px;cursor:pointer;width:100%}
+.teo-toc-a:hover,.teo-toc-a.on{background:var(--teo-surf,var(--panel));color:var(--teo-ink,var(--ink));font-weight:600}
+.teo-toc-a.on{border-left:3px solid var(--accent);padding-left:7px}
+.teo-toc-meta{border-top:1px solid var(--teo-line,var(--line));padding-top:8px;margin-top:6px;font-size:11.5px;color:var(--teo-muted,var(--muted));display:grid;gap:3px}
+.teo-box[data-rt="sepia"]{--teo-surf:#faf5eb;--teo-surf2:#f2ead8;--teo-ink:#2c241b;--teo-muted:#6b5b49;--teo-line:#dfd4be;--teo-hd:#3e2f1e;background:#faf5eb;color:#2c241b}
+.teo-box[data-rt="sepia"] .mod-hd{background:#f5efe2;border-bottom-color:#dfd4be}
+.teo-box[data-rt="dark"]{--teo-surf:#111827;--teo-surf2:#1e293b;--teo-ink:#f1f5f9;--teo-muted:#94a3b8;--teo-line:#273449;--teo-hd:#38bdf8;background:#111827;color:#f1f5f9}
+.teo-box[data-rt="dark"] .mod-hd{background:#0f172a;border-bottom-color:#273449}
+.teo-box[data-rt="light"]{--teo-surf:#ffffff;--teo-surf2:#f8fafc;--teo-ink:#0f172a;--teo-muted:#475569;--teo-line:#e2e8f0;--teo-hd:#0f2744;background:#ffffff;color:#0f172a}
+.teo-box[data-rt="light"] .mod-hd{background:#ffffff;border-bottom-color:#e2e8f0}
+@media (max-width:860px){
+  .teo-layout{grid-template-columns:1fr;gap:12px}
+  .teo-toc{position:static;max-height:none}
+}
 .mod-box{max-width:900px;width:100%;max-height:94vh;display:flex;flex-direction:column;overflow:hidden;padding:0;gap:0}
 .mod-hd{padding:16px 20px 10px;border-bottom:1px solid var(--line);background:var(--panel);flex-shrink:0;display:grid;gap:8px}
 .mod-bd{padding:16px 20px;overflow:auto;flex:1;display:grid;gap:14px;align-content:start}
@@ -285,10 +353,10 @@ __VISUAL_CSS__
     <label for="i-cargo">Cargo<select id="i-cargo"></select></label>
     <label for="i-cen">Cenário<select id="i-cen"></select></label>
     <label for="i-banca">Assuntos e núcleos da banca<select id="i-banca"><option value="Cebraspe">Cebraspe</option><option value="FGV">FGV</option></select></label>
+    <label for="i-ritmo">Ritmo de estudo<select id="i-ritmo"><option value="base">Base (50% T · 30% Q · 20% R)</option><option value="intensivo">Pós-Edital Intensivo (35% T · 45% Q · 20% R)</option></select></label>
     <label for="i-ini">Início<input id="i-ini" type="date"></label>
     <label for="i-prova"><span>Data da prova <span class="tag proj" id="t-prova">hipótese</span></span><input id="i-prova" type="date"></label>
     <label for="i-dias-prova">Dias até a prova<input id="i-dias-prova" type="number" min="1" max="3650" step="1"></label>
-    <label for="i-hora" hidden>Hora de início do estudo<input id="i-hora" type="time"></label>
   </div>
   <div class="horas-box">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
@@ -300,23 +368,35 @@ __VISUAL_CSS__
       <button class="f" id="b-mesmas-horas" title="Preenche todos os dias com o valor de segunda">Mesmas horas todos os dias</button>
     </div>
   </div>
-  <div class="acoes noprint">
-    <button class="f prim btn-save" id="b-salvar-nuvem" hidden title="Salva imediatamente seu cronograma e progresso na nuvem">Salvar na nuvem</button>
-    <button class="f prim btn-replan" id="b-replan" title="Recomeça hoje: tira o que já foi feito e redistribui o resto até a prova">Replanejar a partir de hoje</button>
-    <button class="f prim btn-pdf" id="b-pdf" title="Gera o cronograma de acordo com as seleções acima">Exportar cronograma (PDF)</button>
-    <button class="f" id="b-html" title="Gera um arquivo HTML interativo (abre offline) com o cronograma visual">Exportar cronograma (HTML)</button>
-    <button class="f" id="b-ics" hidden>.ics</button><button class="f" id="b-print" hidden>Imprimir</button><button class="f" id="b-exp" hidden>JSON</button>
+  <div class="acoes-bar noprint">
+    <div class="acoes-grp">
+      <button class="f prim btn-save" id="b-salvar-nuvem" hidden title="Salva imediatamente seu cronograma e progresso na nuvem">💾 Salvar na nuvem</button>
+      <button class="f btn-replan" id="b-replan" title="Recomeça hoje: tira o que já foi feito e redistribui o resto até a prova">↻ Replanejar a partir de hoje</button>
+    </div>
+    <div class="acoes-grp">
+      <details class="exp-drop" id="exp-drop">
+        <summary>⬇ Exportar cronograma ▾</summary>
+        <div class="exp-menu">
+          <button type="button" id="b-pdf" title="Gera o cronograma adaptativo em PDF"><span>📄 Baixar PDF</span><span class="note">Pronto p/ imprimir</span></button>
+          <button type="button" id="b-html" title="Gera um arquivo HTML interativo (abre offline) com seu progresso"><span>🌐 Baixar HTML offline</span><span class="note">Com seu progresso</span></button>
+          <button type="button" id="b-ics" title="Importar no Google Agenda, Apple Calendar ou Outlook com lembrete 15 min antes"><span>📅 Agenda do celular (.ics)</span><span class="note">Alerta 15 min</span></button>
+          <button type="button" id="b-print" title="Imprimir a página atual"><span>🖨️ Imprimir página</span><span class="note">Ctrl+P</span></button>
+        </div>
+      </details>
+    </div>
   </div>
   <details class="adv-box noprint">
-    <summary>Ajustes avançados (recortes por faixa/núcleo/disciplina e backup)</summary>
+    <summary>Ajustes avançados (recortes, horário do alerta .ics e backup)</summary>
     <div style="display:grid;gap:12px">
       <div class="campos">
         <label for="i-faixa">Faixa<select id="i-faixa"><option value="">Todas</option><option value="A">A</option><option value="B">B</option><option value="C">C</option></select></label>
         <label for="i-nuc">Núcleo<select id="i-nuc"><option value="">Todos</option><option value="1">Núcleo 1</option><option value="2">Núcleo 2</option><option value="3">Núcleo 3</option><option value="4">Cauda</option></select></label>
         <label for="i-disc">Disciplina<select id="i-disc"></select></label>
+        <label for="i-hora">Hora de início (agenda .ics)<input id="i-hora" type="time"></label>
       </div>
       <div class="acoes">
-        <label class="f" style="display:inline-block;cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px">Importar progresso<input id="b-imp" type="file" accept="application/json,.json" hidden></label>
+        <button type="button" class="f" id="b-exp" title="Baixar backup completo do progresso em JSON">💾 Exportar backup (.json)</button>
+        <label class="f" style="display:inline-block;cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px">📂 Importar progresso<input id="b-imp" type="file" accept="application/json,.json" hidden></label>
         <label class="f" hidden style="display:inline-block;cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px">Importar materiais (materiais/indice.json)<input id="b-mat" type="file" accept="application/json,.json" hidden></label>
         <button class="f" id="b-limpar">Apagar progresso deste cargo</button>
       </div>
@@ -383,12 +463,30 @@ __VISUAL_CSS__
 </div>
 
 <div id="caderno-modal" class="noprint mod-wrap" hidden style="position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:12px">
-  <div class="panel mod-box">
+  <div class="panel mod-box" style="max-width:960px">
     <div class="mod-hd">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
-        <div><span class="eyebrow">Caderno compilado do assunto</span><h3 id="cad-tit" style="margin:2px 0 0;font-size:16px"></h3></div>
+        <div><span class="eyebrow">Caderno compilado do assunto</span><h3 id="cad-tit" style="margin:2px 0 0;font-size:17px"></h3></div>
         <button type="button" class="f" id="cad-fechar">✕ Fechar</button>
       </div>
+      <div class="cad-filtros" id="cad-filtros">
+        <div class="cad-grp">
+          <button type="button" class="f prim cad-modo-btn" data-cm="treino" style="padding:3px 10px;font-size:12px">Modo Treino (1 por vez)</button>
+          <button type="button" class="f cad-modo-btn" data-cm="simulado" style="padding:3px 10px;font-size:12px">Modo Simulado</button>
+        </div>
+        <div class="cad-grp" id="cad-orig-grp">
+          <button type="button" class="f prim cad-orig-btn" data-co="todas" style="padding:3px 10px;font-size:11.5px">Policiais + CEBRASPE</button>
+          <button type="button" class="f cad-orig-btn" data-co="pol" style="padding:3px 10px;font-size:11.5px">Só Provas Policiais</button>
+          <button type="button" class="f cad-orig-btn" data-co="ext" style="padding:3px 10px;font-size:11.5px">Só Extra · CEBRASPE</button>
+          <button type="button" class="f" id="cad-outras-bancas" hidden style="padding:3px 10px;font-size:11.5px">+ Outras bancas</button>
+        </div>
+        <div class="cad-grp" id="cad-fmt-grp">
+          <button type="button" class="f prim cad-fmt-btn" data-cf="todos" style="padding:3px 9px;font-size:11.5px">Todos</button>
+          <button type="button" class="f cad-fmt-btn" data-cf="ce" style="padding:3px 9px;font-size:11.5px">Certo/Errado</button>
+          <button type="button" class="f cad-fmt-btn" data-cf="mc" style="padding:3px 9px;font-size:11.5px">Múltipla Escolha</button>
+        </div>
+      </div>
+      <div class="note" style="font-size:11.5px">Provas Policiais = provas anteriores da Polícia Civil · Extras = questões de outros concursos sobre o mesmo tema.</div>
       <div class="cad-bar">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
           <span id="cad-cont" class="pill">Respondidas: 0/0</span>
@@ -399,6 +497,7 @@ __VISUAL_CSS__
           <button type="button" class="f prim" id="cad-timer-btn" style="padding:3px 10px;font-size:12px">▶ Iniciar</button>
         </div>
       </div>
+      <div id="cad-nav" class="cad-nav" hidden></div>
     </div>
     <div class="mod-bd" id="cad-scroll">
       <div id="cad-msg" class="note"></div>
@@ -406,6 +505,7 @@ __VISUAL_CSS__
       <div id="cad-rodape" style="border-top:1px solid var(--line);padding-top:12px;display:grid;gap:10px">
         <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
           <button type="button" class="f prim" id="cad-conferir">✔ Conferir gabarito e salvar acertos</button>
+          <button type="button" class="f prim" id="cad-salvar-treino" hidden>💾 Salvar acertos no Ranking</button>
           <button type="button" class="f" id="cad-refazer-erros" hidden>Refazer só as que errei</button>
           <span id="cad-placar" class="note"></span>
         </div>
@@ -416,10 +516,10 @@ __VISUAL_CSS__
 </div>
 
 <div id="teoria-modal" class="noprint mod-wrap" hidden style="position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:12px">
-  <div class="panel mod-box" style="max-width:860px">
+  <div class="panel mod-box teo-box" id="teo-box" style="max-width:1140px">
     <div class="mod-hd">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
-        <div><span class="eyebrow">Material de estudo</span><h3 id="teo-tit" style="margin:2px 0 0;font-size:16px"></h3></div>
+        <div><span class="eyebrow">Material de estudo</span><h3 id="teo-tit" style="margin:2px 0 0;font-size:17px"></h3></div>
         <button type="button" class="f" id="teo-fechar">✕ Fechar</button>
       </div>
       <div id="teo-tabs" class="acoes" hidden></div>
@@ -435,13 +535,24 @@ __VISUAL_CSS__
           <button type="button" class="f teo-modo" data-tm="grifos" style="padding:3px 9px;font-size:11.5px">Meus grifos</button>
           <button type="button" class="f" id="teo-f-menos" title="Diminuir fonte" style="padding:3px 8px;font-size:11.5px">A-</button>
           <button type="button" class="f" id="teo-f-mais" title="Aumentar fonte" style="padding:3px 8px;font-size:11.5px">A+</button>
+          <button type="button" class="f teo-rt" data-rt="light" title="Tema claro" style="padding:3px 8px;font-size:11.5px">☀</button>
+          <button type="button" class="f teo-rt" data-rt="sepia" title="Tema sépia" style="padding:3px 8px;font-size:11.5px">📜</button>
+          <button type="button" class="f teo-rt" data-rt="dark" title="Tema escuro" style="padding:3px 8px;font-size:11.5px">🌙</button>
         </span>
       </div>
     </div>
+    <div class="teo-prog"><i id="teo-prog-bar"></i></div>
     <div class="mod-bd" id="teo-scroll">
       <div id="teo-msg" class="note"></div>
-      <div id="teo-body" class="teo-body"></div>
-      <div style="border-top:1px solid var(--line);padding-top:12px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+      <div id="teo-layout" class="teo-layout no-toc">
+        <details id="teo-toc" class="teo-toc" hidden>
+          <summary>📑 Sumário da aula</summary>
+          <div id="teo-toc-list" class="teo-toc-list"></div>
+          <div id="teo-toc-meta" class="teo-toc-meta"></div>
+        </details>
+        <div id="teo-body" class="teo-body"></div>
+      </div>
+      <div style="border-top:1px solid var(--teo-line,var(--line));padding-top:12px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap">
         <span class="note" id="teo-rodape-info"></span>
         <button type="button" class="f prim" id="teo-concluir">✔ Marcar teoria como concluída</button>
       </div>
@@ -464,6 +575,29 @@ __VISUAL_CSS__
   </div>
 </div>
 
+<div id="modo-full-modal" class="noprint" hidden style="position:fixed;inset:0;z-index:10002;background:rgba(11,18,32,.78);display:flex;align-items:center;justify-content:center;padding:16px">
+  <div class="panel" style="max-width:520px;width:100%;position:relative;gap:14px;border-left:4px solid var(--accent)">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+      <div>
+        <span class="eyebrow" style="color:var(--accent);font-weight:700">🔒 ACESSO RESTRITO · MODO FULL</span>
+        <h3 id="mf-tit" style="margin:4px 0 0;font-size:18px">Conteúdo exclusivo do Modo Full</h3>
+      </div>
+      <button type="button" class="f" id="mf-fechar" aria-label="Fechar">✕ Fechar</button>
+    </div>
+    <div id="mf-assunto" class="note" style="font-weight:600;color:var(--ink)"></div>
+    <div class="note" style="line-height:1.6">
+      Os módulos integrados de <b>Material Teórico formatado</b>, <b>Caderno de Questões Comentadas</b> e <b>Mapas Mentais</b> fazem parte do <b>Modo Full</b> e estão em fase final de reestruturação conforme o <b>Edital Oficial PC-TO 2026 (Cebraspe)</b>.
+    </div>
+    <div class="note" style="line-height:1.6">
+      Em breve o acesso completo será liberado mediante adesão. Enquanto isso, todo o <b>Planejador Pós-Edital</b>, <b>Calendário</b>, <b>Checklist</b>, <b>Ritmo Base/Intensivo</b>, <b>Discursiva progressiva</b> e <b>Approval OS</b> seguem 100% liberados para você.
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:4px">
+      <a id="mf-wpp" class="f prim" target="_blank" rel="noopener" style="text-decoration:none;background:#16a34a;border-color:#16a34a;color:#fff" hidden>📲 Entrar na lista de interesse (WhatsApp)</a>
+      <button type="button" class="f" id="mf-ok">Entendi</button>
+    </div>
+  </div>
+</div>
+
 <script type="application/json" id="dados">__DADOS__</script>
 <script id="approval-techniques">
 __APPROVAL_TECHNIQUES__
@@ -473,6 +607,39 @@ __VISUAL_JS__
 </script>
 <script>
 const D = JSON.parse(document.getElementById('dados').textContent), PR = D.params;
+let MODO_FULL = !!(D.cloud && D.cloud.modo_full);
+try {
+  const _s0 = JSON.parse(localStorage.getItem('pcto_cloud_session_v1') || 'null');
+  if (_s0 && _s0.perfil && (_s0.perfil.plano === 'full' || _s0.perfil.papel === 'mestre')) MODO_FULL = true;
+} catch(_) {}
+function abrirModoFull(tipo, key){
+  const m = document.getElementById('modo-full-modal'); if (!m) return;
+  const tit = document.getElementById('mf-tit'), ass = document.getElementById('mf-assunto'), wpp = document.getElementById('mf-wpp');
+  if (tit) tit.textContent = tipo === 'teoria' ? '📖 Material Teórico · Modo Full' : '📝 Caderno de Questões · Modo Full';
+  if (ass) {
+    const cg = D.cargos && D.cargos[E.cargo], [d, s] = String(key || '').split('|');
+    ass.textContent = key ? ('Assunto selecionado: ' + ((cg && cg.nomes[d]) || d) + (s ? ' · ' + s : '')) : '';
+    ass.hidden = !key;
+  }
+  if (wpp) {
+    const num = String((D.cloud && D.cloud.whatsapp) || '').replace(/\D/g, '');
+    if (num) {
+      const msg = encodeURIComponent('Olá! Tenho interesse no Modo Full (Teoria, Questões e Mapas Mentais) do Planejador PC-TO 2026.');
+      wpp.href = 'https://wa.me/' + num + '?text=' + msg;
+      wpp.hidden = false;
+    } else wpp.hidden = true;
+  }
+  m.hidden = false;
+}
+(function(){
+  const m = document.getElementById('modo-full-modal'); if (!m) return;
+  const fechar = () => { m.hidden = true; };
+  const f1 = document.getElementById('mf-fechar'), f2 = document.getElementById('mf-ok');
+  if (f1) f1.addEventListener('click', fechar);
+  if (f2) f2.addEventListener('click', fechar);
+  m.addEventListener('click', e => { if (e.target === m) fechar(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !m.hidden) fechar(); });
+})();
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const Q4 = h => Math.round(h * 4), H = q => q / 4;
 const fh = q => { const h = Math.floor(q/4), m = (q%4)*15; return h + 'h' + (m ? String(m).padStart(2,'0') : ''); };
@@ -525,15 +692,25 @@ const ler = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); }
 const gravar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch(e) { return false; } };
 function padrao(cargo){
   const c = D.cargos[cargo];
-  const cenCeb = cargo === 'oi' ? 'CEBRASPE_OI' : 'CEBRASPE';
+  const cenOf = (PR.cenario_oficial && PR.cenario_oficial[cargo]) || (cargo === 'oi' ? 'CEBRASPE_PCTO26_OI' : 'CEBRASPE_PCTO26');
+  const cenCeb = c.cen[cenOf] ? cenOf : (cargo === 'oi' ? 'CEBRASPE_OI' : 'CEBRASPE');
   const cen0 = (PR.banca_padrao === 'Cebraspe' && c.cen[cenCeb]) ? cenCeb : c.padrao;
-  return {cargo, cen: cen0, banca: PR.banca_padrao, faixa: '', nuc: '', disc: '', inicio: hoje(), prova: addD(hoje(), PR.data_prova_padrao_dias),
-          prova_hipotese: true, horas: PR.horas_por_dia_padrao.slice(), hora: PR.hora_inicio_padrao, estados: {}, acertos: {}, feitos: {}, grifos: {}};
+  const dtOf = PR.data_prova_oficial && PR.data_prova_oficial[cargo];
+  return {cargo, cen: cen0, banca: PR.banca_padrao, ritmo: 'base', faixa: '', nuc: '', disc: '', inicio: hoje(), prova: dtOf || addD(hoje(), PR.data_prova_padrao_dias),
+          prova_hipotese: !dtOf, horas: PR.horas_por_dia_padrao.slice(), hora: PR.hora_inicio_padrao, estados: {}, acertos: {}, feitos: {}, grifos: {}};
 }
 let E = padrao(Object.keys(D.cargos)[0]);
+function migrarEstadoEdital(est, cargo){
+  const c = D.cargos[cargo];
+  const cenOf = (PR.cenario_oficial && PR.cenario_oficial[cargo]) || (cargo === 'oi' ? 'CEBRASPE_PCTO26_OI' : 'CEBRASPE_PCTO26');
+  if (c && c.cen[cenOf] && (est.cen === 'CEBRASPE' || est.cen === 'CEBRASPE_OI')) est.cen = cenOf;
+  const dtOf = PR.data_prova_oficial && PR.data_prova_oficial[cargo];
+  if (dtOf && est.prova && est.prova < '2027-04-01') { est.prova = dtOf; est.prova_hipotese = false; }
+  return est;
+}
 function carregarCargo(cargo, filtros){
   const s = ler(LS(cargo)) || {}, base = padrao(cargo);
-  E = Object.assign(base, s, {cargo});
+  E = migrarEstadoEdital(Object.assign(base, s, {cargo}), cargo);
   if (!D.cargos[cargo].cen[E.cen]) E.cen = base.cen;
   if (filtros) Object.assign(E, filtros);
 }
@@ -568,13 +745,29 @@ function planejar(E){
     for (let i = 0; i < Dd.length; i++) { const dist = (toD(E.prova) - toD(Dd[i].data)) / 864e5; if (dist >= 7*(k-1)+1 && dist <= 7*k && (best < 0 || Dd[i].cap > Dd[best].cap)) best = i; }
     if (best >= 0 && Dd[best].cap >= minQ) { por(best, {tipo:'simulado', q: Math.min(Dd[best].cap, Q4(PR.simulado.horas)), id:'sim|'+k, rot:'Simulado '+k+' (prova inteira, cronometrada)'}); simDias.add(best); }
   }
-  // discursiva: um bloco por semana
-  const r = PR.reserva_discursiva[E.cargo] || 0;
+  // discursiva: progressiva por fase, com piso mínimo e quebra em até 2 blocos/semana
+  const dpCfg = (PR.discursiva_progressiva && PR.discursiva_progressiva[E.cargo]) || {inicio: PR.reserva_discursiva[E.cargo] || 0, reta_final: PR.reserva_discursiva[E.cargo] || 0, min_h: 0.5, max_bloco_h: 2.0};
+  const totalW = Math.max(1, Math.ceil(Dd.length / 7)), meioW = Math.floor(totalW / 2), retaW = Math.max(0, totalW - PR.simulado.semanas_finais);
+  const minDiscQ = Math.max(minQ, Q4(dpCfg.min_h || 0.5)), maxDiscQ = Math.max(minDiscQ, Q4(dpCfg.max_bloco_h || 2.0));
   for (let w = 0; w * 7 < Dd.length; w++) {
     const idx = []; for (let i = w*7; i < Math.min(Dd.length, w*7+7); i++) idx.push(i);
-    const q = Q4(r * H(idx.reduce((s,i) => s + Dd[i].cap, 0)));
-    const cand = idx.filter(i => !simDias.has(i)).sort((a,b) => livre(b) - livre(a))[0];
-    if (q >= minQ && cand !== undefined && livre(cand) >= q) por(cand, {tipo:'discursiva', q, id:'disc|'+w, rot: E.cargo === 'delegado' ? 'treino de discursivas e peça prático-profissional' : 'treino de redação sobre conhecimentos específicos'});
+    const capSem = idx.reduce((s,i) => s + Dd[i].cap, 0);
+    if (capSem < minQ) continue;
+    const rSem = w >= meioW ? dpCfg.reta_final : dpCfg.inicio;
+    let qRest = Math.min(Math.floor(capSem / 2), Math.max(minDiscQ, Q4(rSem * H(capSem))));
+    const cands = idx.filter(i => !simDias.has(i) && livre(i) >= minQ).sort((a,b) => livre(b) - livre(a));
+    const rotBase = E.cargo === 'delegado'
+      ? (w >= retaW ? 'Simulado Discursivo cronometrado (peça 60L + 2 questões 15L)' : (w % 2 === 0 ? 'Peça prático-profissional (60 linhas · DPP/DP/LPE)' : '2 Questões discursivas (15 linhas cada · DP/DPP/DC/DA/LPE)'))
+      : (w < 3 ? 'Estrutura e esqueleto de redação (até 15 linhas)' : (w >= retaW ? 'Redação cronometrada integrada ao Simulado (até 15 linhas)' : 'Redação cronometrada (até 15 linhas · Conhecimentos Específicos)'));
+    let parte = 0;
+    for (const cand of cands.slice(0, 2)) {
+      if (qRest < minQ) break;
+      const qAloc = Math.min(qRest, maxDiscQ, livre(cand));
+      if (qAloc < minQ) continue;
+      parte++;
+      por(cand, {tipo:'discursiva', q: qAloc, id:'disc|'+w+(parte > 1 ? '|'+parte : ''), rot: rotBase + (parte > 1 ? ' (parte ' + parte + ')' : '')});
+      qRest -= qAloc;
+    }
   }
   const C = capTot - out.blocos.reduce((s,b) => s + b.q, 0);
   out.C = C;
@@ -582,17 +775,20 @@ function planejar(E){
   const itens = cen.itens.filter(([c,e,f]) => e > 0 && (!E.faixa || f === E.faixa) && (!E.disc || c === E.disc));
   const somaE = itens.reduce((s,i) => s + i[1], 0) || 1;
   out.discs = itens.map(i => i[0]);
-  const ASS = cg.ass[E.banca] || [];
+  const ehOficial = E.cen === 'CEBRASPE_PCTO26' || E.cen === 'CEBRASPE_PCTO26_OI';
+  const ASS = (ehOficial && E.banca === 'Cebraspe' && cg.ass_pcto26 && cg.ass_pcto26.length) ? cg.ass_pcto26 : (cg.ass[E.banca] || []);
   const est = k => E.estados[k] || '';
+  const divAtiva = (PR.ritmos && PR.ritmos[E.ritmo]) || PR.divisao;
+  const pisoAssuntoH = H(capTot) < 240 ? Math.min(PR.assunto_min_h, 0.75) : PR.assunto_min_h;
   // fases que ainda faltam conforme o estado do assunto (teoria feita: questões + revisões; em revisão: só revisões)
-  const fracoes = s => ({teoria: s ? 0 : PR.divisao.teoria, questoes: s === 'revisao' ? 0 : PR.divisao.questoes, revisao: PR.divisao.revisao});
-  const resta = s => { const f = fracoes(s); return (f.teoria + f.questoes + f.revisao) / (PR.divisao.teoria + PR.divisao.questoes + PR.divisao.revisao); };
+  const fracoes = s => ({teoria: s ? 0 : divAtiva.teoria, questoes: s === 'revisao' ? 0 : divAtiva.questoes, revisao: divAtiva.revisao});
+  const resta = s => { const f = fracoes(s); return (f.teoria + f.questoes + f.revisao) / (divAtiva.teoria + divAtiva.questoes + divAtiva.revisao); };
   const fraco = k => E.acertos[k] !== undefined && E.acertos[k] !== '' && +E.acertos[k] < PR.reforco_fraco.acerto_limite;
   const tarefas = [];
   itens.forEach(([cod, e]) => {
     const Hd = H(C) * e / somaE; out.alvoDisc[cod] = Hd;  // em horas
     let L = ASS.filter(a => a[0] === cod && (!E.nuc || a[2] === +E.nuc) && est(a[0]+'|'+a[1]) !== 'feito');
-    if (!L.length) { out.avisos.push(cg.nomes[cod] + ': ' + fh(Q4(Hd)) + ' sem assuntos na base da banca ' + E.banca + ' neste recorte (estude pelo edital quando sair).'); return; }
+    if (!L.length) { out.avisos.push(cg.nomes[cod] + ': ' + fh(Q4(Hd)) + ' sem assuntos mapeados neste recorte (consulte os tópicos diretamente no Edital Oficial PC-TO 2026).'); return; }
     let aloc = new Map();
     for (let it = 0; it < 20; it++) {
       const somaI = L.reduce((s,a) => s + a[4], 0) || 1; aloc = new Map();
@@ -603,13 +799,13 @@ function planejar(E){
         const sw = g.reduce((s,a) => s + w(a), 0) || 1;
         g.forEach(a => aloc.set(a, tg * w(a) / sw));
       });
-      const minA = a => { const s = est(a[0]+'|'+a[1]); return s === 'revisao' ? H(revMinQ * PR.revisoes_dias.length) : s === 'teoria' ? PR.bloco_min_h + H(revMinQ * PR.revisoes_dias.length) : PR.assunto_min_h; };
+      const minA = a => { const s = est(a[0]+'|'+a[1]); return s === 'revisao' ? H(revMinQ * PR.revisoes_dias.length) : s === 'teoria' ? PR.bloco_min_h + H(revMinQ * PR.revisoes_dias.length) : (a[2] === 1 ? PR.assunto_min_h : pisoAssuntoH); };
       const fora = L.filter(a => aloc.get(a) < minA(a));
       if (!fora.length) break;
       const pior = fora.sort((x,y) => y[3] - x[3])[0];  // tira primeiro o de menor prioridade
       out.semTempo.push({key: pior[0]+'|'+pior[1], disc: pior[0], sub: pior[1], nuc: pior[2], rank: pior[3]});
       L = L.filter(a => a !== pior);
-      if (!L.length) { out.avisos.push(cg.nomes[cod] + ': horas insuficientes para qualquer assunto com o mínimo de ' + PR.assunto_min_h + ' h.'); break; }
+      if (!L.length) { out.avisos.push(cg.nomes[cod] + ': horas insuficientes para qualquer assunto com o mínimo de ' + pisoAssuntoH + ' h.'); break; }
     }
     L.forEach(a => {
       const key = a[0]+'|'+a[1], s = est(key), h = aloc.get(a);
@@ -759,7 +955,8 @@ function ics(P){
       const orientacao = (b.protocolos || []).map(p => p.nome + ': ' + p.tecnica).join('\n');
       L.push('BEGIN:VEVENT', 'UID:' + (b.id + '|' + d.data).replace(/[^A-Za-z0-9|-]/g,'_') + '@radares-pcto', 'DTSTAMP:' + carimbo, 'DTSTART:' + ini,
              'DURATION:PT' + Math.floor(b.q/4) + 'H' + (b.q%4)*15 + 'M', 'SUMMARY:' + icsEsc(tit),
-             'DESCRIPTION:' + icsEsc(cg.titulo + ' – planejador (estimativa, não garantia)' + (orientacao ? '\n' + orientacao : '')), 'END:VEVENT');
+             'DESCRIPTION:' + icsEsc(cg.titulo + ' – Edital Oficial PC-TO 2026' + (orientacao ? '\n' + orientacao : '')),
+             'BEGIN:VALARM', 'TRIGGER:-PT15M', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEsc('Hora de estudar: ' + tit), 'END:VALARM', 'END:VEVENT');
     }); });
   L.push('END:VCALENDAR');
   return L.join('\r\n') + '\r\n';
@@ -806,8 +1003,11 @@ function pdfBytes(paginas){
 }
 function montarPDF(P){
   // PDF em formato de planilha (A4 paisagem): resumo, horas por disciplina, protocolos, calendário, cronograma e checklist.
-  const cg = D.cargos[E.cargo], cen = cg.cen[E.cen], PW = 842, PH = 595, M = 36, W = PW - 2 * M, TOP = PH - 38, BASE = 46;
-  const CO = {cab: '0.11 0.23 0.43 rg', zebra: '0.95 0.96 0.98 rg', faixa: '0.85 0.88 0.93 rg', linha: '0.74 0.77 0.82 RG', cinza: '0.4 g', claro: '0.6 g'};
+  const cg = D.cargos[E.cargo], cen = cg.cen[E.cen], PW = 842, PH = 595, M = 36, W = PW - 2 * M, TOP = PH - 36, BASE = 44;
+  const CO = {cab: '0.12 0.23 0.37 rg', accent: '0.76 0.47 0.01 RG', accentF: '0.76 0.47 0.01 rg', zebra: '0.97 0.98 0.99 rg', faixa: '0.90 0.93 0.96 rg', diaBg: '0.93 0.95 0.97 rg', linha: '0.80 0.84 0.88 RG', cinza: '0.38 g', claro: '0.6 g'};
+  const COR_TIPO = {teoria: '0.12 0.23 0.37 rg', questoes: '0.71 0.33 0.04 rg', revisao: '0.06 0.46 0.43 rg', simulado: '0.60 0.11 0.11 rg', discursiva: '0.36 0.13 0.71 rg'};
+  const ritObj = (PR.ritmos && PR.ritmos[E.ritmo]) || (PR.ritmos && PR.ritmos.base) || {rotulo: 'Base (50% T · 30% Q · 20% R)'};
+  const alunoNome = nomeAlunoAtual();
   const cv = document.createElement('canvas').getContext('2d');
   const larg = (t, s, b) => { cv.font = (b ? 'bold ' : '') + s + 'px Arial, Helvetica, sans-serif'; return cv.measureText(t).width; };
   const ajusta = (t, w, s, b) => { t = String(t); if (larg(t, s, b) <= w) return t; while (t.length > 1 && larg(t + '...', s, b) > w) t = t.slice(0, -1); return t + '...'; };
@@ -818,7 +1018,7 @@ function montarPDF(P){
   const paragrafo = (t, s, o) => { o = o || {}; const max = o.w || W, ls = []; let at = '';
     String(t).split(/\s+/).forEach(p => { const tent = at ? at + ' ' + p : p; if (larg(tent, s, o.b) > max && at) { ls.push(at); at = p; } else at = tent; }); if (at) ls.push(at);
     ls.forEach(l => { if (y - s < BASE) nova(); texto(l, M, y - s, s, o); y -= s + 3; }); y -= o.depois || 0; };
-  const titulo = (t, sub) => { nova(); texto(t, M, y - 15, 15, {b: 1}); y -= 21; cur().push({l: [M, y, M + W, y], k: '0.11 0.23 0.43 RG', lw: 1.2}); y -= 8; if (sub) paragrafo(sub, 8.5, {cor: CO.cinza, depois: 5}); };
+  const titulo = (t, sub) => { nova(); texto(t, M, y - 15, 15, {b: 1, cor: CO.cab}); y -= 20; cur().push({l: [M, y, M + W, y], k: CO.accent, lw: 1.5}); y -= 8; if (sub) paragrafo(sub, 8.5, {cor: CO.cinza, depois: 5}); };
   const tabela = (cols, rows, o) => {
     o = o || {}; const hl = o.h || 14, s = o.s || 8.5, tw = cols.reduce((a, c) => a + c.w, 0);
     const celula = (c, v, x, yt, h, b) => {
@@ -827,7 +1027,19 @@ function montarPDF(P){
         if (v.box) cur().push({l: [bx + 1, by + 1, bx + q - 1, by + q - 1], k: '0.18 0.49 0.31 RG', lw: 1.3}, {l: [bx + 1, by + q - 1, bx + q - 1, by + 1], k: '0.18 0.49 0.31 RG', lw: 1.3}); return; }
       if (v.na) { texto('-', x + c.w / 2 - 1.5, yt - h + (h - s) / 2 + 2, s, {cor: CO.claro}); return; }
       if (v.bar !== undefined) { const bw = Math.max(0, (c.w - 8) * v.bar); if (bw > 0) cur().push({r: [x + 4, yt - h + 3, bw, h - 6], f: CO.cab}); return; }
-      if (v.multi) { let yy = yt - 2; v.multi.forEach(m => { yy -= 9; texto(m.t, x + 3, yy + 1.5, m.s || 7.5, {b: m.b, cor: m.cor, w: c.w - 5}); }); return; }
+      if (v.cor && v.t !== undefined) { const t = String(v.t), tl = larg(t, s, v.b || b || c.b), xx = c.al === 'r' ? x + c.w - 3 - Math.min(tl, c.w - 6) : c.al === 'c' ? x + Math.max(3, (c.w - tl) / 2) : x + 3; texto(t, xx, yt - h + (h - s) / 2 + 2, s, {b: v.b || b || c.b, cor: v.cor, w: c.w - 6}); return; }
+      if (v.cal2) {
+        let yy = yt - 1;
+        if (v.cal2.hd) { cur().push({r: [x + 0.5, yt - 11.5, c.w - 1, 11], f: CO.diaBg}); texto(v.cal2.hd, x + 3, yt - 9, 7, {b: 1, cor: CO.cab, w: c.w - 6}); yy -= 11.5; }
+        const half = (c.w - 8) / 2;
+        v.cal2.rows.forEach(pair => {
+          yy -= 8.5;
+          if (pair[0]) texto(pair[0].t, x + 3, yy + 1.5, pair[0].s || 7.2, {b: pair[0].b, cor: pair[0].cor, w: pair[1] ? half - 2 : c.w - 6});
+          if (pair[1]) texto(pair[1].t, x + 5 + half, yy + 1.5, pair[1].s || 7.2, {b: pair[1].b, cor: pair[1].cor, w: half - 2});
+        });
+        return;
+      }
+      if (v.multi) { let yy = yt - 2; v.multi.forEach((m, idxM) => { if (m.hd) { cur().push({r: [x + 0.5, yt - 11.5, c.w - 1, 11], f: CO.diaBg}); yy -= 10.5; texto(m.t, x + 3, yy + 2, m.s || 7, {b: 1, cor: CO.cab, w: c.w - 6}); } else { yy -= 8.5; texto(m.t, x + 3, yy + 1.5, m.s || 7.3, {b: m.b, cor: m.cor, w: c.w - 5}); } }); return; }
       const t = String(v), tl = larg(t, s, b || c.b), xx = c.al === 'r' ? x + c.w - 3 - Math.min(tl, c.w - 6) : c.al === 'c' ? x + Math.max(3, (c.w - tl) / 2) : x + 3;
       texto(t, xx, yt - h + (h - s) / 2 + 2, s, {b: b || c.b, w: c.w - 6});
     };
@@ -850,29 +1062,48 @@ function montarPDF(P){
   const dd = d => d.slice(8, 10) + '/' + d.slice(5, 7), nome = c => cg.nomes[c] || c;
   const faixa = E.faixa ? 'faixa ' + E.faixa : 'todas as faixas', nuc = E.nuc ? (+E.nuc === 4 ? 'cauda' : 'núcleo ' + E.nuc) : 'todos os núcleos', dis = E.disc ? nome(E.disc) : 'todas as disciplinas';
   const rodape = () => { paginas.forEach((pg, i) => {
-    pg.push({t: 'Estimativa organizada pelos pesos do radar, não garantia. Serviço independente de preparação, sem vínculo com a FGV, o Cebraspe, a Fundação Aroeira, a SES-TO ou a Polícia Civil.', s: 6.5, x: M, y: 25, cor: CO.cinza});
-    pg.push({t: 'Cronograma de estudos · ' + cg.titulo.replace(/^Radar /, '') + ' · página ' + (i + 1) + ' de ' + paginas.length, s: 7.5, x: M, y: 15, cor: CO.cinza}); });
+    pg.push({l: [M, 33, M + W, 33], k: CO.linha, lw: 0.4});
+    pg.push({t: 'Plano baseado no Edital Oficial PC-TO 2026 (Cebraspe, 17/12/2026) e histórico da banca — estimativa de estudo, não garantia. Serviço independente, sem vínculo com o Cebraspe, a SSP-TO, a SECAD-TO ou a Polícia Civil do Tocantins.', s: 6.3, x: M, y: 23, cor: CO.cinza});
+    pg.push({t: 'Cronograma de estudos · ' + cg.titulo.replace(/^Radar /, '') + (alunoNome ? ' · ' + alunoNome : '') + ' · página ' + (i + 1) + ' de ' + paginas.length, s: 7.2, x: M, y: 13, cor: CO.cab, b: 1}); });
     paginas.nDet = nDet; return paginas; };
 
-  // ---- 1. resumo
-  titulo('Cronograma de estudos: ' + cg.titulo.replace(/^Radar /, ''), 'Cenário: ' + cen.nome + ' · assuntos e núcleos da banca ' + E.banca + ' · gerado em ' + fdt(hoje()));
+  // ---- 1. capa executiva e resumo
+  titulo('Cronograma de estudos: ' + cg.titulo.replace(/^Radar /, ''), (alunoNome ? 'Plano personalizado de ' + alunoNome + ' · ' : '') + 'Cenário: ' + cen.nome + ' · banca ' + E.banca + ' · gerado em ' + fdt(hoje()));
   if (P.erro) { paragrafo(P.erro, 10, {b: 1}); return rodape(); }
   const tot = t => P.blocos.filter(b => b.tipo === t).reduce((s, b) => s + b.q, 0);
-  tabela([{t: 'Item', w: 190, b: 1}, {t: 'Valor', w: 190}, {t: 'Observação', w: W - 380}], [
-    ['Recorte do plano', faixa + ', ' + nuc, dis],
-    ['Período', fdt(E.inicio) + ' a ' + fdt(E.prova), P.dias.length + ' dias' + (E.prova_hipotese ? ' · data da prova hipotética (o edital ainda não saiu)' : '')],
-    ['Horas por dia (seg a dom)', E.horas.join(' / '), 'conforme informado no planejador'],
-    ['Horas disponíveis', fh(P.capTot), 'soma das horas de todos os dias do período'],
-    ['Teoria e questões', fh(tot('teoria') + tot('questoes')), 'ciclo semanal intercalado: todas as disciplinas aparecem em cada semana'],
-    ['Revisões', fh(tot('revisao')), 'espaçadas em +' + PR.revisoes_dias.join(', +') + ' dias após a teoria (' + PR.revisoes_dias.length + ' revisões)'],
-    ['Simulados', fh(tot('simulado')), 'semanas finais, prova inteira cronometrada'],
-    ['Discursiva / redação', fh(tot('discursiva')), E.cargo === 'delegado' ? 'discursivas e peça prático-profissional' : 'redação sobre conhecimentos específicos'],
-    ['Folga', fh(P.folga), 'margem para atrasos'],
-    ['Assuntos no plano', String(P.tarefas.length), 'sem tempo: ' + P.semTempo.length + ' · não couberam: ' + P.naoCoube.length]
-  ], {h: 15});
+  // 4 cards KPI executivos no topo da página 1
+  const kpiW = (W - 24) / 4, kpiH = 44;
+  const kpis = [
+    ['DIAS ATÉ A PROVA', P.dias.length + ' dias', 'Prova: ' + fdt(E.prova), CO.cab],
+    ['CARGA DISPONÍVEL', fh(P.capTot), Math.ceil(P.dias.length / 7) + ' semanas · ' + E.horas.filter(h => +h > 0).length + ' dias/sem', COR_TIPO.revisao],
+    ['RITMO DE ESTUDO', (E.ritmo === 'intensivo' ? 'Pós-Edital 35/45/20' : 'Base 50/30/20'), P.tarefas.length + ' assuntos no plano', COR_TIPO.questoes],
+    ['META DISCURSIVA', E.cargo === 'delegado' ? 'Top 345 (69 vagas)' : 'Top 1.615 (323 vagas)', E.cargo === 'delegado' ? '12% → 18% (100 pts)' : '10% (redação 15L · 20 pts)', COR_TIPO.discursiva]
+  ];
+  kpis.forEach((kp, idxK) => {
+    const kx = M + idxK * (kpiW + 8), ky = y - kpiH;
+    cur().push({r: [kx, ky, kpiW, kpiH], f: CO.zebra, k: CO.linha, lw: 0.5});
+    cur().push({r: [kx, y - 3.5, kpiW, 3.5], f: kp[3]});
+    texto(kp[0], kx + 7, y - 13, 6.8, {b: 1, cor: CO.cinza, w: kpiW - 14});
+    texto(kp[1], kx + 7, y - 27, 11.5, {b: 1, cor: kp[3], w: kpiW - 14});
+    texto(kp[2], kx + 7, y - 38, 7.2, {cor: CO.cinza, w: kpiW - 14});
+  });
+  y -= kpiH + 10;
+  const diasAtivosTxt = E.horas.map((h, i) => +h > 0 ? DIAS[i] + ' ' + h + 'h' : '').filter(Boolean).join(' · ') || 'nenhum';
+  tabela([{t: 'Item', w: 190, b: 1}, {t: 'Valor', w: 210}, {t: 'Observação', w: W - 400}], [
+    ['Recorte e Ritmo', ritObj.rotulo, faixa + ', ' + nuc + ', ' + dis],
+    ['Período oficial', fdt(E.inicio) + ' a ' + fdt(E.prova), P.dias.length + ' dias' + (E.prova_hipotese ? ' · data hipotética' : ' · Edital Oficial PC-TO 2026 (17/12/2026)')],
+    ['Dias e horas de estudo', diasAtivosTxt, 'total de ' + fh(P.capTot) + ' disponíveis no período'],
+    ['Teoria + Questões', fh(tot('teoria') + tot('questoes')), 'ciclo semanal intercalado (T: ' + fh(tot('teoria')) + ' · Q: ' + fh(tot('questoes')) + ')'],
+    ['Revisões espaçadas', fh(tot('revisao')), '+' + PR.revisoes_dias.join(', +') + ' dias após a teoria (' + PR.revisoes_dias.length + ' revisões por assunto)'],
+    ['Simulados finais', fh(tot('simulado')), 'últimas ' + PR.simulado.semanas_finais + ' semanas, prova inteira cronometrada'],
+    ['Discursiva progressiva', fh(tot('discursiva')), E.cargo === 'delegado' ? '12% → 18%: alterna Peça (60L) e 2 Questões (15L) + simulados finais' : '10%: estrutura → Redação cronometrada (até 15 linhas) + simulados'],
+    ['Folga e cobertura', fh(P.folga), 'assuntos no plano: ' + P.tarefas.length + ' · sem tempo: ' + P.semTempo.length + ' · não couberam: ' + P.naoCoube.length]
+  ], {h: 14.5});
   if (P.naoCoube.length) paragrafo('Não couberam ' + P.naoCoube.length + ' assuntos (' + fh(P.naoCoube.reduce((s, t) => s + t.q, 0)) + '): aumente as horas, adie a data ou reduza o recorte.', 9, {b: 1, depois: 3});
   P.avisos.forEach(a => paragrafo(a, 8.5, {depois: 2}));
-  paragrafo('Neste arquivo: horas por disciplina; protocolos associados; calendário semanal em grade; cronograma detalhado (uma linha por bloco, com caixa de feito); checklist por assunto (teoria, questões, revisões e campo de acerto).', 8.5, {cor: CO.cinza});
+  const cntN = [1,2,3,4].map(n => P.tarefas.filter(t => t.nuc === n).length);
+  paragrafo('Estratégia de priorização (Edital Oficial × Pareto Cebraspe): Núcleo 1 (50% das questões: ' + cntN[0] + ' assuntos no plano) · Núcleo 2 (~17%, acum. 67%: ' + cntN[1] + ' assuntos) · Núcleo 3 (~13%, acum. 80%: ' + cntN[2] + ' assuntos) · Cauda (20% diluído: ' + cntN[3] + ' assuntos). Priorizar N1–N3 concentra suas horas nos 80% mais cobrados pela banca, evitando perder pontos fáceis por tentar cobrir toda a Cauda em prazo curto.', 8.2, {cor: CO.cab, depois: 4});
+  paragrafo('Neste arquivo: horas por disciplina; protocolos associados; calendário semanal adaptativo; cronograma detalhado (com caixa de feito); checklist por assunto (teoria, questões, revisões e acerto).', 8.2, {cor: CO.cinza});
 
   // ---- 2. horas por disciplina
   titulo('Horas por disciplina', 'Questões esperadas do cenário e horas efetivamente alocadas no plano. Assuntos por núcleo: 1 / 2 / 3 / cauda.');
@@ -897,42 +1128,85 @@ function montarPDF(P){
     tabela([{t: 'Disciplina', w: 115}, {t: 'Núcleo', w: 55}, {t: 'Assunto associado', w: 390}, {t: 'Fase(s)', w: W - 560}], linhas, {h: 13, s: 7.5, depois: 5});
   });
 
-  // ---- 4. calendário semanal em grade
-  titulo('Calendário semanal', 'T teoria · Q questões · R revisão · SIM simulado · DISC discursiva · [x] feito. Código da disciplina depois da letra.');
+  // ---- 4. calendário semanal adaptativo (só dias ativos + compactação de revisões + 2 mini-colunas se <=3 dias)
   const sem = []; P.dias.forEach((d, i) => { const w = Math.floor(i / 7); (sem[w] = sem[w] || []).push(d); });
-  const wd0 = wd(P.dias[0].data), LET = {teoria: 'T', questoes: 'Q', revisao: 'R', simulado: 'SIM', discursiva: 'DISC'}, cw = Math.floor((W - 78 - 44) / 7);
-  const colsC = [{t: 'Semana', w: 78}]; for (let k = 0; k < 7; k++) colsC.push({t: DIAS[(wd0 + k) % 7], w: cw}); colsC.push({t: 'Horas', w: W - 78 - 7 * cw, al: 'r'});
+  const wd0 = wd(P.dias[0].data), LET = {teoria: 'T', questoes: 'Q', revisao: 'R', simulado: 'SIM', discursiva: 'DISC'};
+  const ativosK = [];
+  for (let k = 0; k < 7; k++) {
+    if ((+E.horas[(wd0 + k) % 7] || 0) > 0 || sem.some(ds => ds[k] && ds[k].blocos.length > 0)) ativosK.push(k);
+  }
+  const colsKAtivos = ativosK.length ? ativosK : [0, 1, 2, 3, 4, 5, 6];
+  const nColsCal = colsKAtivos.length, modo2Col = nColsCal <= 3;
+  titulo('Calendário semanal' + (nColsCal < 7 ? ' (' + nColsCal + ' dias ativos por semana)' : ''),
+    'T Teoria (azul) · Q Questões (âmbar) · R Revisão (verde) · DISC Discursiva (roxo) · SIM Simulado (vermelho) · [x] feito. Revisões curtas do mesmo dia agrupadas.');
+  const wSem = 68, wHrs = 42, cw = Math.floor((W - wSem - wHrs) / nColsCal);
+  const colsC = [{t: 'Semana', w: wSem}];
+  colsKAtivos.forEach(k => colsC.push({t: DIAS[(wd0 + k) % 7].toUpperCase(), w: cw}));
+  colsC.push({t: 'Horas', w: W - wSem - nColsCal * cw, al: 'r'});
+  const agruparBlocosDia = bls => {
+    const itens = [], revs = new Map();
+    bls.forEach(b => {
+      if (b.tipo === 'revisao' && b.disc) {
+        revs.set(b.disc, (revs.get(b.disc) || 0) + b.q);
+      } else {
+        itens.push({t: (E.feitos[b.id] ? '[x] ' : '') + LET[b.tipo] + (b.disc ? ' ' + b.disc : '') + ' ' + fh(b.q), cor: COR_TIPO[b.tipo] || '0 g', b: b.tipo === 'simulado' || b.tipo === 'discursiva'});
+      }
+    });
+    if (revs.size) {
+      const partes = [...revs.entries()].map(([dc, qq]) => dc + ' ' + fh(qq));
+      const porLinha = modo2Col ? 4 : (nColsCal <= 5 ? 2 : 1);
+      for (let i = 0; i < partes.length; i += porLinha) {
+        itens.push({t: (i === 0 ? 'R: ' : '   ') + partes.slice(i, i + porLinha).join(' · '), cor: COR_TIPO.revisao, s: 7});
+      }
+    }
+    return itens;
+  };
   tabela(colsC, sem.map((ds, w) => {
-    const q = ds.reduce((s, d) => s + d.blocos.reduce((a, b) => a + b.q, 0), 0), cel = [{multi: [{t: 'Semana ' + (w + 1), b: 1, s: 8}, {t: dd(ds[0].data) + ' a ' + dd(ds[ds.length - 1].data), cor: CO.cinza}]}];
-    for (let k = 0; k < 7; k++) { const d = ds[k]; if (!d) { cel.push(''); continue; }
-      const dq = d.blocos.reduce((a, b) => a + b.q, 0), m = [{t: dd(d.data) + (dq ? ' · ' + fh(dq) : ''), b: 1, cor: CO.cinza, s: 7}];
-      d.blocos.slice(0, 8).forEach(b => m.push({t: (E.feitos[b.id] ? '[x] ' : '') + LET[b.tipo] + (b.disc ? ' ' + b.disc : '') + ' ' + fh(b.q)}));
-      if (d.blocos.length > 8) m.push({t: '+' + (d.blocos.length - 8) + ' blocos', cor: CO.cinza});
-      cel.push({multi: m}); }
-    cel.push(fh(q));
-    return {c: cel, h: 9 * Math.max.apply(null, cel.filter(c => c && c.multi).map(c => c.multi.length).concat([2])) + 5};
+    const q = ds.reduce((s, d) => s + d.blocos.reduce((a, b) => a + b.q, 0), 0);
+    const cel = [{multi: [{t: 'Sem ' + (w + 1), b: 1, s: 8, cor: CO.cab}, {t: dd(ds[0].data) + ' a ' + dd(ds[ds.length - 1].data), cor: CO.cinza, s: 6.8}]}];
+    let maxLin = 2;
+    colsKAtivos.forEach(k => {
+      const d = ds[k]; if (!d) { cel.push(''); return; }
+      const dq = d.blocos.reduce((a, b) => a + b.q, 0), hdTxt = dd(d.data) + (dq ? ' · ' + fh(dq) : ' · livre');
+      const itsDia = agruparBlocosDia(d.blocos);
+      if (modo2Col) {
+        const revRows = itsDia.filter(x => x.t.startsWith('R:') || x.t.startsWith('   '));
+        const norm = itsDia.filter(x => !x.t.startsWith('R:') && !x.t.startsWith('   '));
+        const pairs = [];
+        for (let i = 0; i < norm.length; i += 2) pairs.push([norm[i], norm[i + 1] || null]);
+        revRows.forEach(rr => pairs.push([rr, null]));
+        maxLin = Math.max(maxLin, pairs.length + 1.4);
+        cel.push({cal2: {hd: hdTxt, rows: pairs}});
+      } else {
+        const m = [{t: hdTxt, hd: 1}];
+        itsDia.slice(0, 9).forEach(x => m.push(x));
+        if (itsDia.length > 9) m.push({t: '+' + (itsDia.length - 9) + ' blocos', cor: CO.cinza});
+        maxLin = Math.max(maxLin, m.length + 0.3);
+        cel.push({multi: m});
+      }
+    });
+    cel.push({t: fh(q), b: 1, cor: CO.cab});
+    return {c: cel, h: Math.max(24, Math.ceil(8.6 * maxLin + 5))};
   }), {depois: 6});
   const usados = []; P.blocos.forEach(b => { if (b.disc && !usados.includes(b.disc)) usados.push(b.disc); });
-  paragrafo('Disciplinas: ' + usados.map(c => c + ' = ' + nome(c)).join(' · '), 8, {cor: CO.cinza});
+  paragrafo('Disciplinas: ' + usados.map(c => c + ' = ' + nome(c)).join(' · '), 7.8, {cor: CO.cinza});
 
-  // ---- 5. cronograma detalhado (uma página por semana)
-  titulo('Cronograma detalhado', 'Uma linha por bloco de estudo. Cada semana começa em nova página. Marque a caixa quando concluir.');
-  const COR_TIPO = {teoria: '0.18 0.49 0.31 rg', questoes: '0.11 0.23 0.43 rg', revisao: '0.65 0.45 0.15 rg', simulado: '0.55 0.15 0.15 rg', discursiva: '0.45 0.25 0.55 rg'};
+  // ---- 5. cronograma detalhado (fluxo contínuo inteligente, sem folhas vazias)
+  titulo('Cronograma detalhado', 'Uma linha por bloco de estudo. Marque a caixa quando concluir.');
   sem.forEach((ds, w) => {
-    if (w > 0) nova();
     const q = ds.reduce((s, d) => s + d.blocos.reduce((a, b) => a + b.q, 0), 0);
     const nBlocos = ds.reduce((s, d) => s + d.blocos.length, 0);
     const diasAtivos = ds.filter(d => d.blocos.length > 0).length;
-    texto('Semana ' + (w + 1) + ': ' + fdt(ds[0].data) + ' a ' + fdt(ds[ds.length - 1].data), M, y - 13, 12, {b: 1});
+    if (w > 0 && y < BASE + 105) nova();
+    texto('Semana ' + (w + 1) + ': ' + fdt(ds[0].data) + ' a ' + fdt(ds[ds.length - 1].data), M, y - 12, 11, {b: 1, cor: CO.cab});
+    texto(fh(q) + ' · ' + nBlocos + ' blocos · ' + diasAtivos + ' dias ativos', M + 210, y - 12, 8.2, {cor: CO.cinza});
     y -= 17;
-    texto(fh(q) + ' · ' + nBlocos + ' blocos · ' + diasAtivos + ' dias ativos', M, y - 9, 8.5, {cor: CO.cinza});
-    y -= 14;
     const rowsD = [];
     ds.forEach(d => d.blocos.forEach(b => { nDet++;
-      const assunto = b.key ? {multi: [{t: b.sub, b: 1, s: 8},
-        {t: 'Técnica: ' + (b.protocolos || []).map(p => p.nome).join(' + '), s: 7, cor: CO.cinza}]} : b.rot;
-      rowsD.push({h: b.key ? 22 : 13, c: [dd(d.data), DIAS[wd(d.data)], b.key ? nome(b.disc) : '', assunto, b.key ? NUCT(b.nuc) : '', TIPO[b.tipo] + (b.n ? ' ' + b.n : ''), fh(b.q), {box: !!E.feitos[b.id]}]}); }));
-    tabela([{t: 'Data', w: 40}, {t: 'Dia', w: 32}, {t: 'Disciplina', w: 125}, {t: 'Assunto / atividade', w: W - 40 - 32 - 125 - 56 - 78 - 42 - 38}, {t: 'Núcleo', w: 56}, {t: 'Tipo', w: 78}, {t: 'Horas', w: 42, al: 'r'}, {t: 'Feito', w: 38, al: 'c'}], rowsD, {h: 13, s: 8});
+      const assunto = b.key ? {multi: [{t: b.sub, b: 1, s: 7.8},
+        {t: 'Técnica: ' + (b.protocolos || []).map(p => p.nome).join(' + '), s: 6.8, cor: CO.cinza}]} : b.rot;
+      rowsD.push({h: b.key ? 20 : 13, c: [dd(d.data), DIAS[wd(d.data)], b.key ? nome(b.disc) : '', assunto, b.key ? NUCT(b.nuc) : '', {t: TIPO[b.tipo] + (b.n ? ' ' + b.n : ''), b: 1, cor: COR_TIPO[b.tipo] || '0 g'}, fh(b.q), {box: !!E.feitos[b.id]}]}); }));
+    tabela([{t: 'Data', w: 40}, {t: 'Dia', w: 32}, {t: 'Disciplina', w: 125}, {t: 'Assunto / atividade', w: W - 40 - 32 - 125 - 56 - 78 - 42 - 38}, {t: 'Núcleo', w: 56}, {t: 'Tipo', w: 78}, {t: 'Horas', w: 42, al: 'r'}, {t: 'Feito', w: 38, al: 'c'}], rowsD, {h: 13, s: 7.8, depois: 8});
   });
 
   // ---- 6. checklist por assunto
@@ -1023,13 +1297,13 @@ function sincEntradas(){
   const vistasExibir = vistasBanca.length ? vistasBanca : cg.vistas.filter(x => cg.cen[x.id] && x.cor !== 'to');
   if (!vistasExibir.some(x => x.id === E.cen) && vistasExibir.length) E.cen = vistasExibir[0].id;
   document.getElementById('i-cen').innerHTML = vistasExibir.map(x => {
-    const rot = (x.id === 'CEBRASPE' || x.id === 'CEBRASPE_OI') ? 'Cebraspe PC-TO 2026' : x.rotulo;
+    const rot = (x.id === 'CEBRASPE_PCTO26' || x.id === 'CEBRASPE_PCTO26_OI') ? 'Edital Oficial PC-TO 2026 (Cebraspe)' : ((x.id === 'CEBRASPE' || x.id === 'CEBRASPE_OI') ? 'Cebraspe previsão PC-TO' : x.rotulo);
     return '<option value="'+esc(x.id)+'">'+esc(rot)+'</option>';
   }).join('');
   const discs = [...new Set(cg.cen[E.cen].itens.map(i => i[0]))].sort((a,b) => (cg.nomes[a]||a).localeCompare(cg.nomes[b]||b, 'pt-BR'));
   document.getElementById('i-disc').innerHTML = '<option value="">Todas</option>' + discs.map(d => '<option value="'+d+'">'+esc(cg.nomes[d]||d)+'</option>').join('');
   if (E.disc && !discs.includes(E.disc)) E.disc = '';
-  v('i-cargo', E.cargo); v('i-cen', E.cen); v('i-banca', E.banca); v('i-ini', E.inicio); v('i-prova', E.prova); v('i-hora', E.hora);
+  v('i-cargo', E.cargo); v('i-cen', E.cen); v('i-banca', E.banca); v('i-ritmo', E.ritmo || 'base'); v('i-ini', E.inicio); v('i-prova', E.prova); v('i-hora', E.hora);
   v('i-faixa', E.faixa); v('i-nuc', E.nuc); v('i-disc', E.disc);
   document.getElementById('t-prova').hidden = !E.prova_hipotese;
   document.getElementById('i-dias').innerHTML = DIAS.map((d,i) => '<label>'+d+'<input type="number" min="0" max="16" step="0.25" data-d="'+i+'" value="'+(+E.horas[i]||0)+'"></label>').join('');
@@ -1068,7 +1342,7 @@ function renderResumo(P){
     ['Teoria + questões', fh(tot('teoria') + tot('questoes')), P.tarefas.length + ' assuntos no plano'],
     ['Revisões (+' + PR.revisoes_dias.join(', +') + ' dias)', fh(tot('revisao')), P.blocos.filter(b => b.tipo === 'revisao').length + ' blocos · ' + PR.revisoes_dias.length + ' revisões por assunto'],
     ['Simulados', fh(tot('simulado')), 'últimas ' + PR.simulado.semanas_finais + ' semanas'],
-    ['Discursiva', fh(tot('discursiva')), Math.round((PR.reserva_discursiva[E.cargo]||0)*100) + '% das horas, 1 bloco/semana'],
+    ['Discursiva', fh(tot('discursiva')), E.cargo === 'delegado' ? '12% → 18% progressivo (peça 60L + 2 questões 15L)' : '10% das horas (redação até 15 linhas)'],
     ['Folga', fh(P.folga), 'margem para atrasos'],
     ['Concluído', fh(feitosQ), P.blocos.length ? Math.round(feitosQ / P.blocos.reduce((s,b) => s + b.q, 0) * 100) + '% do plano' : '']
   ].map(s => '<div class="stat"><span class="eyebrow">'+esc(s[0])+'</span><b class="num">'+esc(s[1])+'</b><span class="note">'+esc(s[2])+'</span></div>').join('') + '</div>';
@@ -1098,9 +1372,9 @@ function renderResumo(P){
       + esc(g.itens.map(t => t.sub + ' (' + t.disc + ')').join('; ')) + '</div>').join('') + '</details>';
   if (cen.fora && cen.fora.length) h += '<div class="note"><b>Fora do número no cenário (aguardando o edital):</b> '+esc(cen.fora.join(', '))+'. Reserve tempo quando o edital confirmar.</div>';
   const co = cg.conc;
-  if (co.corrigidas) h += '<div class="alert ok"><b>Meta de classificação:</b> só têm a discursiva corrigida os '+co.corrigidas.ampla+' primeiros da ampla concorrência ('+esc(Object.entries(co.corrigidas).filter(([k]) => k !== 'ampla' && k !== 'regra').map(([k,v]) => k+' '+v).join(', '))+'; '+esc(co.corrigidas.regra)+', TR preliminar). A objetiva precisa colocar você nesse grupo.</div>';
+  if (co.corrigidas) h += '<div class="alert ok"><b>Meta de classificação:</b> só têm a discursiva corrigida os '+co.corrigidas.ampla+' primeiros da ampla concorrência ('+esc(Object.entries(co.corrigidas).filter(([k]) => k !== 'ampla' && k !== 'regra').map(([k,v]) => k+' '+v).join(', '))+'; '+esc(co.corrigidas.regra)+', Edital Oficial PC-TO 2026). A objetiva precisa colocar você nesse grupo.</div>';
   const post = co.fases.slice(1);
-  h += '<div class="note"><b>Depois da prova objetiva e discursiva ('+esc(co.discursiva)+'):</b> '+esc(post.join(' · '))+'.'+(E.cargo === 'delegado' ? ' Prova oral (Administrativo, Constitucional, Penal, Processo Penal e Legislação Penal Especial, segundo a imprensa) e títulos (10%) são etapas posteriores: planeje-as após o resultado da objetiva.' : '')+' Fonte: TR preliminar.</div>';
+  h += '<div class="note"><b>Depois da prova objetiva e discursiva ('+esc(co.discursiva)+'):</b> '+esc(post.join(' · '))+'.'+(E.cargo === 'delegado' ? ' Prova oral (10 pts) e Avaliação de Títulos (25 pts) são etapas posteriores: planeje-as após a 1ª etapa.' : '')+' Fonte: Edital Oficial PC-TO 2026 (Cebraspe, 17/12/2026).</div>';
   el.innerHTML = h;
 }
 function renderCrono(P){
@@ -1119,7 +1393,8 @@ function renderCrono(P){
               + (b.key ? '<b>'+esc(b.sub)+'</b> <span class="note">'+esc(cg.nomes[b.disc]||b.disc)+'</span> <span class="nuc n'+b.nuc+'">'+NUCT(b.nuc)+'</span>'+(b.atraso ? ' <span class="note">(+'+b.atraso+' d)</span>' : '') : esc(b.rot))
               + metodo
               + (ms.length ? '<div class="note">Material: '+ms.map(m => '<a href="../'+esc(m)+'" target="_blank" rel="noopener">'+esc(m.split('/').pop())+'</a>').join(' · ')+'</div>' : '')
-              + (b.key && b.tipo !== 'teoria' && ((t && t.rec.length) || (D.cloud && D.cloud.url)) ? '<div style="margin-top:4px"><button type="button" class="f prim btn-caderno" data-key="'+esc(b.key)+'" data-min="'+((b.q||0)*15)+'" style="padding:3px 10px;font-size:12px">📝 Abrir caderno de questões'+(t && t.rec.length ? ' ('+t.rec.length+')' : ' (extras)')+'</button></div>' + (t && t.rec.length ? '<details class="tr"><summary>ver lista individual: '+t.rec.length+' questões da base</summary><ol>'+t.rec.map(i => linkQ(cg, i)).join('')+'</ol></details>' : '') : '')
+              + (b.key && (b.tipo === 'teoria' || b.tipo === 'revisao') ? '<div style="margin-top:4px"><button type="button" class="f btn-teoria" data-key="'+esc(b.key)+'" data-bid="'+esc(b.id)+'" style="padding:3px 10px;font-size:12px">'+(MODO_FULL ? '📖 Ler Teoria' : '🔒 Teoria · Modo Full')+'</button></div>' : '')
+              + (b.key && b.tipo !== 'teoria' && ((t && t.rec.length) || (D.cloud && D.cloud.url)) ? '<div style="margin-top:4px"><button type="button" class="f'+(MODO_FULL ? ' prim' : '')+' btn-caderno" data-key="'+esc(b.key)+'" data-min="'+((b.q||0)*15)+'" style="padding:3px 10px;font-size:12px">'+(MODO_FULL ? '📝 Abrir caderno de questões'+(t && t.rec.length ? ' ('+t.rec.length+')' : ' (extras)') : '🔒 Questões · Modo Full')+'</button></div>' + (MODO_FULL && t && t.rec.length ? '<details class="tr"><summary>ver lista individual: '+t.rec.length+' questões da base</summary><ol>'+t.rec.map(i => linkQ(cg, i)).join('')+'</ol></details>' : '') : '')
               + '</div><span class="num note">'+fh(b.q)+'</span></div>'; }).join('') || '<span class="note">livre</span>')
         + '</div></div>').join('') + '</details>'; }).join('');
   el.querySelectorAll('input[type=checkbox]').forEach(x => x.addEventListener('change', e => { if (e.target.checked) E.feitos[e.target.dataset.id] = 1; else delete E.feitos[e.target.dataset.id]; salvar(); e.target.closest('.bl').classList.toggle('feito', e.target.checked); renderResumo(ULT); renderHoje(ULT); if (window.CLOUD_SYNC && window.CLOUD_SYNC.agendar) window.CLOUD_SYNC.agendar(ULT); }));
@@ -1162,7 +1437,7 @@ function renderRankingAluno(){
   tb.innerHTML = '<thead><tr><th>#</th><th>Assunto</th><th>Disciplina</th><th class="n">Acerto %</th><th>Situação</th><th>Ação</th></tr></thead><tbody>'
     + L.map((x, i) => {
       const sit = x.pct < lim ? '<span class="pill t-questoes">Reforço automático ativo</span>' : (x.pct < 85 ? '<span class="pill t-revisao">Em consolidação</span>' : '<span class="pill t-teoria">Dominado</span>');
-      const acao = x.rec ? '<button type="button" class="f btn-caderno" data-key="'+esc(x.k)+'" style="padding:4px 10px;font-size:11.5px">Caderno ('+x.rec+')</button>' : '–';
+      const acao = (x.rec || (D.cloud && D.cloud.url)) ? '<button type="button" class="f btn-caderno" data-key="'+esc(x.k)+'" style="padding:4px 10px;font-size:11.5px">'+(MODO_FULL ? (x.rec ? 'Caderno ('+x.rec+')' : 'Caderno (extras)') : '🔒 Modo Full')+'</button>' : '–';
       return '<tr><td class="num">'+(i+1)+'</td><td><b>'+esc(x.sub)+'</b></td><td class="note">'+esc(x.disc)+'</td><td class="n"><b>'+x.pct+'%</b></td><td>'+sit+'</td><td>'+acao+'</td></tr>';
     }).join('') + '</tbody>';
 }
@@ -1190,16 +1465,27 @@ function renderProtocolos(P){
 }
 
 // ---------- cronograma visual (mesmo módulo da aba e do HTML exportado: scripts/visual.js) ----------
-const AVISO_VIS = 'Estimativa organizada pelos pesos do radar, não garantia. Serviço independente de preparação, sem vínculo com a FGV, o Cebraspe, a Fundação Aroeira, a SES-TO ou a Polícia Civil. Marcações e acertos ficam só no navegador de quem usa este arquivo.';
+const AVISO_VIS = 'Plano baseado no Edital Oficial PC-TO 2026 (Cebraspe, 17/12/2026) e histórico da banca — estimativa de estudo, não garantia. Serviço independente, sem vínculo com a FGV, o Cebraspe, a SSP-TO, a SECAD-TO ou a Polícia Civil do Tocantins. Marcações e acertos ficam salvos neste navegador.';
+function nomeAlunoAtual(){
+  try {
+    const s = JSON.parse(localStorage.getItem('pcto_cloud_session_v1') || 'null');
+    const n = (s && s.user && s.user.user_metadata && (s.user.user_metadata.nome || s.user.user_metadata.full_name)) || (s && s.perfil && s.perfil.nome) || '';
+    return String(n || '').trim();
+  } catch(e) { return ''; }
+}
 function snapshotVisual(P){
   const cg = D.cargos[E.cargo], cen = cg.cen[E.cen];
   const tq = {}; P.blocos.forEach(b => { if (b.disc) tq[b.disc] = (tq[b.disc] || 0) + b.q; });
   const cnt = {}; P.tarefas.forEach(t => { (cnt[t.disc] = cnt[t.disc] || [0, 0, 0, 0])[Math.min(4, Math.max(1, t.nuc)) - 1]++; });
   const comBloco = new Set(P.blocos.map(b => b.key).filter(Boolean));
   const faixa = E.faixa ? 'faixa ' + E.faixa : 'todas as faixas', nuc = E.nuc ? (+E.nuc === 4 ? 'cauda' : 'núcleo ' + E.nuc) : 'todos os núcleos', dis = E.disc ? (cg.nomes[E.disc] || E.disc) : 'todas as disciplinas';
+  const ritObj = (PR.ritmos && PR.ritmos[E.ritmo]) || (PR.ritmos && PR.ritmos.base) || {rotulo: 'Base (50% T · 30% Q · 20% R)'};
   return {
+    cargo: E.cargo, aluno: nomeAlunoAtual(), ritmo: ritObj.rotulo,
     titulo: cg.titulo.replace(/^Radar /, ''), banca: E.banca, cenario: cen.nome, inicio: E.inicio, prova: E.prova, hip: !!E.prova_hipotese,
     recorte: faixa + ', ' + nuc + ', ' + dis, gerado: 'gerado em ' + fdt(hoje()), limite: PR.reforco_fraco.acerto_limite, revDias: PR.revisoes_dias.slice(),
+    feitosInicial: Object.assign({}, E.feitos || {}), acertosInicial: Object.assign({}, E.acertos || {}),
+    estadoBase: {cen: E.cen, banca: E.banca, ritmo: E.ritmo || 'base', faixa: E.faixa, nuc: E.nuc, disc: E.disc, horas: (E.horas || []).slice(), hora: E.hora, prova_hipotese: !!E.prova_hipotese, estados: Object.assign({}, E.estados || {})},
     protocolos: protocolosAssociados(P),
     cap: P.capTot, folga: P.folga, aviso: AVISO_VIS, avisos: P.avisos.slice(),
     discs: cen.itens.filter(i => P.discs.includes(i[0])).sort((a, b) => b[1] - a[1]).map(i => ({c: i[0], n: cg.nomes[i[0]] || i[0], f: i[2], e: i[1], h: tq[i[0]] || 0, k: cnt[i[0]] || [0, 0, 0, 0]})),
@@ -1216,19 +1502,27 @@ const HK_VIS = {
   getFeito: id => !!E.feitos[id], setFeito: (id, v) => { if (v) E.feitos[id] = 1; else delete E.feitos[id]; salvar(); renderHoje(ULT); if (window.CLOUD_SYNC && window.CLOUD_SYNC.agendar) window.CLOUD_SYNC.agendar(ULT); },
   getAcerto: k => E.acertos[k] === undefined ? '' : E.acertos[k],
   setAcerto: (k, v) => { if (v === '') delete E.acertos[k]; else E.acertos[k] = v; render(); },
-  acertoReplana: true, estado: VST,
+  acertoReplana: true, estado: VST, exportarPDF: () => exportarPDF(),
+  renderTaskActions: t => {
+    const k = t.k || (t.c && t.s ? t.c + '|' + t.s : '');
+    if (!k) return '';
+    const tf = ULT && ULT.tarefas ? ULT.tarefas.find(x => x.key === k) : null;
+    const hasQ = !!((tf && tf.rec && tf.rec.length) || (D.cloud && D.cloud.url));
+    return ' <button type="button" class="f btn-teoria" data-key="'+esc(k)+'" style="padding:1px 7px;font-size:11px;margin-left:4px" title="'+(MODO_FULL ? 'Ler Teoria' : 'Modo Full (Acesso Restrito)')+'">'+(MODO_FULL ? '📖 Teoria' : '🔒 Teoria · Full')+'</button>'
+      + (hasQ ? ' <button type="button" class="f btn-caderno" data-key="'+esc(k)+'" style="padding:1px 7px;font-size:11px;margin-left:3px" title="'+(MODO_FULL ? 'Abrir Questões' : 'Modo Full (Acesso Restrito)')+'">'+(MODO_FULL ? '📝 Questões' : '🔒 Questões · Full')+'</button>' : '');
+  },
   treinarHtml: b => {
     if (!b.k || !ULT) return '';
     if (b.t === 'teoria' || b.t === 'revisao') {
-      return '<div style="margin-top:6px"><button type="button" class="f btn-teoria" data-key="'+esc(b.k)+'" data-bid="'+esc(b.id || '')+'" style="padding:4px 12px;font-size:12px">Ler Teoria</button></div>';
+      return '<div style="margin-top:6px"><button type="button" class="f btn-teoria" data-key="'+esc(b.k)+'" data-bid="'+esc(b.id || '')+'" style="padding:4px 12px;font-size:12px">'+(MODO_FULL ? 'Ler Teoria' : '🔒 Teoria · Modo Full')+'</button></div>';
     }
     if (b.t !== 'questoes') return '';
     const t = ULT.tarefas.find(x => x.key === b.k);
     const hasRec = !!(t && t.rec && t.rec.length);
     if (!hasRec && !(D.cloud && D.cloud.url)) return '';
     const cg = D.cargos[E.cargo];
-    return '<div style="margin-top:6px"><button type="button" class="f prim btn-caderno" data-key="'+esc(b.k)+'" data-min="'+((b.q||0)*15)+'" style="padding:4px 12px;font-size:12px">Abrir caderno de questões'+(hasRec ? ' ('+t.rec.length+')' : ' (extras)')+'</button></div>'
-      + (hasRec ? '<details class="metodo"><summary>Ver lista individual ('+t.rec.length+')</summary><ol style="margin:6px 0 0;padding-left:18px;font-size:12px">' + t.rec.map(i => linkQ(cg, i)).join('') + '</ol></details>' : '');
+    return '<div style="margin-top:6px"><button type="button" class="f'+(MODO_FULL ? ' prim' : '')+' btn-caderno" data-key="'+esc(b.k)+'" data-min="'+((b.q||0)*15)+'" style="padding:4px 12px;font-size:12px">'+(MODO_FULL ? 'Abrir caderno de questões'+(hasRec ? ' ('+t.rec.length+')' : ' (extras)') : '🔒 Questões · Modo Full')+'</button></div>'
+      + (MODO_FULL && hasRec ? '<details class="metodo"><summary>Ver lista individual ('+t.rec.length+')</summary><ol style="margin:6px 0 0;padding-left:18px;font-size:12px">' + t.rec.map(i => linkQ(cg, i)).join('') + '</ol></details>' : '');
   }
 };
 function renderVis(P){
@@ -1295,10 +1589,10 @@ function renderHoje(P){
       const tec = b.protocolos && b.protocolos.length ? (' · ' + (b.protocolos[0].nome || b.protocolos[0].name || '')) : '';
       const t = b.key ? tmap.get(b.key) : null;
       const tr = (b.tipo === 'questoes' && b.key && ((t && t.rec && t.rec.length) || (D.cloud && D.cloud.url)))
-        ? '<div style="margin:6px 0 0 24px"><button type="button" class="f prim btn-caderno" data-key="'+esc(b.key)+'" data-min="'+((b.q||0)*15)+'" style="padding:4px 12px;font-size:12px">Abrir caderno de questões'+(t && t.rec && t.rec.length ? ' ('+t.rec.length+')' : ' (extras)')+'</button></div>'
-          + (t && t.rec && t.rec.length ? '<details class="tr" style="margin:4px 0 0 24px"><summary>Ver lista individual ('+t.rec.length+')</summary><ol>' + t.rec.map(i => linkQ(cg, i)).join('') + '</ol></details>' : '')
+        ? '<div style="margin:6px 0 0 24px"><button type="button" class="f'+(MODO_FULL ? ' prim' : '')+' btn-caderno" data-key="'+esc(b.key)+'" data-min="'+((b.q||0)*15)+'" style="padding:4px 12px;font-size:12px">'+(MODO_FULL ? 'Abrir caderno de questões'+(t && t.rec && t.rec.length ? ' ('+t.rec.length+')' : ' (extras)') : '🔒 Questões · Modo Full')+'</button></div>'
+          + (MODO_FULL && t && t.rec && t.rec.length ? '<details class="tr" style="margin:4px 0 0 24px"><summary>Ver lista individual ('+t.rec.length+')</summary><ol>' + t.rec.map(i => linkQ(cg, i)).join('') + '</ol></details>' : '')
         : ((b.tipo === 'teoria' || b.tipo === 'revisao') && b.key
-          ? '<div style="margin:6px 0 0 24px"><button type="button" class="f btn-teoria" data-key="'+esc(b.key)+'" data-bid="'+esc(b.id)+'" style="padding:4px 12px;font-size:12px">Ler Teoria</button></div>'
+          ? '<div style="margin:6px 0 0 24px"><button type="button" class="f btn-teoria" data-key="'+esc(b.key)+'" data-bid="'+esc(b.id)+'" style="padding:4px 12px;font-size:12px">'+(MODO_FULL ? 'Ler Teoria' : '🔒 Teoria · Modo Full')+'</button></div>'
           : '');
       return '<div class="hoje-item' + (ok ? ' feito' : '') + '" style="display:block"><label style="display:flex;align-items:center;gap:10px;cursor:pointer"><input type="checkbox" data-hj="' + esc(b.id) + '"' + (ok ? ' checked' : '') + '><span style="flex:1"><span class="pill t-' + b.tipo + '">' + (TIPO[b.tipo] || b.tipo.toUpperCase()) + '</span> <b>' + esc(tit) + '</b><span class="note">' + esc(tec) + '</span></span><span class="num">' + fh(b.q) + '</span></label>' + tr + '</div>';
     }).join('') + '</div>';
@@ -1366,11 +1660,12 @@ on('i-cargo', 'change', e => { carregarCargo(e.target.value, {faixa: '', nuc: ''
 on('i-cen', 'change', e => { E.cen = e.target.value; render(); });
 on('i-banca', 'change', e => {
   E.banca = e.target.value;
-  const cg = D.cargos[E.cargo], cCeb = E.cargo === 'oi' ? 'CEBRASPE_OI' : 'CEBRASPE', cFgv = E.cargo === 'oi' ? 'FGV_GERAL_OI' : 'FGV_GERAL';
+  const cg = D.cargos[E.cargo], cOf = E.cargo === 'oi' ? 'CEBRASPE_PCTO26_OI' : 'CEBRASPE_PCTO26', cCeb = cg.cen[cOf] ? cOf : (E.cargo === 'oi' ? 'CEBRASPE_OI' : 'CEBRASPE'), cFgv = E.cargo === 'oi' ? 'FGV_GERAL_OI' : 'FGV_GERAL';
   if (E.banca === 'Cebraspe' && cg.cen[cCeb]) E.cen = cCeb;
   else if (E.banca === 'FGV' && cg.cen[cFgv]) E.cen = cFgv;
   render();
 });
+on('i-ritmo', 'change', e => { E.ritmo = e.target.value || 'base'; render(); });
 on('i-ini', 'change', e => { if (e.target.value) { E.inicio = e.target.value; const dp = document.getElementById('i-dias-prova'); if (dp && E.prova) dp.value = Math.max(1, Math.round((toD(E.prova) - toD(E.inicio)) / 864e5)); } render(); });
 on('i-prova', 'change', e => { if (e.target.value) { E.prova = e.target.value; E.prova_hipotese = false; const dp = document.getElementById('i-dias-prova'); if (dp) dp.value = Math.max(1, Math.round((toD(E.prova) - toD(E.inicio)) / 864e5)); } render(); });
 on('i-dias-prova', 'change', e => { const v = +e.target.value; if (v > 0) { E.prova = addD(E.inicio, v); E.prova_hipotese = false; const ip = document.getElementById('i-prova'); if (ip) ip.value = E.prova; } render(); });
@@ -1381,12 +1676,13 @@ on('i-nuc', 'change', e => { E.nuc = e.target.value; render(); });
 on('i-disc', 'change', e => { E.disc = e.target.value; render(); });
 on('a-busca', 'input', () => renderAss(ULT));
 on('b-replan', 'click', () => { replanejar(ULT); render(); });
-on('b-pdf', 'click', exportarPDF);
-on('b-html', 'click', exportarHTML);
+on('b-pdf', 'click', () => { const d = document.getElementById('exp-drop'); if (d) d.open = false; exportarPDF(); });
+on('b-html', 'click', () => { const d = document.getElementById('exp-drop'); if (d) d.open = false; exportarHTML(); });
 on('v-vis', 'click', () => { VISTA = 'visual'; render(); });
 on('v-lista', 'click', () => { VISTA = 'lista'; render(); });
-on('b-ics', 'click', () => baixar('planejador_' + E.cargo + '.ics', ics(ULT), 'text/calendar'));
+on('b-ics', 'click', () => { const d = document.getElementById('exp-drop'); if (d) d.open = false; baixar('planejador_' + E.cargo + '.ics', ics(ULT), 'text/calendar'); });
 if (NO_VISUALIZADOR) document.getElementById('b-print').hidden = true;
+document.addEventListener('click', e => { const d = document.getElementById('exp-drop'); if (d && d.open && !d.contains(e.target)) d.open = false; });
 on('saida-fechar', 'click', () => { document.getElementById('saida-txt').hidden = true; });
 on('saida-copiar', 'click', () => { const ar = document.getElementById('saida-area'); ar.select(); const ok = () => { document.getElementById('salvo').textContent = 'Texto copiado.'; }; try { navigator.clipboard.writeText(ar.value).then(ok, () => { document.execCommand('copy'); ok(); }); } catch (e) { try { document.execCommand('copy'); ok(); } catch (e2) {} } });
 on('b-print', 'click', () => { document.querySelectorAll('details.sem').forEach(d => d.open = true); window.print(); });
@@ -1463,14 +1759,28 @@ document.getElementById('gerado').textContent = D.gerado_em;
     } else if (selCargo) {
       selCargo.disabled = false; selCargo.title = '';
     }
-    if (logado) st('Conectado como ' + (sessao.user.email || 'aluno') + (cargoCad ? ' (' + (cargoCad === 'delegado' ? 'Delegado' : 'Oficial Investigador') + ')' : '') + ' · sincronização automática ativa.');
+    if (logado) st('Conectado como ' + (sessao.user.email || 'aluno') + (cargoCad ? ' (' + (cargoCad === 'delegado' ? 'Delegado' : 'Oficial Investigador') + ')' : '') + (MODO_FULL ? ' · ⭐ Modo Full ativo' : ' · Plano Gratuito') + ' · sincronização ativa.');
+  }
+  async function carregarPerfilPlano(){
+    if (!sessao || !sessao.user) return;
+    try {
+      const ps = await api('/rest/v1/perfis?id=eq.' + sessao.user.id + '&select=plano,papel,nome');
+      if (ps && ps.length) {
+        const p = ps[0], antes = MODO_FULL;
+        sessao.perfil = p; gravarSessao(sessao);
+        MODO_FULL = !!(D.cloud && D.cloud.modo_full) || p.plano === 'full' || p.papel === 'mestre';
+        atualizarUI();
+        if (MODO_FULL !== antes) render();
+      }
+    } catch(_) {}
   }
   async function carregarNuvem(){
     if (!sessao || !sessao.user) return;
+    await carregarPerfilPlano();
     try {
       const rows = await api('/rest/v1/progresso_alunos?user_id=eq.' + sessao.user.id + '&cargo=eq.' + E.cargo + '&select=estado_json,atualizado_em');
       if (rows && rows.length && rows[0].estado_json) {
-        E = Object.assign(padrao(E.cargo), rows[0].estado_json);
+        E = migrarEstadoEdital(Object.assign(padrao(E.cargo), rows[0].estado_json), E.cargo);
         ultimoMarcoSig = JSON.stringify([E.horas, E.prova, E.cen]);
         render();
         st('Progresso carregado da nuvem (' + (sessao.user.email || '') + ').');
@@ -1580,7 +1890,7 @@ document.getElementById('gerado').textContent = D.gerado_em;
     try { await api('/auth/v1/recover', {method: 'POST', body: JSON.stringify({email})}); st('Link de redefinição enviado para ' + email + '.'); }
     catch(e) { st('Erro ao recuperar senha: ' + e.message); }
   });
-  document.getElementById('b-sair').addEventListener('click', () => { gravarSessao(null); atualizarUI(); st('Desconectado. Entre novamente para acessar o planejador.'); });
+  document.getElementById('b-sair').addEventListener('click', () => { MODO_FULL = !!(D.cloud && D.cloud.modo_full); gravarSessao(null); atualizarUI(); render(); st('Desconectado. Entre novamente para acessar o planejador.'); });
   document.getElementById('b-marco').addEventListener('click', () => { const m = prompt('Descrição do marco (ex.: Virada pós-edital):', 'Marco do plano'); if (m) enviar(ULT, m); });
 })();
 
@@ -1594,9 +1904,12 @@ window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ordenarFora, 
   if (!modal) return;
   const tit = document.getElementById('cad-tit'), msg = document.getElementById('cad-msg');
   const lista = document.getElementById('cad-lista'), placar = document.getElementById('cad-placar'), gabBox = document.getElementById('cad-gabarito');
-  const contEl = document.getElementById('cad-cont'), soErrosBtn = document.getElementById('cad-so-erros'), refazerBtn = document.getElementById('cad-refazer-erros');
+  const contEl = document.getElementById('cad-cont'), soErrosBtn = document.getElementById('cad-so-erros'), refazerBtn = document.getElementById('cad-refazer-erros'), outrasBancasBtn = document.getElementById('cad-outras-bancas');
+  const navEl = document.getElementById('cad-nav'), scrollEl = document.getElementById('cad-scroll');
+  const conferirBtn = document.getElementById('cad-conferir'), salvarTreinoBtn = document.getElementById('cad-salvar-treino');
   const timerTxt = document.getElementById('cad-timer-txt'), timerBtn = document.getElementById('cad-timer-btn');
   let atual = null, textosCache = {}, urlsCache = {};
+  let modoCad = 'treino', filtroOrig = 'todas', filtroFmt = 'todos', curPos = 0;
   let timerId = null, timerRodando = false, timerFase = 'res', blocoMin = 0, resRest = 0, revRest = 0, segGastos = 0, jaConferido = false, filtrandoErros = false;
 
   const fmtMMSS = s => {
@@ -1605,7 +1918,7 @@ window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ordenarFora, 
   };
   const atualizarTimerUI = () => {
     if (!timerTxt) return;
-    if (blocoMin > 0) {
+    if (blocoMin > 0 && modoCad === 'simulado') {
       if (timerFase === 'res') {
         const revMin = Math.max(1, Math.round(revRest / 60));
         timerTxt.textContent = (resRest >= 0 ? '⏱ Resolução: ' + fmtMMSS(resRest) : '⏰ Tempo esgotado (' + fmtMMSS(resRest) + ')') + ' · +' + revMin + 'm revisão';
@@ -1627,7 +1940,7 @@ window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ordenarFora, 
     timerId = setInterval(() => {
       if (timerFase === 'res') {
         segGastos++;
-        if (blocoMin > 0) resRest--;
+        if (blocoMin > 0 && modoCad === 'simulado') resRest--;
       } else if (blocoMin > 0 && revRest > 0) {
         revRest--;
       }
@@ -1647,12 +1960,74 @@ window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ordenarFora, 
     atualizarTimerUI();
   };
   if (timerBtn) timerBtn.addEventListener('click', () => { if (timerRodando) pararTimer(); else iniciarTimer(); });
+
+  const ehQuestaoCE = (q, tx) => {
+    const alts = tx && tx.alternativas && typeof tx.alternativas === 'object' ? Object.keys(tx.alternativas) : [];
+    if (alts.length >= 4) return false;
+    if (q.fmt === 'ce') return true;
+    const en = (tx && tx.enunciado) || '';
+    if ((q.gab === 'C' || q.gab === 'E') && !/assinale a (?:op[çc][ãa]o|alternativa)/i.test(en)) return true;
+    return false;
+  };
+  const getItensVisiveis = () => {
+    if (!atual) return [];
+    return atual.itens.filter(q => {
+      if (filtroOrig === 'pol' && q.origemTipo !== 'pol') return false;
+      if (filtroOrig === 'ext' && q.origemTipo === 'pol') return false;
+      const tx = q.extraTx || textosCache[q.pid + '|' + q.num];
+      const isCe = ehQuestaoCE(q, tx);
+      if (filtroFmt === 'ce' && !isCe) return false;
+      if (filtroFmt === 'mc' && isCe) return false;
+      return true;
+    });
+  };
+  const atualizarContagensFiltros = () => {
+    if (!atual) return;
+    const nPol = atual.itens.filter(q => q.origemTipo === 'pol').length;
+    const nExt = atual.itens.filter(q => q.origemTipo !== 'pol').length;
+    const bAll = modal.querySelector('.cad-orig-btn[data-co="todas"]');
+    const bPol = modal.querySelector('.cad-orig-btn[data-co="pol"]');
+    const bExt = modal.querySelector('.cad-orig-btn[data-co="ext"]');
+    if (bAll) bAll.textContent = (atual.outrasCarregadas ? 'Todas (' : 'Policiais + CEBRASPE (') + atual.itens.length + ')';
+    if (bPol) bPol.textContent = 'Só Provas Policiais (' + nPol + ')';
+    if (bExt) bExt.textContent = (atual.outrasCarregadas ? 'Só Extras (' : 'Só Extra · CEBRASPE (') + nExt + ')';
+    tit.textContent = (atual.titBase || atual.key) + ' (' + atual.itens.length + ' questões)';
+  };
   const atualizarContador = () => {
     if (!atual || !contEl) return;
-    const r = atual.itens.filter(x => !!x.resp).length;
-    contEl.textContent = 'Respondidas: ' + r + '/' + atual.itens.length;
+    const vis = getItensVisiveis();
+    const r = vis.filter(x => !!x.resp).length;
+    const cor = vis.filter(x => x.corrigida && x.gab !== 'X');
+    const ac = cor.filter(x => x.resp === x.gab).length;
+    const er = cor.filter(x => x.resp && x.resp !== x.gab).length;
+    contEl.textContent = cor.length
+      ? ('Respondidas: ' + r + '/' + vis.length + ' · Acertos: ' + ac + '/' + cor.length + ' (' + Math.round(ac * 100 / cor.length) + '%)')
+      : ('Respondidas: ' + r + '/' + vis.length);
+    if (salvarTreinoBtn) {
+      salvarTreinoBtn.hidden = modoCad !== 'treino' || !cor.length;
+      if (cor.length) salvarTreinoBtn.textContent = '💾 Salvar acertos (' + ac + '/' + cor.length + ' · ' + Math.round(ac * 100 / cor.length) + '%)';
+    }
+    if (refazerBtn && modoCad === 'treino') refazerBtn.hidden = er === 0;
   };
-  const fecharModal = () => { pararTimer(); modal.hidden = true; lista.innerHTML = ''; };
+  const formatarEnunciado = raw => {
+    const t = String(raw || '').trim();
+    const m = t.match(/^([^.!?]{15,240}julgue o item[^.!?]*[.!?])\s+(.+)$/i);
+    if (m) return '<p class="cad-cmd">' + esc(m[1]) + '</p><p>' + esc(m[2]) + '</p>';
+    return t.split(/\n+/).filter(Boolean).map(p => '<p>' + esc(p.trim()) + '</p>').join('');
+  };
+  const formatarComentario = raw => {
+    const t = String(raw || '').trim();
+    if (!t) return '';
+    const partes = t.split(/(?=(?:Alternativa|Letra|Op[çc][ãa]o)\s+[A-E]\s*[:.)-])/i).map(s => s.trim()).filter(Boolean);
+    if (partes.length > 1) {
+      return partes.map(p => {
+        const m = p.match(/^((?:Alternativa|Letra|Op[çc][ãa]o)\s+[A-E]\s*[:.)-]\s*(?:Correta|Incorreta|Errada|Certa|Gabarito)?[^.:]*[:.]?)\s*(.*)$/i);
+        return m ? '<p><b>' + esc(m[1]) + '</b> ' + esc(m[2]) + '</p>' : '<p>' + esc(p) + '</p>';
+      }).join('');
+    }
+    return '<p>' + esc(t) + '</p>';
+  };
+  const fecharModal = () => { pararTimer(); modal.hidden = true; lista.innerHTML = ''; if (navEl) navEl.innerHTML = ''; };
   document.getElementById('cad-fechar').addEventListener('click', fecharModal);
   modal.addEventListener('click', e => { if (e.target === modal) fecharModal(); });
 
@@ -1696,117 +2071,282 @@ window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ordenarFora, 
     } catch(e) { return {}; }
   }
 
-  async function buscarExtras(key){
+  async function buscarExtras(key, filtroBanca){
     if (!key) return [];
     try {
-      const q = '/rest/v1/questoes_extras?chave=eq.' + encodeURIComponent(key) + '&select=aula_origem,numero,origem,enunciado,alternativas,gabarito,comentario&order=aula_origem.asc,numero.asc';
+      let fBanca = '';
+      if (filtroBanca === 'CEBRASPE') fBanca = '&banca=eq.CEBRASPE';
+      else if (filtroBanca === 'OUTRAS') fBanca = '&banca=neq.CEBRASPE';
+      const q = '/rest/v1/questoes_extras?chave=eq.' + encodeURIComponent(key) + fBanca + '&select=aula_origem,numero,origem,banca,formato,enunciado,alternativas,gabarito,comentario&order=aula_origem.asc,numero.asc';
       const rows = await sbJson(q);
       return Array.isArray(rows) ? rows : [];
     } catch(e) { return []; }
   }
 
-  function renderListaCaderno(){
-    gabBox.hidden = true; gabBox.innerHTML = ''; placar.textContent = '';
-    if (soErrosBtn) { soErrosBtn.hidden = true; filtrandoErros = false; soErrosBtn.textContent = 'Mostrar só as que errei'; }
-    if (refazerBtn) refazerBtn.hidden = true;
-    atualizarContador();
-    const rowOpt = (i, L, corpoOpt, pad) => '<div class="cad-opt-row"><button type="button" class="f cad-opt" data-i="'+i+'" data-l="'+esc(L)+'"'+(pad?' style="padding:'+pad+'"':'')+'>'+corpoOpt+'</button><button type="button" class="cad-riscar" data-i="'+i+'" data-l="'+esc(L)+'" title="Riscar alternativa">✂</button></div>';
-    lista.innerHTML = atual.itens.map((q, i) => {
-      const tx = q.extraTx || textosCache[q.pid + '|' + q.num];
-      q.just = (tx && tx.justificativa) || '';
-      let corpo = '', optsHtml = '';
-      if (tx && tx.enunciado) {
-        const alts = tx.alternativas && typeof tx.alternativas === 'object' ? Object.entries(tx.alternativas) : [];
-        if (alts.length >= 4) {
-          optsHtml = '<div style="display:grid;gap:8px">' + alts.map(([L, txtAlt]) => rowOpt(i, L, '<span class="cad-letra">'+esc(L)+'</span><span>'+esc(txtAlt)+'</span>', '')).join('') + '</div>';
-        } else if (q.fmt === 'ce') {
-          optsHtml = '<div style="display:flex;gap:10px;flex-wrap:wrap">' + rowOpt(i, 'C', '<span class="cad-letra">C</span><span>Certo</span>', '8px 16px') + rowOpt(i, 'E', '<span class="cad-letra">E</span><span>Errado</span>', '8px 16px') + '</div>';
-        } else {
-          const lets = q.fmt === 'mc4' ? ['A','B','C','D'] : ['A','B','C','D','E'];
-          optsHtml = '<div style="display:flex;gap:8px;flex-wrap:wrap">' + lets.map(L => rowOpt(i, L, '<span class="cad-letra">'+L+'</span>', '6px 14px')).join('') + '</div>';
-        }
-        corpo = '<div class="cad-enun">' + esc(tx.enunciado) + '</div>';
-        if (q.hasImg || tx.tem_imagem) {
-          corpo += '<div style="margin-top:4px"><button type="button" class="f btn-ver-q" data-pid="'+esc(q.pid)+'" data-num="'+q.num+'" data-gab="'+esc(q.gab)+'" data-tit="'+esc(q.pLabel+' · Q'+q.num)+'" data-pdf="'+esc(q.pdfUrl || '')+'" style="padding:3px 10px;font-size:11px">📷 Ver recorte original (contém figura/tabela)</button></div>';
-        }
-      } else {
-        const u = urlsCache[q.objPath];
-        const fallbackHtml = '<div class="note" style="padding:10px;border:1px dashed var(--line);border-radius:8px">Imagem/texto indisponível no momento. '+(q.pdfUrl ? '<a href="'+esc(q.pdfUrl)+'" target="_blank" rel="noopener">Abrir PDF na página '+(q.pg || '')+'</a>' : 'Referência: '+esc(q.pLabel)+' Q'+q.num)+'</div>';
-        corpo = u
-          ? '<img class="cad-q-img" data-qi="'+i+'" src="'+esc(u)+'" alt="Questão '+q.idx+'" loading="lazy" style="width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff">'
-          : fallbackHtml;
-        if (q.fmt === 'ce') {
-          optsHtml = '<div style="display:flex;gap:10px;flex-wrap:wrap">' + rowOpt(i, 'C', '<span class="cad-letra">C</span><span>Certo</span>', '8px 16px') + rowOpt(i, 'E', '<span class="cad-letra">E</span><span>Errado</span>', '8px 16px') + '</div>';
-        } else {
-          const lets = q.fmt === 'mc4' ? ['A','B','C','D'] : ['A','B','C','D','E'];
-          optsHtml = '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span class="note">Sua resposta:</span>' + lets.map(L => rowOpt(i, L, '<span class="cad-letra">'+L+'</span>', '6px 14px')).join('') + '</div>';
-        }
+  function normEnun(s){
+    return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+      .replace(/^(julgue o item(?: a seguir| subsequente)?|com relacao a|acerca d[aoe]s?|no que se refere a)[^a-z0-9]*/, '')
+      .replace(/[^a-z0-9]+/g, ' ').trim().slice(0, 90);
+  }
+
+  function appendExtrasToAtual(extrasRes){
+    if (!atual || !Array.isArray(extrasRes) || !extrasRes.length) return 0;
+    const oficiais = new Map();
+    atual.itens.forEach(q => {
+      if (q.pid === 'EXTRA') return;
+      const tx = textosCache[q.pid + '|' + q.num];
+      const ne = tx && tx.enunciado ? normEnun(tx.enunciado) : '';
+      if (ne.length >= 30) oficiais.set(ne, tx);
+    });
+    let added = 0;
+    extrasRes.forEach(ex => {
+      const neEx = normEnun(ex.enunciado);
+      if (neEx.length >= 30 && oficiais.has(neEx)) {
+        const txOf = oficiais.get(neEx);
+        if (txOf && !txOf.justificativa && ex.comentario) txOf.justificativa = ex.comentario;
+        return;
       }
-      return '<div class="cad-q" data-qi="'+i+'">'
-        + '<div class="cad-q-hd"><span class="cad-num">Questão '+q.idx+' de '+atual.itens.length+'</span><span class="tag">'+esc(q.pLabel)+' · Q'+q.num+(q.pg ? ' · p. '+q.pg : '')+'</span></div>'
-        + corpo + optsHtml
-        + '<div class="cad-res note"></div>'
+      const altsObj = ex.alternativas && typeof ex.alternativas === 'object' ? ex.alternativas : {};
+      const fmtEx = ex.formato || (Object.keys(altsObj).length >= 4 ? (Object.keys(altsObj).includes('E') ? 'mc5' : 'mc4') : 'ce');
+      const bancaEx = String(ex.banca || '').toUpperCase();
+      const isCeb = bancaEx === 'CEBRASPE';
+      const seloEx = isCeb ? 'Extra · CEBRASPE' : ('Extra · ' + (bancaEx && bancaEx !== 'OUTRAS' ? bancaEx : 'Outras bancas'));
+      atual.itens.push({
+        idx: atual.itens.length + 1,
+        pid: 'EXTRA',
+        origemTipo: isCeb ? 'ext_ceb' : 'ext_oth',
+        fmt: fmtEx,
+        selo: seloEx,
+        pLabel: ex.origem ? ex.origem : ex.aula_origem,
+        num: ex.numero,
+        rec: '',
+        pg: 0,
+        gab: String(ex.gabarito || '').trim().toUpperCase(),
+        hasImg: false,
+        pdfUrl: '',
+        objPath: '',
+        resp: '',
+        corrigida: false,
+        extraTx: {enunciado: ex.enunciado, alternativas: altsObj, justificativa: ex.comentario || ''}
+      });
+      added++;
+    });
+    return added;
+  }
+
+  function renderCardQuestao(q, pos, total){
+    const gi = atual.itens.indexOf(q);
+    const tx = q.extraTx || textosCache[q.pid + '|' + q.num];
+    q.just = (tx && tx.justificativa) || '';
+    const isCe = ehQuestaoCE(q, tx);
+    const alts = tx && tx.alternativas && typeof tx.alternativas === 'object' ? Object.entries(tx.alternativas) : [];
+    const clsOpt = L => {
+      let c = q.resp === L ? ' prim' : '';
+      if (q.corrigida) {
+        if (L === q.gab) c += ' ok';
+        else if (L === q.resp && q.resp !== q.gab) c += ' err';
+      }
+      return c;
+    };
+    const rowOpt = (L, corpoOpt, pad) => '<div class="cad-opt-row"><button type="button" class="f cad-opt' + clsOpt(L) + '" data-gi="' + gi + '" data-l="' + esc(L) + '"' + (pad ? ' style="padding:' + pad + '"' : '') + '>' + corpoOpt + '</button><button type="button" class="cad-riscar" data-gi="' + gi + '" data-l="' + esc(L) + '" title="Riscar alternativa">✂</button></div>';
+    let corpo = '', optsHtml = '';
+    if (tx && tx.enunciado) {
+      corpo = '<div class="cad-enun">' + formatarEnunciado(tx.enunciado) + '</div>';
+      if (q.hasImg || tx.tem_imagem) {
+        corpo += '<div><button type="button" class="f btn-ver-q" data-pid="' + esc(q.pid) + '" data-num="' + q.num + '" data-gab="' + esc(q.gab) + '" data-tit="' + esc(q.pLabel + ' · Q' + q.num) + '" data-pdf="' + esc(q.pdfUrl || '') + '" style="padding:4px 11px;font-size:12px">📷 Ver recorte original (contém figura/tabela)</button></div>';
+      }
+    } else {
+      const u = urlsCache[q.objPath];
+      const fallbackHtml = '<div class="note" style="padding:10px;border:1px dashed var(--line);border-radius:8px">Imagem/texto indisponível no momento. ' + (q.pdfUrl ? '<a href="' + esc(q.pdfUrl) + '" target="_blank" rel="noopener">Abrir PDF na página ' + (q.pg || '') + '</a>' : 'Referência: ' + esc(q.pLabel) + ' Q' + q.num) + '</div>';
+      corpo = u ? '<img class="cad-q-img" data-gi="' + gi + '" src="' + esc(u) + '" alt="Questão ' + (pos + 1) + '" loading="lazy" style="width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff">' : fallbackHtml;
+    }
+    if (isCe) {
+      optsHtml = '<div class="cad-ce-grid">'
+        + '<button type="button" class="cad-ce-btn cad-opt' + clsOpt('C') + '" data-gi="' + gi + '" data-l="C">✓ CERTO</button>'
+        + '<button type="button" class="cad-ce-btn cad-opt' + clsOpt('E') + '" data-gi="' + gi + '" data-l="E">✕ ERRADO</button>'
         + '</div>';
-    }).join('');
+    } else if (alts.length >= 4) {
+      optsHtml = '<div style="display:grid;gap:9px">' + alts.map(([L, txtAlt]) => rowOpt(L, '<span class="cad-letra">' + esc(L) + '</span><span>' + esc(txtAlt) + '</span>', '')).join('') + '</div>';
+    } else {
+      const lets = q.fmt === 'mc4' ? ['A','B','C','D'] : ['A','B','C','D','E'];
+      optsHtml = '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span class="note">Sua resposta:</span>' + lets.map(L => rowOpt(L, '<span class="cad-letra">' + L + '</span>', '6px 14px')).join('') + '</div>';
+    }
+    const bCls = q.origemTipo === 'pol' ? 'pol' : (q.origemTipo === 'ext_ceb' ? 'ext' : 'oth');
+    const cardSt = q.corrigida && q.gab !== 'X' && q.resp ? (q.resp === q.gab ? ' ok' : ' err') : '';
+    let resHtml = '';
+    if (q.corrigida) {
+      const comHtml = q.just ? '<div class="cad-com"><div><b>Comentário / Justificativa:</b></div>' + formatarComentario(q.just) + '</div>' : '';
+      if (q.gab === 'X') resHtml = '<span class="pill">Anulada</span>' + comHtml;
+      else if (q.resp) resHtml = (q.resp === q.gab ? '<span class="pill t-teoria">✓ Você acertou! Gabarito: ' + esc(q.gab) + '</span>' : '<span class="pill t-questoes">✕ Gabarito oficial: ' + esc(q.gab) + '</span>') + comHtml;
+      else resHtml = '<span class="note">Gabarito oficial: <b>' + esc(q.gab) + '</b></span>' + comHtml;
+    }
+    const trAcoes = modoCad === 'treino'
+      ? '<div class="cad-tr-acoes">'
+        + '<button type="button" class="f prim cad-resp-um" data-gi="' + gi + '">' + (q.corrigida ? '✔ Respondida' : '✔ Responder / Ver comentário') + '</button>'
+        + '<div style="display:flex;gap:8px"><button type="button" class="f cad-prev"' + (pos <= 0 ? ' disabled' : '') + '>← Anterior</button><button type="button" class="f cad-next"' + (pos >= total - 1 ? ' disabled' : '') + '>Próxima →</button></div>'
+        + '</div>'
+      : '';
+    return '<div class="cad-q' + cardSt + '" data-gi="' + gi + '">'
+      + '<div class="cad-q-hd">'
+      + '<div class="cad-badges"><span class="cad-bsrc ' + bCls + '">' + esc(q.selo || 'Questão') + '</span><span class="cad-orig">' + esc(q.pLabel) + ' · Q' + q.num + (q.pg ? ' · p. ' + q.pg : '') + ' · ' + (isCe ? 'Certo/Errado' : 'Múltipla Escolha') + '</span></div>'
+      + '<span class="cad-num">Questão ' + (pos + 1) + ' de ' + total + '</span>'
+      + '</div>'
+      + corpo + optsHtml + trAcoes
+      + '<div class="cad-res note">' + resHtml + '</div>'
+      + '</div>';
+  }
+
+  function renderNavDots(vis){
+    if (!navEl) return;
+    if (modoCad !== 'treino' || !vis.length) { navEl.hidden = true; navEl.innerHTML = ''; return; }
+    navEl.hidden = false;
+    const maxDots = 40;
+    const start = vis.length > maxDots ? Math.max(0, Math.min(curPos - 15, vis.length - maxDots)) : 0;
+    const end = Math.min(vis.length, start + maxDots);
+    let h = '';
+    if (start > 0) h += '<button type="button" class="cad-dot" data-pos="0">1…</button>';
+    for (let i = start; i < end; i++) {
+      const q = vis[i];
+      let c = 'cad-dot' + (i === curPos ? ' cur' : '');
+      if (q.corrigida && q.gab !== 'X' && q.resp) c += (q.resp === q.gab ? ' ok' : ' err');
+      else if (q.resp) c += ' ans';
+      h += '<button type="button" class="' + c + '" data-pos="' + i + '">' + (i + 1) + '</button>';
+    }
+    if (end < vis.length) h += '<button type="button" class="cad-dot" data-pos="' + (vis.length - 1) + '">…' + vis.length + '</button>';
+    navEl.innerHTML = h;
+  }
+
+  function renderListaCaderno(){
+    if (!atual) return;
+    atualizarContagensFiltros();
+    const vis = getItensVisiveis();
+    if (curPos >= vis.length) curPos = Math.max(0, vis.length - 1);
+    if (conferirBtn) conferirBtn.hidden = modoCad !== 'simulado' || !vis.length;
+    if (modoCad === 'treino') {
+      gabBox.hidden = true;
+      if (soErrosBtn) soErrosBtn.hidden = true;
+    }
+    atualizarContador();
+    atualizarTimerUI();
+    renderNavDots(vis);
+    if (!vis.length) {
+      lista.innerHTML = '<div class="note" style="padding:16px;text-align:center">Nenhuma questão encontrada neste filtro. Tente alternar a origem ou o formato acima.</div>';
+      return;
+    }
+    if (modoCad === 'treino') {
+      lista.innerHTML = renderCardQuestao(vis[curPos], curPos, vis.length);
+    } else {
+      lista.innerHTML = vis.map((q, idx) => renderCardQuestao(q, idx, vis.length)).join('');
+    }
+  }
+
+  function salvarAcertosSessao(itensBase, tempoRes){
+    const respList = itensBase.filter(q => q.gab !== 'X' && q.resp);
+    if (!respList.length) {
+      placar.textContent = 'Responda ao menos uma questão para registrar o seu % de acertos.';
+      return;
+    }
+    const acertos = respList.filter(q => q.resp === q.gab).length;
+    const pct = Math.round(acertos * 100 / respList.length);
+    const ritmo = tempoRes > 0 ? ' · ' + fmtMMSS(tempoRes) + ' (' + Math.round(tempoRes / respList.length) + 's/questão)' : '';
+    if (atual.modoRefazer) {
+      placar.innerHTML = '<b>Revisão dos erros:</b> ' + acertos + '/' + respList.length + ' (' + pct + '%)' + ritmo + ' — percentual principal preservado.';
+    } else {
+      E.acertos[atual.key] = pct;
+      placar.innerHTML = '<b>Resultado salvo:</b> ' + acertos + '/' + respList.length + ' (' + pct + '%)' + ritmo + ' — atualizado no seu Ranking e Planejador!';
+      render();
+      if (window.CLOUD_SYNC && window.CLOUD_SYNC.agora) window.CLOUD_SYNC.agora();
+    }
   }
 
   lista.addEventListener('error', e => {
     const img = e.target;
     if (!img || !img.classList || !img.classList.contains('cad-q-img') || !atual) return;
-    const q = atual.itens[+img.dataset.qi];
+    const q = atual.itens[+img.dataset.gi];
     if (!q) return;
     const box = document.createElement('div');
     box.className = 'note';
     box.style.cssText = 'padding:10px;border:1px dashed var(--line);border-radius:8px';
-    box.innerHTML = 'Não foi possível carregar a imagem da questão. ' + (q.pdfUrl ? '<a href="'+esc(q.pdfUrl)+'" target="_blank" rel="noopener">Abrir PDF na página '+(q.pg || '')+'</a>' : 'Referência: '+esc(q.pLabel)+' Q'+q.num);
+    box.innerHTML = 'Não foi possível carregar a imagem da questão. ' + (q.pdfUrl ? '<a href="' + esc(q.pdfUrl) + '" target="_blank" rel="noopener">Abrir PDF na página ' + (q.pg || '') + '</a>' : 'Referência: ' + esc(q.pLabel) + ' Q' + q.num);
     img.replaceWith(box);
   }, true);
+
+  if (navEl) navEl.addEventListener('click', e => {
+    const d = e.target.closest('.cad-dot');
+    if (!d) return;
+    curPos = +d.dataset.pos || 0;
+    renderListaCaderno();
+    if (scrollEl) scrollEl.scrollTop = 0;
+  });
+
+  modal.querySelectorAll('.cad-modo-btn').forEach(b => b.addEventListener('click', () => {
+    modoCad = b.dataset.cm || 'treino';
+    modal.querySelectorAll('.cad-modo-btn').forEach(x => x.classList.toggle('prim', x === b));
+    renderListaCaderno();
+  }));
+  modal.querySelectorAll('.cad-orig-btn').forEach(b => b.addEventListener('click', () => {
+    filtroOrig = b.dataset.co || 'todas';
+    curPos = 0;
+    modal.querySelectorAll('.cad-orig-btn').forEach(x => x.classList.toggle('prim', x === b));
+    renderListaCaderno();
+  }));
+  modal.querySelectorAll('.cad-fmt-btn').forEach(b => b.addEventListener('click', () => {
+    filtroFmt = b.dataset.cf || 'todos';
+    curPos = 0;
+    modal.querySelectorAll('.cad-fmt-btn').forEach(x => x.classList.toggle('prim', x === b));
+    renderListaCaderno();
+  }));
+
+  document.addEventListener('keydown', e => {
+    if (modal.hidden || modoCad !== 'treino' || !atual) return;
+    if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    const vis = getItensVisiveis();
+    if (!vis.length) return;
+    if (e.key === 'ArrowRight' && curPos < vis.length - 1) { curPos++; renderListaCaderno(); if (scrollEl) scrollEl.scrollTop = 0; }
+    else if (e.key === 'ArrowLeft' && curPos > 0) { curPos--; renderListaCaderno(); if (scrollEl) scrollEl.scrollTop = 0; }
+    else if (e.key === 'Enter' && vis[curPos] && vis[curPos].resp && !vis[curPos].corrigida) {
+      vis[curPos].corrigida = true;
+      renderListaCaderno();
+    }
+  });
 
   document.addEventListener('click', async e => {
     const btn = e.target.closest('.btn-caderno');
     if (!btn || !ULT) return;
+    if (!MODO_FULL) { abrirModoFull('questoes', btn.dataset.key); return; }
     const key = btn.dataset.key, t = ULT.tarefas.find(x => x.key === key);
     const cg = D.cargos[E.cargo], mins = +(btn.dataset.min || 0);
     const [discKey, subKey] = (key || '').split('|');
     const recList = (t && Array.isArray(t.rec)) ? t.rec : [];
-    atual = {key, modoRefazer: false, itens: recList.map((qi, idx) => {
+    const titBase = (cg.nomes[(t && t.disc) || discKey] || discKey) + ' · ' + ((t && t.sub) || subKey || key);
+    filtroOrig = 'todas'; filtroFmt = 'todos'; curPos = 0;
+    modal.querySelectorAll('.cad-orig-btn').forEach(x => x.classList.toggle('prim', x.dataset.co === 'todas'));
+    modal.querySelectorAll('.cad-fmt-btn').forEach(x => x.classList.toggle('prim', x.dataset.cf === 'todos'));
+    atual = {key, titBase, modoRefazer: false, outrasCarregadas: false, itens: recList.map((qi, idx) => {
       const [pi, num, rec, pg, gab, hasImg] = cg.q[qi], p = cg.provas[pi], pid = p[3] || '', fmt = p[4] || 'mc5';
       const pt = p[2].find(x => num >= x[0] && num <= x[1]);
       const pdfUrl = pt ? pt[2] + (pg ? '#page=' + pg : '') : '';
       const objPath = pid + '/q' + String(num).padStart(3, '0') + '.png';
-      return {idx: idx + 1, pid, fmt, pLabel: p[0], num, rec, pg, gab: String(gab || '').trim().toUpperCase(), hasImg: !!hasImg, pdfUrl, objPath, resp: ''};
+      return {idx: idx + 1, pid, origemTipo: 'pol', fmt, selo: 'Provas Policiais', pLabel: p[0], num, rec, pg, gab: String(gab || '').trim().toUpperCase(), hasImg: !!hasImg, pdfUrl, objPath, resp: '', corrigida: false};
     })};
-    tit.textContent = (cg.nomes[(t && t.disc) || discKey] || discKey) + ' · ' + ((t && t.sub) || subKey || key) + ' (' + atual.itens.length + ' questões)';
+    tit.textContent = titBase + ' (' + atual.itens.length + ' questões)';
     resetTimer(mins);
     gabBox.hidden = true; gabBox.innerHTML = ''; placar.textContent = '';
+    if (refazerBtn) refazerBtn.hidden = true;
+    const focoCebraspe = String(E.banca || 'Cebraspe').toUpperCase() === 'CEBRASPE';
+    if (outrasBancasBtn) {
+      outrasBancasBtn.hidden = !focoCebraspe;
+      outrasBancasBtn.disabled = false;
+      outrasBancasBtn.textContent = '+ Outras bancas';
+    }
     msg.textContent = 'Carregando questões do caderno...';
     lista.innerHTML = '';
+    if (navEl) navEl.hidden = true;
     modal.hidden = false;
 
-    const [textosRes, extrasRes] = await Promise.all([buscarTextos(atual.itens), buscarExtras(key)]);
+    const [textosRes, extrasRes] = await Promise.all([buscarTextos(atual.itens), buscarExtras(key, focoCebraspe ? 'CEBRASPE' : 'TODAS')]);
     textosCache = textosRes;
-    if (extrasRes && extrasRes.length) {
-      extrasRes.forEach(ex => {
-        const altsObj = ex.alternativas && typeof ex.alternativas === 'object' ? ex.alternativas : {};
-        const fmtEx = Object.keys(altsObj).length >= 4 ? (Object.keys(altsObj).includes('E') ? 'mc5' : 'mc4') : 'ce';
-        atual.itens.push({
-          idx: atual.itens.length + 1,
-          pid: 'EXTRA',
-          fmt: fmtEx,
-          pLabel: ex.origem ? ('Extra · ' + ex.origem) : ('Extra · ' + ex.aula_origem),
-          num: ex.numero,
-          rec: '',
-          pg: 0,
-          gab: String(ex.gabarito || '').trim().toUpperCase(),
-          hasImg: false,
-          pdfUrl: '',
-          objPath: '',
-          resp: '',
-          extraTx: {enunciado: ex.enunciado, alternativas: altsObj, justificativa: ex.comentario || ''}
-        });
-      });
-      tit.textContent = (cg.nomes[(t && t.disc) || discKey] || discKey) + ' · ' + ((t && t.sub) || subKey || key) + ' (' + atual.itens.length + ' questões)';
-    }
+    appendExtrasToAtual(extrasRes);
     if (!atual.itens.length) {
       msg.textContent = 'Nenhuma questão disponível ainda para este assunto.';
       renderListaCaderno();
@@ -1814,29 +2354,54 @@ window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ordenarFora, 
     }
     const faltaTextoPaths = [...new Set(atual.itens.filter(x => !x.extraTx && !textosCache[x.pid + '|' + x.num] && x.hasImg).map(x => x.objPath))];
     urlsCache = await assinarLote(faltaTextoPaths);
-    msg.textContent = (mins > 0 ? 'Clique em "▶ Iniciar" ou marque a 1ª alternativa para iniciar o cronômetro do bloco (' + mins + ' min).' : 'Selecione a alternativa em cada questão e clique em "Conferir gabarito e salvar acertos" ao final.');
+    msg.textContent = '';
     renderListaCaderno();
   });
 
   lista.addEventListener('click', e => {
     const risc = e.target.closest('.cad-riscar');
     if (risc) {
-      const opt = lista.querySelector('.cad-opt[data-i="'+risc.dataset.i+'"][data-l="'+risc.dataset.l+'"]');
+      const opt = lista.querySelector('.cad-opt[data-gi="' + risc.dataset.gi + '"][data-l="' + risc.dataset.l + '"]');
       if (opt) opt.classList.toggle('riscada');
       return;
     }
+    const respUm = e.target.closest('.cad-resp-um');
+    if (respUm && atual) {
+      const q = atual.itens[+respUm.dataset.gi];
+      if (q) { q.corrigida = true; renderListaCaderno(); }
+      return;
+    }
+    if (e.target.closest('.cad-prev')) { if (curPos > 0) { curPos--; renderListaCaderno(); if (scrollEl) scrollEl.scrollTop = 0; } return; }
+    if (e.target.closest('.cad-next')) { const vis = getItensVisiveis(); if (curPos < vis.length - 1) { curPos++; renderListaCaderno(); if (scrollEl) scrollEl.scrollTop = 0; } return; }
     const b = e.target.closest('.cad-opt');
     if (!b || !atual) return;
+    const q = atual.itens[+b.dataset.gi];
+    if (!q || (modoCad === 'treino' && q.corrigida)) return;
     if (!timerRodando && !jaConferido) iniciarTimer();
-    const i = +b.dataset.i, l = b.dataset.l;
-    atual.itens[i].resp = (atual.itens[i].resp === l) ? '' : l;
-    lista.querySelectorAll('.cad-opt[data-i="'+i+'"]').forEach(x => {
-      x.classList.toggle('prim', x.dataset.l === atual.itens[i].resp);
-      if (x.dataset.l === atual.itens[i].resp) x.classList.remove('riscada');
+    const l = b.dataset.l;
+    q.resp = (q.resp === l) ? '' : l;
+    lista.querySelectorAll('.cad-opt[data-gi="' + b.dataset.gi + '"]').forEach(x => {
+      x.classList.toggle('prim', x.dataset.l === q.resp);
+      if (x.dataset.l === q.resp) x.classList.remove('riscada');
     });
     atualizarContador();
+    renderNavDots(getItensVisiveis());
   });
 
+  if (outrasBancasBtn) outrasBancasBtn.addEventListener('click', async () => {
+    if (!atual || atual.outrasCarregadas) return;
+    outrasBancasBtn.disabled = true;
+    outrasBancasBtn.textContent = 'Carregando...';
+    const extrasOutras = await buscarExtras(atual.key, 'OUTRAS');
+    atual.outrasCarregadas = true;
+    const nAdd = appendExtrasToAtual(extrasOutras);
+    if (nAdd > 0) {
+      outrasBancasBtn.textContent = 'Outras bancas (+' + nAdd + ')';
+      renderListaCaderno();
+    } else {
+      outrasBancasBtn.textContent = 'Sem outras bancas';
+    }
+  });
   if (soErrosBtn) soErrosBtn.addEventListener('click', () => {
     filtrandoErros = !filtrandoErros;
     soErrosBtn.textContent = filtrandoErros ? 'Mostrar todas as questões' : 'Mostrar só as que errei';
@@ -1844,70 +2409,44 @@ window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ordenarFora, 
   });
   if (refazerBtn) refazerBtn.addEventListener('click', () => {
     if (!atual) return;
-    const erradas = atual.itens.filter(q => q.resp && q.resp !== q.gab).map((q, idx) => Object.assign({}, q, {idx: idx + 1, resp: ''}));
+    const erradas = atual.itens.filter(q => q.corrigida && q.resp && q.gab !== 'X' && q.resp !== q.gab).map((q, idx) => Object.assign({}, q, {idx: idx + 1, resp: '', corrigida: false}));
     if (!erradas.length) return;
     atual.itens = erradas;
     atual.modoRefazer = true;
+    curPos = 0; filtroOrig = 'todas'; filtroFmt = 'todos';
     resetTimer(0);
     msg.textContent = 'Modo revisão: refaça apenas as ' + erradas.length + ' questões que você errou (seu % principal será preservado).';
     renderListaCaderno();
   });
+  if (salvarTreinoBtn) salvarTreinoBtn.addEventListener('click', () => {
+    if (!atual) return;
+    pararTimer();
+    const cor = getItensVisiveis().filter(q => q.corrigida && q.gab !== 'X' && q.resp);
+    salvarAcertosSessao(cor, segGastos);
+  });
 
-  document.getElementById('cad-conferir').addEventListener('click', () => {
+  if (conferirBtn) conferirBtn.addEventListener('click', () => {
     if (!atual) return;
     jaConferido = true;
     const tempoRes = segGastos;
     if (blocoMin > 0) { timerFase = 'rev'; if (!timerRodando) iniciarTimer(); else atualizarTimerUI(); }
     else pararTimer();
-    let resp = 0, acertos = 0, erros = 0;
+    const vis = getItensVisiveis();
+    let erros = 0;
     const gabList = [];
-    atual.itens.forEach((q, i) => {
-      const card = lista.querySelector('.cad-q[data-qi="'+i+'"]');
-      const box = card ? card.querySelector('.cad-res') : null;
-      const justHtml = q.just ? '<div class="note" style="margin-top:6px;padding:8px 10px;border-left:3px solid var(--accent);background:var(--chip);border-radius:4px">' + esc(q.just) + '</div>' : '';
-      if (card) {
-        card.classList.remove('ok', 'err');
-        card.querySelectorAll('.cad-opt').forEach(o => {
-          o.classList.remove('ok', 'err');
-          if (o.dataset.l === q.gab) o.classList.add('ok');
-          else if (o.dataset.l === q.resp && q.resp !== q.gab) o.classList.add('err');
-        });
-      }
-      if (q.gab === 'X') {
-        gabList.push('<b>' + q.idx + ':</b> Anulada');
-        if (box) box.innerHTML = '<span class="pill">Anulada</span>' + justHtml;
-        return;
-      }
-      gabList.push('<b>' + q.idx + ':</b> ' + esc(q.gab || '–'));
-      if (q.resp) {
-        resp++;
-        const ok = q.resp === q.gab;
-        if (ok) acertos++; else erros++;
-        if (card) card.classList.add(ok ? 'ok' : 'err');
-        if (box) box.innerHTML = (ok ? '<span class="pill t-teoria">✓ Acertou ('+q.gab+')</span>' : '<span class="pill t-questoes">✕ Gabarito: '+esc(q.gab)+'</span>') + justHtml;
-      } else if (box) {
-        box.innerHTML = '<span class="note">Gabarito: <b>'+esc(q.gab)+'</b></span>' + justHtml;
-      }
+    vis.forEach((q, idx) => {
+      q.corrigida = true;
+      if (q.gab === 'X') { gabList.push('<b>' + (idx + 1) + ':</b> Anulada'); return; }
+      gabList.push('<b>' + (idx + 1) + ':</b> ' + esc(q.gab || '–'));
+      if (q.resp && q.resp !== q.gab) erros++;
     });
-    const justConsolidadas = atual.itens.filter(q => q.just).map(q => '<div style="margin-top:6px"><b>Questão '+q.idx+' ('+esc(q.pLabel)+' · Q'+q.num+'):</b> <span class="note">'+esc(q.just)+'</span></div>').join('');
-    gabBox.innerHTML = '<div><b>Gabarito consolidado:</b></div><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;font-size:13px">' + gabList.map(x => '<span>'+x+'</span>').join('') + '</div>' + (justConsolidadas ? '<div style="margin-top:10px;border-top:1px solid var(--line);padding-top:8px"><b>Justificativas oficiais:</b>' + justConsolidadas + '</div>' : '');
+    renderListaCaderno();
+    const justConsolidadas = vis.filter(q => q.just).map((q, idx) => '<div style="margin-top:6px"><b>Q' + (idx + 1) + ' (' + esc(q.pLabel) + '):</b> <span class="note">' + esc(q.just) + '</span></div>').join('');
+    gabBox.innerHTML = '<div><b>Gabarito consolidado:</b></div><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;font-size:13px">' + gabList.map(x => '<span>' + x + '</span>').join('') + '</div>' + (justConsolidadas ? '<div style="margin-top:10px;border-top:1px solid var(--line);padding-top:8px"><b>Comentários e justificativas:</b>' + justConsolidadas + '</div>' : '');
     gabBox.hidden = false;
     if (soErrosBtn) soErrosBtn.hidden = erros === 0;
     if (refazerBtn) refazerBtn.hidden = erros === 0;
-    if (resp > 0) {
-      const pct = Math.round(acertos * 100 / resp);
-      const ritmo = tempoRes > 0 ? ' · ' + fmtMMSS(tempoRes) + ' (' + Math.round(tempoRes / resp) + 's/questão)' : '';
-      if (atual.modoRefazer) {
-        placar.innerHTML = '<b>Revisão dos erros:</b> ' + acertos + '/' + resp + ' (' + pct + '%)' + ritmo + ' — percentual principal preservado.';
-      } else {
-        E.acertos[atual.key] = pct;
-        placar.innerHTML = '<b>Resultado:</b> ' + acertos + '/' + resp + ' (' + pct + '%)' + ritmo + ' — salvo no seu Ranking e Planejador!';
-        render();
-        if (window.CLOUD_SYNC && window.CLOUD_SYNC.agora) window.CLOUD_SYNC.agora();
-      }
-    } else {
-      placar.textContent = 'Gabarito exibido! Marque ao menos uma resposta para registrar o seu % de acertos.';
-    }
+    salvarAcertosSessao(vis, tempoRes);
   });
 })();
 
@@ -1971,10 +2510,74 @@ window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ordenarFora, 
   const tit = document.getElementById('teo-tit'), msg = document.getElementById('teo-msg');
   const tabs = document.getElementById('teo-tabs'), body = document.getElementById('teo-body');
   const scrollBox = document.getElementById('teo-scroll'), tools = document.getElementById('teo-tools');
+  const teoBox = document.getElementById('teo-box'), progBar = document.getElementById('teo-prog-bar');
+  const teoLayout = document.getElementById('teo-layout'), tocEl = document.getElementById('teo-toc'), tocList = document.getElementById('teo-toc-list'), tocMeta = document.getElementById('teo-toc-meta');
   const info = document.getElementById('teo-rodape-info'), btnConcluir = document.getElementById('teo-concluir');
   const cache = {};
-  let atualKey = '', atualBid = '', atualAulaId = '', fontPx = 15.5, modoTeo = 'tudo', lastRange = null;
-  const fechar = () => { modal.hidden = true; body.innerHTML = ''; lastRange = null; };
+  let atualKey = '', atualBid = '', atualAulaId = '', fontPx = 16, modoTeo = 'tudo', lastRange = null;
+  try {
+    const sf = +(localStorage.getItem('pcto_teo_font') || 0);
+    if (sf >= 13 && sf <= 21) fontPx = sf;
+    const st = localStorage.getItem('pcto_teo_theme') || '';
+    if (st && teoBox) teoBox.dataset.rt = st;
+  } catch(_) {}
+  const syncTemaBtns = () => {
+    const cur = (teoBox && teoBox.dataset.rt) || '';
+    if (tools) tools.querySelectorAll('.teo-rt').forEach(b => b.classList.toggle('prim', b.dataset.rt === cur));
+  };
+  syncTemaBtns();
+  const atualizarProgressoLeitura = () => {
+    if (!scrollBox || !progBar) return;
+    const maxS = Math.max(1, scrollBox.scrollHeight - scrollBox.clientHeight);
+    const p = Math.min(100, Math.max(0, Math.round(scrollBox.scrollTop * 100 / maxS)));
+    progBar.style.width = p + '%';
+  };
+  if (scrollBox) scrollBox.addEventListener('scroll', atualizarProgressoLeitura, {passive: true});
+  const atualizarTocMeta = () => {
+    if (!tocMeta) return;
+    const words = (body.textContent || '').trim().split(/\s+/).filter(Boolean).length;
+    const mins = Math.max(1, Math.round(words / 200));
+    const nGrifos = (E.grifos && Array.isArray(E.grifos[atualKey + '|' + atualAulaId])) ? E.grifos[atualKey + '|' + atualAulaId].length : 0;
+    tocMeta.innerHTML = '<span>⏱ Leitura estimada: <b>' + mins + ' min</b></span><span>🔖 Grifos salvos: <b>' + nGrifos + '</b></span>';
+  };
+  const montarToc = () => {
+    if (!tocEl || !tocList || !teoLayout) return;
+    const hs = Array.from(body.querySelectorAll('h2, h3'));
+    if (hs.length < 2) {
+      tocEl.hidden = true;
+      teoLayout.classList.add('no-toc');
+      return;
+    }
+    hs.forEach((h, i) => {
+      h.id = 'teo-h-' + i;
+      if (i > 0 && h.tagName === 'H3' && !/^[A-ZÁÉÍÓÚÂÊÔÃÕÇ0-9\sºª.,/–-]{8,}$/.test((h.textContent || '').trim())) {
+        h.classList.add('teo-sub');
+      }
+    });
+    tocList.innerHTML = hs.map((h, i) => '<button type="button" class="teo-toc-a' + (i === 0 ? ' on' : '') + '" data-hi="' + i + '">' + esc((h.textContent || '').trim().slice(0, 72)) + '</button>').join('');
+    tocEl.hidden = false;
+    tocEl.open = window.innerWidth > 860;
+    teoLayout.classList.remove('no-toc');
+    atualizarTocMeta();
+  };
+  if (tocList) tocList.addEventListener('click', e => {
+    const b = e.target.closest('.teo-toc-a');
+    if (!b) return;
+    const alvo = document.getElementById('teo-h-' + b.dataset.hi);
+    if (alvo) alvo.scrollIntoView({behavior: 'smooth', block: 'start'});
+    tocList.querySelectorAll('.teo-toc-a').forEach(x => x.classList.toggle('on', x === b));
+    if (window.innerWidth <= 860 && tocEl) tocEl.open = false;
+  });
+  const classificarBlocosSemanticos = () => {
+    body.querySelectorAll('.teo-destaque').forEach(el => {
+      const tx = (el.textContent || '').trim();
+      if (/^(?:jurisprud[êe]ncia|s[úu]mula\b|stf\b|stj\b|entendimento\s+do\s+(?:stf|stj))/i.test(tx)) {
+        el.classList.remove('teo-destaque');
+        el.classList.add('teo-jur');
+      }
+    });
+  };
+  const fechar = () => { modal.hidden = true; body.innerHTML = ''; lastRange = null; if (progBar) progBar.style.width = '0%'; };
   document.getElementById('teo-fechar').addEventListener('click', fechar);
   modal.addEventListener('click', e => { if (e.target === modal) fechar(); });
 
@@ -2036,7 +2639,7 @@ window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ordenarFora, 
     if (modoTeo === 'lei') {
       if (msg.dataset.emptyGrifos === '1') { msg.textContent = ''; delete msg.dataset.emptyGrifos; }
       els.forEach(el => {
-        el.hidden = !(el.classList.contains('teo-lei') || el.classList.contains('teo-destaque') || el.tagName === 'H3');
+        el.hidden = !(el.classList.contains('teo-lei') || el.classList.contains('teo-destaque') || el.classList.contains('teo-jur') || el.tagName === 'H2' || el.tagName === 'H3');
       });
       return;
     }
@@ -2088,14 +2691,17 @@ window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ordenarFora, 
     lastRange = null;
     msg.textContent = ''; delete msg.dataset.emptyGrifos;
     body.innerHTML = a.conteudo_html || '<div class="note">Conteúdo vazio.</div>';
+    classificarBlocosSemanticos();
     aplicarGrifosSalvos();
     aplicarFiltroTeo();
+    montarToc();
     body.style.fontSize = fontPx + 'px';
     info.textContent = (a.aula_origem ? a.aula_origem + ' · ' : '') + (a.n_paginas ? a.n_paginas + ' págs. originais' : '');
     if (tabs) {
       tabs.querySelectorAll('button').forEach((b, i) => b.classList.toggle('prim', i === idx));
     }
     if (scrollBox) scrollBox.scrollTop = 0;
+    atualizarProgressoLeitura();
   }
 
   body.addEventListener('click', e => {
@@ -2179,6 +2785,7 @@ window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ordenarFora, 
         if (!Array.isArray(E.grifos[gk])) E.grifos[gk] = [];
         E.grifos[gk].push({id: hid, t: full.slice(rawStart, rawEnd), pre, suf, c: cor});
         salvarGrifos();
+        atualizarTocMeta();
       }
     });
     const limp = document.getElementById('teo-hl-limpar');
@@ -2187,6 +2794,7 @@ window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ordenarFora, 
       body.querySelectorAll('mark[class^="teo-hl-"]').forEach(m => m.replaceWith(document.createTextNode(m.textContent)));
       body.normalize();
       salvarGrifos();
+      atualizarTocMeta();
       if (modoTeo === 'grifos') aplicarFiltroTeo();
     });
     tools.querySelectorAll('.teo-modo').forEach(b => b.addEventListener('click', () => {
@@ -2194,14 +2802,21 @@ window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ordenarFora, 
       tools.querySelectorAll('.teo-modo').forEach(x => x.classList.toggle('prim', x === b));
       aplicarFiltroTeo();
     }));
+    tools.querySelectorAll('.teo-rt').forEach(b => b.addEventListener('click', () => {
+      const rt = b.dataset.rt || 'light';
+      if (teoBox) teoBox.dataset.rt = rt;
+      try { localStorage.setItem('pcto_teo_theme', rt); } catch(_) {}
+      syncTemaBtns();
+    }));
     const fm = document.getElementById('teo-f-menos'), fp = document.getElementById('teo-f-mais');
-    if (fm) fm.addEventListener('click', () => { fontPx = Math.max(13, fontPx - 1); body.style.fontSize = fontPx + 'px'; });
-    if (fp) fp.addEventListener('click', () => { fontPx = Math.min(21, fontPx + 1); body.style.fontSize = fontPx + 'px'; });
+    if (fm) fm.addEventListener('click', () => { fontPx = Math.max(13, fontPx - 1); body.style.fontSize = fontPx + 'px'; try { localStorage.setItem('pcto_teo_font', String(fontPx)); } catch(_) {} });
+    if (fp) fp.addEventListener('click', () => { fontPx = Math.min(21, fontPx + 1); body.style.fontSize = fontPx + 'px'; try { localStorage.setItem('pcto_teo_font', String(fontPx)); } catch(_) {} });
   }
 
   document.addEventListener('click', async e => {
     const btn = e.target.closest('.btn-teoria');
     if (!btn) return;
+    if (!MODO_FULL) { abrirModoFull('teoria', btn.dataset.key); return; }
     atualKey = btn.dataset.key || '';
     atualBid = btn.dataset.bid || '';
     const cg = D.cargos[E.cargo], [disc, sub] = atualKey.split('|');

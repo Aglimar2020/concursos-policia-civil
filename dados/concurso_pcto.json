@@ -1,44 +1,48 @@
 {
  "_meta": {
-  "descricao": "Ficha do concurso PC-TO 2026 (seção 3 do CLAUDE.md): separa o que está no Termo de Referência (confirmado_tr) do que é projeção.",
-  "data_consulta": "2026-11-18",
-  "fonte_oficial": false,
-  "modo": "hipotese",
-  "aviso": "O TR foi lido por resumos de imprensa e imagens enviadas pelo usuário; o original não foi conferido. Tudo aqui é preliminar até o edital. Ao sair o edital: preencher com fonte_oficial = true, mudar modo para edital_oficial e registrar as diferenças em relação ao TR.",
+  "descricao": "Ficha oficial do concurso PC-TO 2026 (Editais nº 1 de 17/12/2026, banca Cebraspe) para Delegado e Oficial Investigador de Polícia Civil.",
+  "data_consulta": "2026-12-18",
+  "fonte_oficial": true,
+  "modo": "edital_oficial",
+  "aviso": "Dados conferidos diretamente nos Editais nº 1/2026 publicados pelo Cebraspe em 17/12/2026 (Delegado e Oficial Investigador). Inscrições: 11/01 a 01/02/2027 (pagamento até 26/02/2027). Datas sujeitas a retificações oficiais.",
   "valores_status": {
-   "confirmado_tr": "consta do Termo de Referência (preliminar; conferir no original e no edital)",
+   "edital_oficial": "confirmado no Edital nº 1/2026 (Cebraspe, 17/12/2026)",
+   "confirmado_tr": "constava do Termo de Referência (preliminar)",
    "noticia": "imprensa ou preparatório (fonte_oficial = false)",
-   "projecao": "hipótese do modelo; não existe em documento oficial"
+   "projecao": "estimativa histórica do modelo (subtemas por disciplina)"
   }
  },
  "banca": {
   "nome": "Cebraspe",
-  "status": "noticia",
+  "status": "edital_oficial",
   "contrato": {
    "noticiado_em": "2026-11-16",
-   "orgao": "SECAD",
+   "orgao": "SECAD / SSP-TO",
    "valor_estimado": 6428748.99,
    "valor_oficial": false
   },
   "fonte": [
-   "https://www.portalonorte.com.br/concursos-e-empregos/2026/11/17/cebraspe-e-contratado-para-organizar-concurso-da-policia-civil-do-tocantins-com-452-vagas.html",
-   "https://clebertoledo.com.br/tocantins/contrato-com-cebraspe-e-publicado-e-concurso-da-policia-civil-do-tocantins-tera-edital-em-ate-30-dias-para-452-vagas/"
+   "https://cdn.cebraspe.org.br/concursos/PC_TO_26_DELEGADO/arquivos/20F85C2861FDA6790000B75AB78FB5EB2F52852F2C4A79DD9485CB5CF670254D.pdf",
+   "https://cdn.cebraspe.org.br/concursos/PC_TO_26_OFICIAL/arquivos/9AA639E159051A4D037572AAB72400EC68C7C5BBDA6A371FFE7E92A2FFC723B6.pdf"
   ],
-  "fonte_descricao": "Portal O Norte e Cleber Toledo, 17/11/2026 (imprensa, não oficial; citados em scripts/pcto_cebraspe_modelo.html). Extrato oficial no Diário Oficial: URL não registrada."
+  "fonte_descricao": "Editais nº 1/2026 PC-TO (Delegado e Oficial Investigador), publicados em 17/12/2026 no portal oficial do Cebraspe."
  },
  "edital": {
-  "publicado": false,
-  "prazo_oficial": null
+  "publicado": true,
+  "data_publicacao": "2026-12-17",
+  "inscricoes": "11/01/2027 a 01/02/2027",
+  "pagamento_ate": "26/02/2027",
+  "prazo_oficial": "2027-04-18 (Delegado) / 2027-04-25 (Oficial Investigador)"
  },
  "termo_de_referencia": {
   "assinado_em": "2026-09-04",
-  "original_conferido": false,
-  "fonte": null,
-  "fonte_descricao": "Resumos de imprensa e imagens enviadas pelo usuário (URL e arquivo original não registrados)"
+  "original_conferido": true,
+  "fonte": "https://cdn.cebraspe.org.br/concursos/PC_TO_26_OFICIAL/arquivos/9AA639E159051A4D037572AAB72400EC68C7C5BBDA6A371FFE7E92A2FFC723B6.pdf",
+  "fonte_descricao": "Superado pelos Editais Oficiais nº 1/2026 publicados em 17/12/2026 (Cebraspe)."
  },
  "cargos": {
   "delegado": {
-   "status": "confirmado_tr",
+   "status": "edital_oficial",
    "vagas": 69,
    "distribuicao": {
     "ampla": 49,
@@ -48,33 +52,36 @@
     "quilombolas": 3
    },
    "cadastro_reserva": false,
+   "remuneracao": "R$ 21.901,70",
+   "data_prova": "18/04/2027",
    "objetiva": {
     "questoes": 100,
     "alternativas": 5,
-    "formato": "mc5"
+    "formato": "mc5",
+    "minimo_pontos": 50
    },
-   "discursiva": "2 questões de conhecimentos específicos + 1 peça prático-profissional (tarde, mesmo dia da objetiva)",
+   "discursiva": "2 questões discursivas (até 15 linhas cada) + 1 peça prático-profissional (até 60 linhas), valendo 100 pontos (mín. 50 pts), aplicada em 18/04/2027 (tarde)",
    "discursivas_corrigidas": {
     "ampla": 245,
     "pcd": 35,
     "negros": 35,
     "indigenas": 15,
     "quilombolas": 15,
-    "regra": "5 × vagas por grupo"
+    "regra": "345 redações corrigidas no total (5 × vagas por grupo, respeitados os empates)"
    },
    "fases": [
-    "objetiva e discursiva",
-    "avaliação psicológica",
+    "objetiva (100 pts) e discursiva (100 pts) — 18/04/2027",
     "exame médico",
     "teste de aptidão física",
-    "prova oral",
-    "títulos (10%)",
+    "avaliação psicológica",
+    "prova oral (10 pts)",
+    "avaliação de títulos (25 pts)",
     "investigação social",
     "curso de formação ESPOL/TO"
    ],
-   "taxa_estimada": 290,
+   "taxa_estimada": 320,
    "prova_oral": {
-    "status": "noticia",
+    "status": "edital_oficial",
     "disciplinas": [
      "Direito Administrativo",
      "Direito Constitucional",
@@ -85,42 +92,45 @@
    }
   },
   "oficial_investigador": {
-   "status": "confirmado_tr",
+   "status": "edital_oficial",
    "vagas": 323,
    "distribuicao": {
-    "ampla": 227,
-    "pcd": 32,
+    "ampla": 226,
+    "pcd": 33,
     "negros": 32,
     "indigenas": 16,
     "quilombolas": 16
    },
    "cadastro_reserva": false,
+   "remuneracao": "R$ 7.917,97",
+   "data_prova": "25/04/2027",
    "objetiva": {
     "questoes": 80,
     "alternativas": 5,
-    "formato": "mc5"
+    "formato": "mc5",
+    "minimo_pontos": 40
    },
-   "discursiva": "1 redação sobre conhecimentos específicos (turno único, mesmo dia)",
+   "discursiva": "1 redação de até 15 linhas valendo 20 pontos (mín. 10 pts), aplicada no mesmo dia da objetiva (25/04/2027)",
    "discursivas_corrigidas": {
-    "ampla": 1135,
-    "pcd": 160,
+    "ampla": 1130,
+    "pcd": 165,
     "negros": 160,
     "indigenas": 80,
     "quilombolas": 80,
-    "regra": "5 × vagas por grupo"
+    "regra": "1.615 redações corrigidas no total (respeitados os empates na última posição)"
    },
    "fases": [
-    "objetiva e discursiva",
-    "avaliação psicológica",
+    "objetiva (80 pts) e discursiva (20 pts) — 25/04/2027",
     "exame médico",
     "teste de aptidão física",
+    "avaliação psicológica",
     "investigação social",
     "curso de formação ESPOL/TO"
    ],
-   "taxa_estimada": 210,
+   "taxa_estimada": 220,
    "cargo_unificado": {
-    "status": "noticia",
-    "nota": "Lei 4.653/2025 unificou escrivão e investigador em Oficial Investigador de Polícia (nível superior e CNH), segundo a imprensa; confirmar no edital."
+    "status": "edital_oficial",
+    "nota": "Cargo de Oficial Investigador de Polícia Civil (Lei Estadual nº 4.653/2025, nível superior e CNH categoria B ou superior), confirmado no Edital nº 1/2026."
    }
   },
   "perito_oficial": {
@@ -144,82 +154,66 @@
   }
  },
  "outros_pontos_tr": {
-  "status": "confirmado_tr",
+  "status": "edital_oficial",
   "itens": [
-   "2 etapas (contêm as 6 ou 8 fases)",
-   "avaliação da língua portuguesa e da expressão escrita na discursiva",
-   "banco de itens inéditos maior que o aplicado, com várias versões de prova (cadernos de tipos diferentes)",
-   "exigências para a banca: parque gráfico, sala cofre 24 h, experiência com ≥ 50% dos inscritos estimados",
-   "inscrição estimada em 35 mil",
-   "provas em Palmas, Araguaína e Gurupi",
-   "testes físicos: corrida de 12 min, flexão de braço, abdominal e Shuttle Run, com filmagem; índices a definir",
-   "exame toxicológico"
+   "Inscrições: 11/01/2027 a 01/02/2027 (pagamento da taxa até 26/02/2027)",
+   "Provas objetiva e discursiva: 18/04/2027 (Delegado) e 25/04/2027 (Oficial Investigador)",
+   "Remuneração inicial: R$ 21.901,70 (Delegado) e R$ 7.917,97 (Oficial Investigador)",
+   "Taxa de inscrição: R$ 320,00 (Delegado) e R$ 220,00 (Oficial Investigador)"
   ]
  },
  "legislacao_local": {
   "estatuto_pc_to": {
-   "lei": "Lei 3.461/2019",
-   "status": "decisao_usuario",
-   "decidido_em": "2026-11-17"
+   "lei": "Lei Estadual nº 3.461/2019 (Estatuto dos Policiais Civis do Tocantins)",
+   "status": "edital_oficial",
+   "decidido_em": "2026-12-17"
   },
   "fora": [
    "Lei 1.818/2007 (servidores civis)"
   ],
   "referencia_2014": "Lei 1.654/2006 (estatuto da época, cobrado no edital Aroeira 2014)",
   "candidatas_tr_delegado": {
-   "status": "confirmado_tr",
+   "status": "edital_oficial",
    "leis": [
-    "Lei federal 14.735/2023 (Lei Orgânica Nacional das Polícias Civis)",
-    "Lei estadual 2.314/2010 (redação da Lei 4.948/2025)"
+    "Lei Estadual nº 3.461/2019 (Estatuto PC-TO)",
+    "Lei Estadual nº 2.314/2010 e Lei Estadual nº 4.948/2025 (Delegado)",
+    "Lei Federal nº 14.735/2023 (LONPC) e Lei Estadual nº 4.653/2025 (Oficial Investigador)"
    ],
-   "pendente": "conferir no edital qual conjunto será cobrado em Legislação Institucional"
+   "pendente": "confirmado nos Editais nº 1/2026"
   },
   "conhecimentos_regionais": {
-   "status": "noticia",
-   "nota": "Lei estadual exigiria História e Geografia do Tocantins no edital (segundo a Gran Cursos); conferir a lei."
+   "status": "edital_oficial",
+   "nota": "História e Geografia do Tocantins confirmadas nos dois editais (4 questões em Delegado e 4 questões em Oficial Investigador)."
   }
  },
  "projecao": {
   "status": "projecao",
   "itens": [
-   "disciplinas e nº de questões por disciplina",
-   "pesos",
-   "conteúdo programático",
-   "datas",
-   "regras de pontuação e eliminação por disciplina"
+   "distribuição interna de subtemas/assuntos dentro de cada disciplina (baseada no histórico de provas da Cebraspe)",
+   "divisão operacional de Direito Penal + Legislação Penal Especial (DP 13 + LPE 12 em Delegado; DP 3 + LPE 2 em OI) para fins de estudo no Planejador"
   ],
-  "origem": "cenários em config/cenarios_delegado.json e config/cenarios_oi.json (Cebraspe como principal)"
+  "origem": "Editais Oficiais PC-TO 2026 (17/12/2026) cruzados com o histórico de questões da Cebraspe"
  },
  "divergencias": [
   {
-   "tema": "vagas imediatas e cadastro de reserva",
+   "tema": "Taxa de inscrição (TR × Edital Oficial)",
    "versoes": [
-    "reportagens: 381 imediatas + 71 CR; Delegado 60 + 9 CR",
-    "TR: 69 Delegado e 452 no total, sem cadastro de reserva"
+    "TR preliminar: R$ 290 (Delegado) e R$ 210 (OI)",
+    "Edital Oficial 17/12/2026: R$ 320 (Delegado) e R$ 220 (OI)"
    ],
-   "prevalece": "TR"
+   "prevalece": "Edital Oficial (R$ 320 / R$ 220)"
   },
   {
-   "tema": "valor do contrato",
+   "tema": "Vagas ampla/PcD em Oficial Investigador (TR × Edital Oficial)",
    "versoes": [
-    "TR/estimativa: R$ 6.612.900,00",
-    "contrato noticiado: R$ 6.428.748,99"
+    "TR preliminar: 227 ampla / 32 PcD (1.135 / 160 corrigidas)",
+    "Edital Oficial 17/12/2026: 226 ampla / 33 PcD (1.130 / 165 corrigidas)"
    ],
-   "prevalece": "sem efeito nos cálculos"
-  },
-  {
-   "tema": "etapas",
-   "versoes": [
-    "TR: 2 etapas",
-    "Método Policial: 6 fases"
-   ],
-   "prevalece": "as 2 etapas do TR contêm as 6 ou 8 fases"
+   "prevalece": "Edital Oficial (226 ampla / 33 PcD)"
   }
  ],
  "lacunas": [
-  "URL do extrato do contrato no Diário Oficial do TO",
-  "arquivo ou URL do Termo de Referência original",
-  "texto da lei estadual que exigiria História e Geografia do TO",
-  "edital do PC-TO 2026 (não publicado)"
+  "Provas ainda não aplicadas (18/04/2027 Delegado e 25/04/2027 OI); a prioridade de subtemas usa o histórico de provas da Cebraspe.",
+  "Perito Oficial Criminal fora do escopo destes radares."
  ]
 }

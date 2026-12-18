@@ -42,7 +42,7 @@ RE_SMALLCAPS = re.compile(rf"\b{_SMALLCAPS_WORDS}\b")
 
 RE_Q_NUM_SOLO = re.compile(r"^(?:Quest[ãa]o\s+)?0*(\d{1,3})[.)]\s*$", re.I)
 RE_Q_INICIO = re.compile(
-    r"^(?:Quest[ãa]o\s+)?0*(\d{1,3})[.)]\s*(.+)$", re.I
+    r"^(?:Quest[ãa]o\s+)?0*(\d{1,3})[.)]\s+(.+)$", re.I
 )
 RE_Q_ORIGEM_LINHA = re.compile(
     r"^(?:\(|Prova\s*:|[A-Z]{2,12}\s*[-–/]|(?:CEBRASPE|CESPE|FGV|VUNESP|FCC|IBFC|AOCP|"
@@ -241,6 +241,24 @@ def _eh_ruido_linha(s: str, cabecalho_curso: str) -> bool:
     return False
 
 
+RE_ENUM_INLINE = re.compile(r"(?:^|\s)(\d{1,2}[ºª°]?\))\s+")
+RE_URL_SOLTA = re.compile(r"(https?://[^\s<>\"']+)")
+
+
+def _linkar_urls(h: str) -> str:
+    def _rep(m: re.Match) -> str:
+        raw = m.group(1)
+        trail = ""
+        while raw and raw[-1] in ".,;:)]}":
+            trail = raw[-1] + trail
+            raw = raw[:-1]
+        if not raw:
+            return m.group(0)
+        rot = raw if len(raw) <= 64 else (raw[:61] + "...")
+        return f'<a href="{raw}" target="_blank" rel="noopener">{rot}</a>{trail}'
+    return RE_URL_SOLTA.sub(_rep, h)
+
+
 def _formatar_incisos(texto_html: str, texto_plain: str) -> str:
     # Se houver >= 2 incisos romanos ("I - ... II - ..."), transforma em lista limpa
     partes = RE_INCISO_INLINE.split(texto_plain)
@@ -251,10 +269,22 @@ def _formatar_incisos(texto_html: str, texto_plain: str) -> str:
             marc = partes[i].strip()
             corpo = partes[i + 1].strip() if i + 1 < len(partes) else ""
             if marc or corpo:
-                itens.append(f"<li><strong>{html.escape(marc)}</strong> {html.escape(corpo)}</li>")
-        pre = f"<p>{html.escape(intro)}</p>" if intro else ""
+                itens.append(f"<li><strong>{html.escape(marc)}</strong> {_linkar_urls(html.escape(corpo))}</li>")
+        pre = f"<p>{_linkar_urls(html.escape(intro))}</p>" if intro else ""
         return pre + "<ul>" + "".join(itens) + "</ul>"
-    return f"<p>{texto_html}</p>"
+    # Se houver >= 2 itens ordinais inline ("1º) ... 2º) ..."), transforma em lista limpa
+    p_enum = RE_ENUM_INLINE.split(texto_plain)
+    if len(p_enum) >= 5:
+        intro = p_enum[0].strip()
+        itens = []
+        for i in range(1, len(p_enum), 2):
+            marc = p_enum[i].strip()
+            corpo = re.sub(r";\s*e\s*$", ";", (p_enum[i + 1] if i + 1 < len(p_enum) else "").strip())
+            if marc or corpo:
+                itens.append(f"<li><strong>{html.escape(marc)}</strong> {_linkar_urls(html.escape(corpo))}</li>")
+        pre = f"<p>{_linkar_urls(html.escape(intro))}</p>" if intro else ""
+        return pre + "<ul>" + "".join(itens) + "</ul>"
+    return f"<p>{_linkar_urls(texto_html)}</p>"
 
 
 def _dentro_bbox(cx: float, cy: float, bbox: tuple[float, float, float, float], pad: float = 2.0) -> bool:
@@ -526,7 +556,9 @@ def extrair_teoria_simplificada(pdf_path: str) -> tuple[str, int]:
                         continue
                     if len(chave_t) > 15:
                         seen_blocos.add(chave_t)
-                    parags.append(f"<h3>{html.escape(pl)}</h3>")
+                    eh_h2 = bool(RE_TITULO_ESTRUTURA.match(pl)) or sz >= body_sz + 3.0 or (len(pl) >= 8 and pl == pl.upper() and any(c.isalpha() for c in pl))
+                    tag_h = "h2" if eh_h2 else "h3"
+                    parags.append(f"<{tag_h}>{html.escape(pl)}</{tag_h}>")
                     continue
 
                 if RE_LEI_LINHA.match(pl):
@@ -553,8 +585,47 @@ def extrair_teoria_simplificada(pdf_path: str) -> tuple[str, int]:
                 flush_buf()
 
         flush_buf()
-        pags_html.extend(parags)
+        for frag in parags:
+            if (
+                pags_html
+                and pags_html[-1].startswith("<p>")
+                and pags_html[-1].endswith("</p>")
+                and frag.startswith("<p>")
+                and frag.endswith("</p>")
+            ):
+                ant_txt = re.sub(r"<[^>]+>", "", pags_html[-1]).strip()
+                nov_txt = re.sub(r"<[^>]+>", "", frag).strip()
+                if ant_txt and nov_txt and not ant_txt.endswith((".", "!", "?", ":")) and nov_txt[0].islower():
+                    pags_html[-1] = pags_html[-1][:-4] + " " + frag[3:]
+                    continue
+            pags_html.append(frag)
     return "\n".join(pags_html), len(doc)
+
+
+def _classificar_banca(origem: str, enunciado: str = "") -> str:
+    """Classifica a banca normalizada a partir da origem ou inicio do enunciado."""
+    alvo = f"{origem or ''} {(enunciado or '')[:140]}".upper()
+    if re.search(r"\b(?:CEBRASPE|CESPE)\b", alvo):
+        return "CEBRASPE"
+    if re.search(r"\bFGV\b", alvo):
+        return "FGV"
+    if re.search(r"\bVUNESP\b", alvo):
+        return "VUNESP"
+    if re.search(r"\bFCC\b", alvo):
+        return "FCC"
+    if re.search(r"\bIN[ÉE]DITA\b", alvo):
+        return "INEDITA"
+    return "OUTRAS"
+
+
+def _classificar_formato(alternativas: dict, gabarito: str) -> str:
+    """Identifica se a questao e Certo/Errado ('ce') ou multipla escolha ('mc4'/'mc5')."""
+    if isinstance(alternativas, dict) and len(alternativas) >= 4:
+        return "mc5" if "E" in alternativas else "mc4"
+    g = (gabarito or "").strip().upper()
+    if g in ("C", "E", "CERTO", "ERRADO"):
+        return "ce"
+    return "mc5"
 
 
 def _extrair_origem_balanceada(resto: str) -> tuple[str, str]:
@@ -671,9 +742,16 @@ def extrair_questoes_comentadas(pdf_path: str) -> list[dict]:
                 q_cur["gabarito"] = gab_final.get(q_cur["numero"], "")
             if q_cur["gabarito"]:
                 q_cur["enunciado"] = re.sub(r"\s+", " ", q_cur["enunciado"]).strip()
+                if not q_cur.get("origem") and (q_cur["enunciado"].startswith("(") or RE_Q_ORIGEM_LINHA.match(q_cur["enunciado"])):
+                    orig2, rest2 = _extrair_origem_balanceada(q_cur["enunciado"])
+                    if orig2 and rest2:
+                        q_cur["origem"] = orig2
+                        q_cur["enunciado"] = rest2
                 q_cur["comentario"] = re.sub(r"\s+", " ", q_cur["comentario"]).strip()
                 for k in list(q_cur["alternativas"].keys()):
                     q_cur["alternativas"][k] = re.sub(r"\s+", " ", q_cur["alternativas"][k]).strip()
+                q_cur["banca"] = _classificar_banca(q_cur.get("origem", ""), q_cur["enunciado"])
+                q_cur["formato"] = _classificar_formato(q_cur["alternativas"], q_cur["gabarito"])
                 questoes.append(q_cur)
         q_cur = None
         alt_atual = ""
@@ -681,7 +759,9 @@ def extrair_questoes_comentadas(pdf_path: str) -> list[dict]:
     for ln in linhas_all:
         if aguardando_inicio:
             aguardando_inicio = False
-            if RE_Q_ORIGEM_LINHA.match(ln) or (ln[0].isupper() and len(ln) > 12):
+            ok_solo = bool(RE_Q_ORIGEM_LINHA.match(ln)) if (q_cur is not None and modo == "com") else (bool(RE_Q_ORIGEM_LINHA.match(ln)) or (ln[0].isupper() and len(ln) > 12))
+            if ok_solo:
+                fechar_q()
                 origem, resto = _extrair_origem_balanceada(ln)
                 q_cur = {
                     "numero": num_pendente,
@@ -697,16 +777,21 @@ def extrair_questoes_comentadas(pdf_path: str) -> list[dict]:
 
         m_solo = RE_Q_NUM_SOLO.match(ln)
         if m_solo:
-            fechar_q()
             num_pendente = int(m_solo.group(1))
             aguardando_inicio = True
             continue
 
         m_q = RE_Q_INICIO.match(ln)
-        if m_q and (RE_Q_ORIGEM_LINHA.match(m_q.group(2).strip()) or (modo != "enun" and int(m_q.group(1)) <= 120)):
+        resto_q = m_q.group(2).strip() if m_q else ""
+        eh_inicio_q = bool(m_q) and (
+            q_cur is None
+            or bool(RE_Q_ORIGEM_LINHA.match(resto_q))
+            or ln.lower().startswith("quest")
+        ) and int(m_q.group(1)) <= 200
+        if eh_inicio_q:
             fechar_q()
             num = int(m_q.group(1))
-            origem, resto = _extrair_origem_balanceada(m_q.group(2).strip())
+            origem, resto = _extrair_origem_balanceada(resto_q)
             q_cur = {
                 "numero": num,
                 "origem": origem,
@@ -769,7 +854,12 @@ def extrair_questoes_comentadas(pdf_path: str) -> list[dict]:
             q_cur["comentario"] += " " + ln
 
     fechar_q()
-    return questoes
+    por_num: dict[int, dict] = {}
+    for q in questoes:
+        n = q["numero"]
+        if n not in por_num or (len(q["enunciado"]) + len(q["comentario"])) > (len(por_num[n]["enunciado"]) + len(por_num[n]["comentario"])):
+            por_num[n] = q
+    return [por_num[n] for n in sorted(por_num)]
 
 
 def main():

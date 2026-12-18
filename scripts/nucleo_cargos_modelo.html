@@ -1,0 +1,87 @@
+<title>Núcleo de disciplinas por cargo policial</title>
+<meta name="claude:search" content="Disciplinas cobradas pela Cebraspe e pela FGV em provas de Polícia Civil de 2021 a 2026: o que coincide entre as bancas e o núcleo de cada cargo (investigador e oficial investigador, escrivão e delegado), com as leis de cada disciplina do núcleo.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>{{css}}</style>
+<div class="w">
+<header>
+<div class="eyebrow">Cebraspe × FGV · provas de 2021 a 2026</div>
+<h1>Núcleo de disciplinas por cargo policial</h1>
+<p class="lede">Quais disciplinas as duas bancas cobram em comum nas provas de Polícia Civil e qual é o núcleo de cada cargo: investigador (agente, inspetor e oficial investigador), escrivão e delegado. Peso é o percentual das questões da prova, o que torna comparáveis provas de 60 a 120 questões.</p>
+<div class="kpis">
+<div class="k"><b>{{n_prov}}</b><span>provas analisadas ({{n_c}} Cebraspe, {{n_f}} FGV)</span></div>
+<div class="k"><b>{{n_inv}}</b><span>provas de investigador, agente e oficial investigador</span></div>
+<div class="k"><b>{{n_com_inv}}</b><span>disciplinas no núcleo das duas bancas (investigador)</span></div>
+<div class="k"><b>{{sh_inv_c}}% · {{sh_inv_f}}%</b><span>das questões do investigador caem nesse núcleo (Cebraspe · FGV)</span></div>
+</div>
+<nav><a href="#resumo">Resumo</a><a href="#base">Base analisada</a><a href="#inv">Investigador e OI</a><a href="#leis">Leis das 8 disciplinas</a><a href="#matriz">Prova a prova</a><a href="#del">Delegado</a><a href="#esc">Escrivão</a><a href="#limites">Como ler e limites</a></nav>
+</header>
+
+<section id="resumo">
+<h2><small>Em resumo</small>O que coincide entre as bancas</h2>
+<div class="fcards">{{cards}}</div>
+<p class="note"><b>Como ler.</b> Núcleo é a disciplina que aparece em pelo menos 80% das provas do cargo e pesa em média 5% ou mais das questões. Complementar pesa de 2% a 5%. Eventual pesa menos de 2% ou aparece pouco. As faixas são calculadas separadamente por banca; o núcleo comum é o que está no núcleo das duas.</p>
+</section>
+
+<section id="base">
+<h2><small>1 · Base analisada</small>Quais provas entraram</h2>
+<p>Provas completas de Cebraspe e FGV aplicadas de 2021 a 2026, classificadas questão a questão na base do projeto. A etiqueta escura marca as provas com o nome Oficial Investigador. Passe o mouse para ver o nome completo.</p>
+{{cobertura}}
+</section>
+
+<section id="inv">
+<h2><small>2 · Investigador, agente e oficial investigador</small>O mesmo núcleo nas duas bancas, com pesos diferentes</h2>
+<p>Barras à esquerda são a Cebraspe ({{n_inv_c}} provas) e à direita a FGV ({{n_inv_f}} provas). Barra cheia é núcleo, meio apagada é complementar, bem clara é eventual.</p>
+{{bf_inv}}
+{{lista_inv}}
+{{det_inv}}
+</section>
+
+<section id="leis">
+<h2><small>3 · Leis específicas</small>Quais normas estão por trás das 8 disciplinas do núcleo</h2>
+<p>Para Direito Constitucional, Penal, Processual Penal, Legislação institucional, Direito Administrativo e Legislação Penal Especial, cada linha liga uma norma aos assuntos que a base registra nas {{n_inv}} provas de investigador. A contagem é de questões desses assuntos (Cebraspe e FGV, 2021 a 2026). A coluna PI marca o que o edital do PC-PI 2025 (FGV, Oficial Investigador) cita no conteúdo programático; o PC-MA 2026 (Cebraspe) é a outra prova com o nome Oficial Investigador.</p>
+<div class="note"><b>Português e Informática não têm lei específica.</b> Só aparecem normas em Informática quando a prova cobra crimes digitais (Lei 12.737/2012 e Lei 14.155/2021 na PC-PR 2026) e a LGPD (Lei 13.709/2018, uma questão na base).</div>
+<h3 class="h3">As leis que mais geram questão</h3>
+<p class="sub">Só normas específicas, sem contar a Constituição e os códigos. Barra é o total de questões de Cebraspe e FGV somadas.</p>
+{{ranking}}
+{{leis_blocos}}
+<p class="note"><b>Como a contagem foi feita.</b> {{leis_nota}}</p>
+</section>
+
+<section id="matriz">
+<h2><small>4 · Prova a prova</small>Como cada prova de investigador distribuiu as questões</h2>
+<p>A matriz mostra as disciplinas de peso médio de 2% ou mais e se o núcleo se mantém de uma prova para outra. OI marca as provas com o nome Oficial Investigador. Se o núcleo é real, cada disciplina dele aparece com peso relevante em quase todas as linhas.</p>
+{{matriz}}
+<p class="note"><b>Provas que fogem do padrão.</b> {{fogem}}</p>
+</section>
+
+<section id="del">
+<h2><small>5 · Delegado</small>Direito penal e processual no centro, com divergência em Civil e Direitos Humanos</h2>
+<p>{{n_del_c}} provas da Cebraspe e {{n_del_f}} da FGV.</p>
+{{bf_del}}
+{{lista_del}}
+{{det_del}}
+</section>
+
+<section id="esc">
+<h2><small>6 · Escrivão</small>Parecido com o investigador, com Arquivologia e Administração na FGV</h2>
+<p class="note"><b>Amostra pequena.</b> A Cebraspe tem {{n_esc_c}} provas de escrivão no período e a FGV só uma (PC-AM 2022). Leia a coluna da FGV como retrato de uma prova.</p>
+{{bf_esc}}
+{{lista_esc}}
+{{det_esc}}
+</section>
+
+<section id="limites">
+<h2><small>7 · Como ler e limites</small>O que esta análise não mostra</h2>
+<ul class="find">
+<li><strong>O núcleo é por disciplina; as leis são por assunto.</strong> O núcleo diz quanto cada disciplina pesa. A seção de leis liga cada norma aos assuntos que a base registra, e a base não guarda o número da lei de cada questão (só {{n_num}} das {{n_q}} questões de investigador trazem o número no assunto). Por isso o número vem do próprio assunto, do edital do PC-PI 2025 ou do tema da norma, e as leis estaduais só aparecem quando o número consta na base ou no edital.</li>
+<li><strong>Legislação institucional e conhecimentos regionais foram somados.</strong> A mesma questão local ora cai em uma, ora na outra, conforme a prova.</li>
+<li><strong>Ano é o da prova.</strong> A PC-DF Escrivão (edital 2019) foi aplicada em 2021, com a de Agente, e entra como 2021.</li>
+<li><strong>Disciplinas por contagem de questões classificadas.</strong> A contagem vem da classificação questão a questão, e algumas provas têm pequenas diferenças em relação à estrutura publicada no edital (por exemplo, Estatística e Raciocínio lógico na PC-PB 2021, Português e Raciocínio lógico na PC-RO 2022).</li>
+<li><strong>Sem provas da FGV em 2023 e 2024.</strong> Não encontrei prova de Polícia Civil da FGV nesses anos. O Oficial Investigador do Ceará (2025) foi da Funece e não entra. Provas de 2026 ainda por aplicar (PC-PE e PC-AL, da Cebraspe) não entram.</li>
+<li><strong>Escrivão da FGV é uma prova só.</strong> O núcleo dele não vale como regra da banca.</li>
+</ul>
+</section>
+<footer>Fonte: base do projeto (provas.json e questoes.csv), classificação questão a questão das provas indicadas. Nenhum enunciado é guardado.</footer>
+</div>

@@ -26,6 +26,16 @@ def enviar_lotes(base_url: str, tabela: str, on_conflict: str, itens: list[dict]
     if not itens:
         print(f"  [{tabela}] nenhum item para enviar.")
         return
+    cols = [c.strip() for c in on_conflict.split(",") if c.strip()]
+    if cols:
+        dedup: dict[tuple, dict] = {}
+        for it in itens:
+            k = tuple(it.get(c) for c in cols)
+            if k not in dedup or len(json.dumps(it, ensure_ascii=False)) > len(json.dumps(dedup[k], ensure_ascii=False)):
+                dedup[k] = it
+        if len(dedup) < len(itens):
+            print(f"  [{tabela}] aviso: {len(itens) - len(dedup)} chave(s) duplicada(s) removida(s) antes do envio.")
+            itens = list(dedup.values())
     env = 0
     for i in range(0, len(itens), 100):
         lote = itens[i:i + 100]

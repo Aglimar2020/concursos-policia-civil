@@ -19,3 +19,7 @@ desktop.ini
 /questoes_img/
 # Cache local do Cloudflare Wrangler
 .wrangler/
+# Extrações locais, catálogo e staging visual do Modo Full (privados / pesados)
+/dados/modo_full/
+/dados/catalogo/
+/dados/r2_staging/

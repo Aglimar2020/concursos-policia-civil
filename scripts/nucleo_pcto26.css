@@ -1,0 +1,10 @@
+/* núcleo do PC-TO 2026 */
+.lede2{font-size:16.5px;line-height:1.5;max-width:70ch}
+table.pri td{vertical-align:top;font-size:13.5px}
+table.pri{min-width:640px}
+table.pri td:nth-child(1){width:48px}
+table.pri td:nth-child(2){min-width:150px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
+.dot.b{background:var(--gb)}
+.sub-h{margin-top:30px}
+.qc{white-space:nowrap;display:inline-block}

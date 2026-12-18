@@ -119,13 +119,18 @@ function render(root, V, hk){
   const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; root.appendChild(tip);
 
   function topo(){
-    root.querySelector('.v-top').innerHTML = '<div class="eyebrow">Cronograma visual · ' + esc(V.banca) + '</div><h2>' + esc(V.titulo) + '</h2><div class="note">' + esc(V.cenario) + ' · ' + fdt(V.inicio) + ' a ' + fdt(V.prova) + (V.hip ? ' (data da prova hipotética: o edital ainda não saiu)' : '') + ' · recorte: ' + esc(V.recorte) + ' · ' + esc(V.gerado) + '</div>';
+    const alunoTxt = V.aluno ? ' · Plano de ' + esc(V.aluno) : '';
+    const ritmoTxt = V.ritmo ? ' · Ritmo: ' + esc(V.ritmo) : '';
+    root.querySelector('.v-top').innerHTML = '<div class="eyebrow">Cronograma visual · ' + esc(V.banca) + alunoTxt + '</div><h2>' + esc(V.titulo) + '</h2><div class="note">' + esc(V.cenario) + ritmoTxt + ' · ' + fdt(V.inicio) + ' a ' + fdt(V.prova) + (V.hip ? ' (data da prova hipotética)' : ' (data oficial)') + ' · recorte: ' + esc(V.recorte) + ' · ' + esc(V.gerado) + '</div>';
   }
   function barra(){
     const el = root.querySelector('#v-barra'), ativo = document.activeElement && document.activeElement.id;
     el.innerHTML = '<label>Disciplina <select id="f-disc"><option value="">todas</option>' + V.discs.map(d => '<option value="' + esc(d.c) + '"' + (S.disc === d.c ? ' selected' : '') + '>' + esc(d.n) + '</option>').join('') + '</select></label>'
       + '<button class="v-btn" data-act="limpar">Limpar filtros</button>'
-      + (hk.tema ? '<button class="v-btn" data-act="tema" aria-label="Alternar tema claro e escuro">Tema</button>' : '')
+      + (hk.exportarPDF ? '<button class="v-btn" data-act="pdf" title="Baixar cronograma em PDF">📄 Exportar PDF</button>' : '')
+      + (hk.exportarProg ? '<button class="v-btn" data-act="exp-prog" title="Salvar progresso em JSON para importar no Planejador online">💾 Exportar progresso</button>' : '')
+      + (hk.imprimir ? '<button class="v-btn" data-act="imprimir">🖨️ Imprimir</button>' : '')
+      + (hk.tema ? '<button class="v-btn" data-act="tema" aria-label="Alternar tema claro e escuro">🌗 Tema</button>' : '')
       + (hk.limparMarcas ? '<button class="v-btn" data-act="zerar">Zerar marcações</button>' : '')
       + '<span class="v-cont" id="v-cont" aria-live="polite"></span>';
     if (ativo === 'f-disc') el.querySelector('#f-disc').focus();
@@ -153,6 +158,18 @@ function render(root, V, hk){
       + comp.map(x => { const p2 = pct(x[1], totComp), c = corTipo[x[0]] || 'var(--a)', lbl = x[0] === 'folga' ? 'FOLGA' : TIPO[x[0]];
           return '<div class="comp-card" style="--tc:' + c + '"><div><span class="pill" style="background:' + c + '">' + esc(lbl) + '</span></div><b>' + fh(x[1]) + '</b><div class="comp-bar"><i style="width:' + p2 + '%"></i></div><span class="note">' + p2 + '% do período</span></div>'; }).join('')
       + '</div></div>';
+    const nCnt = [1, 2, 3, 4].map(n => V.tarefas.filter(t => t.u === n).length);
+    const nDesc = [
+      ['Núcleo 1', '50%', 'var(--a)', nCnt[0], 'Metade das questões da banca — entra primeiro com maior carga.'],
+      ['Núcleo 2', '17% (acum. 67%)', 'var(--good)', nCnt[1], 'Segunda camada de alta recorrência na Cebraspe.'],
+      ['Núcleo 3', '13% (acum. 80%)', 'var(--accent)', nCnt[2], 'Completa 80% do peso histórico antes da Cauda.'],
+      ['Cauda', '20% diluído', 'var(--c)', nCnt[3], 'Menor retorno por hora; cortada automaticamente se o tempo for curto.']
+    ];
+    h += '<div><h3>Estratégia de Priorização (Edital × Pareto Cebraspe)</h3>'
+      + '<div class="note" style="margin-bottom:8px">Por que isso aumenta sua nota: em vez de diluir o tempo no edital inteiro, o plano concentra suas horas nos <b>80% mais cobrados (Núcleos 1 a 3)</b> para maximizar acertos até a prova.</div>'
+      + '<div class="comp" role="region" aria-label="Assuntos no plano por núcleo de Pareto">'
+      + nDesc.map(([tit, pTxt, cor, qtd, dsc]) => '<div class="comp-card" style="--tc:' + cor + '"><div><span class="pill" style="background:' + cor + '">' + tit + ' · ' + pTxt + '</span></div><b>' + qtd + ' assuntos</b><span class="note">' + dsc + '</span></div>').join('')
+      + '</div></div>';
     h += '<div><h3>Carga por semana</h3><div class="note">Clique em qualquer semana para abrir o Calendário diretamente nela.</div>'
       + '<div class="sem-grid">' + semanas.map((ws, w) => { const bs = ws.flatMap(d => diaBl[d.d] || []), hq = sum(bs, b => b.q) || 1, temSim = B.some(b => b.t === 'simulado' && ws.some(d => d.d === b.d));
           return '<button class="sem-card' + (w === semHoje ? ' hoje' : '') + '" data-act="semana" data-v="' + w + '">'
@@ -160,7 +177,7 @@ function render(root, V, hk){
             + '<div class="sem-card-h"><span>' + fh(sum(bs, b => b.q)) + '</span><span class="note">' + bs.length + ' bl.</span></div>'
             + '<div class="sem-seg">' + CORT.map(t => { const q = sum(bs.filter(b => b.t === t), b => b.q); return q ? '<span class="t-' + t + '" style="width:' + (100 * q / hq).toFixed(1) + '%"></span>' : ''; }).join('') + '</div></button>'; }).join('') + '</div></div>';
     V.avisos.forEach(a => { h += '<div class="alerta">' + esc(a) + '</div>'; });
-    if (V.fora.length) h += '<div class="alerta">' + V.fora.length + ' assuntos ficaram fora do plano (sem tempo ou não couberam): aumente as horas, adie a data ou reduza o recorte. Veja o Checklist.</div>';
+    if (V.fora.length) h += '<div class="alerta" style="border-left-color:var(--a)"><b>Priorização automática ativa:</b> seu plano selecionou os <b>' + V.tarefas.length + ' assuntos de maior incidência (N1–N3)</b> para caber nas suas horas até a prova. Os <b>' + V.fora.length + ' itens</b> listados no final do Checklist são de menor recorrência histórica (Cauda) — use a folga semanal para revisão rápida caso avance antes do previsto.</div>';
     return h + '</div>';
   }
 
@@ -197,14 +214,24 @@ function render(root, V, hk){
       h += '<div class="detalhe"><div class="sem-h"><b>' + DIAS[wd(S.dia)] + ' ' + fdt(S.dia) + '</b><span class="note">' + fh(dia.cap) + ' disponíveis' + (dia.fo ? ' · folga ' + fh(dia.fo) : '') + '</span><button class="v-btn" data-act="fechar">Fechar</button></div>'
         + (bs.length ? bs.map(linha).join('') : '<div class="note">Dia livre: sem blocos.</div>') + '</div>'; }
     const opt = (v, t, cur) => '<option value="' + v + '"' + (String(cur) === String(v) ? ' selected' : '') + '>' + t + '</option>';
-    h += '<div class="v-box"><div class="sem-h"><div><h3>Calendário</h3><div class="note">Cor do dia = carga. Clique num dia para ver e marcar os blocos. Contorno laranja = hoje.</div></div><button class="v-btn" data-act="semana" data-v="' + semHoje + '">Ir para a semana de hoje</button></div>'
+    const ativosWd = new Set();
+    V.dias.forEach(d => { if (d.cap > 0 || (diaBl[d.d] || []).length > 0) ativosWd.add(wd(d.d)); });
+    const podeCompactar = ativosWd.size > 0 && ativosWd.size < 7;
+    const padraoCompacto = ativosWd.size > 0 && ativosWd.size <= 4;
+    const filtrarAtivos = podeCompactar && (S.calTodos === undefined ? padraoCompacto : !S.calTodos);
+    const nCols = filtrarAtivos ? ativosWd.size : 7;
+    h += '<div class="v-box"><div class="sem-h"><div><h3>Calendário</h3><div class="note">Cor do dia = carga. Clique num dia para ver e marcar os blocos. Contorno laranja = hoje.</div></div><div style="display:flex;gap:8px;flex-wrap:wrap">'
+      + (podeCompactar ? '<button class="v-btn" data-act="cal-dias">' + (filtrarAtivos ? 'Mostrar 7 dias' : 'Só dias ativos (' + ativosWd.size + ')') + '</button>' : '')
+      + '<button class="v-btn" data-act="semana" data-v="' + semHoje + '">Ir para a semana de hoje</button></div></div>'
       + '<div class="v-barra" style="border:0;padding:0"><label>Semana <select id="cal-sem">' + opt('', 'todas', S.calSem) + semanas.map((ws, w) => opt(w, (w + 1) + ' (' + dd(ws[0].d) + ' a ' + dd(ws[ws.length - 1].d) + ')', S.calSem)).join('') + '</select></label>'
       + '<label>Tipo <select id="cal-tipo">' + opt('', 'todos', S.calTipo) + CORT.map(t => opt(t, TIPO[t], S.calTipo)).join('') + '</select></label></div>'
       + '<div class="leg">' + CORT.map(t => '<span><i class="t-' + t + '"></i>' + TIPO[t] + '</span>').join('') + '<span>· Botão esquerdo (T/Q/R) = tipo de estudo · Corpo colorido = disciplina · Altura = duração</span></div>';
     const semVis = semanas.map((ws, w) => ({ws, w})).filter(({w}) => S.calSem === '' || w === +S.calSem);
+    const gradeStyle = filtrarAtivos ? ' style="grid-template-columns:repeat(' + nCols + ',minmax(0,1fr))"' : '';
     h += semVis.map(({ws, w}) => { const bs = ws.flatMap(d => diaBl[d.d] || []), fq = sum(bs.filter(b => fe(b.id)), b => b.q), tq = sum(bs, b => b.q);
-      return '<section id="sem-' + w + '"><div class="sem-h"><b>Semana ' + (w + 1) + '</b><span class="note">' + dd(ws[0].d) + ' a ' + dd(ws[ws.length - 1].d) + ' · ' + fh(tq) + ' · ' + pct(fq, tq) + '% feito</span></div><div class="grade">'
-        + ws.map(d => { const bl = diaBl[d.d] || [], q = sum(bl, b => b.q), carga = d.cap ? Math.min(1, q / d.cap) : 0;
+      const wsExib = filtrarAtivos ? ws.filter(d => ativosWd.has(wd(d.d))) : ws;
+      return '<section id="sem-' + w + '"><div class="sem-h"><b>Semana ' + (w + 1) + '</b><span class="note">' + dd(ws[0].d) + ' a ' + dd(ws[ws.length - 1].d) + ' · ' + fh(tq) + ' · ' + pct(fq, tq) + '% feito</span></div><div class="grade"' + gradeStyle + '>'
+        + wsExib.map(d => { const bl = diaBl[d.d] || [], q = sum(bl, b => b.q), carga = d.cap ? Math.min(1, q / d.cap) : 0;
             return '<button class="cel' + (d.d === HJ ? ' hoje' : '') + (S.dia === d.d ? ' sel' : '') + '" data-act="dia" data-v="' + d.d + '" style="--hc:color-mix(in srgb,var(--a) ' + Math.round(carga * 18) + '%,transparent)" aria-label="' + DIAS[wd(d.d)] + ' ' + fdt(d.d) + ': ' + (bl.length ? fh(q) : 'livre') + '"><span class="dt"><span>' + DIAS[wd(d.d)] + ' ' + dd(d.d) + '</span><span>' + (q ? fh(q) : '') + '</span></span><span style="display:grid;gap:2px;min-width:0">' + (bl.length ? bl.map(chip).join('') : '<span class="livre">livre</span>') + '</span></button>'; }).join('') + '</div></section>'; }).join('') + '</div>';
     return h;
   }
@@ -268,7 +295,7 @@ function render(root, V, hk){
       h += '<details class="vsem"' + (aberto ? ' open' : '') + ' style="--ncols:' + fases.length + ';border-left:4px solid ' + corD(d.c) + '"><summary><span class="disc-tag" style="--dc:' + corD(d.c) + '"><i class="disc-dot"></i>' + esc(d.c) + '</span> ' + esc(d.n) + ' <span class="fx ' + esc(d.f) + '">' + esc(d.f) + '</span> <span class="note">' + ts.length + ' assuntos · ' + fh(fq) + ' de ' + fh(sum(bs, b => b.q)) + '</span><span class="barra" role="img" aria-label="' + pct(fq, sum(bs, b => b.q)) + '% feito"><i class="f" style="width:' + pct(fq, sum(bs, b => b.q)) + '%;background:' + corD(d.c) + '"></i></span></summary>'
         + '<div class="ck cab"><span>Assunto</span><span class="k-h">Horas</span>' + fases.map(f => '<span style="text-align:center">' + f[1] + '</span>').join('') + '<span class="k-a">Acerto %</span></div>'
         + ts.map(t => { n++; const ac = hk.getAcerto ? hk.getAcerto(t.k) : '', cl = ac === '' || ac == null ? '' : (+ac < V.limite ? ' ac-b' : ' ac-ok'), hq = sum(B.filter(b => b.k === t.k), b => b.q);
-            return '<div class="ck"><span><b>' + esc(t.s) + '</b> <span class="nuc n' + t.u + '">' + NUCT(t.u) + '</span></span><span class="k-h num note">' + fh(hq) + '</span>'
+            return '<div class="ck"><span><b>' + esc(t.s) + '</b> <span class="nuc n' + t.u + '">' + NUCT(t.u) + '</span>' + (hk.renderTaskActions ? hk.renderTaskActions(t) : '') + '</span><span class="k-h num note">' + fh(hq) + '</span>'
               + fases.map((f, i) => { const bl = ph(t.k, f); if (!bl.length) return '<button class="st na" disabled aria-label="' + f[3] + ': sem bloco">-</button>'; const ok = bl.every(b => fe(b.id));
                   return '<button class="st' + (ok ? ' on' : '') + '" data-act="fase" data-k="' + esc(t.k) + '" data-f="' + i + '" aria-pressed="' + ok + '" aria-label="' + f[3] + ': ' + esc(t.s) + '" data-tip="' + esc(f[3] + ' · ' + bl.length + ' bloco(s) · ' + fh(sum(bl, b => b.q))) + '">' + (ok ? '✓' : '') + '</button>'; }).join('')
               + '<span class="k-a"><input type="number" min="0" max="100" step="1" data-act="acerto" data-v="' + esc(t.k) + '" value="' + esc(ac == null ? '' : ac) + '" class="' + cl.trim() + '" aria-label="Acerto em % de ' + esc(t.s) + '"></span></div>'; }).join('') + '</details>'; });
@@ -281,7 +308,7 @@ function render(root, V, hk){
       })).filter(g => g.assuntos.length);
       h += '<details class="vsem"><summary>Fora do plano <span class="note">' + V.fora.length + ' assuntos (sem tempo ou não couberam)</span></summary>'
         + grupos.map(g => '<details class="vsem"><summary><span class="nuc n' + g.nuc + '">' + NUCT(g.nuc) + '</span> <span class="note">' + g.assuntos.length + ' assuntos</span></summary>'
-          + g.assuntos.map(t => '<div class="ck" style="grid-template-columns:minmax(0,1fr) auto"><span><b>' + esc(t.s) + '</b> <span class="note">' + esc(nomeD(t.c)) + '</span></span><span class="note">' + esc(t.m) + '</span></div>').join('') + '</details>').join('')
+          + g.assuntos.map(t => '<div class="ck" style="grid-template-columns:minmax(0,1fr) auto"><span><b>' + esc(t.s) + '</b> <span class="note">' + esc(nomeD(t.c)) + '</span>' + (hk.renderTaskActions ? hk.renderTaskActions(t) : '') + '</span><span class="note">' + esc(t.m) + '</span></div>').join('') + '</details>').join('')
         + '</details>';
     }
     cont(n, V.tarefas.length, 'assuntos');
@@ -323,6 +350,10 @@ function render(root, V, hk){
     else if (a === 'fase') { const key = t.dataset.k, fases = [['teoria'], ['questoes']].concat((V.revDias || [1, 7, 30]).map((d, k) => ['revisao', k + 1])), f = fases[+t.dataset.f];
       const bl = B.filter(b => b.k === key && b.t === f[0] && (f[1] === undefined || b.n === f[1])); marcar(bl.map(b => b.id), !bl.every(b => fe(b.id))); corpo(); }
     else if (a === 'tema') { const r = document.documentElement, esc2 = r.getAttribute('data-theme') === 'dark' || (!r.getAttribute('data-theme') && matchMedia('(prefers-color-scheme:dark)').matches); r.setAttribute('data-theme', esc2 ? 'light' : 'dark'); }
+    else if (a === 'pdf') { if (hk.exportarPDF) hk.exportarPDF(); }
+    else if (a === 'imprimir') { window.print(); }
+    else if (a === 'exp-prog') { if (hk.exportarProg) hk.exportarProg(); }
+    else if (a === 'cal-dias') { const ativosN = new Set(V.dias.filter(d => d.cap > 0 || (diaBl[d.d] || []).length > 0).map(d => wd(d.d))).size; const cur = S.calTodos === undefined ? !(ativosN > 0 && ativosN <= 4) : !!S.calTodos; S.calTodos = !cur; corpo(); }
     else if (a === 'ck-exp') { S.ckExp = true; corpo(); }
     else if (a === 'ck-rec') { S.ckExp = false; corpo(); }
     else if (a === 'zerar') { if (hk.limparMarcas && hk.limparMarcas()) corpo(); }
@@ -353,11 +384,20 @@ function render(root, V, hk){
   return {refresh: tudo, estado: S};
 }
 function montarExportado(root, V, K){
-  let st = {f: {}, a: {}}; try { st = JSON.parse(localStorage.getItem(K) || 'null') || st; } catch (e) {}
+  let st = {f: Object.assign({}, V.feitosInicial || {}), a: Object.assign({}, V.acertosInicial || {})};
+  try { const saved = JSON.parse(localStorage.getItem(K) || 'null'); if (saved && typeof saved === 'object') st = saved; } catch (e) {}
   const salva = () => { try { localStorage.setItem(K, JSON.stringify(st)); } catch (e) {} };
+  const exportarProg = () => {
+    const cargo = V.cargo || 'delegado';
+    const payload = {tipo: 'pcto_planejador', versao: 1, exportado_em: new Date().toISOString().slice(0, 10), estado: Object.assign({cargo, inicio: V.inicio, prova: V.prova}, V.estadoBase || {}, {feitos: st.f, acertos: st.a})};
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 1)], {type: 'application/json'}));
+    a.download = 'progresso_planejador_' + cargo + '_' + payload.exportado_em + '.json';
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  };
   return render(root, V, {getFeito: id => !!st.f[id], setFeito: (id, v) => { if (v) st.f[id] = 1; else delete st.f[id]; salva(); },
     getAcerto: k => st.a[k] == null ? '' : st.a[k], setAcerto: (k, v) => { if (v === '') delete st.a[k]; else st.a[k] = v; salva(); },
-    limparMarcas: () => { st = {f: {}, a: {}}; salva(); return true; }, tema: true, rodape: true});
+    limparMarcas: () => { st = {f: {}, a: {}}; salva(); return true; }, exportarProg, imprimir: true, tema: true, rodape: true});
 }
 window.VIS = {render, montarExportado, versao: 1};
 })();

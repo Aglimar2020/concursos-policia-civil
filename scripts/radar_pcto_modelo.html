@@ -1200,22 +1200,22 @@ function mudar(novo, destino){
 
 // ---------- ficha do concurso (seção 3) ----------
 function renderConcurso(){
-  const f = X.concurso, st = s => s === 'confirmado_tr' ? '<span class="tag conf">TR (preliminar)</span>' : s === 'noticia' ? '<span class="tag not">imprensa</span>' : '<span class="tag proj">projeção</span>';
-  const cg = f.cargo;
+  const f = X.concurso, st = s => s === 'edital_oficial' ? '<span class="tag conf">Edital Oficial</span>' : s === 'confirmado_tr' ? '<span class="tag conf">TR (preliminar)</span>' : s === 'noticia' ? '<span class="tag not">imprensa</span>' : '<span class="tag proj">projeção</span>';
+  const cg = f.cargo, isOf = f.modo === 'edital_oficial';
   const dist = cg.distribuicao ? Object.entries(cg.distribuicao).map(([k,v]) => k+' '+v).join(' · ') : '';
-  let h = '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><h2>Ficha do concurso PC-TO 2026</h2><span class="tag proj">modo: '+(f.modo === 'edital_oficial' ? 'edital oficial' : 'hipótese (edital não publicado)')+'</span></div>';
+  let h = '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><h2>Ficha do concurso PC-TO 2026</h2><span class="tag '+(isOf ? 'conf' : 'proj')+'">modo: '+(isOf ? 'edital oficial (17/12/2026)' : 'hipótese (edital não publicado)')+'</span></div>';
   h += '<div class="stats">'
     + '<div class="stat"><span class="eyebrow">Banca</span><b>'+esc(f.banca)+'</b>'+st(f.banca_status)+'</div>'
     + '<div class="stat"><span class="eyebrow">Vagas</span><b class="num">'+cg.vagas+'</b>'+st(cg.status)+' <span class="note">'+(cg.cadastro_reserva ? 'com' : 'sem')+' cadastro de reserva</span></div>'
     + '<div class="stat"><span class="eyebrow">Prova objetiva</span><b class="num">'+cg.objetiva.questoes+' q</b>'+st(cg.status)+' <span class="note">'+cg.objetiva.alternativas+' alternativas</span></div>'
-    + '<div class="stat"><span class="eyebrow">Taxa estimada</span><b class="num">R$ '+cg.taxa_estimada+'</b>'+st(cg.status)+'</div></div>';
+    + '<div class="stat"><span class="eyebrow">'+(isOf ? 'Taxa de inscrição' : 'Taxa estimada')+'</span><b class="num">R$ '+cg.taxa_estimada+'</b>'+st(cg.status)+'</div></div>';
   h += '<ul class="l"><li><b>Distribuição das vagas:</b> '+esc(dist)+' '+st(cg.status)+'</li>'
     + '<li><b>Discursiva:</b> '+esc(cg.discursiva)+' '+st(cg.status)+'</li>'
     + '<li><b>Fases:</b> '+esc(cg.fases.join(' · '))+' '+st(cg.status)+'</li>'
     + (cg.extra||[]).map(e => '<li>'+esc(e[0])+' '+st(e[1])+'</li>').join('')
-    + '<li><b>Projeção (não está em documento oficial):</b> '+esc(f.projecao.join('; '))+' '+st('projecao')+'</li></ul>';
+    + '<li><b>'+(isOf ? 'Estimativa do modelo (histórico da banca):' : 'Projeção (não está em documento oficial):')+'</b> '+esc(f.projecao.join('; '))+' '+st('projecao')+'</li></ul>';
   h += '<details><summary>Fontes, divergências e lacunas</summary><ul class="l">'
-    + f.fontes.map(u => '<li><a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(u.replace(/^https?:\/\//,'').slice(0,70))+'</a> <span class="tag">fonte_oficial = não</span></li>').join('')
+    + f.fontes.map(u => '<li><a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(u.replace(/^https?:\/\//,'').slice(0,70))+'</a> <span class="tag '+(isOf ? 'conf' : '')+'">fonte_oficial = '+(isOf ? 'sim' : 'não')+'</span></li>').join('')
     + '<li>'+esc(f.tr)+'</li>'
     + f.divergencias.map(d => '<li><b>'+esc(d.tema)+':</b> '+esc(d.versoes.join(' × '))+' → '+esc(d.prevalece)+'</li>').join('')
     + f.lacunas.map(l => '<li><b>Lacuna:</b> '+esc(l)+'</li>').join('')

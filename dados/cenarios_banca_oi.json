@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "gerado_em": "2026-11-12",
+  "gerado_em": "2026-12-18",
   "params": {
    "REC": {
     "2026": 1.0,
@@ -3234,6 +3234,119 @@
      "ressalva": "Direito Financeiro e Tributário: sem presença Cebraspe do cargo em 2025–2026. Aguardando o edital do PC-TO."
     }
    ]
+  },
+  {
+   "id": "CEBRASPE_PCTO26_OI",
+   "nome": "PC-TO 2026 Oficial Investigador — Edital Oficial (80 questões)",
+   "banca": "Cebraspe",
+   "tipo": "estrutura_de_edital",
+   "total": 80,
+   "tipo_itens": "disciplinas",
+   "completo": true,
+   "confianca": "alta",
+   "resumo_confianca": "Edital nº 1/2026 (17/12/2026): 80 questões objetivas (múltipla escolha A–E), prova em 25/04/2027. Noções de Direito Penal com 13 leis especiais (5 questões no edital) dividido em DP (3) e LPE (2) para manter os subtemas de leis especiais no Planejador.",
+   "itens": [
+    {
+     "codigo": "INF",
+     "nome": "Informática e Tecnologia",
+     "esp": 17,
+     "esp100": 21.25,
+     "faixa": "A"
+    },
+    {
+     "codigo": "LP",
+     "nome": "Língua Portuguesa",
+     "esp": 10,
+     "esp100": 12.5,
+     "faixa": "A"
+    },
+    {
+     "codigo": "RLM",
+     "nome": "Raciocínio Lógico e Matemática",
+     "esp": 10,
+     "esp100": 12.5,
+     "faixa": "A"
+    },
+    {
+     "codigo": "CONT",
+     "nome": "Contabilidade",
+     "esp": 5,
+     "esp100": 6.25,
+     "faixa": "B"
+    },
+    {
+     "codigo": "EST",
+     "nome": "Estatística",
+     "esp": 5,
+     "esp100": 6.25,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DH",
+     "nome": "Direitos Humanos",
+     "esp": 5,
+     "esp100": 6.25,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DA",
+     "nome": "Direito Administrativo",
+     "esp": 5,
+     "esp100": 6.25,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DC",
+     "nome": "Direito Constitucional",
+     "esp": 5,
+     "esp100": 6.25,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DPP",
+     "nome": "Direito Processual Penal",
+     "esp": 5,
+     "esp100": 6.25,
+     "faixa": "B"
+    },
+    {
+     "codigo": "LI",
+     "nome": "Legislação Institucional",
+     "esp": 4,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "REG",
+     "nome": "Conhecimentos Regionais",
+     "esp": 4,
+     "esp100": 5.0,
+     "faixa": "B"
+    },
+    {
+     "codigo": "DP",
+     "nome": "Direito Penal",
+     "esp": 3,
+     "esp100": 3.75,
+     "faixa": "C"
+    },
+    {
+     "codigo": "LPE",
+     "nome": "Legislação Penal Especial",
+     "esp": 2,
+     "esp100": 2.5,
+     "faixa": "C"
+    }
+   ],
+   "fontes": [
+    "https://cdn.cebraspe.org.br/concursos/PC_TO_26_OFICIAL/arquivos/9AA639E159051A4D037572AAB72400EC68C7C5BBDA6A371FFE7E92A2FFC723B6.pdf",
+    "http://www.cebraspe.org.br/concursos/pc_to_26_oficial",
+    "https://cdn.cebraspe.org.br/concursos/PC_TO_26_OFICIAL/arquivos/9AA639E159051A4D037572AAB72400EC68C7C5BBDA6A371FFE7E92A2FFC723B6.pdf"
+   ],
+   "ressalvas": [
+    "Datas sujeitas a alteração por edital (nota do cronograma). Perito Oficial Criminal: edital não conferido nesta rodada.",
+    "DP (3) + LPE (2) = 5 questões de Noções de Direito Penal e leis especiais previstas no edital oficial."
+   ]
   }
  ],
  "locais": [
@@ -3594,17 +3707,17 @@
    ]
   },
   {
-   "id": "PCTO26",
+   "id": "PCTO26_OI",
    "uf": "TO",
    "orgao": "PC-TO",
    "ano": 2026,
-   "banca": null,
-   "status": "autorizado",
-   "edital_confirmado": false,
+   "banca": "Cebraspe",
+   "status": "edital_publicado",
+   "edital_confirmado": true,
    "caderno": "nao_aplicada",
-   "prova": null,
+   "prova": "2027-04-25",
    "ressalvas": [
-    "Banca não definida: os radares trabalham com cenários de banca, não com previsão única."
+    "Datas sujeitas a alteração por edital (nota do cronograma). Perito Oficial Criminal: edital não conferido nesta rodada."
    ]
   },
   {

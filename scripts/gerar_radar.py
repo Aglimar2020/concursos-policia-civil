@@ -41,10 +41,12 @@ CARGOS = {
     "delegado": {
         "cen": "cenarios_banca.json", "saida": "radar_pcto_delegado.html", "ficha": "delegado",
         "titulo": "Radar PC-TO Delegado 2026", "cargo_txt": "Delegado",
-        "eyebrow": "Polícia Civil do Tocantins 2026 · Delegado · Cebraspe (contratado) e histórico FGV",
+        "eyebrow": "Polícia Civil do Tocantins 2026 · Delegado · Edital Oficial Cebraspe (17/12/2026 · prova 18/04/2027)",
+        "oficial": "CEBRASPE_PCTO26",
         "hip": "PCTO_HIPOTESE", "perfil_fgv": "FGV_GERAL", "perfil_ceb": "CEBRASPE_MEDIA", "aroeira": "AROEIRA_TO14",
-        "vistas": [("PCTO_HIPOTESE", "PC-TO 2026: hipótese (" + _mix("delegado") + ")", "hip"),
-                   ("CEBRASPE", "Cebraspe PC-TO 2026", "ceb"), ("CEBRASPE_RECENTE", "Cebraspe 2025–26", "ceb"),
+        "vistas": [("CEBRASPE_PCTO26", "Edital Oficial PC-TO 2026 (100q)", "ceb"),
+                   ("PCTO_HIPOTESE", "PC-TO 2026: hipótese pré-edital (" + _mix("delegado") + ")", "hip"),
+                   ("CEBRASPE", "Cebraspe previsão PC-TO", "ceb"), ("CEBRASPE_RECENTE", "Cebraspe 2025–26", "ceb"),
                    ("CEBRASPE_MEDIA", "Cebraspe: média ponderada", "ceb"), ("FGV_GERAL", "FGV geral", "fgv"),
                    ("CEBRASPE_PE26", "PC-PE 2026 (edital Cebraspe)", "ceb"), ("CEBRASPE_MA26", "PC-MA 2026 (prova Cebraspe)", "ceb"),
                    ("FGV_PR26", "PC-PR 2026 (FGV, estrutura real)", "fgv")],
@@ -53,15 +55,17 @@ CARGOS = {
                         "lp": "8 questões (Prova 1)", "local": "Estatuto dos Policiais Civis do TO (Lei 1.654/2006, na época) com 6 e Regionais do TO com 6"},
         "estilo_txt": {"FGV": "Casos aplicados e jurisprudência (STF/STJ), com ênfase em provas, prisões e cadeia de custódia.",
                        "Cebraspe": "Casos hipotéticos com jurisprudência do STF/STJ (RJ 2022, RO 2022, MA 2026) ao lado de itens de letra de lei; AL 2023 e DF 2026 em certo/errado. Leitura feita na classificação dos cadernos (E8), não medição."},
-        "discursiva": "discursiva (2 questões + peça prático-profissional) e, depois, prova oral e títulos",
+        "discursiva": "discursiva (2 questões 15L + peça prático-profissional 60L, 100 pts, em 18/04/2027) e, depois, prova oral (10 pts) e títulos (25 pts)",
     },
     "oi": {
         "cen": "cenarios_banca_oi.json", "saida": "radar_pcto_oi.html", "ficha": "oficial_investigador",
         "titulo": "Radar PC-TO Oficial Investigador 2026", "cargo_txt": "agente, investigador e escrivão",
-        "eyebrow": "Polícia Civil do Tocantins 2026 · Oficial Investigador · Cebraspe (contratado) e histórico FGV",
+        "eyebrow": "Polícia Civil do Tocantins 2026 · Oficial Investigador · Edital Oficial Cebraspe (17/12/2026 · prova 25/04/2027)",
+        "oficial": "CEBRASPE_PCTO26_OI",
         "hip": "PCTO_HIPOTESE_OI", "perfil_fgv": "FGV_GERAL_OI", "perfil_ceb": "CEBRASPE_MEDIA_OI", "aroeira": "AROEIRA_TO14_AGT",
-        "vistas": [("PCTO_HIPOTESE_OI", "PC-TO 2026: hipótese (" + _mix("oi") + ")", "hip"),
-                   ("CEBRASPE_OI", "Cebraspe PC-TO 2026", "ceb"), ("CEBRASPE_MEDIA_OI", "Cebraspe: média ponderada", "ceb"),
+        "vistas": [("CEBRASPE_PCTO26_OI", "Edital Oficial PC-TO 2026 (80q)", "ceb"),
+                   ("PCTO_HIPOTESE_OI", "PC-TO 2026: hipótese pré-edital (" + _mix("oi") + ")", "hip"),
+                   ("CEBRASPE_OI", "Cebraspe previsão PC-TO", "ceb"), ("CEBRASPE_MEDIA_OI", "Cebraspe: média ponderada", "ceb"),
                    ("FGV_GERAL_OI", "FGV geral", "fgv"),
                    ("CEBRASPE_MA26_OI", "PC-MA 2026 OI (edital Cebraspe)", "ceb"), ("FGV_PR26_OI", "PC-PR 2026 Agente (FGV)", "fgv")],
         "aroeira_txt": {"formato": "4 alternativas; 80 questões (40 básicas + 40 específicas)",
@@ -69,7 +73,7 @@ CARGOS = {
                         "lp": "10 questões: interpretação, gêneros e ortografia", "local": "Estatuto com 10 e História e Geografia do TO com 10"},
         "estilo_txt": {"FGV": "Casos curtos, interpretação aplicada e jurisprudência (STF/STJ) em Penal, Processo e Constitucional.",
                        "Cebraspe": "Provas de 2016 a 2022 (nenhuma depois de 2022): múltipla escolha e, em AL 2021, certo/errado; classificação mais larga por subtema. Confiança menor."},
-        "discursiva": "redação sobre conhecimentos específicos (TR)",
+        "discursiva": "redação de até 15 linhas (20 pts, mín. 10 pts) em 25/04/2027",
     },
 }
 
@@ -96,15 +100,19 @@ def ficha(conc, chave):
         extra.append([cg["cargo_unificado"]["nota"], cg["cargo_unificado"]["status"]])
     li = conc["legislacao_local"]
     br = lambda s: "/".join(reversed(s.split("-")))
-    extra.append([f"Estatuto da PC-TO: {li['estatuto_pc_to']['lei']} (decisão do usuário, {br(li['estatuto_pc_to']['decidido_em'])})", "projecao"])
+    if cg.get("data_prova"):
+        extra.insert(0, [f"Data das provas objetiva e discursiva: {cg['data_prova']} · Inscrições: {conc['edital'].get('inscricoes', '')} (pagamento até {conc['edital'].get('pagamento_ate', '')})", cg["status"]])
+    if cg.get("remuneracao"):
+        extra.insert(1, [f"Remuneração inicial: {cg['remuneracao']}", cg["status"]])
+    extra.append([f"Estatuto da PC-TO: {li['estatuto_pc_to']['lei']} (confirmado em {br(li['estatuto_pc_to']['decidido_em'])})", li["estatuto_pc_to"]["status"]])
     if chave == "delegado":
-        extra.append(["Leis citadas pelo TR para Delegado: " + "; ".join(li["candidatas_tr_delegado"]["leis"]) + " (conferir no edital)", li["candidatas_tr_delegado"]["status"]])
+        extra.append(["Legislação Institucional (Edital): " + "; ".join(li["candidatas_tr_delegado"]["leis"]), li["candidatas_tr_delegado"]["status"]])
     extra.append([li["conhecimentos_regionais"]["nota"], li["conhecimentos_regionais"]["status"]])
     cg["extra"] = extra
     meta = conc["_meta"]
     return {"modo": meta["modo"], "banca": conc["banca"]["nome"], "banca_status": conc["banca"]["status"], "cargo": cg,
             "projecao": conc["projecao"]["itens"], "fontes": conc["banca"]["fonte"],
-            "tr": f"Termo de Referência assinado em {conc['termo_de_referencia']['assinado_em']}: {conc['termo_de_referencia']['fonte_descricao']}; original não conferido.",
+            "tr": conc["termo_de_referencia"]["fonte_descricao"],
             "divergencias": conc["divergencias"], "lacunas": conc["lacunas"], "data_consulta": "/".join(reversed(meta["data_consulta"].split("-"))), "aviso": meta["aviso"]}
 
 
@@ -213,7 +221,7 @@ def gerar(chave):
         "titulo": k["titulo"], "eyebrow": k["eyebrow"], "cargo_txt": k["cargo_txt"],
         "subtitulo": (f"Base: {len(provas_b('Cebraspe'))} provas Cebraspe e {len(provas_b('FGV'))} provas FGV do cargo, "
                       f"{n_lidas} questões lidas e classificadas; edital Aroeira 2014 só como referência do tema regional (história e geografia do TO)."),
-        "n_lidas": n_lidas, "total": total, "padrao": k["hip"], "hipotese": k["hip"], "vistas": vistas, "cenarios": cens,
+        "n_lidas": n_lidas, "total": total, "padrao": k["oficial"], "hipotese": k["hip"], "vistas": vistas, "cenarios": cens,
         "intervalos": interv, "selo_hip": selo_hip, "nomes": nomes, "provas": provas, "base": base, "assuntos": assuntos,
         "comparativo": cmp_, "cmp_fontes": f"FGV = {C[k['perfil_fgv']]['nome']}; Cebraspe = {C[k['perfil_ceb']]['nome']}",
         "estilo_txt": k["estilo_txt"], "fora_ranking": ["REG"], "notas_disc": notas, "observacoes": obs,

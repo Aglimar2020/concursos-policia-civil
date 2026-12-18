@@ -1,0 +1,60 @@
+/* gráfico de borboleta: Cebraspe à esquerda, FGV à direita */
+.bfh,.bf{display:grid;grid-template-columns:minmax(110px,175px) 1fr 1fr minmax(120px,150px);gap:6px 10px;align-items:center}
+.bfh{font-size:12px;color:var(--mut);margin-top:14px;padding-bottom:6px}
+.bfh i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:6px}
+.bfl{text-align:right}
+.bf{padding:5px 0;border-top:1px solid var(--line);font-size:13.5px}
+.bf .nm{min-width:0;font-weight:600;color:var(--ink)}
+.tr{display:flex;align-items:center;gap:6px;min-width:0;height:20px}
+.tr.l{justify-content:flex-end}
+.tr b{font:600 12px Inter;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--fg)}
+.tr b.z{color:var(--mut);font-weight:500}
+.tr .bar{display:block;height:14px;background:var(--c);min-width:2px;max-width:calc(100% - 52px)}
+.tr.l .bar{border-radius:7px 2px 2px 7px}.tr.r .bar{border-radius:2px 7px 7px 2px}
+.tr .bar.f-compl{opacity:.55}.tr .bar.f-eventual,.tr .bar.f-ausente{opacity:.28}
+.tr.l,.tr.r{overflow:hidden}
+.cl{text-align:left}
+.tier{display:inline-block;font:600 11px Inter;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.t-nucleo{background:var(--ink);color:var(--bg)}
+.t-compl{border:1px solid var(--brass);color:var(--brass)}
+.t-ev{border:1px dashed var(--mut);color:var(--mut)}
+ul.plain{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:5px;font-size:14px}
+ul.plain li b{color:var(--ink)}
+.chips{line-height:2}
+.qc.oi{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mt{font-size:12.5px;min-width:0}
+.mt th{font-size:10.5px;white-space:normal;line-height:1.2;vertical-align:bottom}
+.mt td{padding:6px 4px}.mt th{padding:8px 4px}
+.mt td.n{background:color-mix(in srgb,var(--brass) var(--a,0%),transparent);text-align:center}
+.mt td:first-child{min-width:150px;padding-left:10px}.mt{min-width:700px}
+.mt tr.sep td{background:var(--bar-bg);font:600 12px Inter;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.mt td.n:last-child{background:none;color:var(--mut)}
+@media(max-width:700px){
+.bfh{display:none}
+.bf{grid-template-columns:1fr 1fr}
+.bf .nm,.bf .cl{grid-column:1/-1}
+.tr.l::before{content:"Cebraspe";font:500 10.5px Inter;color:var(--mut);margin-right:auto}
+.tr.r::before{content:"FGV";font:500 10.5px Inter;color:var(--mut);order:-1;margin-right:auto}
+.tr.r{flex-direction:row}
+}
+
+/* leis específicas */
+.h3{font:600 15px 'Space Grotesk',Inter,sans-serif;margin:22px 0 2px;color:var(--ink)}
+.rank{list-style:none;margin:10px 0 4px;padding:0;display:grid;gap:8px}
+.rank li{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,180px);gap:2px 14px;align-items:center;border-top:1px solid var(--line);padding-top:8px}
+.rk-n{min-width:0;overflow-wrap:anywhere;font-size:13.5px}
+.rk-b{display:flex;align-items:center;gap:6px;height:16px}
+.rk-b i{display:block;height:12px;border-radius:2px 7px 7px 2px;background:var(--brass);min-width:3px}
+.rk-b b{font:600 12px Inter;font-variant-numeric:tabular-nums}
+.rk-s{grid-column:1/-1;font-size:11.5px}
+details.leis{margin:14px 0;border:1px solid var(--line);border-radius:12px;padding:0 14px 12px;background:var(--card,transparent)}
+details.leis>summary{cursor:pointer;padding:12px 0;font-size:15px;list-style:revert}
+details.leis>p{margin:0 0 8px;font-size:13.5px;color:var(--mut)}
+.lt{font-size:13px;min-width:640px}
+.lt td,.lt th{vertical-align:top}
+.lt td.num{font-size:12.5px;color:var(--ink);min-width:170px}
+.lt td.z{color:var(--mut);font-size:12px;text-align:left}
+.lt td.c,.lt th.c{text-align:center}
+.lt .sub{display:block;margin-top:3px;font-size:11.5px;line-height:1.35}
+.pi{display:inline-block;font:700 10.5px Inter;border-radius:999px;padding:2px 7px;background:var(--ink);color:var(--bg)}
+@media(max-width:700px){.rank li{grid-template-columns:1fr}.rk-b{max-width:100%}}

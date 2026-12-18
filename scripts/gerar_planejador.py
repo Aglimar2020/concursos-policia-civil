@@ -73,10 +73,159 @@ def cargo(chave, arq, ficha):
     }
     return {"id": chave, "titulo": X["titulo"], "radar": arq, "total": X["total"], "padrao": X["padrao"],
             "vistas": [{"id": v["id"], "rotulo": v["rotulo"], "cor": v["cor"]} for v in X["vistas"]], "cen": cens,
-            "nomes": X["nomes"], "ass": ass, "q": q, "provas": provas, "discursiva": X["discursiva"],
+            "nomes": X["nomes"], "ass": ass, "ass_pcto26": assuntos_pcto26(chave, ass.get("Cebraspe", [])),
+            "q": q, "provas": provas, "discursiva": X["discursiva"],
             "conc": {"vagas": conc["vagas"], "corrigidas": conc.get("discursivas_corrigidas"), "fases": conc["fases"],
                      "discursiva": conc["discursiva"], "status": conc["status"]},
             "local": X["local"], "resumo_radar": resumo_radar}
+
+
+def assuntos_pcto26(chave, ass_ceb):
+    """Camada pós-edital limpa para CEBRASPE_PCTO26 / CEBRASPE_PCTO26_OI:
+    - remove ruído de outros estados/PF e itens fora do edital;
+    - consolida subtemas fragmentados (INF, CONT, DA) somando índices e recalculando Pareto (N1–N4);
+    - injeta tópicos oficiais de REG (Tocantins), LI (leis PC-TO 2026) e INF (Delegado).
+    Não altera ass['Cebraspe'] original (preserva paridade com os radares históricos).
+    """
+    EXCLUIR = {
+        ("DA", "Estatuto Policial Federal"),
+        ("DA", "Legislação estadual do MA"),
+        ("DA", "Direito Administrativo"),
+        ("DA", "Direito Administrativo, PAD e contratação"),
+        ("DA", "Lei Orgânica Nacional das Polícias Civis"),
+        ("CONT", "Contabilidade pública"),
+        ("CONT", "Contabilidade geral"),
+    }
+    SINONIMOS = {
+        "CONT": {
+            "Balanço patrimonial": "Patrimônio, Contas e Balanço Patrimonial",
+            "Patrimônio": "Patrimônio, Contas e Balanço Patrimonial",
+            "Balanço patrimonial e patrimônio": "Patrimônio, Contas e Balanço Patrimonial",
+            "Contas": "Patrimônio, Contas e Balanço Patrimonial",
+            "Escrituração": "Escrituração, Atos/Fatos e Regime de Competência",
+            "Escrituração e regime de competência": "Escrituração, Atos/Fatos e Regime de Competência",
+            "Atos e fatos administrativos": "Escrituração, Atos/Fatos e Regime de Competência",
+            "DRE": "DRE e Demonstrações Contábeis (DFC)",
+            "DRE e DFC": "DRE e Demonstrações Contábeis (DFC)",
+        },
+        "INF": {
+            "Segurança da informação": "Segurança da Informação, Malware e Firewall",
+            "Segurança: firewall": "Segurança da Informação, Malware e Firewall",
+            "Segurança: malware": "Segurança da Informação, Malware e Firewall",
+            "Evidência digital e hash": "Segurança da Informação, Malware e Firewall",
+            "Windows e Linux": "Sistemas Operacionais (Windows e Linux)",
+            "Sistemas operacionais": "Sistemas Operacionais (Windows e Linux)",
+            "Linux: links simbólicos": "Sistemas Operacionais (Windows e Linux)",
+            "Windows: atalhos": "Sistemas Operacionais (Windows e Linux)",
+            "Redes e nuvem": "Redes de Computadores, Protocolos e Nuvem",
+            "Redes e protocolos": "Redes de Computadores, Protocolos e Nuvem",
+            "Modelos OSI/TCP-IP": "Redes de Computadores, Protocolos e Nuvem",
+            "Redes: IPv6": "Redes de Computadores, Protocolos e Nuvem",
+            "Computação em nuvem": "Redes de Computadores, Protocolos e Nuvem",
+            "Internet, navegadores e e-mail": "Internet, Navegadores, Busca e E-mail",
+            "Navegadores e internet": "Internet, Navegadores, Busca e E-mail",
+            "Correio eletrônico": "Internet, Navegadores, Busca e E-mail",
+            "Mecanismos de busca": "Internet, Navegadores, Busca e E-mail",
+            "Editores de texto e planilhas": "Editores de Texto e Planilhas (Word/Excel/Calc)",
+            "Editores de texto (Word/Writer)": "Editores de Texto e Planilhas (Word/Excel/Calc)",
+            "Planilhas (Excel/Calc)": "Editores de Texto e Planilhas (Word/Excel/Calc)",
+            "Banco de dados, big data e programação": "Banco de Dados, Big Data e Sistemas de Informação",
+            "Banco de dados e informação": "Banco de Dados, Big Data e Sistemas de Informação",
+            "Programação e desenvolvimento": "Banco de Dados, Big Data e Sistemas de Informação",
+            "Sistemas de informação e teoria da informação": "Banco de Dados, Big Data e Sistemas de Informação",
+            "Ciência de dados e IA": "Ciência de Dados e Inteligência Artificial",
+            "Inteligência artificial": "Ciência de Dados e Inteligência Artificial",
+        },
+        "DA": {
+            "Licitações": "Licitações e Contratos (Lei 14.133/2021)",
+            "Licitações e contratos": "Licitações e Contratos (Lei 14.133/2021)",
+            "Licitações (Lei 14.133/2021)": "Licitações e Contratos (Lei 14.133/2021)",
+            "Licitações e contratos, concessões e PPP": "Licitações e Contratos (Lei 14.133/2021)",
+            "Poderes administrativos": "Poderes Administrativos e Abuso de Poder",
+            "Poderes administrativos e abuso de poder": "Poderes Administrativos e Abuso de Poder",
+            "Atos administrativos": "Atos Administrativos",
+            "Atos administrativos em espécie": "Atos Administrativos",
+            "Atos e processo administrativo": "Atos Administrativos",
+            "Princípios e serviços públicos": "Princípios da Administração e Serviços Públicos",
+            "Fontes e princípios": "Princípios da Administração e Serviços Públicos",
+            "Serviços públicos": "Princípios da Administração e Serviços Públicos",
+            "Processo administrativo": "Processo Administrativo e PAD",
+            "Processo administrativo federal": "Processo Administrativo e PAD",
+            "Processo administrativo disciplinar": "Processo Administrativo e PAD",
+            "Bens públicos": "Bens Públicos e Intervenção na Propriedade",
+            "Intervenção na propriedade": "Bens Públicos e Intervenção na Propriedade",
+            "Bens públicos e intervenção na propriedade": "Bens Públicos e Intervenção na Propriedade",
+            "Controle da administração": "Controle da Administração Pública",
+            "Controle da Administração": "Controle da Administração Pública",
+        },
+    }
+    SUBSTITUIR_DISCS = {"REG", "LI"} | ({"INF"} if chave == "delegado" else set())
+    por_disc = {}
+    for row in ass_ceb:
+        d, sub, nuc, rnk, idx, prio, rec = row
+        if d in SUBSTITUIR_DISCS or (d, sub) in EXCLUIR:
+            continue
+        sub_limpo = SINONIMOS.get(d, {}).get(sub, sub)
+        slot = por_disc.setdefault(d, {}).setdefault(sub_limpo, {"idx": 0.0, "rec": [], "prio": prio})
+        slot["idx"] += float(idx or 0.0)
+        for qi in (rec or []):
+            if qi not in slot["rec"]:
+                slot["rec"].append(qi)
+        if len(str(prio or "")) > len(str(slot["prio"] or "")):
+            slot["prio"] = prio
+
+    # Injetar tópicos oficiais PC-TO 2026 para REG, LI e INF (Delegado)
+    oficiais = {
+        "REG": [
+            ("História do Tocantins: criação, emancipação e formação", 3.2, "★★★"),
+            ("Geografia física, hidrografia e biomas do Tocantins", 2.8, "★★★"),
+            ("Aspectos socioeconômicos, demografia e regiões do TO", 2.0, "★★"),
+            ("Organização política, símbolos e cultura do Tocantins", 1.4, "★"),
+        ],
+        "LI": (
+            [
+                ("Estatuto PC-TO (Lei 3.461/2019): organização e carreira", 3.5, "★★★"),
+                ("Estatuto PC-TO (Lei 3.461/2019): regime disciplinar e direitos", 3.0, "★★★"),
+                ("Lei Orgânica Nacional das Polícias Civis (LONPC · Lei 14.735/2023)", 2.2, "★★"),
+                ("Unificação Oficial Investigador (Lei Estadual 4.653/2025)", 1.8, "★★"),
+            ] if chave == "oi" else [
+                ("Estatuto PC-TO (Lei 3.461/2019): regime jurídico e disciplinar", 3.5, "★★★"),
+                ("Carreira e organização de Delegado (Lei 2.314/2010 e Lei 4.948/2025)", 3.0, "★★★"),
+                ("Lei Orgânica Nacional das Polícias Civis (LONPC · Lei 14.735/2023)", 2.2, "★★"),
+            ]
+        ),
+    }
+    if chave == "delegado":
+        oficiais["INF"] = [
+            ("Segurança da Informação, Malware e Criptografia", 3.2, "★★★"),
+            ("Redes de Computadores, Internet e Nuvem", 2.8, "★★★"),
+            ("Sistemas Operacionais (Windows e Linux)", 2.4, "★★"),
+            ("Editores de Texto e Planilhas (Office/LibreOffice)", 2.0, "★★"),
+            ("Banco de Dados, Ciência de Dados, IA e LGPD", 1.6, "★"),
+        ]
+    for d, lista in oficiais.items():
+        por_disc[d] = {sub: {"idx": idx, "rec": [], "prio": prio} for sub, idx, prio in lista}
+
+    # Recalcular Pareto (N1 <=50%, N2 <=67%, N3 <=80%, Cauda >80%) por disciplina
+    saida = []
+    for d in sorted(por_disc):
+        itens = sorted(por_disc[d].items(), key=lambda kv: (-kv[1]["idx"], kv[0]))
+        soma = sum(v["idx"] for _, v in itens) or 1.0
+        acum = 0.0
+        for rnk, (sub, v) in enumerate(itens, 1):
+            frac_antes = acum / soma
+            acum += v["idx"]
+            if rnk == 1 or frac_antes < 0.50:
+                nuc = 1
+            elif frac_antes < 0.67:
+                nuc = 2
+            elif frac_antes < 0.80:
+                nuc = 3
+            else:
+                nuc = 4
+            prio = v["prio"] or ("★★★" if nuc == 1 else "★★" if nuc == 2 else "★")
+            saida.append([d, sub, nuc, rnk, round(v["idx"], 3), prio, v["rec"]])
+    return saida
 
 
 def indexar_materiais():
@@ -110,7 +259,7 @@ def main():
         with open(cloud_path, encoding="utf-8") as fc:
             cloud = json.load(fc)
     dados = {"cargos": {k: cargo(k, *v) for k, v in RADARES.items()}, "params": cfg.carregar("planejador"),
-             "cloud": {"url": cloud.get("supabase_url", ""), "key": cloud.get("supabase_anon_key", ""), "fase": cloud.get("fase_padrao", "pre_edital")},
+             "cloud": {"url": cloud.get("supabase_url", ""), "key": cloud.get("supabase_anon_key", ""), "fase": cloud.get("fase_padrao", "pre_edital"), "modo_full": bool(cloud.get("modo_full_liberado", False)), "whatsapp": cloud.get("whatsapp_suporte", "")},
              "gerado_em": date.today().strftime("%d/%m/%Y")}
     carga = json.dumps(dados, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     with open(os.path.join(AQUI, "planejador_modelo.html"), encoding="utf-8") as f:

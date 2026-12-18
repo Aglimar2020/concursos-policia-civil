@@ -15,7 +15,7 @@
    "homologado",
    "cancelado"
   ],
-  "verificacao_rodada": "2026-11-12",
+  "verificacao_rodada": "2026-12-18",
   "legenda_caderno": {
    "nao_aplicada": "prova ainda não aconteceu; incluir o caderno depois",
    "aplicada_nao_confirmado": "prova feita, mas a publicação do caderno e do gabarito não foi confirmada",
@@ -194,44 +194,147 @@
    ]
   },
   {
-   "id": "PCTO26",
+   "id": "PCTO26_DEL",
    "uf": "TO",
    "orgao": "PC-TO",
-   "cargo": "Delegado, Oficial Investigador e Perito",
+   "cargo": "Delegado de Polícia Civil",
    "grupo_cargo": "delegado",
    "ano": 2026,
-   "banca": null,
-   "status": "autorizado",
+   "banca": "Cebraspe",
+   "status": "edital_publicado",
    "vagas": {
-    "total": 452,
-    "delegado": 69,
-    "delegado_imediatas": 60,
-    "delegado_cadastro_reserva": 9
+    "total": 69,
+    "imediatas": 69,
+    "ampla": 49,
+    "pcd": 7,
+    "negros": 7,
+    "indigenas": 3,
+    "quilombolas": 3
    },
-   "datas": {},
-   "fonte_oficial": false,
+   "salario_inicial": 21901.7,
+   "taxa": 320.0,
+   "datas": {
+    "inscricao_inicio": "2027-01-11",
+    "inscricao_fim": "2027-02-01",
+    "prova_objetiva": "2027-04-18",
+    "prova_discursiva": "2027-04-18",
+    "gabarito_preliminar": "2027-04-23"
+   },
+   "prova": {
+    "objetiva_questoes": 100,
+    "alternativas": 5,
+    "por_disciplina": {
+     "DP": 25,
+     "DPP": 15,
+     "DC": 8,
+     "DA": 8,
+     "LP": 8,
+     "CRIM": 5,
+     "DCIV": 5,
+     "INF": 5,
+     "REG": 4,
+     "DEMP": 4,
+     "DFT": 4,
+     "ML": 3,
+     "DAMB": 3,
+     "LI": 3
+    },
+    "discursiva": "2 questões de até 15 linhas (15 pontos cada) e 1 peça prático-profissional de até 60 linhas (70 pontos); 3h30, turno da tarde (100 pontos)"
+   },
+   "fonte_oficial": true,
    "fontes": [
-    "Radar PC-TO Delegado (informação de 21/08/2026)",
-    "Levantamento exceto FGV (22/10/2026)"
+    "http://www.cebraspe.org.br/concursos/pc_to_26_delegado",
+    "https://cdn.cebraspe.org.br/concursos/PC_TO_26_DELEGADO/arquivos/20F85C2861FDA6790000B75AB78FB5EB2F52852F2C4A79DD9485CB5CF670254D.pdf"
    ],
-   "observacao": "Comissão formada, banca e edital ainda não definidos. Último edital: Fundação Aroeira, 2014. Radares usam cenários de banca.",
-   "ultima_verificacao": "2026-10-22",
+   "pagina_banca": "http://www.cebraspe.org.br/concursos/pc_to_26_delegado",
+   "observacao": "Edital nº 1 de 17/12/2026 (Cebraspe). Objetiva de 100 questões de múltipla escolha (5 opções, 100 pontos, mínimo 50, 5 h); discursiva de 100 pontos (2 questões e 1 peça); prova oral (10) e títulos (25). 69 vagas, sem cadastro de reserva no edital. Substitui o registro PCTO26 (antes sem banca).",
+   "ultima_verificacao": "2026-12-18",
    "cargos_painel": [
-    "delegado",
-    "oficial_investigador"
+    "delegado"
    ],
    "edital_oficial": {
-    "confirmado": false,
-    "url": "",
-    "nota": "Edital ainda não publicado."
+    "confirmado": true,
+    "url": "https://cdn.cebraspe.org.br/concursos/PC_TO_26_DELEGADO/arquivos/20F85C2861FDA6790000B75AB78FB5EB2F52852F2C4A79DD9485CB5CF670254D.pdf",
+    "nota": "Edital nº 1 – PCTO – Delegado de Polícia Civil, de 17/12/2026. Lido no PDF enviado pelo usuário em 18/12/2026."
    },
    "caderno": {
     "status": "nao_aplicada",
     "url": "",
-    "nota": "Sem prova marcada."
+    "nota": "Prova marcada para 18/04/2027."
    },
    "ressalvas": [
-    "Banca não definida: os radares trabalham com cenários de banca, não com previsão única."
+    "Datas sujeitas a alteração por edital (nota do cronograma). Perito Oficial Criminal: edital não conferido nesta rodada."
+   ]
+  },
+  {
+   "id": "PCTO26_OI",
+   "uf": "TO",
+   "orgao": "PC-TO",
+   "cargo": "Oficial Investigador de Polícia Civil",
+   "grupo_cargo": "investigador_agente",
+   "ano": 2026,
+   "banca": "Cebraspe",
+   "status": "edital_publicado",
+   "vagas": {
+    "total": 323,
+    "imediatas": 323,
+    "ampla": 226,
+    "pcd": 33,
+    "negros": 32,
+    "indigenas": 16,
+    "quilombolas": 16
+   },
+   "salario_inicial": 7917.97,
+   "taxa": 220.0,
+   "datas": {
+    "inscricao_inicio": "2027-01-11",
+    "inscricao_fim": "2027-02-01",
+    "prova_objetiva": "2027-04-25",
+    "prova_discursiva": "2027-04-25",
+    "gabarito_preliminar": "2027-04-30"
+   },
+   "prova": {
+    "objetiva_questoes": 80,
+    "alternativas": 5,
+    "por_disciplina": {
+     "LP": 10,
+     "INF": 17,
+     "RLM": 10,
+     "CONT": 5,
+     "EST": 5,
+     "DH": 5,
+     "REG_LEG": 4,
+     "LI": 4,
+     "DA": 5,
+     "DC": 5,
+     "DP": 5,
+     "DPP": 5
+    },
+    "discursiva": "uma redação sobre tema do cargo, até 15 linhas (20 pontos)"
+   },
+   "fonte_oficial": true,
+   "fontes": [
+    "http://www.cebraspe.org.br/concursos/pc_to_26_oficial",
+    "https://cdn.cebraspe.org.br/concursos/PC_TO_26_OFICIAL/arquivos/9AA639E159051A4D037572AAB72400EC68C7C5BBDA6A371FFE7E92A2FFC723B6.pdf"
+   ],
+   "pagina_banca": "http://www.cebraspe.org.br/concursos/pc_to_26_oficial",
+   "observacao": "Edital nº 1 de 17/12/2026 (Cebraspe). Objetiva de 80 questões de múltipla escolha (5 opções, 80 pontos, mínimo 40, 4h30 com a discursiva); discursiva de 20 pontos (redação de até 15 linhas, mínimo 10). 323 vagas, sem cadastro de reserva no edital. Legislação penal especial está dentro de Direito Penal; \"Legislação especial\" é o estatuto e a Lei Orgânica.",
+   "ultima_verificacao": "2026-12-18",
+   "cargos_painel": [
+    "oficial_investigador"
+   ],
+   "edital_oficial": {
+    "confirmado": true,
+    "url": "https://cdn.cebraspe.org.br/concursos/PC_TO_26_OFICIAL/arquivos/9AA639E159051A4D037572AAB72400EC68C7C5BBDA6A371FFE7E92A2FFC723B6.pdf",
+    "nota": "Edital nº 1 – PCTO – Oficial Investigador de Polícia Civil, de 17/12/2026. Lido no PDF enviado pelo usuário em 18/12/2026."
+   },
+   "caderno": {
+    "status": "nao_aplicada",
+    "url": "",
+    "nota": "Prova marcada para 25/04/2027."
+   },
+   "ressalvas": [
+    "Datas sujeitas a alteração por edital (nota do cronograma). Perito Oficial Criminal: edital não conferido nesta rodada."
    ]
   },
   {

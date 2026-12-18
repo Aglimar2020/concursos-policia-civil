@@ -63,6 +63,11 @@ h1{font-size:clamp(24px,4vw,32px);font-weight:600} h2{font-size:19px;font-weight
 .tag-btn.t-teoria[aria-pressed="true"]{background:var(--a);color:#fff;border-color:var(--a)}
 .tag-btn.t-questoes[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
 .tag-btn.t-revisao[aria-pressed="true"]{background:var(--good);color:#fff;border-color:var(--good)}
+.tag-btn.t-discursiva[aria-pressed="true"]{background:#5B21B6;color:#fff;border-color:#5B21B6}
+.tag-btn.t-simulado[aria-pressed="true"]{background:#991B1B;color:#fff;border-color:#991B1B}
+.edital-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.ed-card{border:1px solid var(--line);border-left:4px solid var(--a);border-radius:10px;padding:12px 14px;background:var(--bg);display:grid;gap:4px}
+.ed-card.oi{border-left-color:var(--good)}
 .sim-exp{padding:10px 12px;border-radius:8px;background:var(--panel);border:1px solid var(--line);font-size:13.5px}
 details.faq{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--bg)}
 details.faq>summary{cursor:pointer;font-weight:600;font-size:14.5px}
@@ -108,6 +113,25 @@ a{color:var(--accent)}
   <button type="button" class="theme-btn" id="b-tema">🌙 Escuro</button>
 </header>
 
+<section class="panel" aria-label="Missão PC-TO 2026 em números">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+    <h2 style="margin:0">Missão PC-TO 2026 em números (Editais Oficiais · 17/12/2026)</h2>
+    <span class="badge-op">Inscrições: 11/01 a 01/02/2027 · Pgto até 26/02</span>
+  </div>
+  <div class="edital-cards">
+    <div class="ed-card">
+      <div class="menu-title"><span>Delegado de Polícia Civil</span><span class="menu-badge">Prova 18/04/2027</span></div>
+      <div class="note"><b>69 vagas</b> · R$ 21.901,70 · Taxa R$ 320 · Objetiva <b>100q (A–E)</b> + Discursiva <b>100 pts</b> (2 questões 15L + peça 60L).</div>
+      <div class="note"><b>Meta do funil:</b> ficar entre os <b>345 primeiros</b> (245 ampla) para ter a discursiva corrigida.</div>
+    </div>
+    <div class="ed-card oi">
+      <div class="menu-title"><span>Oficial Investigador de Polícia</span><span class="menu-badge">Prova 25/04/2027</span></div>
+      <div class="note"><b>323 vagas</b> · R$ 7.917,97 · Taxa R$ 220 · Objetiva <b>80q (A–E)</b> + Redação <b>20 pts</b> (até 15 linhas).</div>
+      <div class="note"><b>Meta do funil:</b> ficar entre os <b>1.615 primeiros</b> (1.130 ampla) para ter a redação corrigida.</div>
+    </div>
+  </div>
+</section>
+
 <section class="panel">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
     <h2 style="margin:0">Checklist da Missão</h2>
@@ -133,7 +157,7 @@ a{color:var(--accent)}
         <span class="step-n">PASSO 2 · 2 MIN</span>
         <b>Conferir cenário PC-TO 2026 e horas reais de combate</b>
       </label>
-      <div class="note">Ao entrar, o cenário padrão já abre em <b>Cebraspe PC-TO 2026</b> (80 questões previstas para Oficial Investigador e 100 para Delegado), filtrando apenas as fontes oficiais da banca selecionada organizadas por estado e cargo. Preencha quantas horas você realmente tem de segunda a domingo (ou use <i>“Mesmas horas todos os dias”</i>).</div>
+      <div class="note">Ao entrar, o cenário padrão já abre no <b>Edital Oficial PC-TO 2026 (Cebraspe)</b> com as datas oficiais de prova (<b>18/04/2027</b> para Delegado · 100 questões; <b>25/04/2027</b> para Oficial Investigador · 80 questões), cruzando as disciplinas do edital com o histórico de incidência da banca. Preencha suas horas reais de segunda a domingo e escolha seu <b>Ritmo de estudo</b>: <b>Base (50% TEORIA · 30% QUESTÕES · 20% REVISÃO)</b> ou <b>Pós-Edital Intensivo (35% TEORIA · 45% QUESTÕES · 20% REVISÃO)</b> — você pode alternar quando quiser sem perder nenhum progresso salvo.</div>
     </div>
 
     <div class="step" data-step="3">
@@ -141,9 +165,9 @@ a{color:var(--accent)}
         <input type="checkbox" data-s="3">
         <span class="step-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M21 12h-3"/></svg></span>
         <span class="step-n">PASSO 3 · TODO DIA</span>
-        <b>Executar “★ Estudar hoje” e abrir o Caderno de Questões</b>
+        <b>Executar “★ Estudar hoje” e acompanhar seu desempenho</b>
       </label>
-      <div class="note">Vá direto ao card <b>★ Estudar hoje</b> no topo do Planejador e marque cada bloco concluído. Nos blocos de <b>QUESTÕES</b>, clique no botão <b>Abrir Caderno de Questões</b>: o caderno abre em texto limpo com tesoura para riscar alternativas (✂), cronômetro sincronizado em duas fases (2/3 para resolver e 1/3 para revisar erros), gabarito/justificativas ao final e opção de refazer apenas o que errou.</div>
+      <div class="note">Vá direto ao card <b>★ Estudar hoje</b> no topo do Planejador, consulte o protocolo sugerido e marque cada bloco concluído. No <b>Checklist</b>, registre sua <b>% de acerto</b> por assunto (abaixo de 60% o sistema reforça automaticamente a carga daquele tema). Os módulos extras de <b>Material Teórico formatado, Caderno de Questões e Mapas Mentais</b> aparecem com o selo <b>🔒 Modo Full</b> (em finalização para o Edital Oficial — clique no selo para entrar na lista de interesse).</div>
     </div>
 
     <div class="step" data-step="4">
@@ -160,10 +184,10 @@ a{color:var(--accent)}
       <label class="step-h">
         <input type="checkbox" data-s="5">
         <span class="step-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polygon points="15 9 13 13 9 15 11 11 15 9"/></svg></span>
-        <span class="step-n">PASSO 5 · PRÉ → PÓS-EDITAL</span>
-        <b>Mudou sua rotina ou saiu o edital? Replaneje em 1 clique</b>
+        <span class="step-n">PASSO 5 · DISCURSIVA &amp; REPLANEJAMENTO</span>
+        <b>Cumprir a DISCURSIVA progressiva e replanejar se a rotina mudar</b>
       </label>
-      <div class="note">Se sua carga horária mudar ou quando sair o edital do PC-TO, ajuste horas/data e clique em <b>Replanejar a partir de hoje</b>. Tudo o que já foi concluído é preservado e um novo marco entra no seu histórico.</div>
+      <div class="note">O cronograma já reserva blocos semanais automáticos de <b>DISCURSIVA</b> calibrados pelo edital oficial: em <b>Delegado</b> (12% → 18% progressivo), alterna <i>Peça prático-profissional (60 linhas)</i> e <i>2 Questões discursivas (15 linhas)</i> até os <b>Simulados Discursivos</b> das 4 semanas finais; em <b>Oficial Investigador</b> (10%), evolui da estrutura à <i>Redação cronometrada (até 15 linhas)</i>. Se sua carga horária mudar, ajuste as horas e clique em <b>Replanejar a partir de hoje</b> — tudo o que já foi concluído é preservado.</div>
     </div>
   </div>
 </section>
@@ -183,20 +207,27 @@ a{color:var(--accent)}
   </div>
 
   <div class="panel">
-    <div class="eyebrow">Infográfico 2 · Como fixar o conteúdo</div>
-    <h2>Ciclo 50/30/20 + Revisões Espaçadas</h2>
-    <div class="note">Cada tema é trabalhado em equilíbrio entre base, treino de banca e memória ativa:</div>
-    <div class="comp" aria-label="50% teoria, 30% questões, 20% revisão">
+    <div class="eyebrow">Infográfico 2 · Ritmos de Estudo e Fixação</div>
+    <h2>Ritmo Base vs Pós-Edital Intensivo + Revisões</h2>
+    <div class="note">Escolha no Planejador o ritmo que melhor combina com sua fase atual (tudo recalcula automaticamente):</div>
+    <div class="note" style="font-size:12px;margin-bottom:-8px"><b>Base</b> (construindo teoria):</div>
+    <div class="comp" aria-label="Base: 50% teoria, 30% questões, 20% revisão">
       <span style="width:50%;background:var(--a)">50% Teoria</span>
       <span style="width:30%;background:var(--accent)">30% Questões</span>
       <span style="width:20%;background:var(--good)">20% Rev.</span>
     </div>
+    <div class="note" style="font-size:12px;margin-bottom:-8px"><b>Pós-Edital Intensivo</b> (foco em questões Cebraspe):</div>
+    <div class="comp" aria-label="Pós-Edital Intensivo: 35% teoria, 45% questões, 20% revisão">
+      <span style="width:35%;background:var(--a)">35% Teoria</span>
+      <span style="width:45%;background:var(--accent)">45% Questões</span>
+      <span style="width:20%;background:var(--good)">20% Rev.</span>
+    </div>
     <div class="rev-line">
-      <div class="rev-node"><span class="rev-dot"></span><span>Dia 0</span><span class="note">Teoria</span></div>
+      <div class="rev-node"><span class="rev-dot"></span><span>Dia 0</span><span class="note">Estudo</span></div>
       <span class="rev-arr">→</span>
-      <div class="rev-node"><span class="rev-dot"></span><span>+1 dia</span><span class="note">Rev. rápida</span></div>
+      <div class="rev-node"><span class="rev-dot"></span><span>+1 / +7</span><span class="note">Fixação</span></div>
       <span class="rev-arr">→</span>
-      <div class="rev-node"><span class="rev-dot"></span><span>+7 dias</span><span class="note">Fixação</span></div>
+      <div class="rev-node"><span class="rev-dot"></span><span>+14 / +21</span><span class="note">Consolidação</span></div>
       <span class="rev-arr">→</span>
       <div class="rev-node"><span class="rev-dot"></span><span>+30 dias</span><span class="note">Longo prazo</span></div>
     </div>
@@ -210,6 +241,8 @@ a{color:var(--accent)}
       <button type="button" class="tag-btn t-teoria" data-exp="teoria" aria-pressed="true">TEORIA</button>
       <button type="button" class="tag-btn t-questoes" data-exp="questoes" aria-pressed="false">QUESTÕES</button>
       <button type="button" class="tag-btn t-revisao" data-exp="revisao" aria-pressed="false">REVISÃO</button>
+      <button type="button" class="tag-btn t-discursiva" data-exp="discursiva" aria-pressed="false">DISCURSIVA</button>
+      <button type="button" class="tag-btn t-simulado" data-exp="simulado" aria-pressed="false">SIMULADO</button>
       <button type="button" class="tag-btn" data-exp="n1" aria-pressed="false">Núcleo 1</button>
       <button type="button" class="tag-btn" data-exp="star" aria-pressed="false">★★★</button>
       <span class="note"><b>Direito Penal · Teoria do Crime</b> · 1,5h</span>
@@ -233,7 +266,7 @@ a{color:var(--accent)}
     </div>
     <div class="menu-card m-amber">
       <div class="menu-title"><span>Calendário</span><span class="menu-badge">Planejador · Aba 3</span></div>
-      <div class="note">Grade semanal com altura proporcional à duração do bloco. A etiqueta à esquerda mostra o tipo (<b>T</b>, <b>Q</b>, <b>R</b>) e o corpo traz a cor e o nome da disciplina. Filtre por <b>Semana</b> ou <b>Tipo</b>.</div>
+      <div class="note">Grade semanal adaptativa: para quem estuda até 4 dias/semana, oculta automaticamente os dias livres (com botão <b>Mostrar 7 dias</b>). A etiqueta à esquerda mostra o tipo (<b>T</b>, <b>Q</b>, <b>R</b>) e o corpo traz a cor e o nome da disciplina. Filtre por <b>Semana</b> ou <b>Tipo</b>.</div>
     </div>
     <div class="menu-card m-violet">
       <div class="menu-title"><span>Cronograma</span><span class="menu-badge">Planejador · Aba 4</span></div>
@@ -248,8 +281,8 @@ a{color:var(--accent)}
       <div class="note">Controle por assunto com caixinhas de fase (<b>T</b>, <b>Q</b>, <b>+1</b>, <b>+7</b>, <b>+14</b>, <b>+21</b>, <b>+30</b>), campo de <b>Acerto %</b>, filtros por disciplina/núcleo/busca e botões <b>Expandir todas / Recolher todas</b>.</div>
     </div>
     <div class="menu-card m-amber">
-      <div class="menu-title"><span>Caderno de Questões &amp; Meu ranking</span><span class="menu-badge">Prática integrada</span></div>
-      <div class="note">Abre questões reais da banca em texto formatado, com cronômetro de 2 fases (resolução + revisão de erros), eliminação de alternativas (✂), justificativas oficiais ao concluir e atualização automática do seu ranking por assunto.</div>
+      <div class="menu-title"><span>🔒 Modo Full (Teoria, Questões e Mapas)</span><span class="menu-badge">Acesso Restrito · Em breve</span></div>
+      <div class="note">Os botões <b>🔒 Teoria · Modo Full</b> e <b>🔒 Questões · Modo Full</b> indicam os módulos extras em finalização para o Edital Oficial PC-TO 2026 (material teórico formatado, caderno de questões comentadas e mapas mentais). Clique para entrar na lista de interesse pelo WhatsApp.</div>
     </div>
     <div class="menu-card m-teal">
       <div class="menu-title"><span>Approval OS (6 abas + Ver tudo)</span><span class="menu-badge">Painel complementar</span></div>
@@ -269,8 +302,16 @@ a{color:var(--accent)}
     <div class="note">Sim! Salve o link nos favoritos ou na tela inicial do celular. Seu progresso fica salvo no aparelho e sincronizado na sua conta na nuvem.</div>
   </details>
   <details class="faq">
-    <summary>Como gero um PDF para imprimir ou guardar?</summary>
-    <div class="note">No Planejador, clique em <b>Exportar cronograma (PDF)</b>. O arquivo já sai organizado por semana, com técnicas recomendadas e lista de assuntos fora do plano por núcleo.</div>
+    <summary>Como exporto o cronograma (PDF, HTML offline ou Google Agenda)?</summary>
+    <div class="note">Clique no menu <b>⬇ Exportar cronograma ▾</b> no Planejador (ou no atalho <b>📄 Exportar PDF</b> acima das abas):<br>• <b>PDF adaptativo:</b> capa executiva com seu nome, cores por tipo de atividade e grade semanal ajustada só aos seus dias ativos.<br>• <b>HTML offline:</b> já leva suas marcações atuais, funciona sem internet e possui botão para exportar o progresso de volta em JSON.<br>• <b>Agenda do celular (.ics):</b> importa seus blocos no Google Agenda / iPhone com <b>lembrete automático 15 min antes</b> (configure sua <i>Hora de início</i> em <b>Ajustes avançados</b>).</div>
+  </details>
+  <details class="faq">
+    <summary>Por que alguns assuntos aparecem na Cauda (fora do plano)?</summary>
+    <div class="note">Porque no histórico da Cebraspe os <b>Núcleos 1, 2 e 3 somam 80% das questões</b> (N1: 50% · N2: 17% · N3: 13%), enquanto a <b>Cauda (20%)</b> fica diluída em dezenas de tópicos raros. Para caber nas suas horas até a prova e maximizar sua pontuação no funil da discursiva (Top 345 Delegado · Top 1.615 OI), o motor prioriza N1–N3 e deixa a Cauda no final do Checklist para revisão rápida na folga semanal.</div>
+  </details>
+  <details class="faq">
+    <summary>Como sincronizar celular e computador e fazer backup?</summary>
+    <div class="note">Suas alterações salvam automaticamente no navegador, mas clique em <b>💾 Salvar na nuvem</b> sempre que mudar rotina, ritmo ou concluir blocos importantes para manter celular e computador sincronizados. Em <b>Ajustes avançados</b> você também pode baixar ou importar um backup completo em <b>.json</b>.</div>
   </details>
   <details class="faq">
     <summary>Por que aparece “estimativa probabilística, nunca garantia”?</summary>
@@ -299,7 +340,7 @@ a{color:var(--accent)}
 </footer>
 </div>
 
-<script id="dados" type="application/json">{"whatsapp":"5563992417541","gerado_em":"16/12/2026"}</script>
+<script id="dados" type="application/json">{"whatsapp":"5563992417541","gerado_em":"18/12/2026"}</script>
 <script>
 const D = JSON.parse(document.getElementById('dados').textContent);
 document.getElementById('gerado').textContent = D.gerado_em;
@@ -338,9 +379,11 @@ document.getElementById('gerado').textContent = D.gerado_em;
 (function(){
   const EXP = {
     teoria: '<b>TEORIA:</b> Primeiro contato ou consolidação do assunto (leitura objetiva, lei seca e resumo curto antes de partir para as questões).',
-    questoes: '<b>QUESTÕES:</b> Bateria focada de questões da banca no Caderno integrado, com cronômetro de 2 fases e registro automático de acertos.',
+    questoes: '<b>QUESTÕES:</b> Bateria focada de questões da banca Cebraspe para treinar estilo de cobrança e registrar sua % de acerto no Checklist.',
     revisao: '<b>REVISÃO:</b> Revisão espaçada (+1, +7, +14, +21 e +30 dias após a teoria) usando recuperação ativa para fixar o conteúdo até a prova.',
-    n1: '<b>Núcleo 1:</b> Grupo prioritário da Regra de Pareto — assuntos que concentram os primeiros 50% do peso histórico da banca.',
+    discursiva: '<b>DISCURSIVA:</b> Treino semanal progressivo calibrado pelo edital — em Delegado (12% → 18%) alterna Peça prático-profissional (60L) e 2 Questões (15L); em OI (10%) evolui da estrutura à Redação cronometrada (até 15 linhas).',
+    simulado: '<b>SIMULADO:</b> Nas 4 semanas finais, prova completa cronometrada em condições reais (objetiva + discursiva) para treinar gestão de tempo e resistência.',
+    n1: '<b>Núcleo 1 (50%):</b> Grupo prioritário da Regra de Pareto — assuntos que concentram metade das questões históricas da banca e entram primeiro no seu plano.',
     star: '<b>★★★ Prioridade máxima:</b> Tema com altíssima recorrência em provas recentes da banca para o seu cargo.'
   };
   const btns = [...document.querySelectorAll('.tag-btn[data-exp]')];
