@@ -154,44 +154,66 @@ footer{font-size:12px;color:var(--muted);display:grid;gap:6px}
 .cad-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:6px;border-top:1px dashed var(--line);font-size:12px}
 .cad-filtros{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .cad-grp{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
-.cad-nav{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding-top:6px;border-top:1px dashed var(--line)}
-.cad-dot{min-width:28px;height:28px;padding:0 6px;border-radius:7px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:11.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.cad-nav{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:6px 0 4px;border-top:1px dashed var(--line);scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.cad-dot{min-width:34px;height:34px;flex:0 0 auto;padding:0 7px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 .cad-dot.cur{background:var(--a);color:#fff;border-color:var(--a)}
-.cad-dot.ok{background:color-mix(in srgb,#16a34a 16%,transparent);border-color:#16a34a;color:#15803d}
-.cad-dot.err{background:color-mix(in srgb,#dc2626 14%,transparent);border-color:#dc2626;color:#b91c1c}
-.cad-dot.ans{background:color-mix(in srgb,var(--accent) 16%,transparent);border-color:var(--accent);color:var(--accent)}
+.cad-dot.ok{background:color-mix(in srgb,var(--good) 18%,var(--panel));border-color:var(--good);color:var(--good)}
+.cad-dot.err{background:color-mix(in srgb,var(--warn) 18%,var(--panel));border-color:var(--warn);color:var(--warn)}
+.cad-dot.ans{background:color-mix(in srgb,var(--accent) 18%,var(--panel));border-color:var(--accent);color:var(--accent)}
 .cad-dot.cur.ok,.cad-dot.cur.err{box-shadow:0 0 0 2px var(--a)}
-.cad-tr-acoes{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:4px}
-.cad-com{margin-top:4px;padding:14px 16px;border-radius:11px;border:1px solid var(--line);border-left:4px solid var(--accent);background:var(--chip);display:grid;gap:8px;font-size:14px;line-height:1.68;color:var(--ink);text-align:justify;hyphens:auto}
-.cad-com p{margin:0;text-align:justify;hyphens:auto}
+.cad-tr-acoes{position:sticky;bottom:0;z-index:5;background:var(--panel);border-top:1px solid var(--line);margin:8px -14px -12px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.cad-tr-acoes button{min-height:42px}
+.cad-enun{max-width:68ch;font-size:var(--cad-fs,15.5px);line-height:1.7;text-align:left;hyphens:none}
+.cad-cmd{padding:10px 14px;border-left:3px solid var(--a);background:color-mix(in srgb,var(--chip) 65%,var(--panel));border-radius:0 8px 8px 0;font-size:.95em;color:var(--muted)}
+.cad-opt{text-align:left;hyphens:none;font-size:var(--cad-fs,15px);line-height:1.55;min-height:44px}
+.cad-ce-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cad-ce-btn{min-height:52px;font-size:15px;font-weight:700}
+.cad-bsrc.pol{background:color-mix(in srgb,var(--a) 16%,var(--panel));color:var(--a)}
+.cad-bsrc.rec{background:color-mix(in srgb,#dc2626 15%,var(--panel));color:var(--warn)}
+.cad-ce-btn.ok,.cad-opt.ok{border-color:var(--good);color:var(--good);background:color-mix(in srgb,var(--good) 12%,var(--panel))}
+.cad-ce-btn.err,.cad-opt.err{border-color:var(--warn);color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,var(--panel))}
+.cad-com{margin-top:4px;padding:14px 16px;border-radius:11px;border:1px solid var(--line);border-left:4px solid var(--accent);background:var(--chip);display:grid;gap:9px;font-size:var(--cad-fs,14.5px);line-height:1.68;color:var(--ink);text-align:left;hyphens:none;max-width:68ch}
+.cad-com p{margin:0;text-align:left;hyphens:none}
+.cad-rep{font-size:11.5px;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 9px;display:inline-flex;align-items:center;gap:4px}
+.cad-rep:hover{border-color:var(--warn);color:var(--warn)}
 .cad-letra{flex:0 0 26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;background:var(--chip);border:1px solid var(--line)}
 .cad-opt.prim .cad-letra{background:var(--a);color:#fff;border-color:var(--a)}
-.cad-opt.ok .cad-letra{background:#16a34a;color:#fff;border-color:#16a34a}
-.cad-opt.err .cad-letra{background:#dc2626;color:#fff;border-color:#dc2626}
-@media (max-width:560px){.cad-ce-grid{grid-template-columns:1fr}.cad-q{padding:16px 14px}}
-.teo-body{font-size:16px;line-height:1.78;color:var(--teo-ink,var(--ink));max-width:70ch;width:100%;margin:0 auto;display:grid;gap:14px}
+.cad-opt.ok .cad-letra{background:var(--good);color:#fff;border-color:var(--good)}
+.cad-opt.err .cad-letra{background:var(--warn);color:#fff;border-color:var(--warn)}
+.cad-filtros-det>summary{display:none;cursor:pointer;font-size:12.5px;font-weight:600;color:var(--a);padding:4px 0}
+@media (max-width:640px){
+  .cad-ce-grid{grid-template-columns:1fr 1fr}
+  .cad-q{padding:14px 12px}
+  .cad-filtros-det>summary{display:block}
+  .cad-filtros-det:not([open]) .cad-filtros{display:none}
+}
+.teo-body{font-size:16px;line-height:1.72;color:var(--teo-ink,var(--ink));max-width:65ch;width:100%;margin:0 auto;display:grid;gap:14px}
 .teo-body h2,.teo-body h3{font-size:17.5px;font-weight:700;color:var(--teo-hd,var(--a));margin:20px 0 4px;padding:0 0 6px;border-bottom:2px solid var(--teo-line,var(--line));text-align:left;line-height:1.35;scroll-margin-top:16px}
-.teo-body h3.teo-sub{font-size:15.5px;border-bottom:0;border-left:3px solid var(--accent);padding:4px 10px;background:color-mix(in srgb,var(--chip) 45%,transparent);border-radius:0 6px 6px 0;margin-top:14px}
+.teo-body h3.teo-sub{font-size:15.5px;border-bottom:0;border-left:3px solid var(--accent);padding:4px 10px;background:color-mix(in srgb,var(--teo-surf2,var(--chip)) 65%,transparent);border-radius:0 6px 6px 0;margin-top:14px}
 .teo-body p,.teo-body li{margin:0;text-align:justify;hyphens:auto}
+@media (max-width:760px){.teo-body p,.teo-body li,.teo-lei,.teo-destaque,.teo-jur,.teo-aposta{text-align:left !important;hyphens:none !important}}
 .teo-body ul,.teo-body ol{margin:0;padding-left:22px;display:grid;gap:7px}
 .teo-body strong{color:var(--teo-ink,var(--ink));font-weight:700}
-.teo-lei,.teo-destaque,.teo-jur{padding:14px 18px;border-radius:11px;border:1px solid var(--teo-line,var(--line));border-left-width:4px;font-size:.96em;line-height:1.7;text-align:justify;hyphens:auto;display:grid;gap:6px}
-.teo-lei{border-left-color:#1d4ed8;background:color-mix(in srgb,#1d4ed8 7%,var(--teo-surf,var(--panel)));font-family:"Georgia","Cambria",serif}
-.teo-lei::before{content:"⚖️ LEI SECA";font-family:var(--f-sans,system-ui,sans-serif);font-size:10.5px;font-weight:800;letter-spacing:.08em;color:#1d4ed8}
-.teo-destaque{border-left-color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--teo-surf,var(--panel)))}
-.teo-destaque::before{content:"💡 ATENÇÃO PARA PROVA";font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--accent)}
-.teo-jur{border-left-color:#6d28d9;background:color-mix(in srgb,#6d28d9 7%,var(--teo-surf,var(--panel)))}
-.teo-jur::before{content:"🏛️ JURISPRUDÊNCIA · STF / STJ";font-size:10.5px;font-weight:800;letter-spacing:.08em;color:#6d28d9}
-.teo-tabela{width:100%;border-collapse:collapse;font-size:13.5px;display:block;overflow-x:auto;border-radius:8px}
-.teo-tabela th,.teo-tabela td{border:1px solid var(--teo-line,var(--line));padding:9px 11px;text-align:left;vertical-align:top}
-.teo-tabela th{background:color-mix(in srgb,var(--chip) 75%,var(--teo-surf,var(--panel)));font-weight:700}
-.teo-tabela tr:nth-child(even) td{background:color-mix(in srgb,var(--chip) 28%,transparent)}
+.teo-lei,.teo-destaque,.teo-jur,.teo-aposta{padding:14px 18px;border-radius:11px;border:1px solid var(--teo-line,var(--line));border-left-width:4px;font-size:.96em;line-height:1.7;display:grid;gap:6px}
+.teo-lei{border-left-color:var(--teo-lei-c,#1E40AF);background:color-mix(in srgb,var(--teo-lei-c,#1E40AF) 10%,var(--teo-surf,var(--panel)));font-family:"Georgia","Cambria",serif}
+.teo-lei::before{content:"⚖️ LEI SECA";font-family:var(--f-sans,system-ui,sans-serif);font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--teo-lei-c,#1E40AF)}
+.teo-destaque{border-left-color:var(--teo-dest-c,#B45309);background:color-mix(in srgb,var(--teo-dest-c,#B45309) 11%,var(--teo-surf,var(--panel)))}
+.teo-destaque::before{content:"💡 ATENÇÃO PARA PROVA";font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--teo-dest-c,#B45309)}
+.teo-jur{border-left-color:var(--teo-jur-c,#6D28D9);background:color-mix(in srgb,var(--teo-jur-c,#6D28D9) 10%,var(--teo-surf,var(--panel)))}
+.teo-jur::before{content:"🏛️ JURISPRUDÊNCIA · STF / STJ";font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--teo-jur-c,#6D28D9)}
+.teo-aposta{border-left-color:var(--teo-jur-c,#6D28D9);background:color-mix(in srgb,var(--teo-dest-c,#B45309) 10%,var(--teo-surf,var(--panel)))}
+.teo-aposta::before{content:"🎯 APOSTA PARA PROVA · CEBRASPE";font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--teo-jur-c,#6D28D9)}
+.teo-tab-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:8px;border:1px solid var(--teo-line,var(--line))}
+.teo-tabela{width:100%;border-collapse:collapse;font-size:13.5px}
+.teo-tabela th,.teo-tabela td{border:1px solid var(--teo-line,var(--line));padding:8px 10px;text-align:left;vertical-align:top;color:var(--teo-ink,var(--ink))}
+.teo-tabela th{background:var(--teo-surf2,var(--chip));font-weight:700}
+.teo-tabela tr:nth-child(even) td{background:color-mix(in srgb,var(--teo-surf2,var(--chip)) 45%,transparent)}
 mark.teo-hl-y{background:rgba(250,204,21,.44);color:inherit;padding:1px 3px;border-radius:3px;cursor:pointer}
 mark.teo-hl-g{background:rgba(45,212,191,.34);color:inherit;padding:1px 3px;border-radius:3px;cursor:pointer}
 mark.teo-hl-p{background:rgba(244,114,182,.34);color:inherit;padding:1px 3px;border-radius:3px;cursor:pointer}
 .teo-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .teo-tools-r{margin-left:auto;display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center}
-.teo-prog{height:3px;width:100%;background:var(--line);flex-shrink:0}
+.teo-prog{height:3px;width:100%;background:var(--teo-line,var(--line));flex-shrink:0}
 .teo-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--accent));transition:width .12s linear}
 .teo-layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;align-items:start}
 .teo-layout.no-toc{grid-template-columns:minmax(0,1fr)}
@@ -199,25 +221,27 @@ mark.teo-hl-p{background:rgba(244,114,182,.34);color:inherit;padding:1px 3px;bor
 .teo-toc summary{font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--teo-muted,var(--muted));cursor:pointer;list-style:none}
 .teo-toc-list{display:grid;gap:3px;margin-top:6px}
 .teo-toc-a{display:block;text-align:left;border:0;background:transparent;color:var(--teo-muted,var(--muted));font-size:12.5px;line-height:1.35;padding:5px 8px;border-radius:7px;cursor:pointer;width:100%}
+.teo-toc-a.sub{padding-left:18px;font-size:12px}
 .teo-toc-a:hover,.teo-toc-a.on{background:var(--teo-surf,var(--panel));color:var(--teo-ink,var(--ink));font-weight:600}
 .teo-toc-a.on{border-left:3px solid var(--accent);padding-left:7px}
 .teo-toc-meta{border-top:1px solid var(--teo-line,var(--line));padding-top:8px;margin-top:6px;font-size:11.5px;color:var(--teo-muted,var(--muted));display:grid;gap:3px}
-.teo-box[data-rt="sepia"]{--teo-surf:#faf5eb;--teo-surf2:#f2ead8;--teo-ink:#2c241b;--teo-muted:#6b5b49;--teo-line:#dfd4be;--teo-hd:#3e2f1e;background:#faf5eb;color:#2c241b}
-.teo-box[data-rt="sepia"] .mod-hd{background:#f5efe2;border-bottom-color:#dfd4be}
-.teo-box[data-rt="dark"]{--teo-surf:#111827;--teo-surf2:#1e293b;--teo-ink:#f1f5f9;--teo-muted:#94a3b8;--teo-line:#273449;--teo-hd:#38bdf8;background:#111827;color:#f1f5f9}
-.teo-box[data-rt="dark"] .mod-hd{background:#0f172a;border-bottom-color:#273449}
-.teo-box[data-rt="light"]{--teo-surf:#ffffff;--teo-surf2:#f8fafc;--teo-ink:#0f172a;--teo-muted:#475569;--teo-line:#e2e8f0;--teo-hd:#0f2744;background:#ffffff;color:#0f172a}
+.teo-box[data-rt="sepia"]{--panel:#f9f4e8;--chip:#f1e9d6;--ink:#2b231a;--muted:#6b5b49;--line:#ddd2bc;--teo-surf:#f9f4e8;--teo-surf2:#f1e9d6;--teo-ink:#2b231a;--teo-muted:#6b5b49;--teo-line:#ddd2bc;--teo-hd:#3e2f1e;--teo-lei-c:#1E3A5F;--teo-jur-c:#5B21B6;--teo-dest-c:#9A3412;background:#f9f4e8;color:#2b231a}
+.teo-box[data-rt="sepia"] .mod-hd{background:#f5efe2;border-bottom-color:#ddd2bc}
+.teo-box[data-rt="dark"]{--panel:#0f172a;--chip:#162033;--ink:#e2e8f0;--muted:#94a3b8;--line:#273449;--teo-surf:#0f172a;--teo-surf2:#162033;--teo-ink:#e2e8f0;--teo-muted:#94a3b8;--teo-line:#273449;--teo-hd:#7dd3fc;--teo-lei-c:#93c5fd;--teo-jur-c:#c4b5fd;--teo-dest-c:#fbbf24;background:#0f172a;color:#e2e8f0}
+.teo-box[data-rt="dark"] .mod-hd{background:#0b1220;border-bottom-color:#273449}
+.teo-box[data-rt="light"]{--panel:#ffffff;--chip:#f8fafc;--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--teo-surf:#ffffff;--teo-surf2:#f8fafc;--teo-ink:#0f172a;--teo-muted:#475569;--teo-line:#e2e8f0;--teo-hd:#0f2744;--teo-lei-c:#1E40AF;--teo-jur-c:#6D28D9;--teo-dest-c:#B45309;background:#ffffff;color:#0f172a}
 .teo-box[data-rt="light"] .mod-hd{background:#ffffff;border-bottom-color:#e2e8f0}
 @media (max-width:860px){
   .teo-layout{grid-template-columns:1fr;gap:12px}
   .teo-toc{position:static;max-height:none}
 }
 .mod-box{max-width:900px;width:100%;max-height:94vh;display:flex;flex-direction:column;overflow:hidden;padding:0;gap:0}
-.mod-hd{padding:16px 20px 10px;border-bottom:1px solid var(--line);background:var(--panel);flex-shrink:0;display:grid;gap:8px}
+.mod-hd{padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--panel);flex-shrink:0;display:grid;gap:8px}
 .mod-bd{padding:16px 20px;overflow:auto;flex:1;display:grid;gap:14px;align-content:start}
 @media (max-width:640px){
-  .mod-wrap{padding:6px !important}
-  .mod-hd{padding:12px 12px 8px}
+  .mod-wrap{padding:0 !important}
+  .mod-box{max-width:100% !important;height:100dvh;max-height:100dvh;border-radius:0;border:0}
+  .mod-hd{padding:10px 12px 8px;gap:6px}
   .mod-bd{padding:12px}
   .cad-q{padding:12px}
   .teo-tools-r{margin-left:0;width:100%}
@@ -467,9 +491,16 @@ __VISUAL_CSS__
     <div class="mod-hd">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
         <div><span class="eyebrow">Caderno compilado do assunto</span><h3 id="cad-tit" style="margin:2px 0 0;font-size:17px"></h3></div>
-        <button type="button" class="f" id="cad-fechar">✕ Fechar</button>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+          <button type="button" class="f" id="cad-ver-teo" style="padding:4px 10px;font-size:12px" title="Abrir teoria deste assunto">📖 Teoria</button>
+          <button type="button" class="f" id="cad-f-menos" title="Diminuir fonte" style="padding:4px 8px;font-size:11.5px">A-</button>
+          <button type="button" class="f" id="cad-f-mais" title="Aumentar fonte" style="padding:4px 8px;font-size:11.5px">A+</button>
+          <button type="button" class="f" id="cad-fechar">✕ Fechar</button>
+        </div>
       </div>
-      <div class="cad-filtros" id="cad-filtros">
+      <details class="cad-filtros-det" open>
+        <summary>⚙ Filtros e modo de estudo ▾</summary>
+        <div class="cad-filtros" id="cad-filtros">
         <div class="cad-grp">
           <button type="button" class="f prim cad-modo-btn" data-cm="treino" style="padding:3px 10px;font-size:12px">Modo Treino (1 por vez)</button>
           <button type="button" class="f cad-modo-btn" data-cm="simulado" style="padding:3px 10px;font-size:12px">Modo Simulado</button>
@@ -486,6 +517,7 @@ __VISUAL_CSS__
           <button type="button" class="f cad-fmt-btn" data-cf="mc" style="padding:3px 9px;font-size:11.5px">Múltipla Escolha</button>
         </div>
       </div>
+      </details>
       <div class="note" style="font-size:11.5px">Provas Policiais = provas anteriores da Polícia Civil · Extras = questões de outros concursos sobre o mesmo tema.</div>
       <div class="cad-bar">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
@@ -554,7 +586,10 @@ __VISUAL_CSS__
       </div>
       <div style="border-top:1px solid var(--teo-line,var(--line));padding-top:12px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap">
         <span class="note" id="teo-rodape-info"></span>
-        <button type="button" class="f prim" id="teo-concluir">✔ Marcar teoria como concluída</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="f" id="teo-ir-questoes">📝 Praticar Questões</button>
+          <button type="button" class="f prim" id="teo-concluir">✔ Marcar teoria como concluída</button>
+        </div>
       </div>
     </div>
   </div>
@@ -591,6 +626,14 @@ __VISUAL_CSS__
     <div class="note" style="line-height:1.6">
       Em breve o acesso completo será liberado mediante adesão. Enquanto isso, todo o <b>Planejador Pós-Edital</b>, <b>Calendário</b>, <b>Checklist</b>, <b>Ritmo Base/Intensivo</b>, <b>Discursiva progressiva</b> e <b>Approval OS</b> seguem 100% liberados para você.
     </div>
+    <div style="padding:12px;border-radius:10px;background:var(--chip);border:1px solid var(--line);display:grid;gap:8px">
+      <div style="font-size:12.5px;font-weight:700;color:var(--ink)">🎟️ Tem um código de acesso da turma?</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <input type="text" id="mf-cod-inp" placeholder="Ex.: PCTO2026" style="flex:1;min-width:150px;text-transform:uppercase">
+        <button type="button" class="f prim" id="mf-cod-btn">Ativar código</button>
+      </div>
+      <div id="mf-cod-msg" class="note" style="font-size:12px"></div>
+    </div>
     <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:4px">
       <a id="mf-wpp" class="f prim" target="_blank" rel="noopener" style="text-decoration:none;background:#16a34a;border-color:#16a34a;color:#fff" hidden>📲 Entrar na lista de interesse (WhatsApp)</a>
       <button type="button" class="f" id="mf-ok">Entendi</button>
@@ -608,13 +651,18 @@ __VISUAL_JS__
 <script>
 const D = JSON.parse(document.getElementById('dados').textContent), PR = D.params;
 let MODO_FULL = !!(D.cloud && D.cloud.modo_full);
+let MODO_QUESTOES = MODO_FULL;
 try {
   const _s0 = JSON.parse(localStorage.getItem('pcto_cloud_session_v1') || 'null');
-  if (_s0 && _s0.perfil && (_s0.perfil.plano === 'full' || _s0.perfil.papel === 'mestre')) MODO_FULL = true;
+  if (_s0 && _s0.perfil) {
+    if (_s0.perfil.plano === 'full' || _s0.perfil.papel === 'mestre') { MODO_FULL = true; MODO_QUESTOES = true; }
+    else if (_s0.perfil.plano === 'questoes') { MODO_QUESTOES = true; }
+  }
 } catch(_) {}
 function abrirModoFull(tipo, key){
   const m = document.getElementById('modo-full-modal'); if (!m) return;
-  const tit = document.getElementById('mf-tit'), ass = document.getElementById('mf-assunto'), wpp = document.getElementById('mf-wpp');
+  const tit = document.getElementById('mf-tit'), ass = document.getElementById('mf-assunto'), wpp = document.getElementById('mf-wpp'), cmsg = document.getElementById('mf-cod-msg');
+  if (cmsg) cmsg.textContent = '';
   if (tit) tit.textContent = tipo === 'teoria' ? '📖 Material Teórico · Modo Full' : '📝 Caderno de Questões · Modo Full';
   if (ass) {
     const cg = D.cargos && D.cargos[E.cargo], [d, s] = String(key || '').split('|');
@@ -639,6 +687,32 @@ function abrirModoFull(tipo, key){
   if (f2) f2.addEventListener('click', fechar);
   m.addEventListener('click', e => { if (e.target === m) fechar(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !m.hidden) fechar(); });
+  const cBtn = document.getElementById('mf-cod-btn'), cInp = document.getElementById('mf-cod-inp'), cMsg = document.getElementById('mf-cod-msg');
+  if (cBtn && cInp) {
+    cBtn.addEventListener('click', async () => {
+      const cod = cInp.value.trim().toUpperCase();
+      if (!cod) { if (cMsg) cMsg.textContent = 'Digite um código de acesso.'; return; }
+      if (!window.CLOUD_SYNC || !window.CLOUD_SYNC.fetch) { if (cMsg) cMsg.textContent = 'Faça login primeiro para ativar o código.'; return; }
+      cBtn.disabled = true;
+      if (cMsg) cMsg.textContent = 'Validando código...';
+      try {
+        const r = await window.CLOUD_SYNC.fetch('/rest/v1/rpc/resgatar_codigo', {method: 'POST', body: JSON.stringify({p_codigo: cod})});
+        const pl = (r && r.plano) || 'questoes';
+        if (pl === 'full') { MODO_FULL = true; MODO_QUESTOES = true; }
+        else if (pl === 'questoes') { MODO_QUESTOES = true; }
+        try {
+          const s = JSON.parse(localStorage.getItem('pcto_cloud_session_v1') || 'null');
+          if (s) { s.perfil = Object.assign({}, s.perfil || {}, {plano: pl}); localStorage.setItem('pcto_cloud_session_v1', JSON.stringify(s)); }
+        } catch(_) {}
+        if (cMsg) cMsg.innerHTML = '<b style="color:var(--good)">✔ ' + esc((r && r.mensagem) || 'Código ativado!') + '</b>';
+        cInp.value = '';
+        render();
+        setTimeout(fechar, 1100);
+      } catch(e) {
+        if (cMsg) cMsg.innerHTML = '<span style="color:var(--warn)">✕ ' + esc(e.message || 'Código inválido.') + '</span>';
+      } finally { cBtn.disabled = false; }
+    });
+  }
 })();
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const Q4 = h => Math.round(h * 4), H = q => q / 4;
@@ -697,7 +771,7 @@ function padrao(cargo){
   const cen0 = (PR.banca_padrao === 'Cebraspe' && c.cen[cenCeb]) ? cenCeb : c.padrao;
   const dtOf = PR.data_prova_oficial && PR.data_prova_oficial[cargo];
   return {cargo, cen: cen0, banca: PR.banca_padrao, ritmo: 'base', faixa: '', nuc: '', disc: '', inicio: hoje(), prova: dtOf || addD(hoje(), PR.data_prova_padrao_dias),
-          prova_hipotese: !dtOf, horas: PR.horas_por_dia_padrao.slice(), hora: PR.hora_inicio_padrao, estados: {}, acertos: {}, feitos: {}, grifos: {}};
+          prova_hipotese: !dtOf, horas: PR.horas_por_dia_padrao.slice(), hora: PR.hora_inicio_padrao, estados: {}, acertos: {}, feitos: {}, grifos: {}, erros_global: {}};
 }
 let E = padrao(Object.keys(D.cargos)[0]);
 function migrarEstadoEdital(est, cargo){
@@ -1394,7 +1468,7 @@ function renderCrono(P){
               + metodo
               + (ms.length ? '<div class="note">Material: '+ms.map(m => '<a href="../'+esc(m)+'" target="_blank" rel="noopener">'+esc(m.split('/').pop())+'</a>').join(' · ')+'</div>' : '')
               + (b.key && (b.tipo === 'teoria' || b.tipo === 'revisao') ? '<div style="margin-top:4px"><button type="button" class="f btn-teoria" data-key="'+esc(b.key)+'" data-bid="'+esc(b.id)+'" style="padding:3px 10px;font-size:12px">'+(MODO_FULL ? '📖 Ler Teoria' : '🔒 Teoria · Modo Full')+'</button></div>' : '')
-              + (b.key && b.tipo !== 'teoria' && ((t && t.rec.length) || (D.cloud && D.cloud.url)) ? '<div style="margin-top:4px"><button type="button" class="f'+(MODO_FULL ? ' prim' : '')+' btn-caderno" data-key="'+esc(b.key)+'" data-min="'+((b.q||0)*15)+'" style="padding:3px 10px;font-size:12px">'+(MODO_FULL ? '📝 Abrir caderno de questões'+(t && t.rec.length ? ' ('+t.rec.length+')' : ' (extras)') : '🔒 Questões · Modo Full')+'</button></div>' + (MODO_FULL && t && t.rec.length ? '<details class="tr"><summary>ver lista individual: '+t.rec.length+' questões da base</summary><ol>'+t.rec.map(i => linkQ(cg, i)).join('')+'</ol></details>' : '') : '')
+              + (b.key && b.tipo !== 'teoria' && ((t && t.rec.length) || (D.cloud && D.cloud.url)) ? '<div style="margin-top:4px"><button type="button" class="f'+(MODO_QUESTOES ? ' prim' : '')+' btn-caderno" data-key="'+esc(b.key)+'" data-min="'+((b.q||0)*15)+'" style="padding:3px 10px;font-size:12px">'+(MODO_QUESTOES ? '📝 Abrir caderno de questões'+(t && t.rec.length ? ' ('+t.rec.length+')' : ' (extras)') : '🔒 Questões · Modo Full')+'</button></div>' + (MODO_QUESTOES && t && t.rec.length ? '<details class="tr"><summary>ver lista individual: '+t.rec.length+' questões da base</summary><ol>'+t.rec.map(i => linkQ(cg, i)).join('')+'</ol></details>' : '') : '')
               + '</div><span class="num note">'+fh(b.q)+'</span></div>'; }).join('') || '<span class="note">livre</span>')
         + '</div></div>').join('') + '</details>'; }).join('');
   el.querySelectorAll('input[type=checkbox]').forEach(x => x.addEventListener('change', e => { if (e.target.checked) E.feitos[e.target.dataset.id] = 1; else delete E.feitos[e.target.dataset.id]; salvar(); e.target.closest('.bl').classList.toggle('feito', e.target.checked); renderResumo(ULT); renderHoje(ULT); if (window.CLOUD_SYNC && window.CLOUD_SYNC.agendar) window.CLOUD_SYNC.agendar(ULT); }));
@@ -1411,8 +1485,14 @@ function renderRankingAluno(){
     if (v !== '' && v != null && !isNaN(Number(v))) L.push({k, cod: a[0], disc: cg.nomes[a[0]] || a[0], sub: a[1], pct: Number(v), rec: (a[6] || []).length});
   });
   L.sort((a, b) => a.pct - b.pct);
+  const nErrosGlob = Object.keys(E.erros_global || {}).length;
+  const boxErrHtml = nErrosGlob > 0
+    ? '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;margin-bottom:10px;border-radius:10px;border:1px solid color-mix(in srgb,var(--warn) 38%,var(--line));background:color-mix(in srgb,var(--warn) 8%,var(--panel))">'
+      + '<div><b>🎯 Caderno de Erros Global</b><div class="note" style="margin:2px 0 0">' + nErrosGlob + ' questão' + (nErrosGlob > 1 ? 'ões' : '') + ' errada' + (nErrosGlob > 1 ? 's' : '') + ' acumulada' + (nErrosGlob > 1 ? 's' : '') + '. Ao acertar novamente, ela sai automaticamente da lista.</div></div>'
+      + '<button type="button" class="f prim btn-erros-global" style="padding:7px 14px;font-size:12.5px">' + (MODO_QUESTOES ? '🎯 Revisar meus erros (' + nErrosGlob + ')' : '🔒 Revisar erros · Modo Full') + '</button></div>'
+    : '';
   if (!L.length) {
-    if (resEl) resEl.innerHTML = '';
+    if (resEl) resEl.innerHTML = boxErrHtml;
     tb.innerHTML = '<tbody><tr><td class="note">Nenhum assunto avaliado ainda. Abra um bloco de QUESTÕES em Estudar hoje ou no Calendário para iniciar seu diagnóstico.</td></tr></tbody>';
     return;
   }
@@ -1425,7 +1505,7 @@ function renderRankingAluno(){
       porDisc[x.cod].n += 1;
     });
     const discsOrd = Object.values(porDisc).map(d => ({disc: d.disc, med: Math.round(d.soma / d.n), n: d.n})).sort((a, b) => a.med - b.med);
-    resEl.innerHTML = '<div style="font-size:13px;font-weight:600;margin-bottom:2px">Resumo visual por disciplina</div>'
+    resEl.innerHTML = boxErrHtml + '<div style="font-size:13px;font-weight:600;margin-bottom:2px">Resumo visual por disciplina</div>'
       + discsOrd.map(d => {
         const cor = d.med < lim ? 'var(--warn)' : (d.med < 85 ? 'var(--accent)' : 'var(--good)');
         return '<div style="display:grid;grid-template-columns:minmax(130px,220px) 1fr 78px;gap:10px;align-items:center;font-size:12.5px">'
@@ -1437,7 +1517,7 @@ function renderRankingAluno(){
   tb.innerHTML = '<thead><tr><th>#</th><th>Assunto</th><th>Disciplina</th><th class="n">Acerto %</th><th>Situação</th><th>Ação</th></tr></thead><tbody>'
     + L.map((x, i) => {
       const sit = x.pct < lim ? '<span class="pill t-questoes">Reforço automático ativo</span>' : (x.pct < 85 ? '<span class="pill t-revisao">Em consolidação</span>' : '<span class="pill t-teoria">Dominado</span>');
-      const acao = (x.rec || (D.cloud && D.cloud.url)) ? '<button type="button" class="f btn-caderno" data-key="'+esc(x.k)+'" style="padding:4px 10px;font-size:11.5px">'+(MODO_FULL ? (x.rec ? 'Caderno ('+x.rec+')' : 'Caderno (extras)') : '🔒 Modo Full')+'</button>' : '–';
+      const acao = (x.rec || (D.cloud && D.cloud.url)) ? '<button type="button" class="f btn-caderno" data-key="'+esc(x.k)+'" style="padding:4px 10px;font-size:11.5px">'+(MODO_QUESTOES ? (x.rec ? 'Caderno ('+x.rec+')' : 'Caderno (extras)') : '🔒 Modo Full')+'</button>' : '–';
       return '<tr><td class="num">'+(i+1)+'</td><td><b>'+esc(x.sub)+'</b></td><td class="note">'+esc(x.disc)+'</td><td class="n"><b>'+x.pct+'%</b></td><td>'+sit+'</td><td>'+acao+'</td></tr>';
     }).join('') + '</tbody>';
 }
@@ -1509,7 +1589,7 @@ const HK_VIS = {
     const tf = ULT && ULT.tarefas ? ULT.tarefas.find(x => x.key === k) : null;
     const hasQ = !!((tf && tf.rec && tf.rec.length) || (D.cloud && D.cloud.url));
     return ' <button type="button" class="f btn-teoria" data-key="'+esc(k)+'" style="padding:1px 7px;font-size:11px;margin-left:4px" title="'+(MODO_FULL ? 'Ler Teoria' : 'Modo Full (Acesso Restrito)')+'">'+(MODO_FULL ? '📖 Teoria' : '🔒 Teoria · Full')+'</button>'
-      + (hasQ ? ' <button type="button" class="f btn-caderno" data-key="'+esc(k)+'" style="padding:1px 7px;font-size:11px;margin-left:3px" title="'+(MODO_FULL ? 'Abrir Questões' : 'Modo Full (Acesso Restrito)')+'">'+(MODO_FULL ? '📝 Questões' : '🔒 Questões · Full')+'</button>' : '');
+      + (hasQ ? ' <button type="button" class="f btn-caderno" data-key="'+esc(k)+'" style="padding:1px 7px;font-size:11px;margin-left:3px" title="'+(MODO_QUESTOES ? 'Abrir Questões' : 'Modo Full (Acesso Restrito)')+'">'+(MODO_QUESTOES ? '📝 Questões' : '🔒 Questões · Full')+'</button>' : '');
   },
   treinarHtml: b => {
     if (!b.k || !ULT) return '';
@@ -1521,8 +1601,8 @@ const HK_VIS = {
     const hasRec = !!(t && t.rec && t.rec.length);
     if (!hasRec && !(D.cloud && D.cloud.url)) return '';
     const cg = D.cargos[E.cargo];
-    return '<div style="margin-top:6px"><button type="button" class="f'+(MODO_FULL ? ' prim' : '')+' btn-caderno" data-key="'+esc(b.k)+'" data-min="'+((b.q||0)*15)+'" style="padding:4px 12px;font-size:12px">'+(MODO_FULL ? 'Abrir caderno de questões'+(hasRec ? ' ('+t.rec.length+')' : ' (extras)') : '🔒 Questões · Modo Full')+'</button></div>'
-      + (MODO_FULL && hasRec ? '<details class="metodo"><summary>Ver lista individual ('+t.rec.length+')</summary><ol style="margin:6px 0 0;padding-left:18px;font-size:12px">' + t.rec.map(i => linkQ(cg, i)).join('') + '</ol></details>' : '');
+    return '<div style="margin-top:6px"><button type="button" class="f'+(MODO_QUESTOES ? ' prim' : '')+' btn-caderno" data-key="'+esc(b.k)+'" data-min="'+((b.q||0)*15)+'" style="padding:4px 12px;font-size:12px">'+(MODO_QUESTOES ? 'Abrir caderno de questões'+(hasRec ? ' ('+t.rec.length+')' : ' (extras)') : '🔒 Questões · Modo Full')+'</button></div>'
+      + (MODO_QUESTOES && hasRec ? '<details class="metodo"><summary>Ver lista individual ('+t.rec.length+')</summary><ol style="margin:6px 0 0;padding-left:18px;font-size:12px">' + t.rec.map(i => linkQ(cg, i)).join('') + '</ol></details>' : '');
   }
 };
 function renderVis(P){
@@ -1589,8 +1669,8 @@ function renderHoje(P){
       const tec = b.protocolos && b.protocolos.length ? (' · ' + (b.protocolos[0].nome || b.protocolos[0].name || '')) : '';
       const t = b.key ? tmap.get(b.key) : null;
       const tr = (b.tipo === 'questoes' && b.key && ((t && t.rec && t.rec.length) || (D.cloud && D.cloud.url)))
-        ? '<div style="margin:6px 0 0 24px"><button type="button" class="f'+(MODO_FULL ? ' prim' : '')+' btn-caderno" data-key="'+esc(b.key)+'" data-min="'+((b.q||0)*15)+'" style="padding:4px 12px;font-size:12px">'+(MODO_FULL ? 'Abrir caderno de questões'+(t && t.rec && t.rec.length ? ' ('+t.rec.length+')' : ' (extras)') : '🔒 Questões · Modo Full')+'</button></div>'
-          + (MODO_FULL && t && t.rec && t.rec.length ? '<details class="tr" style="margin:4px 0 0 24px"><summary>Ver lista individual ('+t.rec.length+')</summary><ol>' + t.rec.map(i => linkQ(cg, i)).join('') + '</ol></details>' : '')
+        ? '<div style="margin:6px 0 0 24px"><button type="button" class="f'+(MODO_QUESTOES ? ' prim' : '')+' btn-caderno" data-key="'+esc(b.key)+'" data-min="'+((b.q||0)*15)+'" style="padding:4px 12px;font-size:12px">'+(MODO_QUESTOES ? 'Abrir caderno de questões'+(t && t.rec && t.rec.length ? ' ('+t.rec.length+')' : ' (extras)') : '🔒 Questões · Modo Full')+'</button></div>'
+          + (MODO_QUESTOES && t && t.rec && t.rec.length ? '<details class="tr" style="margin:4px 0 0 24px"><summary>Ver lista individual ('+t.rec.length+')</summary><ol>' + t.rec.map(i => linkQ(cg, i)).join('') + '</ol></details>' : '')
         : ((b.tipo === 'teoria' || b.tipo === 'revisao') && b.key
           ? '<div style="margin:6px 0 0 24px"><button type="button" class="f btn-teoria" data-key="'+esc(b.key)+'" data-bid="'+esc(b.id)+'" style="padding:4px 12px;font-size:12px">'+(MODO_FULL ? 'Ler Teoria' : '🔒 Teoria · Modo Full')+'</button></div>'
           : '');
@@ -1759,18 +1839,19 @@ document.getElementById('gerado').textContent = D.gerado_em;
     } else if (selCargo) {
       selCargo.disabled = false; selCargo.title = '';
     }
-    if (logado) st('Conectado como ' + (sessao.user.email || 'aluno') + (cargoCad ? ' (' + (cargoCad === 'delegado' ? 'Delegado' : 'Oficial Investigador') + ')' : '') + (MODO_FULL ? ' · ⭐ Modo Full ativo' : ' · Plano Gratuito') + ' · sincronização ativa.');
+    if (logado) st('Conectado como ' + (sessao.user.email || 'aluno') + (cargoCad ? ' (' + (cargoCad === 'delegado' ? 'Delegado' : 'Oficial Investigador') + ')' : '') + (MODO_FULL ? ' · ⭐ Modo Full ativo' : (MODO_QUESTOES ? ' · 📝 Questões liberadas' : ' · Plano Gratuito')) + ' · sincronização ativa.');
   }
   async function carregarPerfilPlano(){
     if (!sessao || !sessao.user) return;
     try {
       const ps = await api('/rest/v1/perfis?id=eq.' + sessao.user.id + '&select=plano,papel,nome');
       if (ps && ps.length) {
-        const p = ps[0], antes = MODO_FULL;
+        const p = ps[0], antesF = MODO_FULL, antesQ = MODO_QUESTOES;
         sessao.perfil = p; gravarSessao(sessao);
         MODO_FULL = !!(D.cloud && D.cloud.modo_full) || p.plano === 'full' || p.papel === 'mestre';
+        MODO_QUESTOES = MODO_FULL || p.plano === 'questoes';
         atualizarUI();
-        if (MODO_FULL !== antes) render();
+        if (MODO_FULL !== antesF || MODO_QUESTOES !== antesQ) render();
       }
     } catch(_) {}
   }
@@ -1890,7 +1971,7 @@ document.getElementById('gerado').textContent = D.gerado_em;
     try { await api('/auth/v1/recover', {method: 'POST', body: JSON.stringify({email})}); st('Link de redefinição enviado para ' + email + '.'); }
     catch(e) { st('Erro ao recuperar senha: ' + e.message); }
   });
-  document.getElementById('b-sair').addEventListener('click', () => { MODO_FULL = !!(D.cloud && D.cloud.modo_full); gravarSessao(null); atualizarUI(); render(); st('Desconectado. Entre novamente para acessar o planejador.'); });
+  document.getElementById('b-sair').addEventListener('click', () => { MODO_FULL = !!(D.cloud && D.cloud.modo_full); MODO_QUESTOES = MODO_FULL; gravarSessao(null); atualizarUI(); render(); st('Desconectado. Entre novamente para acessar o planejador.'); });
   document.getElementById('b-marco').addEventListener('click', () => { const m = prompt('Descrição do marco (ex.: Virada pós-edital):', 'Marco do plano'); if (m) enviar(ULT, m); });
 })();
 
@@ -2018,18 +2099,35 @@ window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ordenarFora, 
   const formatarComentario = raw => {
     const t = String(raw || '').trim();
     if (!t) return '';
-    const partes = t.split(/(?=(?:Alternativa|Letra|Op[çc][ãa]o)\s+[A-E]\s*[:.)-])/i).map(s => s.trim()).filter(Boolean);
-    if (partes.length > 1) {
-      return partes.map(p => {
-        const m = p.match(/^((?:Alternativa|Letra|Op[çc][ãa]o)\s+[A-E]\s*[:.)-]\s*(?:Correta|Incorreta|Errada|Certa|Gabarito)?[^.:]*[:.]?)\s*(.*)$/i);
-        return m ? '<p><b>' + esc(m[1]) + '</b> ' + esc(m[2]) + '</p>' : '<p>' + esc(p) + '</p>';
-      }).join('');
-    }
-    return '<p>' + esc(t) + '</p>';
+    const blocos = t.split(/\n{2,}|\n/).map(s => s.trim()).filter(Boolean);
+    const out = [];
+    blocos.forEach(bl => {
+      const partes = bl.split(/(?=(?:Alternativa|Letra|Op[çc][ãa]o)\s+[A-E]\s*[:.)-]|(?<=^|\s)\([a-e]\)\s+(?:Corret|Errad|Incorret|Cert))/i).map(s => s.trim()).filter(Boolean);
+      partes.forEach(p => {
+        const m = p.match(/^((?:Alternativa|Letra|Op[çc][ãa]o)\s+[A-E]\s*[:.)-]\s*(?:Correta|Incorreta|Errada|Certa|Gabarito)?[^.:]*[:.]?|\([a-e]\)\s*(?:Corret[ao]|Incorret[ao]|Errad[ao]|Cert[ao])?[^.:]*[:.]?)\s*(.*)$/i);
+        if (m && m[2]) out.push('<p><b>' + esc(m[1]) + '</b> ' + esc(m[2]) + '</p>');
+        else out.push('<p>' + esc(p) + '</p>');
+      });
+    });
+    return out.join('');
   };
   const fecharModal = () => { pararTimer(); modal.hidden = true; lista.innerHTML = ''; if (navEl) navEl.innerHTML = ''; };
   document.getElementById('cad-fechar').addEventListener('click', fecharModal);
   modal.addEventListener('click', e => { if (e.target === modal) fecharModal(); });
+  // Controle A-/A+ e ponte Caderno -> Teoria
+  (function(){
+    let fs = 15.5; try { fs = Math.max(13.5, Math.min(21, parseFloat(localStorage.getItem('pcto_cad_fs') || '15.5') || 15.5)); } catch(_) {}
+    modal.style.setProperty('--cad-fs', fs + 'px');
+    const fm = document.getElementById('cad-f-menos'), fp = document.getElementById('cad-f-mais'), vt = document.getElementById('cad-ver-teo');
+    if (fm) fm.addEventListener('click', () => { fs = Math.max(13.5, fs - 1); modal.style.setProperty('--cad-fs', fs + 'px'); try { localStorage.setItem('pcto_cad_fs', String(fs)); } catch(_) {} });
+    if (fp) fp.addEventListener('click', () => { fs = Math.min(21, fs + 1); modal.style.setProperty('--cad-fs', fs + 'px'); try { localStorage.setItem('pcto_cad_fs', String(fs)); } catch(_) {} });
+    if (vt) vt.addEventListener('click', () => {
+      if (!atual || !atual.key) return;
+      if (!MODO_FULL) { abrirModoFull('teoria', atual.key); return; }
+      const bTmp = document.createElement('button'); bTmp.className = 'btn-teoria'; bTmp.dataset.key = atual.key; bTmp.hidden = true;
+      document.body.appendChild(bTmp); bTmp.click(); bTmp.remove();
+    });
+  })();
 
   async function sbJson(path, opts){
     if (window.CLOUD_SYNC && window.CLOUD_SYNC.fetch) return window.CLOUD_SYNC.fetch(path, opts);
@@ -2172,12 +2270,17 @@ window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ordenarFora, 
       optsHtml = '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span class="note">Sua resposta:</span>' + lets.map(L => rowOpt(L, '<span class="cad-letra">' + L + '</span>', '6px 14px')).join('') + '</div>';
     }
     const bCls = q.origemTipo === 'pol' ? 'pol' : (q.origemTipo === 'ext_ceb' ? 'ext' : 'oth');
+    const isRecente = /\b202[4-6]\b/.test(String(q.pLabel || ''));
+    const recBadge = isRecente ? '<span class="cad-bsrc rec">🔥 Recente</span>' : '';
+    const wppNum = String((D.cloud && D.cloud.whatsapp) || '').replace(/\D/g, '');
+    const repHref = wppNum ? ('https://wa.me/' + wppNum + '?text=' + encodeURIComponent('🚩 Reporte de questão · ' + (atual && atual.titBase || '') + ' · ' + q.pLabel + ' Q' + q.num + ' (Gab: ' + q.gab + ')\nMotivo: ')) : '';
+    const repBtn = repHref ? '<a class="cad-rep" href="' + esc(repHref) + '" target="_blank" rel="noopener" title="Reportar erro nesta questão">🚩 Reportar</a>' : '';
     const cardSt = q.corrigida && q.gab !== 'X' && q.resp ? (q.resp === q.gab ? ' ok' : ' err') : '';
     let resHtml = '';
     if (q.corrigida) {
       const comHtml = q.just ? '<div class="cad-com"><div><b>Comentário / Justificativa:</b></div>' + formatarComentario(q.just) + '</div>' : '';
       if (q.gab === 'X') resHtml = '<span class="pill">Anulada</span>' + comHtml;
-      else if (q.resp) resHtml = (q.resp === q.gab ? '<span class="pill t-teoria">✓ Você acertou! Gabarito: ' + esc(q.gab) + '</span>' : '<span class="pill t-questoes">✕ Gabarito oficial: ' + esc(q.gab) + '</span>') + comHtml;
+      else if (q.resp) resHtml = (q.resp === q.gab ? '<span class="pill" style="background:var(--good);color:#fff">✓ Você acertou! Gabarito: ' + esc(q.gab) + '</span>' : '<span class="pill" style="background:var(--warn);color:#fff">✕ Gabarito oficial: ' + esc(q.gab) + '</span>') + comHtml;
       else resHtml = '<span class="note">Gabarito oficial: <b>' + esc(q.gab) + '</b></span>' + comHtml;
     }
     const trAcoes = modoCad === 'treino'
@@ -2188,8 +2291,8 @@ window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ordenarFora, 
       : '';
     return '<div class="cad-q' + cardSt + '" data-gi="' + gi + '">'
       + '<div class="cad-q-hd">'
-      + '<div class="cad-badges"><span class="cad-bsrc ' + bCls + '">' + esc(q.selo || 'Questão') + '</span><span class="cad-orig">' + esc(q.pLabel) + ' · Q' + q.num + (q.pg ? ' · p. ' + q.pg : '') + ' · ' + (isCe ? 'Certo/Errado' : 'Múltipla Escolha') + '</span></div>'
-      + '<span class="cad-num">Questão ' + (pos + 1) + ' de ' + total + '</span>'
+      + '<div class="cad-badges"><span class="cad-bsrc ' + bCls + '">' + esc(q.selo || 'Questão') + '</span>' + recBadge + '<span class="cad-orig">' + esc(q.pLabel) + ' · Q' + q.num + (q.pg ? ' · p. ' + q.pg : '') + ' · ' + (isCe ? 'Certo/Errado' : 'Múltipla Escolha') + '</span></div>'
+      + '<div style="display:flex;align-items:center;gap:6px">' + repBtn + '<span class="cad-num">Q ' + (pos + 1) + '/' + total + '</span></div>'
       + '</div>'
       + corpo + optsHtml + trAcoes
       + '<div class="cad-res note">' + resHtml + '</div>'
@@ -2238,6 +2341,34 @@ window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ordenarFora, 
     } else {
       lista.innerHTML = vis.map((q, idx) => renderCardQuestao(q, idx, vis.length)).join('');
     }
+  }
+
+  function registrarErroGlobal(q, keyBase){
+    if (!q || q.gab === 'X' || !q.resp) return;
+    if (!E.erros_global || typeof E.erros_global !== 'object') E.erros_global = {};
+    const kb = q.keyOrigem || (keyBase && keyBase !== '__ERROS_GLOBAL__' ? keyBase : '');
+    const id = q.errId || (kb + '|' + (q.pid || 'EXT') + '|' + q.num);
+    if (q.resp !== q.gab) {
+      const tx = q.extraTx || textosCache[q.pid + '|' + q.num] || null;
+      E.erros_global[id] = {
+        id, key: kb, pid: q.pid || '', origemTipo: q.origemTipo || 'ext_ceb',
+        fmt: q.fmt || 'mc5', selo: q.selo || 'Questão', pLabel: q.pLabel || '', num: q.num,
+        pg: q.pg || 0, gab: q.gab, hasImg: !!q.hasImg, pdfUrl: q.pdfUrl || '', objPath: q.objPath || '',
+        just: q.just || '',
+        extraTx: tx ? {enunciado: tx.enunciado || '', alternativas: tx.alternativas || {}, comentario: tx.comentario || q.just || ''} : null,
+        em: hoje()
+      };
+      const ks = Object.keys(E.erros_global);
+      if (ks.length > 200) {
+        ks.sort((a, b) => String(E.erros_global[a].em || '').localeCompare(String(E.erros_global[b].em || '')));
+        ks.slice(0, ks.length - 200).forEach(k => delete E.erros_global[k]);
+      }
+    } else if (E.erros_global[id]) {
+      delete E.erros_global[id];
+    }
+    salvar();
+    renderRankingAluno();
+    if (window.CLOUD_SYNC && window.CLOUD_SYNC.agendar) window.CLOUD_SYNC.agendar(ULT);
   }
 
   function salvarAcertosSessao(itensBase, tempoRes){
@@ -2306,16 +2437,16 @@ window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ordenarFora, 
     else if (e.key === 'ArrowLeft' && curPos > 0) { curPos--; renderListaCaderno(); if (scrollEl) scrollEl.scrollTop = 0; }
     else if (e.key === 'Enter' && vis[curPos] && vis[curPos].resp && !vis[curPos].corrigida) {
       vis[curPos].corrigida = true;
+      registrarErroGlobal(vis[curPos], atual.key);
       renderListaCaderno();
     }
   });
 
-  document.addEventListener('click', async e => {
-    const btn = e.target.closest('.btn-caderno');
-    if (!btn || !ULT) return;
-    if (!MODO_FULL) { abrirModoFull('questoes', btn.dataset.key); return; }
-    const key = btn.dataset.key, t = ULT.tarefas.find(x => x.key === key);
-    const cg = D.cargos[E.cargo], mins = +(btn.dataset.min || 0);
+  async function abrirCadernoAssunto(key, mins){
+    if (!ULT) return;
+    if (!MODO_QUESTOES) { abrirModoFull('questoes', key); return; }
+    const t = ULT.tarefas.find(x => x.key === key);
+    const cg = D.cargos[E.cargo];
     const [discKey, subKey] = (key || '').split('|');
     const recList = (t && Array.isArray(t.rec)) ? t.rec : [];
     const titBase = (cg.nomes[(t && t.disc) || discKey] || discKey) + ' · ' + ((t && t.sub) || subKey || key);
@@ -2330,7 +2461,7 @@ window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ordenarFora, 
       return {idx: idx + 1, pid, origemTipo: 'pol', fmt, selo: 'Provas Policiais', pLabel: p[0], num, rec, pg, gab: String(gab || '').trim().toUpperCase(), hasImg: !!hasImg, pdfUrl, objPath, resp: '', corrigida: false};
     })};
     tit.textContent = titBase + ' (' + atual.itens.length + ' questões)';
-    resetTimer(mins);
+    resetTimer(mins || 0);
     gabBox.hidden = true; gabBox.innerHTML = ''; placar.textContent = '';
     if (refazerBtn) refazerBtn.hidden = true;
     const focoCebraspe = String(E.banca || 'Cebraspe').toUpperCase() === 'CEBRASPE';
@@ -2356,6 +2487,43 @@ window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ordenarFora, 
     urlsCache = await assinarLote(faltaTextoPaths);
     msg.textContent = '';
     renderListaCaderno();
+  }
+
+  async function abrirErrosGlobal(){
+    if (!MODO_QUESTOES) { abrirModoFull('questoes', 'erros_global'); return; }
+    const listaErros = Object.values(E.erros_global || {});
+    if (!listaErros.length) return;
+    filtroOrig = 'todas'; filtroFmt = 'todos'; curPos = 0;
+    modal.querySelectorAll('.cad-orig-btn').forEach(x => x.classList.toggle('prim', x.dataset.co === 'todas'));
+    modal.querySelectorAll('.cad-fmt-btn').forEach(x => x.classList.toggle('prim', x.dataset.cf === 'todos'));
+    atual = {
+      key: '__ERROS_GLOBAL__', titBase: '🎯 Caderno de Erros Global', modoRefazer: true, outrasCarregadas: true,
+      itens: listaErros.map((it, idx) => Object.assign({}, it, {idx: idx + 1, errId: it.id, keyOrigem: it.key || '', resp: '', corrigida: false}))
+    };
+    resetTimer(0);
+    gabBox.hidden = true; gabBox.innerHTML = ''; placar.textContent = '';
+    if (refazerBtn) refazerBtn.hidden = true;
+    if (outrasBancasBtn) outrasBancasBtn.hidden = true;
+    msg.textContent = 'Revisão global: acerte uma questão para removê-la automaticamente da sua lista de erros.';
+    modal.hidden = false;
+    const polSemTx = atual.itens.filter(x => !x.extraTx && x.pid);
+    textosCache = polSemTx.length ? await buscarTextos(polSemTx) : {};
+    const faltaImg = [...new Set(atual.itens.filter(x => !x.extraTx && !textosCache[x.pid + '|' + x.num] && x.hasImg && x.objPath).map(x => x.objPath))];
+    urlsCache = faltaImg.length ? await assinarLote(faltaImg) : {};
+    renderListaCaderno();
+  }
+
+  document.addEventListener('pcto:abrir-caderno', e => {
+    const d = (e && e.detail) || {};
+    if (d.key) abrirCadernoAssunto(d.key, d.min || 0);
+  });
+
+  document.addEventListener('click', e => {
+    const btnErr = e.target.closest('.btn-erros-global');
+    if (btnErr) { abrirErrosGlobal(); return; }
+    const btn = e.target.closest('.btn-caderno');
+    if (!btn || !ULT) return;
+    abrirCadernoAssunto(btn.dataset.key, +(btn.dataset.min || 0));
   });
 
   lista.addEventListener('click', e => {
@@ -2368,7 +2536,7 @@ window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ordenarFora, 
     const respUm = e.target.closest('.cad-resp-um');
     if (respUm && atual) {
       const q = atual.itens[+respUm.dataset.gi];
-      if (q) { q.corrigida = true; renderListaCaderno(); }
+      if (q) { q.corrigida = true; registrarErroGlobal(q, atual.key); renderListaCaderno(); }
       return;
     }
     if (e.target.closest('.cad-prev')) { if (curPos > 0) { curPos--; renderListaCaderno(); if (scrollEl) scrollEl.scrollTop = 0; } return; }
@@ -2436,6 +2604,7 @@ window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ordenarFora, 
     const gabList = [];
     vis.forEach((q, idx) => {
       q.corrigida = true;
+      registrarErroGlobal(q, atual.key);
       if (q.gab === 'X') { gabList.push('<b>' + (idx + 1) + ':</b> Anulada'); return; }
       gabList.push('<b>' + (idx + 1) + ':</b> ' + esc(q.gab || '–'));
       if (q.resp && q.resp !== q.gab) erros++;
@@ -2639,14 +2808,14 @@ window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ordenarFora, 
     if (modoTeo === 'lei') {
       if (msg.dataset.emptyGrifos === '1') { msg.textContent = ''; delete msg.dataset.emptyGrifos; }
       els.forEach(el => {
-        el.hidden = !(el.classList.contains('teo-lei') || el.classList.contains('teo-destaque') || el.classList.contains('teo-jur') || el.tagName === 'H2' || el.tagName === 'H3');
+        el.hidden = !(el.classList.contains('teo-lei') || el.classList.contains('teo-destaque') || el.classList.contains('teo-jur') || el.classList.contains('teo-aposta') || el.tagName === 'H2' || el.tagName === 'H3');
       });
       return;
     }
     let visCount = 0;
     let lastH3 = null, h3HasChild = false;
     els.forEach(el => {
-      if (el.tagName === 'H3') {
+      if (el.tagName === 'H2' || el.tagName === 'H3') {
         if (lastH3) lastH3.hidden = !h3HasChild;
         lastH3 = el; h3HasChild = false;
         el.hidden = true;
@@ -2865,6 +3034,15 @@ window.PLAN = {get E(){ return E; }, set E(v){ E = v; }, planejar, ordenarFora, 
       tabs.querySelectorAll('button').forEach(b => b.addEventListener('click', () => renderAula(aulas, +b.dataset.ti)));
     }
     renderAula(aulas, 0);
+  });
+
+  const irQuestoesBtn = document.getElementById('teo-ir-questoes');
+  if (irQuestoesBtn) irQuestoesBtn.addEventListener('click', () => {
+    const k = atualKey;
+    fechar();
+    if (!k) return;
+    if (!MODO_QUESTOES) { abrirModoFull('questoes', k); return; }
+    document.dispatchEvent(new CustomEvent('pcto:abrir-caderno', {detail: {key: k, min: 0}}));
   });
 
   btnConcluir.addEventListener('click', () => {

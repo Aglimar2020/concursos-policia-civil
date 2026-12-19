@@ -81,10 +81,11 @@ RE_Q_NO_MEIO = re.compile(
 
 RE_COMENTARIO = re.compile(r"^Coment[áa]rios?(?:\s*:\s*|\s+|$)(.*)$", re.I)
 RE_GABARITO = re.compile(
-    r"^Gabarito\s*[:–-]?\s*(?:Letra\s*|Alternativa\s*)?(Certo|Errado|[A-E])\b",
+    r"^Gabarito\s*[:–-]?\s*(?:(?:Letra|Alternativa|Item|Quest[ãa]o|Assertiva|Afirmativa)\s+)*(Certo|Corret[ao]|Errad[ao]|Incorret[ao]|[A-E])\b",
     re.I,
 )
-RE_ALT_A = re.compile(r"^(?:\(([A-Ea-e])\)|([A-Ea-e])[).–-])\s+(.+)$")
+RE_ALT_A = re.compile(r"^(?:\(([A-Ea-e])\)|([A-Ea-e])[).–-])\s*(.+)$")
+RE_ALT_CONT = re.compile(r"^([A-E])\s+([a-záéíóúâêôãõç0-9\"“‘(].+)$")
 RE_ALT_SOLO = re.compile(r"^(?:\(([A-Ea-e])\)|([A-Ea-e])[).–-])$")
 RE_CE_OPT = re.compile(r"^(?:\(\s*\)\s*)?(Certo|Errado)$", re.I)
 
@@ -650,28 +651,57 @@ def _extrair_origem_balanceada(resto: str) -> tuple[str, str]:
     return "", resto
 
 
+def _normalizar_gab(raw_g: str) -> str:
+    w = (raw_g or "").strip().lower()
+    if w.startswith(("cert", "corret")):
+        return "C"
+    if w.startswith(("errad", "incorret")):
+        return "E"
+    return w.upper() if w in ("a", "b", "c", "d", "e") else ""
+
+
 def _inferir_gabarito_comentario(com: str) -> str:
     if not com:
         return ""
+    # 1) Prioridade máxima: último "Gabarito: ..." explícito no comentário
+    expl = re.findall(
+        r"gabarito\s*[:–-]?\s*(?:é\s*)?(?:a\s+)?(?:(?:letra|alternativa|item|quest[ãa]o|assertiva|afirmativa)\s+)*(certo|corret[ao]|errad[ao]|incorret[ao]|[A-E])\b",
+        com,
+        re.I,
+    )
+    if expl:
+        g = _normalizar_gab(expl[-1])
+        if g:
+            return g
     m = re.search(
         r"(?:alternativa\s+([A-E])\s+(?:está\s+correta|é\s+o\s+gabarito)|"
-        r"gabarito\s+(?:da\s+questão\s+)?(?:é|:)\s*(?:a\s+)?(?:letra\s+|alternativa\s+)?([A-E])\b|"
         r"\ba\s+alternativa\s+([A-E])\s+é\s+o\s+gabarito)",
         com,
         re.I,
     )
     if m:
-        return (m.group(1) or m.group(2) or m.group(3)).upper()
-    m_ce = re.search(
-        r"(?:a\s+assertiva\s+está\s+(correta|errada|incorreta)|"
-        r"o\s+item\s+está\s+(certo|correto|errado|incorreto))",
+        return (m.group(1) or m.group(2)).upper()
+    m_ce = re.findall(
+        r"(?:(?:a\s+)?(?:assertiva|quest[ãa]o|afirmativa)\s+(?:está\s+|é\s+)?(correta|errada|incorreta|certa)|"
+        r"o\s+item\s+(?:está\s+|é\s+)?(certo|correto|errado|incorreto))",
         com,
         re.I,
     )
     if m_ce:
-        w = (m_ce.group(1) or m_ce.group(2)).lower()
-        return "C" if w in ("correta", "certo", "correto") else "E"
+        last = m_ce[-1]
+        return _normalizar_gab(last[0] or last[1])
     return ""
+
+
+def _extrair_origem_sem_paren(texto: str) -> tuple[str, str]:
+    m = re.match(
+        r"^((?:CEBRASPE|CESPE|FGV|FCC|VUNESP|IBFC|AOCP)\s*[/–-]\s*[^/\n]{2,55}\s*[/–-]\s*(?:19|20)\d{2})\s+(.+)$",
+        texto.strip(),
+        re.I | re.S,
+    )
+    if m:
+        return m.group(1).strip(), m.group(2).strip()
+    return "", texto
 
 
 def _extrair_gabarito_final(doc: pymupdf.Document, start_pno: int) -> dict[int, str]:
@@ -722,7 +752,10 @@ def extrair_questoes_comentadas(pdf_path: str) -> list[dict]:
 
     linhas_all: list[str] = []
     for pno in range(ini_pag, fim_pag):
-        linhas_all.extend(limpar_linhas_pagina(doc[pno].get_text(), ""))
+        pg = doc[pno]
+        r = pg.rect
+        txt_clip = pg.get_text("text", clip=pymupdf.Rect(0, 56, r.width, max(60, r.height - 66)))
+        linhas_all.extend(limpar_linhas_pagina(txt_clip, ""))
 
     gab_final = _extrair_gabarito_final(doc, fim_pag)
 
@@ -741,13 +774,19 @@ def extrair_questoes_comentadas(pdf_path: str) -> list[dict]:
             if not q_cur["gabarito"]:
                 q_cur["gabarito"] = gab_final.get(q_cur["numero"], "")
             if q_cur["gabarito"]:
-                q_cur["enunciado"] = re.sub(r"\s+", " ", q_cur["enunciado"]).strip()
-                if not q_cur.get("origem") and (q_cur["enunciado"].startswith("(") or RE_Q_ORIGEM_LINHA.match(q_cur["enunciado"])):
-                    orig2, rest2 = _extrair_origem_balanceada(q_cur["enunciado"])
-                    if orig2 and rest2:
-                        q_cur["origem"] = orig2
-                        q_cur["enunciado"] = rest2
-                q_cur["comentario"] = re.sub(r"\s+", " ", q_cur["comentario"]).strip()
+                q_cur["enunciado"] = re.sub(r"[ \t]+", " ", re.sub(r"\n{3,}", "\n\n", q_cur["enunciado"])).strip()
+                if not q_cur.get("origem"):
+                    if q_cur["enunciado"].startswith("(") or RE_Q_ORIGEM_LINHA.match(q_cur["enunciado"]):
+                        orig2, rest2 = _extrair_origem_balanceada(q_cur["enunciado"])
+                        if orig2 and rest2:
+                            q_cur["origem"], q_cur["enunciado"] = orig2, rest2
+                    if not q_cur.get("origem"):
+                        orig3, rest3 = _extrair_origem_sem_paren(q_cur["enunciado"])
+                        if orig3 and rest3:
+                            q_cur["origem"], q_cur["enunciado"] = orig3, rest3
+                # Remove "Gabarito: ..." residual no final do comentário e preserva quebras \n\n
+                com_limpo = re.sub(r"\s*\(?Gabarito\s*[:–-]?[^.\n]{0,45}\.?\)?\s*$", "", q_cur["comentario"], flags=re.I)
+                q_cur["comentario"] = re.sub(r"[ \t]+", " ", re.sub(r"\n{3,}", "\n\n", com_limpo)).strip()
                 for k in list(q_cur["alternativas"].keys()):
                     q_cur["alternativas"][k] = re.sub(r"\s+", " ", q_cur["alternativas"][k]).strip()
                 q_cur["banca"] = _classificar_banca(q_cur.get("origem", ""), q_cur["enunciado"])
@@ -812,13 +851,7 @@ def extrair_questoes_comentadas(pdf_path: str) -> list[dict]:
 
         m_gab = RE_GABARITO.match(ln)
         if m_gab:
-            raw_g = m_gab.group(1).strip()
-            if raw_g.lower() == "certo":
-                q_cur["gabarito"] = "C"
-            elif raw_g.lower() == "errado":
-                q_cur["gabarito"] = "E"
-            else:
-                q_cur["gabarito"] = raw_g.upper()
+            q_cur["gabarito"] = _normalizar_gab(m_gab.group(1))
             fechar_q()
             continue
 
@@ -826,7 +859,7 @@ def extrair_questoes_comentadas(pdf_path: str) -> list[dict]:
         if m_com:
             modo = "com"
             if m_com.group(1).strip():
-                q_cur["comentario"] += " " + m_com.group(1).strip()
+                q_cur["comentario"] += ("\n\n" if q_cur["comentario"] else "") + m_com.group(1).strip()
             continue
 
         if modo != "com":
@@ -838,20 +871,40 @@ def extrair_questoes_comentadas(pdf_path: str) -> list[dict]:
                 continue
             m_alt = RE_ALT_A.match(ln)
             if m_alt:
-                modo = "alts"
-                alt_atual = (m_alt.group(1) or m_alt.group(2)).upper()
-                q_cur["alternativas"][alt_atual] = m_alt.group(3).strip()
-                continue
+                letra = (m_alt.group(1) or m_alt.group(2)).upper()
+                prox_esp = "ABCDE"[len(q_cur["alternativas"])] if len(q_cur["alternativas"]) < 5 else ""
+                if letra == "A" or letra == prox_esp or modo == "alts":
+                    modo = "alts"
+                    alt_atual = letra
+                    q_cur["alternativas"][alt_atual] = m_alt.group(3).strip()
+                    continue
+            # Alternativa estilo CONT sem parêntese/ponto ("A registrar, estimar...")
+            m_cont = RE_ALT_CONT.match(ln)
+            if m_cont and q_cur["enunciado"]:
+                letra = m_cont.group(1)
+                prox_esp = "ABCDE"[len(q_cur["alternativas"])] if len(q_cur["alternativas"]) < 5 else ""
+                if (letra == "A" and not q_cur["alternativas"]) or (modo == "alts" and letra == prox_esp):
+                    modo = "alts"
+                    alt_atual = letra
+                    q_cur["alternativas"][alt_atual] = m_cont.group(2).strip()
+                    continue
 
         if modo == "enun":
             if not q_cur["enunciado"] and q_cur["origem"] and not ln.startswith("("):
                 q_cur["enunciado"] = ln
             else:
-                q_cur["enunciado"] += " " + ln
+                sep = "\n\n" if (q_cur["enunciado"].endswith((".", "!", "?", ":")) and re.match(r"^(?:Julgue|Considerando|Com base|Acerca|A respeito|Com relação|No que|Assinale|Texto\s|I\s*[-–.])", ln)) else " "
+                q_cur["enunciado"] += sep + ln
         elif modo == "alts" and alt_atual:
             q_cur["alternativas"][alt_atual] += " " + ln
         elif modo == "com":
-            q_cur["comentario"] += " " + ln
+            if q_cur["comentario"].endswith((".", "!", "?", ":")) and (
+                re.match(r"^(?:\([a-e]\)|[a-e]\)|Alternativa|Letra|Op[çc][ãa]o|Art\.|§|I\s*[-–]|Portanto|Logo,|Dessa forma|Assim,|Conclus[ãa]o|S[úu]mula)", ln, re.I)
+                or len(q_cur["comentario"].split("\n\n")[-1]) >= 340
+            ):
+                q_cur["comentario"] += "\n\n" + ln
+            else:
+                q_cur["comentario"] += (" " if q_cur["comentario"] else "") + ln
 
     fechar_q()
     por_num: dict[int, dict] = {}

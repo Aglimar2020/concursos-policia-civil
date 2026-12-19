@@ -96,7 +96,7 @@ a{color:var(--accent)} [hidden]{display:none !important}
     <div class="campos">
       <label for="f-turma">Turma<select id="f-turma"><option value="">Todas</option></select></label>
       <label for="f-cargo">Cargo<select id="f-cargo"><option value="">Todos</option><option value="delegado">Delegado</option><option value="oi">Oficial Investigador</option></select></label>
-      <label for="f-plano">Plano<select id="f-plano"><option value="">Todos</option><option value="full">⭐ Modo Full</option><option value="free">Gratuito (Free)</option></select></label>
+      <label for="f-plano">Plano<select id="f-plano"><option value="">Todos</option><option value="full">⭐ Modo Full</option><option value="questoes">📝 Só Questões</option><option value="free">Gratuito (Free)</option></select></label>
       <label for="f-sit">Situação<select id="f-sit"><option value="">Todos</option><option value="ativo">Ativos (≤ 7d)</option><option value="inativo">Inativos (&gt; 7d)</option><option value="critico">Acerto &lt; 70%</option></select></label>
       <label for="f-ord">Ordenar por<select id="f-ord"><option value="ranking">Ranking (Acerto ↓)</option><option value="concluido">Progresso (% ↓)</option><option value="recente">Mais recente</option></select></label>
       <label for="f-busca">Buscar aluno<input id="f-busca" type="search" placeholder="Nome, e-mail ou telefone" style="width:220px"></label>
@@ -124,7 +124,7 @@ a{color:var(--accent)} [hidden]{display:none !important}
 </footer>
 </div>
 
-<script id="dados" type="application/json">{"cloud":{"url":"https://tyvioorszotmbhjtqcqk.supabase.co","key":"sb_publishable_R3Thzia__XSVVGIAPuWPTA_w5x1qTkq"},"gerado_em":"18/12/2026"}</script>
+<script id="dados" type="application/json">{"cloud":{"url":"https://tyvioorszotmbhjtqcqk.supabase.co","key":"sb_publishable_R3Thzia__XSVVGIAPuWPTA_w5x1qTkq"},"gerado_em":"19/12/2026"}</script>
 <script>
 const D = JSON.parse(document.getElementById('dados').textContent);
 document.getElementById('gerado').textContent = D.gerado_em;
@@ -185,11 +185,10 @@ function filtrados(){
   const tm = document.getElementById('f-turma').value, cg = document.getElementById('f-cargo').value, pl = (document.getElementById('f-plano') && document.getElementById('f-plano').value) || '', st = document.getElementById('f-sit').value, q = document.getElementById('f-busca').value.trim().toLowerCase();
   return progresso.filter(r => {
     const p = perfis[r.user_id] || {};
-    const ehFull = p.plano === 'full' || p.papel === 'mestre';
+    const plEf = p.papel === 'mestre' ? 'full' : (p.plano || 'free');
     if (tm && p.turma !== tm) return false;
     if (cg && r.cargo !== cg) return false;
-    if (pl === 'full' && !ehFull) return false;
-    if (pl === 'free' && ehFull) return false;
+    if (pl && plEf !== pl) return false;
     const d = diasSem(r.atualizado_em);
     if (st === 'ativo' && d > 7) return false;
     if (st === 'inativo' && d <= 7) return false;
@@ -214,8 +213,9 @@ function render(){
   const acs = L.map(r => r.media_acertos).filter(v => v != null);
   const medAc = acs.length ? (acs.reduce((a,b) => a + Number(b), 0) / acs.length).toFixed(1) + '%' : '–';
   const fullCnt = L.filter(r => { const p = perfis[r.user_id] || {}; return p.plano === 'full' || p.papel === 'mestre'; }).length;
+  const qCnt = L.filter(r => { const p = perfis[r.user_id] || {}; return p.plano === 'questoes' && p.papel !== 'mestre'; }).length;
   document.getElementById('k-tot').textContent = L.length;
-  const kfn = document.getElementById('k-full-note'); if (kfn) kfn.textContent = fullCnt + ' no Modo Full · ' + (L.length - fullCnt) + ' Free';
+  const kfn = document.getElementById('k-full-note'); if (kfn) kfn.textContent = fullCnt + ' Full · ' + qCnt + ' Questões · ' + (L.length - fullCnt - qCnt) + ' Free';
   document.getElementById('k-at').textContent = at;
   document.getElementById('k-in').textContent = L.length - at;
   document.getElementById('k-conc').textContent = conc + '%';
@@ -223,8 +223,12 @@ function render(){
 
   document.querySelector('#tab-alunos tbody').innerHTML = L.map((r, idx) => {
     const p = perfis[r.user_id] || {}, d = diasSem(r.atualizado_em);
-    const ehFull = p.plano === 'full' || p.papel === 'mestre';
-    const badgePl = ehFull ? ' <span class="pill ok" style="background:rgba(194,120,3,.16);color:#b45309">⭐ Full</span>' : ' <span class="pill" style="background:var(--chip);color:var(--muted)">Free</span>';
+    const plEf = p.papel === 'mestre' ? 'full' : (p.plano || 'free');
+    const badgePl = plEf === 'full'
+      ? ' <span class="pill ok" style="background:rgba(194,120,3,.16);color:#b45309">⭐ Full</span>'
+      : plEf === 'questoes'
+        ? ' <span class="pill ok" style="background:rgba(15,118,110,.15);color:#0f766e">📝 Questões</span>'
+        : ' <span class="pill" style="background:var(--chip);color:var(--muted)">Free</span>';
     const pct = r.total_assuntos ? Math.round(r.assuntos_feitos * 100 / r.total_assuntos) : 0;
     const telTxt = p.telefone ? ' · 📱 ' + esc(p.telefone) : '';
     return '<tr data-idx="' + idx + '"><td class="num"><b>#' + (idx + 1) + '</b></td><td><b>' + esc(p.nome || 'Sem nome') + '</b>' + badgePl + '<div class="note">' + esc(p.email || '') + telTxt + '</div></td><td>' + esc(p.turma || '–') + '</td><td>' + esc(r.cargo === 'delegado' ? 'Delegado' : 'OI') + '</td><td class="num">' + r.horas_semana + 'h</td><td class="num">' + fbr(r.prova) + '</td><td class="num">' + pct + '% (' + r.assuntos_feitos + '/' + r.total_assuntos + ')</td><td class="num">' + (r.media_acertos != null ? r.media_acertos + '%' : '–') + '</td><td><span class="pill ' + (d <= 7 ? 'ok' : 'warn') + '">' + fbr(r.atualizado_em) + ' (' + (d >= 999 ? '–' : d + 'd') + ')</span></td></tr>';
@@ -260,7 +264,8 @@ function abrirDetalhe(r){
       '<span id="orient-ok" class="note"></span>' +
     '</div>' +
     '<div class="campos" style="padding-top:10px;border-top:1px solid var(--line)">' +
-      '<button type="button" class="f prim" id="b-toggle-full" style="background:' + (p.plano === 'full' ? '#64748b' : '#16a34a') + ';border-color:' + (p.plano === 'full' ? '#64748b' : '#16a34a') + '">' + (p.plano === 'full' ? '🔒 Revogar Modo Full (voltar p/ Free)' : '🔓 Liberar Modo Full') + '</button>' +
+      '<label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px"><b>Plano:</b><select id="sel-plano-aluno" style="width:auto"><option value="free"' + ((p.plano||'free')==='free'?' selected':'') + '>Gratuito (Free)</option><option value="questoes"' + (p.plano==='questoes'?' selected':'') + '>📝 Só Questões</option><option value="full"' + (p.plano==='full'?' selected':'') + '>⭐ Modo Full</option></select></label>' +
+      '<button type="button" class="f prim" id="b-salvar-plano" style="background:#16a34a;border-color:#16a34a">Salvar plano</button>' +
       '<button type="button" class="f" id="b-reset-senha">Enviar reset de senha</button>' +
       '<button type="button" class="f" id="b-reset-prog" style="border-color:var(--accent);color:var(--accent)">Resetar progresso</button>' +
       '<button type="button" class="f" id="b-excluir-user" style="border-color:var(--warn);color:var(--warn)">Excluir usuário</button>' +
@@ -272,15 +277,15 @@ function abrirDetalhe(r){
   const waBtn = document.getElementById('b-abrir-wa');
   if (waBtn) waBtn.href = 'https://wa.me/' + telWa + '?text=' + encodeURIComponent(montarMsg());
   const admSt = t => { const el = document.getElementById('adm-ok'); if (el) el.textContent = t; };
-  document.getElementById('b-toggle-full').addEventListener('click', async () => {
-    const prox = p.plano === 'full' ? 'free' : 'full';
-    if (!confirm((prox === 'full' ? 'Liberar o MODO FULL para ' : 'Revogar o Modo Full de ') + (p.nome || p.email) + '?')) return;
+  document.getElementById('b-salvar-plano').addEventListener('click', async () => {
+    const prox = document.getElementById('sel-plano-aluno').value;
+    if (!confirm('Alterar plano de ' + (p.nome || p.email) + ' para ' + prox.toUpperCase() + '?')) return;
     try {
       await api('/rest/v1/rpc/mestre_alterar_plano', {method: 'POST', body: JSON.stringify({alvo_id: r.user_id, novo_plano: prox})});
-      admSt(prox === 'full' ? '⭐ Modo Full liberado!' : 'Plano alterado para Free.');
+      admSt('Plano atualizado para ' + prox.toUpperCase() + '!');
       await carregarTudo();
       abrirDetalhe(progresso.find(x => x.user_id === r.user_id && x.cargo === r.cargo) || r);
-    } catch(e) { admSt('Erro (rode config/supabase_modo_full.sql no Supabase): ' + e.message); }
+    } catch(e) { admSt('Erro (rode config/supabase_codigos_acesso.sql no Supabase): ' + e.message); }
   });
   document.getElementById('b-reset-senha').addEventListener('click', async () => {
     if (!p.email) return admSt('Aluno sem e-mail.');
